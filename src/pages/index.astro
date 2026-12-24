@@ -520,8 +520,8 @@ const floaters = ["அ", "ஆ", "இ", "க", "ம", "ப", "த", "ஈ", "உ",
       if (s.dataset.scene === "balloons") {
         for (const b of balloons) {
           const lag = parseFloat(b.style.getPropertyValue("--lag")) || 0;
-          const q = clamp((p - lag * 0.6) / 0.75);
-          const y = -ease(q) * (AH + 160) + 60;
+          const q = clamp((p - lag * 0.5) / 0.9);
+          const y = -(q * q * (3 - 2 * q)) * (AH + 160) + 60; // smoothstep: mid-screen at the middle of the scroll
           const sway = Math.sin(t * 1.5 + lag * 9) * 7;
           b.style.transform = `translate(${sway * 2}px, ${y}px) rotate(${sway}deg)`;
         }
