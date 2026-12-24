@@ -11,7 +11,7 @@
  * (bee and flowers) passes { actor } so that bee does it and returns home.
  */
 import { reducedMotion, confetti } from "./fx";
-import { boing, buzz, pour, fanfare } from "./sound";
+import { boing, buzz, pour, fanfare, squeak } from "./sound";
 
 const STING = { x: 0.26, y: 0.84 }; // stinger tip, as a share of the bee box
 const BASKET = { x: 0.75, y: 0.86 }; // basket mouth, as a share of the bee box
@@ -139,7 +139,21 @@ function bubble(id: string, text: string, x: number, y: number, ms: number): Pro
   );
 }
 
+/** "jar", or a row of spots that fill one by one: honeycomb "comb" or flower "garden". */
+const kind = () => $("honey-shelf")?.dataset.kind ?? "jar";
+/** Where honey for this answer goes: the jar itself, or the next cell or bud. */
+const spotFor = (count: number): Element | null => $("honey-jar")?.querySelector(`[data-spot="${count}"]`) ?? $("honey-jar");
+const WORDS = {
+  jar: { give: "இந்தா தேன்! 🍯", full: "நிறைஞ்சிடுச்சு! 🍯🎉", ouch: "அச்சச்சோ!" },
+  comb: { give: "அறை நிறைஞ்சாச்சு! 🍯", full: "குட்டிகளா, எழுந்திருங்க! 🐝", ouch: "ஐயோ! கொடுக்கா?!" },
+  garden: { give: "மலரு, மலரு! 🌸", full: "தோட்டம் பூத்தாச்சு! 🌈", ouch: "ஓட்டுக்குள்ள ஓடு!" },
+} as const;
+const words = () => WORDS[kind() as keyof typeof WORDS] ?? WORDS.jar;
+
 function setLevel(count: number) {
+  $("honey-jar")
+    ?.querySelectorAll<SVGElement>("[data-spot]")
+    .forEach((s) => s.classList.toggle("on", Number(s.dataset.spot) <= count));
   const level = $("jar-level");
   const share = Math.max(0, Math.min(1, count / total));
   if (level) level.style.transform = `translateY(${JAR_EMPTY * (1 - share)}px)`;
@@ -149,6 +163,7 @@ function setLevel(count: number) {
 export function resetHoney(n: number): void {
   total = Math.max(1, n);
   jarFull = false;
+  $("honey-shelf")?.classList.remove("party");
   setLevel(0);
   for (const id of ["jar-overflow", "jar-drips", "jar-lid", "honey-puddle", "honey-jar"]) {
     const el = $(id);
@@ -180,7 +195,7 @@ export function honeyReward(count: number, opts: Opts = {}): Promise<void> {
     const m = mover(opts);
     if (!m.el) return setLevel(count);
     const restore = standIn(m);
-    const j = rect(jar);
+    const j = rect(spotFor(count) ?? jar);
     // hover so the basket mouth sits above the jar's mouth
     const bx = j.x - m.size * BASKET.x;
     const by = j.top - 46 - m.size * BASKET.y;
@@ -233,7 +248,7 @@ export function honeyReward(count: number, opts: Opts = {}): Promise<void> {
     ]);
     jar.animate([{ transform: "scale(1)" }, { transform: "scale(1.08, .94)" }, { transform: "scale(1)" }], { duration: 300 });
 
-    bubble("coach-bubble", full ? "நிறைஞ்சிடுச்சு! 🍯🎉" : "இந்தா தேன்! 🍯", bx + m.size / 2, by - 44, full ? 1600 : 1000);
+    bubble("coach-bubble", full ? words().full : words().give, bx + m.size / 2, by - 44, full ? 1600 : 1000);
     const out = m.coach ? { x: -170, y: by - 200 } : m.home;
     const outDir = heading(bx, out.x);
     window.setTimeout(() => pose(m.el, outDir), 200);
@@ -256,6 +271,7 @@ export function honeyReward(count: number, opts: Opts = {}): Promise<void> {
 
 /** The jar brims over: honey heaps above the rim, drips down, confetti and a fanfare. */
 async function overflow(): Promise<void> {
+  if (kind() !== "jar") return party();
   const over = $("jar-overflow");
   const jar = $("honey-jar");
   const shelf = $("honey-shelf");
@@ -329,6 +345,18 @@ async function overflow(): Promise<void> {
   ).finished;
 }
 
+/** Comb and garden: baby bees dance, or the rainbow comes out. */
+async function party(): Promise<void> {
+  const shelf = $("honey-shelf");
+  if (!shelf) return;
+  jarFull = true;
+  shelf.classList.add("party");
+  fanfare();
+  confetti(shelf, shelf.clientWidth / 2, 40, 34);
+  if (!reducedMotion() && kind() === "comb") for (let i = 0; i < 4; i++) window.setTimeout(() => squeak(2), 300 + i * 420);
+  await wait(3000);
+}
+
 export function funnySting(opts: Opts = {}): Promise<void> {
   const bear = $("bear");
   // already busy? don't make the child wait: the bear just peeks and ducks
@@ -358,7 +386,7 @@ export function funnySting(opts: Opts = {}): Promise<void> {
     const b = rect(bear);
     if (reducedMotion()) {
       bear.classList.add("ouch");
-      await bubble("coach-ouch", "அச்சச்சோ!", b.x, b.top - 40, 1000);
+      await bubble("coach-ouch", words().ouch, b.x, b.top - 40, 1000);
       bear.classList.remove("ouch");
       arm?.getAnimations().forEach((a) => a.cancel());
       await play(bear, [{ transform: "translateY(20px)" }, { transform: "translateY(78px)" }], 300);
@@ -409,7 +437,7 @@ export function funnySting(opts: Opts = {}): Promise<void> {
       1200,
       "ease-in-out",
     );
-    bubble("coach-ouch", "அச்சச்சோ!", b.x, b.top - 110, 1100);
+    bubble("coach-ouch", words().ouch, b.x, b.top - 110, 1100);
     if (stars) {
       const sx = b.x - 45;
       const sy = b.top - 60;

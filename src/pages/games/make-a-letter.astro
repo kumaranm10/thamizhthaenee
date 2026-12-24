@@ -7,7 +7,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
 <Base title="எழுத்து சேர்" description="மெய் எழுத்தையும் உயிர் எழுத்தையும் சேர்த்து உயிர்மெய் எழுத்தை உருவாக்கும் தமிழ் விளையாட்டு.">
   <div class="game-head">
     <h1>✨ எழுத்து சேர்</h1>
-    <span class="score" aria-live="polite">🍯 <span id="score">0</span> / <span id="total">8</span></span>
+    <span class="score" aria-live="polite">🌸 <span id="score">0</span> / <span id="total">8</span></span>
   </div>
   <p class="hint">ஒரு மெய்யையும் ஓர் உயிரையும் சேர்த்து, இந்த எழுத்தைச் செய்!</p>
 
@@ -33,7 +33,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     <p class="feedback" id="feedback" aria-live="polite"></p>
   </section>
 
-  <TheneeCoach />
+  <TheneeCoach kind="garden" />
 
   <section class="done-panel" id="done" hidden>
     <div style="font-size:3rem" aria-hidden="true">✨🐝</div>
@@ -47,6 +47,11 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
 </Base>
 
 <style>
+  #feedback {
+    min-height: 1.6em;
+    margin: 6px 0 0;
+    font-size: 1.2rem;
+  }
   .target {
     display: flex;
     align-items: center;
@@ -110,6 +115,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   import { playClip, cheer, oops, fanfare } from "../../lib/sound";
   import { honeyReward, funnySting, resetHoney, honeySettled, isJarFull } from "../../lib/thenee";
   import { showEarnedJar } from "../../lib/pantry";
+  import { fitText } from "../../lib/fx";
   import { enableDragDrop, wobble } from "../../lib/dragdrop";
 
   const ROUNDS = 8;
@@ -126,6 +132,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
 
   let round = 0;
   let score = 0;
+  let firstTry = 0;
   let missed = false;
   let target: { mei: Letter; uyir: Letter; char: string };
   let chosen: { mei: Letter | null; uyir: Letter | null } = { mei: null, uyir: null };
@@ -143,6 +150,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
       t.setAttribute("role", "button");
       t.setAttribute("aria-label", l.char);
       host.appendChild(t);
+      fitText(t);
       return t;
     });
   }
@@ -152,6 +160,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     const label = $(`char-${group}`);
     slot.classList.toggle("filled", Boolean(letter));
     label.textContent = letter ? letter.char : group === "mei" ? "மெய்" : "உயிர்";
+    fitText(label, slot);
   }
 
   function clearBowl() {
@@ -162,11 +171,13 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
       setSlot(g, null);
     }
     result.textContent = "?";
+    result.style.fontSize = "";
   }
 
   function newGame() {
     round = 0;
     score = 0;
+    firstTry = 0;
     scoreEl.textContent = "0";
     resetHoney(ROUNDS);
     $("done").hidden = true;
@@ -224,16 +235,16 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     if (!chosen.mei || !chosen.uyir) return;
     const made = combine(chosen.mei, chosen.uyir);
     result.textContent = made;
+    fitText(result);
     result.classList.remove("pop");
     void result.offsetWidth;
     result.classList.add("pop");
     if (made === target.char) {
       cheer();
-      if (!missed) {
-        score++;
-        scoreEl.textContent = String(score);
-        honeyReward(score);
-      }
+      if (!missed) firstTry++;
+      score++;
+      scoreEl.textContent = String(score);
+      honeyReward(score); // every letter opens a flower; first tries fill the jar on the shelf
       feedback.textContent = `அருமை! ${chosen.mei.char} + ${chosen.uyir.char} = ${made}`;
       feedback.className = "feedback good";
       round++;
@@ -250,7 +261,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
 
   async function finish() {
     await honeySettled();
-    showEarnedJar("make-a-letter", score, ROUNDS);
+    showEarnedJar("make-a-letter", firstTry, ROUNDS);
     if (!isJarFull()) fanfare();
     $("final").textContent = String(score);
     $("play").hidden = true;

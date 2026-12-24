@@ -1,0 +1,70 @@
+---
+/** Honeycomb with 8 cells and a baby bee asleep in each. Cell n gets .on when filled; .party wakes the babies. */
+const R = 26;
+const hex = (x: number, y: number, r: number) => Array.from({ length: 6 }, (_, i) => `${(x + r * Math.sin((i * Math.PI) / 3)).toFixed(1)},${(y - r * Math.cos((i * Math.PI) / 3)).toFixed(1)}`).join(" ");
+const cells = Array.from({ length: 8 }, (_, i) => ({ x: 28 + (i % 4) * 46 + (i > 3 ? 23 : 0), y: 36 + (i > 3 ? 40 : 0) }));
+---
+
+<svg viewBox="0 0 218 110" class="comb">
+  {cells.map((c, i) => (
+    <g class="cell" data-spot={i + 1}>
+      <polygon points={hex(c.x, c.y, R)} fill="#b9750a" stroke="#b9750a" stroke-width="3" stroke-linejoin="round" />
+      <polygon points={hex(c.x, c.y, R - 4)} fill="#fff0c4" />
+      <polygon class="cell-honey" points={hex(c.x, c.y, R - 4)} fill="#ffb52e" />
+      <path class="cell-honey" d={`M${c.x - 13} ${c.y - 6} q5 -9 13 -10`} stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8" />
+    </g>
+  ))}
+  {cells.map((c, i) => (
+    <g class="baby" style={`--i:${i}`}>
+      <ellipse cx={c.x - 13} cy={c.y - 6} rx="9" ry="5" fill="#fff" stroke="#d6b88c" transform={`rotate(24 ${c.x - 13} ${c.y - 6})`} />
+      <ellipse cx={c.x + 13} cy={c.y - 6} rx="9" ry="5" fill="#fff" stroke="#d6b88c" transform={`rotate(-24 ${c.x + 13} ${c.y - 6})`} />
+      <ellipse cx={c.x} cy={c.y + 9} rx="9" ry="9" fill="#ffd23f" stroke="#2b1a0e" stroke-width="1.5" />
+      <path d={`M${c.x - 8} ${c.y + 8} h16 M${c.x - 7} ${c.y + 13} h14`} stroke="#5c3d22" stroke-width="3" />
+      <path d={`M${c.x - 4} ${c.y - 15} l-4 -8 M${c.x + 4} ${c.y - 15} l4 -8`} stroke="#2b1a0e" stroke-width="2" stroke-linecap="round" />
+      <circle cx={c.x} cy={c.y - 6} r="11" fill="#ffd95e" stroke="#2b1a0e" stroke-width="2" />
+      <circle cx={c.x - 4} cy={c.y - 7} r="2.4" fill="#2b1a0e" /><circle cx={c.x + 4} cy={c.y - 7} r="2.4" fill="#2b1a0e" />
+      <path d={`M${c.x - 3} ${c.y - 2} q3 3 6 0`} stroke="#9e2f22" stroke-width="1.8" fill="none" stroke-linecap="round" />
+    </g>
+  ))}
+</svg>
+
+<style is:global>
+  .comb {
+    width: 218px;
+    display: block;
+    overflow: visible;
+  }
+  .cell-honey {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transform: scale(0);
+    transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .cell.on .cell-honey {
+    transform: none;
+  }
+  .baby {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transform: scale(0);
+  }
+  .party .baby {
+    transform: none;
+    animation:
+      baby-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--i) * 0.12s) backwards,
+      baby-dance 0.44s ease-in-out calc(1.4s + var(--i) * 0.05s) infinite alternate;
+  }
+  @keyframes baby-pop {
+    from {
+      transform: scale(0);
+    }
+  }
+  @keyframes baby-dance {
+    from {
+      transform: rotate(-14deg);
+    }
+    to {
+      transform: translateY(-9px) rotate(14deg);
+    }
+  }
+</style>

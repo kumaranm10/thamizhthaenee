@@ -28,7 +28,9 @@ const fullTitle = home ? title : `${title} · தமிழ் தேனீ`;
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL("/images/bee-512.webp", Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content={new URL("/images/og.jpg", Astro.site)} />
     {
       client && (
         <script

@@ -26,11 +26,11 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     <p class="feedback" id="feedback" aria-live="polite"></p>
   </section>
 
-  <TheneeCoach />
+  <TheneeCoach kind="comb" />
 
   <section class="done-panel" id="done" hidden>
     <div style="font-size:3rem" aria-hidden="true">🐝🐝</div>
-    <h2>அருமை! எல்லா எழுத்துக்களும் அவற்றின் கூட்டில்!</h2>
+    <h2>அருமை! எல்லா எழுத்துக்களும் கூட்டுக்கு வந்துவிட்டன!</h2>
     <div class="actions">
       <button class="big-btn" id="again" type="button">மீண்டும் விளையாடு</button>
       <a class="big-btn secondary" href="/">முகப்பு</a>
@@ -40,6 +40,11 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
 </Base>
 
 <style>
+  #feedback {
+    min-height: 1.6em;
+    margin: 6px 0 0;
+    font-size: 1.3rem;
+  }
   .hives {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -61,7 +66,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   .hive {
     position: relative;
     padding-bottom: 42px !important;
-    min-height: 200px;
+    min-height: clamp(160px, 24svh, 200px);
     padding: 12px;
     align-content: start;
     gap: 8px;
@@ -102,6 +107,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   import { playClip, cheer, oops, fanfare } from "../../lib/sound";
   import { honeyReward, funnySting, resetHoney, honeySettled, isJarFull } from "../../lib/thenee";
   import { showEarnedJar } from "../../lib/pantry";
+  import { fitText } from "../../lib/fx";
   import { enableDragDrop, wobble } from "../../lib/dragdrop";
 
   const COUNT = 8;
@@ -145,6 +151,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
       t.setAttribute("role", "button");
       t.setAttribute("aria-label", l.char);
       tilesEl.appendChild(t);
+      fitText(t);
       return t;
     });
 
@@ -157,7 +164,8 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
         if (!letter) return false;
         if (letter.group === zone.dataset.group) {
           cheer();
-          if (!missedIds.has(letter.id)) honeyReward(++honey);
+          if (!missedIds.has(letter.id)) honey++;
+          honeyReward(placed + 1); // every letter fills a cell; first tries fill the jar on the shelf
           const chip = document.createElement("span");
           chip.textContent = letter.char;
           chip.className = "pop";

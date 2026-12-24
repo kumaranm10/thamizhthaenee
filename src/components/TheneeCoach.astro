@@ -7,17 +7,34 @@
  * - A cheeky bear cub hides behind the jar. On a wrong answer he reaches for the honey and
  *   Thenee stings him on the bottom: he jumps, shouts அச்சச்சோ!, and ducks back. Silly, never scary.
  *
+ * kind="comb" (two hives): a cell fills per letter, a wasp is the thief, and at the end baby bees dance.
+ * kind="garden" (make a letter): a bud opens per letter, a snail is the thief, and a rainbow comes out.
+ *
  * Driven by src/lib/thenee.ts. Place this right under the game area.
  */
 import Bee from "./Bee.astro";
 import Bear from "./Bear.astro";
+import Comb from "./Comb.astro";
+import Garden from "./Garden.astro";
+import Snail from "./Snail.astro";
+import Wasp from "./Wasp.astro";
+interface Props {
+  kind?: "jar" | "comb" | "garden";
+}
+const { kind = "jar" } = Astro.props;
 ---
 
-<div class="honey-shelf" id="honey-shelf">
+<div class="honey-shelf" id="honey-shelf" data-kind={kind}>
   <div class="bear" id="bear" aria-hidden="true">
-    <Bear armId="bear-arm" />
+    {kind === "comb" ? <Wasp /> : kind === "garden" ? <Snail /> : <Bear armId="bear-arm" />}
   </div>
 
+  {kind !== "jar" && (
+    <div class="spots" id="honey-jar" role="img" aria-label={kind === "comb" ? "தேன் அடை" : "பூந்தோட்டம்"}>
+      {kind === "comb" ? <Comb /> : <Garden />}
+    </div>
+  )}
+  {kind === "jar" && (
   <div class="jar" id="honey-jar" role="img" aria-label="தேன் குடுவை">
     <svg viewBox="0 0 90 110">
       <defs>
@@ -50,6 +67,7 @@ import Bear from "./Bear.astro";
       <text x="45" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#7d4a1c">தேன்</text>
     </svg>
   </div>
+  )}
   <div class="honey-puddle" id="honey-puddle" aria-hidden="true"></div>
   <div class="shelf-plank" aria-hidden="true"></div>
 </div>
@@ -72,6 +90,38 @@ import Bear from "./Bear.astro";
     align-items: flex-end;
     justify-content: center;
     overflow: hidden;
+  }
+  .honey-shelf[data-kind="comb"],
+  .honey-shelf[data-kind="garden"] {
+    height: 140px;
+  }
+  .honey-shelf[data-kind="garden"] {
+    border-radius: 22px;
+    background: linear-gradient(#a9dcff, #eef9ff);
+  }
+  .honey-shelf[data-kind="garden"] .shelf-plank {
+    left: 0;
+    right: 0;
+    background: #58a83c;
+    border-radius: 0;
+  }
+  .spots {
+    position: relative;
+    z-index: 2;
+    margin: 0 auto 10px;
+    transform: translateX(-22px);
+  }
+  .honey-shelf:not([data-kind="jar"]) .bear {
+    left: auto;
+    right: 0;
+    bottom: -12px;
+    z-index: 3;
+  }
+  .honey-shelf:not([data-kind="jar"]) .shelf-plank {
+    z-index: 4;
+  }
+  .honey-shelf[data-kind="garden"] ~ .coach .coach-stream {
+    background: linear-gradient(#c9f0ff, #38b6ff);
   }
   .shelf-plank {
     position: absolute;

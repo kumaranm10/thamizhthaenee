@@ -50,3 +50,14 @@ export function loop(step: (dt: number) => void): () => void {
     cancelAnimationFrame(id);
   };
 }
+
+/** Shrink a letter that is wider than its box (ஔ, நௌ, கொ on small phones). Call after setting the text. */
+export function fitText(el: HTMLElement, box: HTMLElement = el): void {
+  el.style.fontSize = "";
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const scale = box.getBoundingClientRect().width / (box.offsetWidth || 1) || 1; // ignore a running "pop"
+  const need = range.getBoundingClientRect().width / scale;
+  const room = box.clientWidth - 10;
+  if (need > room && room > 0) el.style.fontSize = `${(parseFloat(getComputedStyle(el).fontSize) * room) / need}px`;
+}

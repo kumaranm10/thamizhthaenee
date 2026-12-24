@@ -411,3 +411,35 @@ body.game {
 [hidden] {
   display: none !important;
 }
+
+/* honey thieves: open eyes, or squeezed shut while .ouch is set */
+.bear-eyes-ouch {
+  display: none;
+}
+.ouch .bear-eyes-ouch {
+  display: inline;
+}
+.ouch .bear-eyes-open {
+  display: none;
+}
+
+/* short phones: the letter, the tiles and Thenee's shelf on one screen */
+@media (max-height: 720px) {
+  body.game .hint {
+    display: none;
+  }
+  body.game .tiles {
+    margin: 8px 0;
+    gap: 10px;
+  }
+  body.game .target {
+    margin: 2px 0 8px;
+  }
+  body.game .target-char {
+    font-size: 2.3rem;
+    line-height: 1.4;
+  }
+  body.game .honey-shelf {
+    margin-top: 0;
+  }
+}
