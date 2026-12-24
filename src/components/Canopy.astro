@@ -1,0 +1,30 @@
+---
+/** A leafy mango-tree canopy hanging from the top edge of a scene. */
+const leaves = [];
+const rows = [
+  { y: 20, r: 56, c: "#3c8a29" },
+  { y: 34, r: 46, c: "#4c9a2a" },
+  { y: 12, r: 44, c: "#66b544" },
+];
+for (const [k, row] of rows.entries())
+  for (let i = 0; i < 18; i++) leaves.push({ x: i * 82 + k * 30 - 20, y: row.y + ((i * 29 + k * 13) % 24), r: row.r - ((i * 17) % 13), c: row.c });
+const fruit = [120, 410, 700, 980, 1270];
+---
+
+<svg class="canopy-art" viewBox="0 0 1400 130" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+  {fruit.map((x, i) => <ellipse cx={x} cy={92 + (i % 2) * 8} rx="11" ry="14" fill="#ffb52e" stroke="#e08a00" stroke-width="1.5" />)}
+  {leaves.map((l) => <circle cx={l.x} cy={l.y} r={l.r} fill={l.c} />)}
+  {leaves.slice(36).map((l) => <circle cx={l.x - 12} cy={l.y - 6} r="7" fill="#9bdc78" opacity=".55" />)}
+</svg>
+
+<style>
+  .canopy-art {
+    position: absolute;
+    left: 0;
+    top: -14px;
+    width: 100%;
+    height: 118px;
+    display: block;
+    pointer-events: none;
+  }
+</style>

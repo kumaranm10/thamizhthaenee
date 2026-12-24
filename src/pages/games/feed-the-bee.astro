@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Bee from "../../components/Bee.astro";
 import JarEarned from "../../components/JarEarned.astro";
+import Hills from "../../components/Hills.astro";
 import TheneeCoach from "../../components/TheneeCoach.astro";
 ---
 
@@ -13,6 +14,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   <p class="hint">ஒலியைக் கேள். தேனீயை இழுத்து, அந்த எழுத்துள்ள பூவில் விடு.</p>
 
   <div class="meadow" id="meadow">
+    <Hills height="62%" />
     <div class="start" id="start-wrap">
       <button class="big-btn" id="start" type="button">▶ தொடங்கு</button>
     </div>
@@ -42,9 +44,10 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
 <style>
   .meadow {
     position: relative;
-    min-height: clamp(340px, 50vh, 480px);
+    min-height: clamp(320px, 45svh, 480px);
     border-radius: 28px;
-    background: linear-gradient(#d6efff, #f3fbff 55%, #bfe6a5 56%, #9fd67f);
+    background: linear-gradient(#cbbcff, #f3eeff 60%);
+    box-shadow: var(--panel-shadow);
     padding: 20px 12px 16px;
     display: flex;
     flex-direction: column;
@@ -58,6 +61,15 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     place-items: center;
     z-index: 6;
     background: rgba(255, 255, 255, 0.35);
+  }
+  #feedback {
+    min-height: 1.6em;
+    margin: 8px 0 0;
+    font-size: 1.35rem;
+  }
+  .flowers,
+  .hive-spot {
+    position: relative;
   }
   .flowers {
     display: flex;

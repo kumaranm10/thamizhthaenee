@@ -1,0 +1,161 @@
+---
+/** The picture on each game card: a tiny scene that shows a child what to do without reading. */
+import Bee from "./Bee.astro";
+interface Props {
+  game: "balloons" | "mango-catch" | "feed-the-bee" | "two-hives" | "make-a-letter";
+}
+const { game } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 7);
+const balloons = [
+  { x: 92, y: 48, c: "#e94e77", t: "அ" },
+  { x: 142, y: 34, c: "#3b82f6", t: "க" },
+  { x: 192, y: 48, c: "#22a06b", t: "ம" },
+  { x: 268, y: 92, c: "#a855f7", t: "இ" },
+];
+const flowers = [
+  { x: 66, c: "#ff8fab", t: "அ" },
+  { x: 160, c: "#b995ff", t: "இ" },
+  { x: 254, c: "#6bb6ff", t: "உ" },
+];
+const hives = [
+  { x: 92, a: "#ffc94d", b: "#eda51f", t: "உயிர்" },
+  { x: 228, a: "#a6d982", b: "#76b94f", t: "மெய்" },
+];
+const tiles = [
+  { x: 62, c: "#4c9a2a", t: "க்" },
+  { x: 160, c: "#f5a623", t: "ஆ" },
+  { x: 262, c: "#e94e77", t: "கா" },
+];
+---
+
+<div class={`game-art art-${game}`} aria-hidden="true">
+  <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id={`sky-${uid}`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color={game === "feed-the-bee" ? "#cfc2ff" : game === "make-a-letter" ? "#ffd98a" : "#8fd0ff"} />
+        <stop offset="1" stop-color={game === "make-a-letter" ? "#fff0c9" : "#eaf7ff"} />
+      </linearGradient>
+      <radialGradient id={`shine-${uid}`} cx=".32" cy=".25" r=".5">
+        <stop offset="0" stop-color="#fff" stop-opacity=".85" />
+        <stop offset=".45" stop-color="#fff" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <rect width="320" height="200" fill={`url(#sky-${uid})`} />
+    {game !== "make-a-letter" && (
+      <g>
+        <g fill="#fff" opacity=".9"><circle cx="40" cy="36" r="13" /><circle cx="56" cy="30" r="17" /><circle cx="74" cy="37" r="12" /><rect x="32" y="36" width="50" height="13" rx="6" /></g>
+        <path d="M0 160 Q90 122 180 152 T320 142 V200 H0Z" fill="#a6dc86" />
+        <path d="M0 178 Q120 150 320 172 V200 H0Z" fill="#73c053" />
+      </g>
+    )}
+
+    {game === "balloons" && (
+      <g>
+        {balloons.slice(0, 3).map((b) => <path d={`M${b.x} ${b.y + 26} L${b.x < 142 ? 118 : b.x > 142 ? 166 : 142} 150`} stroke="#8b6b4f" stroke-width="2" />)}
+        <path d="M268 118 q6 18 -2 34" stroke="#8b6b4f" stroke-width="2" fill="none" />
+        {balloons.map((b) => (
+          <g>
+            <ellipse cx={b.x} cy={b.y} rx="24" ry="28" fill={b.c} />
+            <ellipse cx={b.x} cy={b.y} rx="24" ry="28" fill={`url(#shine-${uid})`} />
+            <text x={b.x} y={b.y + 9} text-anchor="middle" font-size="24" font-weight="700" fill="#fff">{b.t}</text>
+          </g>
+        ))}
+      </g>
+    )}
+
+    {game === "mango-catch" && (
+      <g>
+        {[0, 52, 104, 156, 208, 260, 312].map((x, i) => <circle cx={x} cy={i % 2 ? 2 : 10} r="36" fill={i % 2 ? "#4c9a2a" : "#3c8a29"} />)}
+        {[26, 130, 234].map((x) => <circle cx={x} cy="0" r="26" fill="#66b544" />)}
+        {[{ x: 84, y: 84, t: "ஆ" }, { x: 160, y: 104, t: "ம" }].map((m) => (
+          <g>
+            <path d={`M${m.x} ${m.y - 26} q12 -14 22 -4 q-10 10 -22 4z`} fill="#4c9a2a" />
+            <ellipse cx={m.x} cy={m.y} rx="25" ry="28" fill="#ffab1f" stroke="#ee8600" stroke-width="2" />
+            <ellipse cx={m.x} cy={m.y} rx="25" ry="28" fill={`url(#shine-${uid})`} />
+            <text x={m.x} y={m.y + 9} text-anchor="middle" font-size="25" font-weight="700" fill="#5b3416">{m.t}</text>
+          </g>
+        ))}
+        <path d="M122 158 q38 -52 76 0" stroke="#8a5420" stroke-width="7" fill="none" />
+        <path d="M112 152 h96 l-10 36 q-38 10 -76 0z" fill="#c98a3a" stroke="#8a5420" stroke-width="3" stroke-linejoin="round" />
+        <path d="M115 164 h90 M118 176 h84" stroke="#a8692a" stroke-width="3" />
+      </g>
+    )}
+
+    {game === "feed-the-bee" && flowers.map((f) => (
+      <g>
+        <path d={`M${f.x} 126 q6 30 0 56`} stroke="#3f8f2a" stroke-width="7" fill="none" stroke-linecap="round" />
+        <path d={`M${f.x + 2} 162 q22 -20 30 -4 q-14 14 -30 4z`} fill="#4c9a2a" />
+        {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <ellipse cx={f.x} cy="82" rx="13" ry="20" fill={f.c} stroke="#fff" stroke-opacity=".5" stroke-width="1.5" transform={`rotate(${a} ${f.x} 108)`} />)}
+        <circle cx={f.x} cy="108" r="21" fill="#ffd34d" stroke="#f0ac10" stroke-width="2" />
+        <text x={f.x} y="117" text-anchor="middle" font-size="24" font-weight="700" fill="#5b3416">{f.t}</text>
+      </g>
+    ))}
+
+    {game === "two-hives" && hives.map((h) => (
+      <g>
+        {[{ y: 62, w: 26 }, { y: 82, w: 42 }, { y: 104, w: 54 }, { y: 126, w: 60 }, { y: 148, w: 58 }, { y: 168, w: 52 }].map((r, i) => (
+          <rect x={h.x - r.w} y={r.y - 12} width={r.w * 2} height="25" rx="12" fill={i % 2 ? h.a : h.b} />
+        ))}
+        <rect x={h.x - 44} y="92" width="88" height="34" rx="12" fill="#fffaf0" />
+        <text x={h.x} y="117" text-anchor="middle" font-size="22" font-weight="700" fill="#5b3416">{h.t}</text>
+        <path d={`M${h.x - 14} 180 v-14 a14 14 0 0 1 28 0 v14z`} fill="#5b3416" />
+      </g>
+    ))}
+
+    {game === "make-a-letter" && (
+      <g>
+        <path d="M0 150 q26 -18 53 0 t53 0 t53 0 t53 0 t54 0 t54 0 V200 H0Z" fill="#f7b52c" />
+        <path d="M30 150 v18 q6 10 12 0 v-18 M212 150 v26 q6 10 12 0 v-26" fill="#f7b52c" />
+        {tiles.map((t, i) => (
+          <g>
+            <rect x={t.x - 38} y={58 + 6} width="76" height="76" rx="20" fill={t.c} opacity=".45" />
+            <rect x={t.x - 38} y="58" width="76" height="76" rx="20" fill={i === 2 ? "#fff3f6" : "#fff"} stroke={t.c} stroke-width="5" />
+            <text x={t.x} y="111" text-anchor="middle" font-size="40" font-weight="700" fill="#5b3416">{t.t}</text>
+          </g>
+        ))}
+        <text x="111" y="108" text-anchor="middle" font-size="32" font-weight="700" fill="#5b3416">+</text>
+        <text x="211" y="108" text-anchor="middle" font-size="32" font-weight="700" fill="#5b3416">=</text>
+      </g>
+    )}
+  </svg>
+  {game === "balloons" && (
+    <Fragment>
+      <div class="art-bee"><Bee basket={false} /></div>
+      <svg class="art-over" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><path d="M106 146 h72 l-8 38 q-28 10 -56 0z" fill="#cf9142" stroke="#8a5420" stroke-width="3" stroke-linejoin="round" /><path d="M109 158 h66 M112 171 h60" stroke="#a8692a" stroke-width="3" /></svg>
+    </Fragment>
+  )}
+  {(game === "feed-the-bee" || game === "two-hives") && <div class="art-bee"><Bee letter="" class="flying" /></div>}
+</div>
+
+<style>
+  .game-art {
+    position: relative;
+    aspect-ratio: 8 / 5;
+    overflow: hidden;
+  }
+  .game-art > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .art-bee {
+    position: absolute;
+    width: 25%;
+  }
+  .art-bee :global(.bee-svg) {
+    width: 100%;
+  }
+  .art-balloons .art-bee {
+    left: 32%;
+    top: 40%;
+  }
+  .art-feed-the-bee .art-bee {
+    left: 24%;
+    top: 0;
+  }
+  .art-two-hives .art-bee {
+    left: 38%;
+    top: 2%;
+  }
+</style>

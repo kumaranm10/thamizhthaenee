@@ -9,7 +9,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     <h1>🐝 இரண்டு கூடுகள்</h1>
     <span class="score" aria-live="polite">🍯 <span id="score">0</span> / <span id="total">8</span></span>
   </div>
-  <p class="hint">ஒவ்வொரு எழுத்தையும் சரியான கூட்டில் வை. எழுத்தைத் தொட்டால் அதன் ஒலி கேட்கும்.</p>
+  <p class="hint">ஒவ்வோர் எழுத்தையும் சரியான கூட்டில் வை.</p>
 
   <section id="play">
     <div class="hives">
@@ -44,21 +44,42 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 14px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .hive::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 40px;
+    height: 34px;
+    margin-left: -20px;
+    border-radius: 20px 20px 0 0;
+    background: #5b3416;
   }
   .hive {
-    min-height: 170px;
+    position: relative;
+    padding-bottom: 42px !important;
+    min-height: 200px;
     padding: 12px;
     align-content: start;
     gap: 8px;
-    border-radius: 46% 46% 30px 30px;
-    background: #fff3d6;
+    border: 0;
+    border-radius: 46% 46% 34px 34px / 60% 60% 34px 34px;
+    /* a woven skep: rounded bands of straw */
+    background: repeating-linear-gradient(#ffd36a 0 20px, #f3b233 20px 24px);
+    box-shadow: var(--panel-shadow);
   }
   .hive strong {
+    font-family: var(--display);
+    padding: 0 18px;
+    border-radius: 999px;
+    background: #fffaf0;
     font-size: 1.5rem;
   }
   #hive-mei {
-    border-color: var(--leaf);
-    background: #eef8e8;
+    background: repeating-linear-gradient(#bfe6a0 0 20px, #8cc968 20px 24px);
   }
   .inside {
     display: flex;
@@ -67,6 +88,11 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     justify-content: center;
     font-size: 1.6rem;
     font-weight: 700;
+  }
+  .inside:not(:empty) {
+    padding: 0 14px;
+    border-radius: 18px;
+    background: rgba(255, 250, 240, 0.92);
   }
 </style>
 

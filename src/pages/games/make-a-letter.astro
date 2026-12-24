@@ -9,11 +9,10 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     <h1>✨ எழுத்து சேர்</h1>
     <span class="score" aria-live="polite">🍯 <span id="score">0</span> / <span id="total">8</span></span>
   </div>
-  <p class="hint">மெய்யும் உயிரும் சேர்ந்தால் உயிர்மெய்! மேலே காட்டும் எழுத்தைச் செய்ய, ஒரு மெய்யையும் ஒரு உயிரையும் கிண்ணத்தில் போடு.</p>
+  <p class="hint">ஒரு மெய்யையும் ஓர் உயிரையும் சேர்த்து, இந்த எழுத்தைச் செய்!</p>
 
   <section id="play">
     <div class="target">
-      <span class="target-label">இதைச் செய்:</span>
       <span class="target-char" id="target"></span>
     </div>
 
@@ -54,9 +53,6 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     justify-content: center;
     gap: 14px;
     margin: 8px 0 16px;
-  }
-  .target-label {
-    font-size: 1.2rem;
   }
   .target-char {
     font-size: clamp(3rem, 14vw, 4.5rem);
@@ -101,7 +97,8 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     display: grid;
     place-items: center;
     border-radius: 28px;
-    background: var(--honey-light);
+    background: linear-gradient(#ffe9b8, #ffc94d);
+    box-shadow: 0 6px 0 #d98f14;
     font-size: calc(var(--tile) * 0.55);
     font-weight: 700;
   }

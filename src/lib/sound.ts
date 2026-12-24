@@ -156,3 +156,30 @@ export function burp(): void {
     /* audio not available */
   }
 }
+
+/** Squelchy squish: jumping on a mango. */
+export function squish(): void {
+  try {
+    sweep(420, 130, 0, 0.16, "sine", 0.2, 60);
+  } catch {
+    /* audio not available */
+  }
+}
+
+/** Slurping the last of the juice through a straw. */
+export function slurp(dur = 1.4): void {
+  try {
+    sweep(260, 900, 0, dur, "triangle", 0.07, 140);
+  } catch {
+    /* audio not available */
+  }
+}
+
+/** Cheeky monkey giggle: ee-ee-ee! */
+export function giggle(): void {
+  try {
+    for (let i = 0; i < 4; i++) sweep(780, 1180, i * 0.12, 0.08, "square", 0.035);
+  } catch {
+    /* audio not available */
+  }
+}
