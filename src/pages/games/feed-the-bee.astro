@@ -4,9 +4,12 @@ import Bee from "../../components/Bee.astro";
 import JarEarned from "../../components/JarEarned.astro";
 import Hills from "../../components/Hills.astro";
 import TheneeCoach from "../../components/TheneeCoach.astro";
+import ForParents from "../../components/ForParents.astro";
+import { GAMES, gameSchema } from "../../data/games";
+const game = GAMES.find((g) => g.id === "feed-the-bee")!;
 ---
 
-<Base title="தேனீயும் பூக்களும்" description="ஒலியைக் கேட்டு, தேனீயை இழுத்துச் சரியான தமிழ் எழுத்துள்ள பூவில் விடும் விளையாட்டு.">
+<Base title={`${game.name} · ${game.en}: Tamil Letter Game`} description={game.seo} schema={gameSchema(game)}>
   <div class="game-head">
     <h1>🌼 தேனீயும் பூக்களும்</h1>
     <span class="score" aria-live="polite">🍯 <span id="score">0</span> / <span id="total">10</span></span>
@@ -39,6 +42,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     </div>
     <JarEarned />
   </section>
+  <ForParents game="feed-the-bee" />
 </Base>
 
 <style>

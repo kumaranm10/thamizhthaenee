@@ -1,0 +1,32 @@
+---
+/** An article for parents: ordinary content page, so it may carry ads (top and bottom only). */
+import Base from "./Base.astro";
+import { ARTICLES } from "../data/games";
+interface Props {
+  slug: (typeof ARTICLES)[number]["slug"];
+}
+const a = ARTICLES.find((x) => x.slug === Astro.props.slug)!;
+const others = ARTICLES.filter((x) => x.slug !== a.slug);
+const url = new URL(`/parents/${a.slug}/`, Astro.site).href;
+const schema = [
+  { "@type": "Article", headline: a.title, description: a.desc, inLanguage: "en", url, mainEntityOfPage: url, image: new URL("/images/og.jpg", Astro.site).href, datePublished: "2027-01-01", author: { "@type": "Organization", name: "Thamizh Thaenee", url: Astro.site?.href }, publisher: { "@id": "https://thamizhthaenee.com/#org" } },
+  { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Thamizh Thaenee", item: Astro.site?.href }, { "@type": "ListItem", position: 2, name: "For parents", item: new URL("/parents/", Astro.site).href }, { "@type": "ListItem", position: 3, name: a.title, item: url }] },
+];
+---
+
+<Base ads title={a.title} description={a.desc} schema={schema} lang="en" reading>
+  <article class="prose">
+    <p class="crumb"><a href="/parents/">பெற்றோர் பக்கம் · For parents</a></p>
+    <h1>{a.title}</h1>
+    <p class="ta-title" lang="ta">{a.ta}</p>
+    <slot />
+    <aside class="more">
+      <h2>Read next</h2>
+      <ul>
+        {others.map((o) => <li><a href={`/parents/${o.slug}/`}>{o.title}</a></li>)}
+        <li><a href="/letters/">Tamil letter chart with sound</a></li>
+        <li><a href="/#games">Play the free Tamil games</a></li>
+      </ul>
+    </aside>
+  </article>
+</Base>

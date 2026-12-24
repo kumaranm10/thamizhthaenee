@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import { ARTICLES, GAMES } from "../../data/games";
+---
+
+<Base ads reading lang="en" title="For parents: teaching Tamil to young children" description="Short, practical guides for parents teaching Tamil letters to children aged 3 to 8, with free games and a letter chart with sound.">
+  <article class="prose">
+    <h1><span lang="ta">பெற்றோர் பக்கம்</span> · For parents</h1>
+    <p lang="ta">உங்கள் குழந்தை விளையாடிக் கொண்டே தமிழ் எழுத்துக்களைக் கற்க, நீங்கள் எப்படி உதவலாம் என்பதற்கான சிறு குறிப்புகள் இங்கே.</p>
+    <p>Thamizh Thaenee (தமிழ் தேனீ, “Tamil bee”) is a free set of games that teach Tamil letters to children aged about 3 to 8. No sign-up, nothing to install, and no ads on the pages where children play or learn.</p>
+    <h2>Guides</h2>
+    <ul class="cards-list">
+      {ARTICLES.map((a) => <li><a href={`/parents/${a.slug}/`}><strong>{a.title}</strong><span lang="ta">{a.ta}</span></a><p>{a.desc}</p></li>)}
+    </ul>
+    <h2>Letter chart</h2>
+    <p><a href="/letters/">Tamil letter chart with sound</a>: all 247 letters on one page. Tap a vowel or a consonant to hear it.</p>
+    <h2>The games, and what each one teaches</h2>
+    <ul>
+      {GAMES.map((g) => <li><a href={`/games/${g.id}/`}><span lang="ta">{g.name}</span> ({g.en})</a>: {g.teaches}</li>)}
+    </ul>
+    <h2>Questions parents ask</h2>
+    <h3>Is it really free?</h3>
+    <p>Yes. Ads may appear on pages like this one, written for adults, to help pay for the site. The games and the letter chart have none.</p>
+    <h3>Do you keep any information about my child?</h3>
+    <p>No. There is no account and we ask for no name or age. The honey jars your child wins are remembered only in your own browser. See the <a href="/privacy/">privacy page</a>.</p>
+    <h3>Which devices does it work on?</h3>
+    <p>Phones, tablets and computers with an up-to-date browser. On a phone, hold it upright.</p>
+  </article>
+</Base>

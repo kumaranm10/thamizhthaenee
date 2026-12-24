@@ -5,14 +5,13 @@ import Canopy from "../components/Canopy.astro";
 import GameArt from "../components/GameArt.astro";
 import Hills from "../components/Hills.astro";
 import Pantry from "../components/Pantry.astro";
+import { ARTICLES, GAMES } from "../data/games";
 
-const games = [
-  { id: "balloons", name: "பலூன் பயணம்", text: "எழுத்தைக் கண்டுபிடி, தேனீயைப் பறக்க விடு!" },
-  { id: "mango-catch", name: "மாம்பழம் பிடி", text: "எழுத்துப் பழத்தைப் பிடி, ஜூஸ் செய்!" },
-  { id: "feed-the-bee", name: "தேனீயும் பூக்களும்", text: "ஒலியைக் கேள், பூவைக் கண்டுபிடி!" },
-  { id: "two-hives", name: "இரண்டு கூடுகள்", text: "உயிரா? மெய்யா? பிரித்து வை!" },
-  { id: "make-a-letter", name: "எழுத்து சேர்", text: "க் + ஆ = கா. சேர்த்துப் பார்!" },
-] as const;
+const games = GAMES;
+const schema = [
+  { "@type": "WebSite", "@id": "https://thamizhthaenee.com/#site", url: "https://thamizhthaenee.com/", name: "Thamizh Thaenee", alternateName: ["தமிழ் தேனீ", "Tamil Thenee"], inLanguage: ["ta", "en"], publisher: { "@id": "https://thamizhthaenee.com/#org" } },
+  { "@type": "ItemList", name: "Free Tamil letter games for kids", itemListElement: GAMES.map((g, i) => ({ "@type": "ListItem", position: i + 1, name: `${g.name} (${g.en})`, url: `https://thamizhthaenee.com/games/${g.id}/` })) },
+];
 const floaters = [
   { t: "அ", c: "#e94e77" },
   { t: "க", c: "#3b82f6" },
@@ -24,8 +23,9 @@ const floaters = [
 
 <Base
   ads
-  title="தமிழ் தேனீ · விளையாடிக் கொண்டே தமிழ் கற்போம்"
-  description="சிறு குழந்தைகளுக்கான இலவச தமிழ் எழுத்து விளையாட்டுகள்: பலூன், மாம்பழம், தேனீ, பூக்கள். இழுத்து விடு, தொடு, கற்றுக்கொள்."
+  title="தமிழ் தேனீ · Free Tamil Letter Games for Kids"
+  schema={schema}
+  description="Free Tamil alphabet games for children aged 3 to 8: learn uyir, mei and uyirmei letters by playing. No sign-up. விளையாடிக் கொண்டே தமிழ் எழுத்துக்கள் கற்போம்."
   home
   wide
 >
@@ -117,6 +117,18 @@ const floaters = [
         <div class="s-flower" id="s-flower"><span>இ</span></div>
         <div class="s-bee" id="s-bee"><Bee label="தேனீ" /></div>
       </div>
+    </div>
+  </section>
+  <!-- FOR GROWN-UPS: last on the page, out of the children's way -->
+  <section class="grown-ups">
+    <h2>பெற்றோருக்கு · <span lang="en">For parents</span></h2>
+    <div lang="en">
+      <p>Thamizh Thaenee is a free website of Tamil letter games for children aged about 3 to 8. They learn the 12 vowels (உயிர்), the 18 consonants (மெய்) and how the two join (உயிர்மெய்) by collecting balloons, catching mangoes and feeding a bee. There is no sign-up and nothing to install.</p>
+      <ul>
+        <li><a href="/letters/">Tamil letter chart with sound</a></li>
+        {ARTICLES.map((a) => <li><a href={`/parents/${a.slug}/`}>{a.title}</a></li>)}
+        <li><a href="/parents/">More for parents</a></li>
+      </ul>
     </div>
   </section>
 </Base>
@@ -589,6 +601,15 @@ const floaters = [
   .reveal.in {
     opacity: 1;
     transform: none;
+  }
+  .grown-ups {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 20px 24px;
+    line-height: 1.6;
+  }
+  .grown-ups li {
+    padding: 5px 0;
   }
   @media (prefers-reduced-motion: reduce) {
     .w,

@@ -2,9 +2,12 @@
 import Base from "../../layouts/Base.astro";
 import JarEarned from "../../components/JarEarned.astro";
 import TheneeCoach from "../../components/TheneeCoach.astro";
+import ForParents from "../../components/ForParents.astro";
+import { GAMES, gameSchema } from "../../data/games";
+const game = GAMES.find((g) => g.id === "two-hives")!;
 ---
 
-<Base title="இரண்டு கூடுகள்" description="தமிழ் உயிர் எழுத்துக்களையும் மெய்யெழுத்துக்களையும் இரண்டு தேன் கூடுகளில் பிரித்து வைக்கும் விளையாட்டு.">
+<Base title={`${game.name} · ${game.en}: Tamil Letter Game`} description={game.seo} schema={gameSchema(game)}>
   <div class="game-head">
     <h1>🐝 இரண்டு கூடுகள்</h1>
     <span class="score" aria-live="polite">🍯 <span id="score">0</span> / <span id="total">8</span></span>
@@ -37,6 +40,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     </div>
     <JarEarned />
   </section>
+  <ForParents game="two-hives" />
 </Base>
 
 <style>

@@ -11,9 +11,12 @@ import Canopy from "../../components/Canopy.astro";
 import Hills from "../../components/Hills.astro";
 import JarEarned from "../../components/JarEarned.astro";
 import Monkey from "../../components/Monkey.astro";
+import ForParents from "../../components/ForParents.astro";
+import { GAMES, gameSchema } from "../../data/games";
+const game = GAMES.find((g) => g.id === "mango-catch")!;
 ---
 
-<Base title="மாம்பழம் பிடி" description="கூடையை இழுத்து, சரியான தமிழ் எழுத்துள்ள மாம்பழத்தைப் பிடித்து, தேனீயுடன் ஜூஸ் செய்யும் விளையாட்டு.">
+<Base title={`${game.name} · ${game.en}: Tamil Letter Game`} description={game.seo} schema={gameSchema(game)}>
   <div class="game-head">
     <h1>🥭 மாம்பழம் பிடி</h1>
     <span class="score" aria-live="polite">🥤 <span id="score">0</span> / <span id="total">10</span></span>
@@ -33,7 +36,7 @@ import Monkey from "../../components/Monkey.astro";
     <div class="start" id="start-wrap">
       <button class="big-btn" id="start" type="button">▶ தொடங்கு</button>
     </div>
-    <div class="basket" id="basket" aria-label="கூடை">
+    <div class="basket" id="basket" role="img" aria-label="கூடை">
       <span class="basket-catch" id="catch"></span>
     </div>
 
@@ -69,6 +72,7 @@ import Monkey from "../../components/Monkey.astro";
     </div>
     <JarEarned />
   </section>
+  <ForParents game="mango-catch" />
 </Base>
 
 <style>

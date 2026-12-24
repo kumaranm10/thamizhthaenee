@@ -1,0 +1,36 @@
+---
+import Article from "../../layouts/Article.astro";
+import { GAMES } from "../../data/games";
+const order = ["balloons", "feed-the-bee", "mango-catch", "two-hives", "make-a-letter"].map((id) => GAMES.find((g) => g.id === id)!);
+const ready = [
+  "They find most balloons without help.",
+  "They pick the right flower after one listen.",
+  "They catch the right mango even when others fall beside it.",
+  "They sort all eight letters without looking for a clue.",
+  "They can say the joined letter before the picture shows it.",
+];
+---
+
+<Article slug="which-tamil-game-first">
+  <p class="box" lang="ta">சுருக்கமாக: முதலில் பலூன், பிறகு பூக்கள், மாம்பழம், இரண்டு கூடுகள், கடைசியில் எழுத்து சேர். குழந்தைக்குப் பிடித்ததை மீண்டும் மீண்டும் விளையாடலாம்.</p>
+  <p>Any order is fine: children learn most from the game they want to play again. If you would like a path, this one goes from seeing letters, to hearing them, to building new ones.</p>
+  <table>
+    <thead><tr><th>Step</th><th>Game</th><th>What it teaches</th><th>Ready to move on when…</th></tr></thead>
+    <tbody>
+      {order.map((g, i) => <tr><td>{i + 1}</td><td><a href={`/games/${g.id}/`}><span lang="ta">{g.name}</span></a><br />{g.en}</td><td>{g.teaches}</td><td>{ready[i]}</td></tr>)}
+    </tbody>
+  </table>
+
+  <h2>How to help, game by game</h2>
+  {order.map((g) => <Fragment><h3><span lang="ta">{g.name}</span> ({g.en})</h3><p>{g.help}</p></Fragment>)}
+
+  <h2>What happens when an answer is wrong?</h2>
+  <p>Something silly. A balloon goes bang in front of the bee, or a monkey pulls a face and falls off his branch. Then the child is told which letter it was and tries again. Nobody loses, and no points are taken away.</p>
+  <p>Some children will choose the wrong answer on purpose to see the joke. That is fine, and a good sign: they had to know the right letter to avoid it.</p>
+
+  <h2>What are the honey jars for?</h2>
+  <p>Each finished game adds a jar to <a href="/#pantry">Thenee’s pantry</a>. The jar is as full as the number of answers that were right first time, and a perfect game earns a star. The jars stay on the device you play on, so a different phone starts with an empty shelf.</p>
+
+  <h2>How long should they play?</h2>
+  <p>One or two games at a time is plenty for a three or four year old, and each takes only a few minutes. Older children may want to play until every jar has a star. Try to use one of the letters away from the screen the same day: on a sign, in a book, or in a name.</p>
+</Article>

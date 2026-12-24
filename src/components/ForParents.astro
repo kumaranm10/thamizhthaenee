@@ -1,0 +1,36 @@
+---
+/** A small closed note under each game, so the child is not distracted: what it teaches and how to help. */
+import { GAMES, type GameId } from "../data/games";
+interface Props {
+  game: GameId;
+}
+const g = GAMES.find((x) => x.id === Astro.props.game)!;
+---
+
+<details class="for-parents">
+  <summary>பெற்றோருக்கு · <span lang="en">For parents</span></summary>
+  <p>{g.ta}</p>
+  <div lang="en">
+    <p><strong>{g.en}.</strong> {g.teaches} {g.help}</p>
+    <p><a href="/parents/which-tamil-game-first/">Which game next?</a> · <a href="/letters/">Tamil letter chart with sound</a></p>
+  </div>
+</details>
+
+<style>
+  .for-parents {
+    max-width: 620px;
+    margin: 44px auto 0;
+    padding: 10px 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.75);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .for-parents summary {
+    min-height: 32px;
+    line-height: 32px;
+    cursor: pointer;
+    font-weight: 700;
+    text-align: center;
+  }
+</style>

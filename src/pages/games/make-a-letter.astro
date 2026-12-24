@@ -2,9 +2,12 @@
 import Base from "../../layouts/Base.astro";
 import JarEarned from "../../components/JarEarned.astro";
 import TheneeCoach from "../../components/TheneeCoach.astro";
+import ForParents from "../../components/ForParents.astro";
+import { GAMES, gameSchema } from "../../data/games";
+const game = GAMES.find((g) => g.id === "make-a-letter")!;
 ---
 
-<Base title="எழுத்து சேர்" description="மெய் எழுத்தையும் உயிர் எழுத்தையும் சேர்த்து உயிர்மெய் எழுத்தை உருவாக்கும் தமிழ் விளையாட்டு.">
+<Base title={`${game.name} · ${game.en}: Tamil Letter Game`} description={game.seo} schema={gameSchema(game)}>
   <div class="game-head">
     <h1>✨ எழுத்து சேர்</h1>
     <span class="score" aria-live="polite">🌸 <span id="score">0</span> / <span id="total">8</span></span>
@@ -46,6 +49,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     </div>
     <JarEarned />
   </section>
+  <ForParents game="make-a-letter" />
 </Base>
 
 <style>
@@ -95,7 +99,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   }
   .slot-char {
     font-size: 1rem;
-    opacity: 0.55;
+    opacity: 0.8;
   }
   .slot.filled .slot-char {
     font-size: calc(var(--tile) * 0.5);

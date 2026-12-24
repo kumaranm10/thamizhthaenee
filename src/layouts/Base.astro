@@ -9,9 +9,18 @@ interface Props {
   wide?: boolean;
   /** Allow ads. Only for ordinary content pages; never where a child plays or studies. */
   ads?: boolean;
+  /** schema.org items for search engines */
+  schema?: object[];
+  /** main language of the page */
+  lang?: "ta" | "en";
+  /** plain reading page (articles) */
+  reading?: boolean;
+  noindex?: boolean;
 }
-const { title, description, home = false, wide = false, ads = false } = Astro.props;
-const fullTitle = home ? title : `${title} · தமிழ் தேனீ`;
+const { title, description, home = false, wide = false, ads = false, schema = [], lang = "ta", reading = false, noindex = false } = Astro.props;
+const fullTitle = home ? title : `${title} | தமிழ் தேனீ`;
+const org = { "@type": "Organization", "@id": "https://thamizhthaenee.com/#org", name: "Thamizh Thaenee", alternateName: ["தமிழ் தேனீ", "Tamil Thenee", "Tamizh Thaenee"], url: "https://thamizhthaenee.com/", logo: "https://thamizhthaenee.com/images/bee-192.png", sameAs: ["https://www.youtube.com/@thamizhthaenee"] };
+const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": [org, ...schema] }).replace(/</g, "\\u003c");
 const isGame = Astro.url.pathname.startsWith("/games/");
 if (ads && isGame) throw new Error(`${Astro.url.pathname}: game pages must not carry ads`);
 // without `ads`, not even Google's script is loaded
@@ -19,7 +28,7 @@ const client = ads ? import.meta.env.PUBLIC_ADSENSE_CLIENT : undefined;
 ---
 
 <!doctype html>
-<html lang="ta">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -30,10 +39,14 @@ const client = ads ? import.meta.env.PUBLIC_ADSENSE_CLIENT : undefined;
     <link rel="apple-touch-icon" href="/images/bee-192.png" />
     <link rel="preload" href="/fonts/NotoSansTamil.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/BalooThambi2.woff2" as="font" type="font/woff2" crossorigin />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:site_name" content="தமிழ் தேனீ · Thamizh Thaenee" />
+    <script type="application/ld+json" is:inline set:html={ld} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:image" content={new URL("/images/og.jpg", Astro.site)} />
     {
@@ -46,7 +59,7 @@ const client = ads ? import.meta.env.PUBLIC_ADSENSE_CLIENT : undefined;
       )
     }
   </head>
-  <body class={wide ? undefined : "game"}>
+  <body class={wide ? undefined : reading ? "reading" : "game"}>
     <header class="site-header">
       <a href="/" class="brand" aria-label="தமிழ் தேனீ முகப்பு">
         <img src="/images/bee-160.webp" width="46" height="46" alt="" />
@@ -84,7 +97,7 @@ const client = ads ? import.meta.env.PUBLIC_ADSENSE_CLIENT : undefined;
 
     <footer class="site-footer">
       <p>சிறு குழந்தைகளுக்கான இலவச தமிழ் விளையாட்டுகள்</p>
-      <p><a href="/privacy/">தனியுரிமை</a> · <a href="https://www.youtube.com/@thamizhthaenee">யூடியூப்</a></p>
+      <p><a href="/letters/">எழுத்துக்கள்</a> · <a href="/parents/">பெற்றோர் பக்கம்</a> · <a href="/privacy/">தனியுரிமை</a> · <a href="https://www.youtube.com/@thamizhthaenee">யூடியூப்</a></p>
     </footer>
   </body>
 </html>
