@@ -6,11 +6,13 @@
 - [ ] Kumaran: create github.com/kumaranm10/thamizhthaenee (Public, empty)
 - [ ] Kumaran: read the three `/parents/` articles; they speak in his site's name
 - [ ] Push `main`; CI (tests and build) is green
-- [ ] Kumaran: Cloudflare > Workers & Pages > Create > import the repo
-      (build `npm run build`, deploy `npx wrangler deploy`). `wrangler.jsonc` connects the domain.
+- [ ] Kumaran: Cloudflare > Workers & Pages > Create > import the repo, twice (settings in README.md):
+      first `thaenee-tamil`, then `thaenee-home`. Each connects its own domain.
+- [ ] Cloudflare > the domain > check that "Block AI bots" is off, or AI assistants can't read the sites
 
 ## On the live site
-- [ ] https://thamizhthaenee.com opens with a padlock; a wrong address shows the lost bee
+- [ ] https://thamizhthaenee.com and https://tamil.thamizhthaenee.com open with a padlock; a wrong address shows the lost bee
+- [ ] The Tamil cell on the front page opens the Tamil site; "எல்லாப் பாடங்களும்" comes back
 - [ ] Each game starts, speaks and finishes; the pantry keeps its jars after a reload
 - [ ] A WhatsApp share shows the picture
 - [ ] Google Search Console and Bing Webmaster Tools: add the site, submit /sitemap.xml, request indexing of the home page

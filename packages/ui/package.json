@@ -1,0 +1,13 @@
+{
+  "name": "@thaenee/ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Thenee and the look shared by every site.",
+  "exports": {
+    "./*": "./*"
+  },
+  "peerDependencies": {
+    "astro": ">=7"
+  }
+}

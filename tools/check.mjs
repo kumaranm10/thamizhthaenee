@@ -1,0 +1,59 @@
+// Checks the built sites the way a visitor, a search engine and an AI assistant would meet them.
+// No dependencies, so it keeps working for years. Run after `npm run build`.
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const problems = [];
+const fail = (m) => problems.push(m);
+const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
+
+for (const site of readdirSync("sites")) {
+  const dist = join("sites", site, "dist");
+  if (!existsSync(dist)) {
+    fail(`${site}: not built`);
+    continue;
+  }
+  const has = (path) => existsSync(join(dist, path)) || existsSync(join(dist, path, "index.html"));
+  for (const f of ["index.html", "404.html", "robots.txt", "sitemap.xml", "llms.txt", "site.webmanifest", "images/og.jpg"]) if (!has(f)) fail(`${site}: missing ${f}`);
+  const titles = new Map();
+  const ids = {};
+  const pages = walk(dist).filter((f) => f.endsWith(".html"));
+  for (const f of pages) ids[f] = new Set([...readFileSync(f, "utf8").matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  for (const f of pages) {
+    const html = readFileSync(f, "utf8");
+    const name = f.slice(dist.length).replace(/index\.html$/, "");
+    const title = html.match(/<title>([^<]+)/)?.[1];
+    if (!title) fail(`${site}${name}: no title`);
+    if (titles.has(title)) fail(`${site}${name}: same title as ${titles.get(title)}`);
+    titles.set(title, name);
+    if (!name.endsWith("404.html")) {
+      if (!/<meta name="description" content="[^"]{50,}/.test(html)) fail(`${site}${name}: description missing or short`);
+      if (!/<link rel="canonical"/.test(html)) fail(`${site}${name}: no canonical address`);
+    }
+    if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) fail(`${site}${name}: needs exactly one h1`);
+    for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      try {
+        JSON.parse(json);
+      } catch {
+        fail(`${site}${name}: broken structured data`);
+      }
+    }
+    // children's pages must never load ads
+    if (/^\/(games|letters)\//.test(name) && /googlesyndication|adsbygoogle/.test(html)) fail(`${site}${name}: ads on a page for children`);
+    for (const [, link] of html.matchAll(/(?:href|src)="(\/[^"/][^"]*|\/)"/g)) {
+      const [path, hash] = link.split("#");
+      if (!has(path.split("?")[0])) fail(`${site}${name}: broken link ${link}`);
+      else if (hash && !ids[join(dist, path, "index.html")]?.has(hash)) fail(`${site}${name}: no #${hash} on ${path}`);
+    }
+  }
+}
+const letters = JSON.parse(readFileSync("sites/tamil/dist/data/letters.json", "utf8"));
+if (letters.count !== 247 || new Set(letters.letters.map((l) => l.char)).size !== 247) fail("letters.json: expected 247 different letters");
+const catalog = JSON.parse(readFileSync("sites/home/dist/catalog.json", "utf8"));
+for (const s of catalog.subjects) if (s.status === "open" && !existsSync(join("sites", s.id))) fail(`catalog: ${s.id} is open but sites/${s.id} does not exist`);
+
+if (problems.length) {
+  console.error(problems.join("\n"));
+  process.exit(1);
+}
+console.log("All sites pass.");

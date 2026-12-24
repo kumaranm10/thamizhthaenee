@@ -1,0 +1,703 @@
+---
+/**
+ * Mango juice. Catch the mango with the right letter and Thenee jumps on it until the juice runs
+ * into her glass. Catch a wrong one and the monkey snatches it and pulls a face; she stings him on
+ * the bottom and he falls off the branch. Ten right mangoes fill the glass for every child; the
+ * jar on the shelf counts first tries. At the end the monkey asks nicely, and she shares.
+ */
+import Base from "../../layouts/Base.astro";
+import Bee from "@thaenee/ui/Bee.astro";
+import Canopy from "../../components/Canopy.astro";
+import Hills from "@thaenee/ui/Hills.astro";
+import JarEarned from "../../components/JarEarned.astro";
+import Monkey from "../../components/Monkey.astro";
+import ForParents from "../../components/ForParents.astro";
+import { GAMES, gameSchema } from "../../data/games";
+const game = GAMES.find((g) => g.id === "mango-catch")!;
+---
+
+<Base title={`${game.name} · ${game.en}: Tamil Letter Game`} description={game.seo} schema={gameSchema(game)}>
+  <div class="game-head">
+    <h1>🥭 மாம்பழம் பிடி</h1>
+    <span class="score" aria-live="polite">🥤 <span id="score">0</span> / <span id="total">10</span></span>
+  </div>
+
+  <div class="target-bar" id="target-bar" hidden>
+    <span>இந்த எழுத்தைப் பிடி:</span>
+    <button class="target-letter" id="target" type="button" aria-label="எழுத்தின் ஒலி"></button>
+  </div>
+
+  <div class="orchard" id="orchard">
+    <Hills height="54%" />
+    <div class="front" aria-hidden="true"></div>
+    <Canopy />
+    <div class="branch" aria-hidden="true"></div>
+    <div class="monkey" id="monkey" aria-hidden="true"><Monkey /></div>
+    <div class="start" id="start-wrap">
+      <button class="big-btn" id="start" type="button">▶ தொடங்கு</button>
+    </div>
+    <div class="basket" id="basket" role="img" aria-label="கூடை">
+      <span class="basket-catch" id="catch"></span>
+    </div>
+
+    <div class="glass" id="glass" aria-hidden="true">
+      <svg viewBox="0 0 70 110">
+        <defs>
+          <clipPath id="glass-in"><path d="M8 14 L62 14 L55 102 Q54 106 50 106 L20 106 Q16 106 15 102 Z" /></clipPath>
+          <linearGradient id="juice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc93d" /><stop offset="1" stop-color="#ff9414" /></linearGradient>
+        </defs>
+        <path class="straw" id="straw1" d="M42 100 L50 -8 L38 -20" stroke="#e94e77" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        <path class="straw" id="straw2" d="M30 100 L34 -8 L52 -18" stroke="#3b82f6" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        <g clip-path="url(#glass-in)">
+          <g class="juice" id="juice-level">
+            <rect x="0" y="16" width="70" height="96" fill="url(#juice)" />
+            <path d="M0 16 q9 -6 18 0 t18 0 t18 0 t18 0 V24 H0Z" fill="#ffe08a" />
+            <circle cx="24" cy="44" r="3" fill="#fff" opacity=".5" /><circle cx="44" cy="64" r="4" fill="#fff" opacity=".4" /><circle cx="30" cy="84" r="2.500" fill="#fff" opacity=".5" />
+          </g>
+        </g>
+        <path d="M6 12 L64 12 L57 103 Q56 108 51 108 L19 108 Q14 108 13 103 Z" fill="rgba(225,242,255,.28)" stroke="#8fbbd8" stroke-width="3.500" stroke-linejoin="round" />
+        <path d="M16 24 L21 92" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8" />
+      </svg>
+    </div>
+    <div class="squeezer" id="squeezer" aria-hidden="true"><Bee basket={false} /></div>
+    <p class="say" id="feedback" aria-live="polite"></p>
+  </div>
+
+  <section class="done-panel" id="done" hidden>
+    <div style="font-size:3rem" aria-hidden="true">🥭🥤🐒</div>
+    <h2 id="done-title"></h2>
+    <div class="actions">
+      <button class="big-btn" id="again" type="button">மீண்டும் விளையாடு</button>
+      <a class="big-btn secondary" href="/">முகப்பு</a>
+    </div>
+    <JarEarned />
+  </section>
+  <ForParents game="mango-catch" />
+</Base>
+
+<style>
+  .orchard {
+    position: relative;
+    height: clamp(330px, calc(100svh - 236px), 640px);
+    overflow: hidden;
+    border-radius: 28px;
+    background: linear-gradient(#8ed3ff, #e9f7ff 70%);
+    box-shadow: var(--panel-shadow);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  @media (min-width: 700px) {
+    .orchard {
+      height: clamp(400px, calc(100svh - 290px), 860px);
+    }
+  }
+  /* the grass in front, where the juice is made */
+  .front {
+    position: absolute;
+    inset: auto 0 0;
+    height: 114px;
+    background: linear-gradient(#86cc65, #58a83c);
+    border-top: 5px solid #a5df86;
+  }
+  .branch {
+    position: absolute;
+    right: -10px;
+    top: 104px;
+    width: 128px;
+    height: 13px;
+    border-radius: 10px 0 0 10px;
+    background: linear-gradient(#9a6338, #6d4120);
+  }
+  .monkey {
+    position: absolute;
+    z-index: 5;
+    right: 14px;
+    top: 14px;
+    width: 86px;
+    transform-origin: 50% 90%;
+    pointer-events: none;
+  }
+  .start {
+    position: absolute;
+    inset: 0 0 110px;
+    display: grid;
+    place-items: center;
+    z-index: 6;
+  }
+  .basket {
+    position: absolute;
+    bottom: 108px;
+    left: 0;
+    width: 120px;
+    height: 70px;
+    z-index: 4;
+    border-radius: 6px 6px 30px 30px;
+    background: repeating-linear-gradient(#c98a3a 0 10px, #a8692a 10px 14px);
+    border-top: 8px solid #8a5420;
+    cursor: grab;
+    will-change: transform;
+    transform-origin: 50% 100%;
+  }
+  .basket::before {
+    content: "";
+    position: absolute;
+    top: -46px;
+    left: 18px;
+    right: 18px;
+    height: 54px;
+    border: 7px solid #8a5420;
+    border-bottom: 0;
+    border-radius: 60px 60px 0 0;
+  }
+  .basket-catch {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+  :global(.mango) {
+    box-shadow: 0 6px 10px rgba(120, 60, 0, 0.18);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 72px;
+    height: 84px;
+    z-index: 3;
+    border-radius: 55% 45% 50% 50% / 60% 60% 40% 40%;
+    background: radial-gradient(circle at 35% 30%, #fff1a8 0 8%, transparent 30%), linear-gradient(160deg, #ffd23f, #ff9f1c 60%, #f77f00);
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--brown);
+    will-change: transform;
+    transform-origin: 50% -12px;
+  }
+  :global(.mango::before) {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 40px;
+    width: 22px;
+    height: 12px;
+    background: #4c9a2a;
+    border-radius: 0 100% 0 100%;
+  }
+  .glass {
+    position: absolute;
+    z-index: 5;
+    left: calc(var(--left) + 80px);
+    bottom: 10px;
+    width: 62px;
+    transform-origin: 50% 100%;
+    pointer-events: none;
+  }
+  .orchard {
+    --left: clamp(4px, 6vw, 90px);
+  }
+  .glass svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .juice {
+    transform: translateY(calc((1 - var(--full, 0)) * 92px));
+    transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+  .straw {
+    visibility: hidden;
+  }
+  .squeezer {
+    position: absolute;
+    z-index: 6;
+    left: var(--left);
+    bottom: 12px;
+    width: 84px;
+    pointer-events: none;
+  }
+  .squeezer :global(.bee-svg) {
+    width: 84px;
+    transition: transform 0.9s cubic-bezier(0.3, 1.5, 0.5, 1);
+    transform-origin: 50% 90%;
+  }
+  .squeezer.fat :global(.bee-svg) {
+    transform: scale(1.22, 1.08);
+  }
+  :global(.drop) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 5;
+    width: 10px;
+    height: 14px;
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    background: #ffab1f;
+    pointer-events: none;
+  }
+  /* the bubble sits to the right of the glass; at the party it moves up into the sky */
+  .say {
+    bottom: 30px;
+  }
+  @media (max-width: 480px) {
+    .say:not(.up) {
+      width: calc(100% - 172px);
+    }
+  }
+  .say.up {
+    left: 12px;
+    right: 12px;
+    bottom: auto;
+    top: 150px;
+    width: auto;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .say.up::before {
+    display: none;
+  }
+</style>
+
+<script>
+  import { LETTERS, type Letter } from "../../data/letters";
+  import { shuffle } from "../../lib/tamil";
+  import { playClip, playNext, cheer, oops, fanfare, boing, burp, buzz, giggle, slide, slurp, squish } from "../../lib/sound";
+  import { wobble } from "../../lib/dragdrop";
+  import { pose } from "../../lib/thenee";
+  import { showEarnedJar } from "../../lib/pantry";
+  import { confetti, loop, reducedMotion } from "../../lib/fx";
+
+  const ROUNDS = 10;
+  const MAX_FALLING = 3;
+  const SPAWN_EVERY = 1.5; // seconds
+  const TARGET_CHANCE = 0.45;
+  const MANGO_W = 72;
+  const MANGO_H = 84;
+  const BASKET_W = 120;
+  const GROUND = 108; // the grass strip in front, where Thenee works
+  const JUICED = ["ஜிக் ஜிக் ஜூஸ்! 🥤", "குதி! குதி! 😆", "கால் எல்லாம் ஒட்டுது!", "ம்ம்ம்… வாசனை!", "இன்னும் கொஞ்சம்!", "பாதி கிளாஸ் தாண்டிடுச்சு!", "எச்சில் ஊறுது! 😋", "பொறு, பொறு, குடிக்கலாம்!", "இன்னும் ஒண்ணே ஒண்ணு!", "கிளாஸ் ஃபுல்! 🎉"];
+  const TEASE = ["🐒 வெவ்வே!", "🐒 இது எனக்கு! ஹிஹி!", "🐒 ம்ம்ம்… மாம்பழம்!"];
+  const FALL = ["🐒 ஆஆஆ! என் வாலு!", "🐒 ஐயோ அம்மா!", "🐒 சும்மா செஞ்சேன்!"];
+
+  interface Mango {
+    el: HTMLElement;
+    letter: Letter;
+    x: number;
+    y: number;
+    vy: number;
+    g: number; // gravity in px/s², set so the fall to the basket takes 2.2 to 2.8 s
+    hang: number; // seconds left swinging on the branch before it drops
+    rot: number;
+    spin: number;
+    phase: number;
+  }
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const orchard = $("orchard");
+  const basket = $("basket");
+  const feedback = $("feedback");
+  const scoreEl = $("score");
+  const targetBtn = $("target");
+
+  let mangoes: Mango[] = [];
+  let targets: Letter[] = [];
+  let target: Letter;
+  let round = 0;
+  let score = 0;
+  let basketX = 0;
+  let sinceSpawn = 0;
+  let playing = false;
+  let firstTry = 0; // right without a wrong catch first: this fills the jar on the shelf
+  let missedTarget = false;
+  let frozen = false; // everything hangs still while the monkey gets what's coming to him
+  let stung = 0;
+  let stungThisRound = 0;
+  let kitchen: Promise<void> = Promise.resolve(); // squeezing jobs, one after another
+  let stop: (() => void) | null = null;
+  $("total").textContent = String(ROUNDS);
+
+  const W = () => orchard.clientWidth;
+  const H = () => orchard.clientHeight;
+  const basketTop = () => H() - GROUND - 70;
+  const monkey = $("monkey");
+  const glass = $("glass");
+  const squeezer = $("squeezer");
+  const say = (text: string) => (feedback.textContent = text);
+  const wait = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms));
+  const run = (el: Element, frames: Keyframe[], ms: number, easing = "ease-in-out", keep = false) =>
+    el.animate(frames, { duration: ms, easing, fill: keep ? "forwards" : "none" }).finished.then(() => undefined, () => undefined);
+  /** An element's box in the orchard's own coordinates. */
+  function box(el: Element) {
+    const r = el.getBoundingClientRect();
+    const o = orchard.getBoundingClientRect();
+    return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height };
+  }
+
+  function moveBasket(x: number) {
+    basketX = Math.max(0, Math.min(W() - BASKET_W, x));
+    basket.style.transform = `translateX(${basketX}px)`;
+  }
+
+  // drag anywhere in the orchard: the basket follows the finger sideways
+  let dragging = false;
+  orchard.addEventListener("pointerdown", (e) => {
+    if (!playing) return;
+    dragging = true;
+    orchard.setPointerCapture(e.pointerId);
+    moveBasket(e.clientX - orchard.getBoundingClientRect().left - BASKET_W / 2);
+  });
+  orchard.addEventListener("pointermove", (e) => {
+    if (dragging && !frozen) moveBasket(e.clientX - orchard.getBoundingClientRect().left - BASKET_W / 2);
+  });
+  const endDrag = () => (dragging = false);
+  orchard.addEventListener("pointerup", endDrag);
+  orchard.addEventListener("pointercancel", endDrag);
+  window.addEventListener("keydown", (e) => {
+    if (!playing) return;
+    if (e.key === "ArrowLeft") moveBasket(basketX - 50);
+    if (e.key === "ArrowRight") moveBasket(basketX + 50);
+  });
+
+  function spawn() {
+    const isTarget = Math.random() < TARGET_CHANCE || !mangoes.some((m) => m.letter === target) && mangoes.length >= MAX_FALLING - 1;
+    const pool = LETTERS.filter((l) => l !== target);
+    const letter = isTarget ? target : (shuffle(pool)[0] as Letter);
+    const el = document.createElement("div");
+    el.className = "mango";
+    el.textContent = letter.char;
+    orchard.appendChild(el);
+    // keep new mangoes away from ones still near the top
+    // and clear of the monkey's branch
+    let x = 0;
+    const room = W() - MANGO_W - 96;
+    let free = false;
+    for (let i = 0; i < 20 && !free; i++) {
+      x = Math.random() * room;
+      free = !mangoes.some((m) => m.y < 170 && Math.abs(m.x - x) < MANGO_W + 10);
+    }
+    if (!free) {
+      el.remove(); // no room yet: the next one comes a little later
+      return;
+    }
+    const fallTime = 2.2 + Math.random() * 0.6;
+    mangoes.push({
+      el,
+      letter,
+      x,
+      y: 62,
+      vy: 0,
+      g: (2 * (basketTop() - 62)) / (fallTime * fallTime),
+      hang: 0.9 + Math.random() * 0.6,
+      rot: 0,
+      spin: (Math.random() < 0.5 ? -1 : 1) * (60 + Math.random() * 90),
+      phase: Math.random() * 6,
+    });
+    rustle();
+  }
+
+  const canopy = orchard.querySelector<SVGElement>(".canopy-art");
+  function rustle() {
+    canopy?.animate(
+      [{ transform: "translateX(0)" }, { transform: "translateX(-6px) rotate(-0.6deg)" }, { transform: "translateX(5px)" }, { transform: "translateX(0)" }],
+      { duration: 500, easing: "ease-in-out" },
+    );
+  }
+
+  function remove(m: Mango, how: "fade" | "bounce") {
+    mangoes = mangoes.filter((o) => o !== m);
+    const end = how === "bounce" ? `translate(${m.x + 60}px, ${m.y - 80}px) rotate(90deg)` : `translate(${m.x}px, ${m.y + 20}px)`;
+    m.el.animate([{ transform: m.el.style.transform, opacity: 1 }, { transform: end, opacity: 0 }], { duration: 350 }).finished.then(
+      () => m.el.remove(),
+      () => m.el.remove(),
+    );
+  }
+
+  function step(dt: number) {
+    if (frozen) return;
+    sinceSpawn += dt;
+    if (sinceSpawn > SPAWN_EVERY && mangoes.length < MAX_FALLING) {
+      sinceSpawn = 0;
+      spawn();
+    }
+    const top = basketTop();
+    const t = performance.now() / 1000;
+    for (const m of [...mangoes]) {
+      if (m.hang > 0) {
+        // swinging on its stalk, faster and wider just before it lets go
+        m.hang -= dt;
+        const shake = m.hang < 0.35 ? 3 : 1;
+        m.el.style.transform = `translate(${m.x}px, ${m.y}px) rotate(${Math.sin(t * 7 * shake + m.phase) * 8 * shake}deg)`;
+        continue;
+      }
+      m.vy += m.g * dt;
+      m.y += m.vy * dt;
+      // a gentle wobble, not a spin, so the letter stays readable
+      m.rot = Math.sin(t * 4 + m.phase) * 14 * Math.sign(m.spin);
+      m.el.style.transform = `translate(${m.x}px, ${m.y}px) rotate(${m.rot}deg)`;
+      const bottom = m.y + MANGO_H;
+      const centre = m.x + MANGO_W / 2;
+      const inBasket = centre > basketX && centre < basketX + BASKET_W;
+      if (bottom >= top + 10 && bottom <= top + 50 && inBasket) caught(m);
+      else if (m.y > H() - GROUND - 40) remove(m, "fade");
+    }
+  }
+
+  function caught(m: Mango) {
+    if (m.letter === target) {
+      mangoes = mangoes.filter((o) => o !== m);
+      m.el.remove();
+      cheer();
+      if (!missedTarget) firstTry++;
+      if (m.letter.audio) window.setTimeout(() => playClip(m.letter.audio), 250); // hear what you caught
+      basket.animate(
+        [
+          { transform: `translateX(${basketX}px) scale(1, 1)` },
+          { transform: `translateX(${basketX}px) scale(1.12, 0.84)`, offset: 0.3 },
+          { transform: `translateX(${basketX}px) scale(0.96, 1.06)`, offset: 0.65 },
+          { transform: `translateX(${basketX}px) scale(1, 1)` },
+        ],
+        { duration: 420, easing: "ease-out" },
+      );
+      confetti(orchard, basketX + BASKET_W / 2, basketTop());
+      score++;
+      round++;
+      scoreEl.textContent = String(score);
+      const n = score;
+      const from = { x: basketX + BASKET_W / 2 - MANGO_W / 2, y: basketTop() - 20 };
+      kitchen = kitchen.then(() => squeeze(m.letter.char, from, n));
+      if (round >= ROUNDS) {
+        playing = false;
+        finish();
+        return;
+      }
+      window.setTimeout(setTarget, 900); // let the caught letter be heard before the next one
+      target = targets[round] as Letter; // but it is already the one to catch
+      targetBtn.textContent = target.char;
+    } else wrong(m);
+  }
+
+  /** Into the glass: the mango hops over, Thenee jumps on it three times, the juice goes up. */
+  async function squeeze(char: string, from: { x: number; y: number }, n: number) {
+    const level = () => glass.style.setProperty("--full", String(n / ROUNDS));
+    if (reducedMotion()) {
+      level();
+      say(JUICED[n - 1] ?? "அருமை!");
+      return;
+    }
+    const g = box(glass);
+    const el = document.createElement("div");
+    el.className = "mango";
+    el.style.zIndex = "6";
+    el.textContent = char;
+    orchard.appendChild(el);
+    const mx = g.x + g.w / 2 - MANGO_W / 2;
+    const my = g.y - MANGO_H * 0.72;
+    const at = (x: number, y: number, k = "scale(.8)") => `translate(${x}px, ${y}px) ${k}`;
+    await run(el, [{ transform: at(from.x, from.y, "scale(1)") }, { transform: at((from.x + mx) / 2, Math.min(from.y, my) - 60), offset: 0.5 }, { transform: at(mx, my) }], 420, "ease-in", true);
+    const b = box(squeezer);
+    const up = `translate(${g.x + g.w / 2 - b.x - b.w / 2}px, ${my - b.y - b.h + 34}px)`;
+    say(JUICED[n - 1] ?? "அருமை!");
+    await run(squeezer, [{ transform: "none" }, { transform: `${up} translateY(-34px)` }], 220, "ease-out", true);
+    for (let i = 0; i < 3; i++) {
+      await run(squeezer, [{ transform: `${up} translateY(-34px)` }, { transform: `${up} translateY(${i * 9}px) scale(1.06,.94)` }], 110, "ease-in", true);
+      squish();
+      if (i === 0) level();
+      drips(g.x + g.w / 2, g.y);
+      el.animate([{ transform: at(mx, my + i * 8, `scale(.8, ${0.8 - i * 0.2})`) }, { transform: at(mx, my + i * 8 + 8, `scale(${0.9 + i * 0.08}, ${0.5 - i * 0.14})`) }], { duration: 110, fill: "forwards" });
+      await run(squeezer, [{ transform: `${up} translateY(${i * 9}px) scale(1.06,.94)` }, { transform: `${up} translateY(-34px)` }], 130, "ease-out", true);
+    }
+    // the empty skin flops away over her shoulder
+    run(el, [{ transform: at(mx, my + 24, "scale(1,.2)"), opacity: 1 }, { transform: `${at(mx - 90, my - 60, "scale(.6,.2)")} rotate(-200deg)`, opacity: 0 }], 380, "ease-in", true).then(() => el.remove());
+    await run(squeezer, [{ transform: `${up} translateY(-34px)` }, { transform: "none" }], 220, "ease-in-out");
+    squeezer.getAnimations().forEach((a) => a.cancel());
+  }
+
+  function drips(x: number, y: number) {
+    for (let i = 0; i < 7; i++) {
+      const d = document.createElement("span");
+      d.className = "drop";
+      orchard.appendChild(d);
+      const dx = (Math.random() - 0.5) * 110;
+      run(d, [{ transform: `translate(${x}px, ${y - 20}px)`, opacity: 1 }, { transform: `translate(${x + dx * 0.7}px, ${y - 50 - Math.random() * 30}px)`, offset: 0.4 }, { transform: `translate(${x + dx}px, ${y + 50}px)`, opacity: 0 }], 520, "ease-out").then(() => d.remove());
+    }
+  }
+
+  /** The wrong mango: the monkey grabs it and pulls a face, and Thenee deals with him. */
+  async function wrong(m: Mango) {
+    oops();
+    missedTarget = true;
+    wobble(targetBtn);
+    const quick = stungThisRound++ > 0; // the whole show once per letter, then just a bounce
+    const hint = `அது ${m.letter.char}. ${target.char} எங்கே?`;
+    if (quick || reducedMotion()) {
+      remove(m, "bounce");
+      say(hint);
+      if (target.audio) playClip(target.audio);
+      return;
+    }
+    frozen = true;
+    mangoes = mangoes.filter((o) => o !== m);
+    await kitchen;
+    const mk = box(monkey);
+    const hold = `translate(${mk.x - 44}px, ${mk.y + 4}px) scale(.7)`;
+    monkey.classList.add("hands-up");
+    m.el.style.zIndex = "6";
+    slide(true, 0.4);
+    await run(m.el, [{ transform: m.el.style.transform }, { transform: hold }], 460, "cubic-bezier(.2,.8,.4,1)", true);
+    monkey.classList.add("tease");
+    giggle();
+    say(TEASE[stung % TEASE.length] ?? "🐒 வெவ்வே!");
+    monkey.animate([0, -10, 10, -10, 10, 0].map((r) => ({ transform: `rotate(${r}deg)` })), { duration: 800 });
+    await wait(750);
+
+    // in she comes
+    buzz();
+    const b = box(squeezer);
+    const to = { x: mk.x - b.x + mk.w * 0.1, y: mk.y + mk.h * 0.42 - b.y };
+    const fly = (x: number, y: number, extra = "") => `translate(${x}px, ${y}px) ${extra}`;
+    pose(squeezer, "right");
+    await run(squeezer, [{ transform: "none" }, { transform: fly(to.x - 70, to.y + 30, "rotate(8deg)") }], 420, "ease-in-out", true);
+    pose(squeezer, null);
+    await run(squeezer, [{ transform: fly(to.x - 70, to.y + 30) }, { transform: fly(to.x - 84, to.y + 34, "rotate(-14deg)"), offset: 0.6 }, { transform: fly(to.x - 34, to.y + 22, "rotate(-70deg)") }], 300, "ease-in", true);
+    boing();
+    monkey.classList.remove("tease");
+    monkey.classList.add("ouch");
+    say(FALL[stung++ % FALL.length] ?? "🐒 ஐயோ அம்மா!");
+    confetti(orchard, mk.x + mk.w / 2, mk.y + mk.h * 0.8, 10);
+    m.el.animate([{ transform: hold, opacity: 1 }, { transform: `${hold} translate(-60px, -90px) rotate(200deg)`, opacity: 0 }], { duration: 600, fill: "forwards" }).finished.then(() => m.el.remove(), () => m.el.remove());
+    const drop = H() - GROUND - mk.y - mk.h + 14;
+    run(squeezer, [{ transform: fly(to.x - 34, to.y + 22, "rotate(-70deg)") }, { transform: fly(to.x - 90, to.y, "rotate(-360deg)"), offset: 0.5 }, { transform: "rotate(-360deg)" }], 900);
+    // up, down, splat, then he scampers back up rubbing his bottom
+    await run(
+      monkey,
+      [
+        { transform: "none", easing: "ease-out" },
+        { transform: "translateY(-26px) scale(.92,1.1)", offset: 0.12, easing: "ease-in" },
+        { transform: `translate(-26px, ${drop}px) rotate(180deg)`, offset: 0.42 },
+        { transform: `translate(-26px, ${drop + 16}px) rotate(180deg) scale(1.2,.7)`, offset: 0.48 },
+        { transform: `translate(-26px, ${drop}px) rotate(180deg)`, offset: 0.55 },
+        { transform: `translate(-20px, ${drop}px) rotate(360deg)`, offset: 0.7 },
+        { transform: "rotate(360deg)" },
+      ],
+      1700,
+      "linear",
+    );
+    monkey.classList.remove("ouch", "hands-up");
+    say(hint);
+    if (target.audio) playClip(target.audio);
+    frozen = false;
+  }
+
+  function setTarget() {
+    target = targets[round] as Letter;
+    targetBtn.textContent = target.char;
+    missedTarget = false;
+    stungThisRound = 0;
+    if (target.audio) window.setTimeout(() => playNext(target.audio), 300);
+  }
+
+  function newGame() {
+    stop?.();
+    for (const m of mangoes) m.el.remove();
+    mangoes = [];
+    round = 0;
+    score = 0;
+    sinceSpawn = SPAWN_EVERY; // first mango straight away
+    firstTry = 0;
+    frozen = false;
+    kitchen = Promise.resolve();
+    glass.style.setProperty("--full", "0");
+    for (const el of [monkey, squeezer, glass, basket]) el.getAnimations().forEach((a) => a.cancel());
+    monkey.className = "monkey";
+    squeezer.classList.remove("fat");
+    orchard.querySelectorAll<SVGElement>(".straw").forEach((x) => (x.style.visibility = "hidden"));
+    feedback.classList.remove("up");
+    basket.style.visibility = "";
+    say("எனக்கு ஜூஸ் வேணும்! 🥤");
+    $("target-bar").hidden = false;
+    window.scrollTo(0, 0);
+    scoreEl.textContent = "0";
+    targets = shuffle(LETTERS).slice(0, ROUNDS);
+    $("done").hidden = true;
+    orchard.hidden = false;
+    moveBasket((W() - BASKET_W) / 2);
+    setTarget();
+    playing = true;
+    stop = loop(step);
+  }
+
+  /** The juice party. The monkey asks nicely, so he gets a straw too. */
+  async function party() {
+    basket.style.visibility = "hidden";
+    feedback.classList.add("up");
+    const mk = box(monkey);
+    const g = box(glass);
+    monkey.classList.add("begging");
+    say("🐒 எனக்கும் கொஞ்சம்… தருவியா? 🥺");
+    const mx = g.x + g.w + 2 - mk.x;
+    const my = H() - 12 - mk.h - mk.y;
+    await run(monkey, [{ transform: "none" }, { transform: `translate(${mx * 0.4}px, -10px)`, offset: 0.4 }, { transform: `translate(${mx}px, ${my}px)` }], 900, "ease-in-out", true);
+    await wait(900);
+    say("🐝 சரி, சேர்ந்தே குடிக்கலாம்! 💛");
+    orchard.querySelectorAll<SVGElement>(".straw").forEach((x) => (x.style.visibility = "visible"));
+    monkey.classList.remove("begging");
+    cheer();
+    await wait(1000);
+    say("உர்ர்ர்ர்ர்ர்…!");
+    slurp(1.7);
+    glass.style.setProperty("--full", "0");
+    monkey.classList.add("fat");
+    squeezer.classList.add("fat");
+    glass.animate([0, 2, -2, 2, -2, 2, -2, 0].map((r) => ({ transform: `rotate(${r}deg)` })), { duration: 1600 });
+    await wait(1800);
+    burp();
+    say("🐝 ஏவ்!");
+    await wait(750);
+    burp();
+    window.setTimeout(burp, 230);
+    say("🐒 ஏஏஏவ்வ்வ்வ்!!");
+    run(squeezer, [{ transform: "none" }, { transform: "translateX(-26px) rotate(-28deg)" }, { transform: "none" }], 700);
+    await wait(900);
+    giggle();
+    fanfare();
+    confetti(orchard, W() / 2, H() * 0.5, 40);
+    say("ஹாஹாஹா! 😂");
+    await wait(1200);
+  }
+
+  async function finish() {
+    stop?.();
+    frozen = true;
+    for (const m of mangoes) remove(m, "fade");
+    await kitchen;
+    if (reducedMotion()) {
+      fanfare();
+      await wait(1200);
+    } else await party();
+    showEarnedJar("mango-catch", firstTry, ROUNDS);
+    const first =
+      firstTry === 0 ? "" : firstTry === 1 ? " ஓர் எழுத்து முதல் முயற்சியிலேயே சரி!" : ` ${firstTry} எழுத்துக்கள் முதல் முயற்சியிலேயே சரி!`;
+    $("done-title").textContent = firstTry >= ROUNDS ? "அருமை! எல்லாம் சரி! ஜூஸும் காலி!" : `நன்று! ஜூஸ் காலி!${first}`;
+    orchard.hidden = true;
+    $("target-bar").hidden = true;
+    window.scrollTo(0, 0);
+    $("done").hidden = false;
+  }
+
+  targetBtn.addEventListener("click", () => {
+    if (!target) return;
+    if (target.audio) playClip(target.audio);
+    else wobble(targetBtn); // no recording for this letter yet
+  });
+  $("again").addEventListener("click", newGame);
+  $("start").addEventListener("click", (e) => {
+    e.stopPropagation();
+    $("start-wrap").remove();
+    newGame();
+  });
+  moveBasket((W() - BASKET_W) / 2);
+</script>

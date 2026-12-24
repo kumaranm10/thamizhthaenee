@@ -1,0 +1,17 @@
+{
+  "name": "@thaenee/tamil",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "tamil.thamizhthaenee.com: Tamil letters learned through play.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@thaenee/catalog": "*",
+    "@thaenee/ui": "*",
+    "astro": "^7.5.3"
+  }
+}

@@ -1,0 +1,624 @@
+---
+/**
+ * thamizhthaenee.com: one screen, one job. A honeycomb with a cell for each learning site.
+ * Everything comes from @thaenee/catalog. Works with scripts off; the script only adds play.
+ */
+import Bee from "@thaenee/ui/Bee.astro";
+import Hills from "@thaenee/ui/Hills.astro";
+import { HOME, ORG_ID, SUBJECTS } from "@thaenee/catalog";
+import SubjectArt from "../components/SubjectArt.astro";
+
+const title = "Thamizh Thaenee · தமிழ் தேனீ | Free Learning Games for Kids";
+const description = "Free learning games for young children, by subject: Tamil letters now; English, maths and science coming. No sign-up, no ads while they play. விளையாடிக் கொண்டே கற்போம்.";
+const ld = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": ORG_ID, name: "Thamizh Thaenee", alternateName: ["தமிழ் தேனீ", "Tamil Thenee", "Tamizh Thaenee"], url: HOME, logo: `${HOME}images/bee-192.png`, sameAs: ["https://www.youtube.com/@thamizhthaenee"] },
+    { "@type": "WebSite", "@id": `${HOME}#site`, url: HOME, name: "Thamizh Thaenee", inLanguage: ["ta", "en"], publisher: { "@id": ORG_ID }, hasPart: SUBJECTS.filter((s) => s.status === "open").map((s) => ({ "@type": "WebSite", name: `${s.ta} (${s.en})`, url: s.url, description: s.about })) },
+  ],
+}).replace(/</g, "\\u003c");
+---
+
+<!doctype html>
+<html lang="ta">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#5dbbff" />
+    <link rel="icon" type="image/png" href="/images/bee-192.png" />
+    <link rel="apple-touch-icon" href="/images/bee-192.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href={HOME} />
+    <link rel="alternate" type="application/json" href="/catalog.json" title="Catalogue of learning sites" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Site guide for AI assistants" />
+    <link rel="preload" href="/fonts/BalooThambi2.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={HOME} />
+    <meta property="og:image" content={`${HOME}images/og.jpg`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={ld} />
+    <script is:inline>
+      // the sky follows the child's own clock: morning, day, evening, night
+      (() => {
+        const h = new Date().getHours();
+        document.documentElement.dataset.sky = h < 5 || h >= 19 ? "night" : h < 8 ? "dawn" : h >= 17 ? "dusk" : "day";
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true">
+      <div class="stars"></div>
+      <div class="orb"></div>
+      <div class="cloud a"></div>
+      <div class="cloud b"></div>
+      <div class="cloud c"></div>
+      <Hills height="clamp(150px, 30vh, 330px)" />
+    </div>
+
+    <main>
+      <header>
+        <img src="/images/bee-160.webp" width="64" height="64" alt="" />
+        <h1>தமிழ் தேனீ <span lang="en">Thamizh Thaenee</span></h1>
+        <p>இன்று என்ன கற்கலாம்? <span lang="en">What shall we learn today?</span></p>
+      </header>
+
+      <nav class="comb" id="comb" aria-label="பாடங்கள்" style={`--n:${SUBJECTS.length};--cols:${Math.min(4, SUBJECTS.length)}`}>
+        {
+          SUBJECTS.map((s, i) => {
+            const Tag = s.status === "open" ? "a" : "button";
+            const props = s.status === "open" ? { href: s.url } : { type: "button" };
+            return (
+              <Tag class={`cell ${s.status} s-${s.id}`} data-i={i} style={`--i:${i}`} {...props}>
+                <span class="hex">
+                  <SubjectArt id={s.id} letter={s.ta.charAt(0)} />
+                  <span class="name">{s.ta}<small lang="en">{s.en}</small></span>
+                </span>
+                {s.status === "soon" ? <span class="tag">விரைவில் <span lang="en">Soon</span></span> : <span class="tag go">▶ விளையாடு <span lang="en">Play</span></span>}
+              </Tag>
+            );
+          })
+        }
+        <div class="bee" id="bee" aria-hidden="true"><Bee letter="" /></div>
+        <p class="say" id="say" role="status"></p>
+      </nav>
+    </main>
+
+    <footer>
+      <p lang="en">Free learning games for young children. No sign-up, nothing to install.</p>
+      <p>
+        <a href="https://tamil.thamizhthaenee.com/parents/">பெற்றோர் <span lang="en">Parents</span></a>
+        <a href="https://www.youtube.com/@thamizhthaenee">யூடியூப் <span lang="en">YouTube</span></a>
+        <a href="https://tamil.thamizhthaenee.com/privacy/">தனியுரிமை <span lang="en">Privacy</span></a>
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  @font-face {
+    font-family: "Noto Sans Tamil";
+    src: url("/fonts/NotoSansTamil.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Baloo Thambi 2";
+    src: url("/fonts/BalooThambi2.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    unicode-range: U+0B82-0BFA, U+200C-200D;
+  }
+  :root {
+    --ink: #4a2810;
+    --s1: #4fb4ff;
+    --s2: #b9e4ff;
+    --s3: #fff3cf;
+    --orb: #ffd23f;
+    --glow: rgba(255, 226, 120, 0.35);
+  }
+  :root[data-sky="dawn"] {
+    --s1: #8fc9ff;
+    --s2: #ffd9c7;
+    --s3: #ffe9b0;
+    --orb: #ffb84d;
+  }
+  :root[data-sky="dusk"] {
+    --s1: #6a78d6;
+    --s2: #ff9f86;
+    --s3: #ffd98f;
+    --orb: #ff8a3d;
+  }
+  :root[data-sky="night"] {
+    --s1: #101b4d;
+    --s2: #2b3d8a;
+    --s3: #5a6fc0;
+    --orb: #fff6d6;
+    --glow: rgba(255, 246, 214, 0.18);
+    --ink: #fff;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    color: var(--ink);
+    font-family: "Noto Sans Tamil", system-ui, sans-serif;
+    font-weight: 600;
+    background: var(--s2);
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+  .art {
+    display: block;
+    width: 100%;
+  }
+  .art .bob {
+    animation: bob 2.6s ease-in-out infinite;
+  }
+  @keyframes bob {
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+</style>
+
+<style>
+  .sky {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: linear-gradient(var(--s1), var(--s2) 50%, var(--s3) 85%);
+  }
+  .stars {
+    display: none;
+    position: absolute;
+    inset: 0 0 35%;
+    background:
+      radial-gradient(circle, #fff 1.6px, transparent 2.2px) 0 0 / 130px 110px,
+      radial-gradient(circle, #ffe9a8 1.4px, transparent 2px) 50px 60px / 170px 150px,
+      radial-gradient(circle, #fff 1px, transparent 1.6px) 90px 20px / 90px 80px;
+    animation: twinkle 3s ease-in-out infinite alternate;
+  }
+  :global([data-sky="night"]) .stars {
+    display: block;
+  }
+  :global([data-sky="night"]) .sky :global(.hills) {
+    filter: brightness(0.55) saturate(0.9);
+  }
+  :global([data-sky="night"]) .cloud {
+    opacity: 0.18;
+  }
+  @keyframes twinkle {
+    to {
+      opacity: 0.55;
+    }
+  }
+  .orb {
+    position: absolute;
+    right: 6%;
+    top: 6%;
+    width: clamp(64px, 9vw, 130px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--orb);
+    box-shadow: 0 0 0 18px var(--glow), 0 0 0 42px var(--glow);
+  }
+  .cloud {
+    position: absolute;
+    width: 160px;
+    height: 48px;
+    border-radius: 48px;
+    background: #fff;
+    opacity: 0.85;
+    animation: drift 40s ease-in-out infinite alternate;
+  }
+  .cloud::before,
+  .cloud::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .cloud::before {
+    width: 74px;
+    height: 74px;
+    left: 26px;
+    top: -36px;
+  }
+  .cloud::after {
+    width: 54px;
+    height: 54px;
+    left: 84px;
+    top: -24px;
+  }
+  .a {
+    left: 5%;
+    top: 14%;
+  }
+  .b {
+    left: 60%;
+    top: 24%;
+    scale: 0.7;
+    animation-duration: 55s;
+  }
+  .c {
+    left: 24%;
+    top: 38%;
+    scale: 0.55;
+    animation-duration: 48s;
+  }
+  @keyframes drift {
+    to {
+      translate: 120px 0;
+    }
+  }
+  main {
+    flex: 1;
+    width: min(1580px, 100%);
+    margin: 0 auto;
+    padding: clamp(12px, 3svh, 34px) 14px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  header {
+    text-align: center;
+  }
+  header img {
+    border-radius: 50%;
+    box-shadow: 0 6px 16px rgba(60, 40, 10, 0.25);
+  }
+  h1,
+  .name,
+  .tag,
+  .say {
+    font-family: "Baloo Thambi 2", "Noto Sans Tamil", system-ui, sans-serif;
+  }
+  h1 {
+    margin: 2px 0 0;
+    font-size: clamp(2.1rem, 6vw, 4rem);
+    line-height: 1.1;
+  }
+  h1 span {
+    display: block;
+    font-size: 0.38em;
+    letter-spacing: 0.06em;
+  }
+  header p {
+    margin: 8px 0 0;
+    font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+    line-height: 1.35;
+  }
+  header p span {
+    display: block;
+    font-size: 0.75em;
+  }
+  .comb {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    max-width: min(100%, 66svh);
+    width: 100%;
+    margin: clamp(10px, 3svh, 34px) auto 0;
+    padding-bottom: 34px;
+  }
+  .cell {
+    position: relative;
+    display: block;
+    border: 0;
+    padding: 0;
+    background: none;
+    font: inherit;
+    color: #4a2810;
+    text-decoration: none;
+    cursor: pointer;
+    animation: arrive 0.7s calc(var(--i) * 0.09s) cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cell:nth-child(even) {
+    top: 30px;
+  }
+  /* wide screens: one row (up to four a row), as tall as the screen allows */
+  @media (min-width: 860px), (min-width: 600px) and (orientation: landscape) {
+    .comb {
+      grid-template-columns: repeat(var(--cols), 1fr);
+      max-width: min(100%, var(--cols) * 370px, var(--cols) * (100svh - 330px) * 0.95);
+    }
+  }
+  @keyframes arrive {
+    from {
+      transform: translateY(60px) scale(0.7);
+      opacity: 0;
+    }
+  }
+  /* honeycomb cell: an amber wall with the subject's own colour inside */
+  .hex {
+    --hex: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 0.88;
+    clip-path: var(--hex);
+    background: linear-gradient(#ffd05a, #e08f0c);
+    transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .hex::before {
+    content: "";
+    position: absolute;
+    inset: 4.5%;
+    clip-path: var(--hex);
+    background: radial-gradient(circle at 50% 22%, rgba(255, 255, 255, 0.75), transparent 60%), var(--c, #ffe08a);
+  }
+  .s-tamil {
+    --c: #ffd36a;
+  }
+  .s-english {
+    --c: #9fd0ff;
+  }
+  .s-maths {
+    --c: #ffb9c9;
+  }
+  .s-science {
+    --c: #a9e39a;
+  }
+  .hex > :global(*) {
+    position: relative;
+  }
+  .hex > :global(.art) {
+    width: 70%;
+  }
+  .name {
+    margin-top: 2px;
+    font-size: clamp(1.25rem, 2.6vw, 2rem);
+    font-weight: 700;
+    line-height: 1.05;
+    text-align: center;
+  }
+  .name small {
+    display: block;
+    font-size: 0.6em;
+    line-height: 1.3;
+  }
+  .tag {
+    position: absolute;
+    left: 50%;
+    bottom: 1%;
+    transform: translateX(-50%);
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: #fffaf0;
+    border: 3px solid #e0a53a;
+    font-size: clamp(0.85rem, 1.5vw, 1.05rem);
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .go {
+    background: linear-gradient(#ffcb4d, #f5a623);
+    border-color: #fff;
+    box-shadow: 0 5px 0 #c47f0a;
+  }
+  .soon .hex > :global(*) {
+    opacity: 0.86;
+  }
+  .cell:hover .hex,
+  .cell:focus-visible .hex {
+    transform: translateY(-10px) scale(1.04) rotate(-1.5deg);
+  }
+  .cell:active .hex {
+    transform: scale(0.95);
+  }
+  .cell:focus-visible {
+    outline: none;
+  }
+  .cell:focus-visible .tag {
+    outline: 4px solid #1d4f91;
+    outline-offset: 3px;
+  }
+  .cell.no .hex {
+    animation: shake 0.5s;
+  }
+  @keyframes shake {
+    20%,
+    60% {
+      transform: rotate(-4deg);
+    }
+    40%,
+    80% {
+      transform: rotate(4deg);
+    }
+  }
+  .bee {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 3;
+    width: clamp(84px, 11vw, 138px);
+    transform: translate(-10px, -40px);
+    transition: transform 0.9s cubic-bezier(0.45, 0, 0.3, 1);
+    pointer-events: none;
+    filter: drop-shadow(0 10px 8px rgba(40, 25, 5, 0.25));
+  }
+  .bee :global(.bee-svg) {
+    display: block;
+    width: 100%;
+  }
+  .say {
+    position: absolute;
+    z-index: 4;
+    left: 0;
+    top: 0;
+    width: max-content;
+    max-width: 230px;
+    margin: 0;
+    padding: 7px 14px;
+    border-radius: 18px;
+    border: 3px solid #f5a623;
+    background: white;
+    color: #4a2810;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    pointer-events: none;
+  }
+  .say:empty {
+    display: none;
+  }
+  footer {
+    padding: 14px 14px 22px;
+    text-align: center;
+    color: #14300a;
+    font-size: 0.95rem;
+  }
+  footer p {
+    margin: 0 auto 6px;
+    width: fit-content;
+    padding: 5px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.86);
+  }
+  footer a {
+    display: inline-block;
+    padding: 6px 9px;
+    color: inherit;
+  }
+  @media (max-width: 620px) {
+    header img {
+      display: none;
+    }
+    .cell:nth-child(even) {
+      top: 22px;
+    }
+    .hex > :global(.art) {
+      width: 62%;
+    }
+    .name {
+      font-size: clamp(1.05rem, 5.4vw, 1.5rem);
+      margin-bottom: 8%;
+    }
+    .tag {
+      bottom: -3%;
+      padding: 2px 11px;
+    }
+    .go {
+      box-shadow: 0 3px 0 #c47f0a;
+    }
+  }
+  @media (min-width: 621px) and (max-width: 859px) and (orientation: portrait) {
+    .name {
+      font-size: 2.1rem;
+    }
+    .tag {
+      font-size: 1.15rem;
+    }
+  }
+  /* a phone held sideways */
+  @media (max-height: 520px) and (orientation: landscape) {
+    header img,
+    header p span,
+    h1 span,
+    footer p:first-child {
+      display: none;
+    }
+    h1 {
+      font-size: 1.7rem;
+    }
+    header p {
+      margin: 0;
+      font-size: 1rem;
+    }
+    .comb {
+      margin-top: 8px;
+      max-width: calc(var(--cols) * (100svh - 190px));
+      gap: 10px;
+    }
+    .cell:nth-child(even) {
+      top: 14px;
+    }
+    .name {
+      font-size: 1.05rem;
+    }
+    .name small {
+      display: none;
+    }
+    .tag {
+      font-size: 0.72rem;
+      padding: 1px 8px;
+    }
+    .bee {
+      width: 64px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    :global(*) {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  // Thenee visits whichever cell the child points at. Coming-soon cells answer back.
+  const comb = document.getElementById("comb") as HTMLElement;
+  const bee = document.getElementById("bee") as HTMLElement;
+  const say = document.getElementById("say") as HTMLElement;
+  const svg = bee.querySelector(".bee-svg") as SVGElement;
+  const cells = [...comb.querySelectorAll<HTMLElement>(".cell")];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SOON = ["கதவு பூட்டியிருக்கு! 🔒 விரைவில்!", "ம்ம்ம்… உள்ளே தேன் தயாராகுது! 🍯", "பொறு, பொறு! கொஞ்ச நாள்தான்! 🐝", "டொக் டொக்! யாரும் இல்லையே! 😄"];
+  let at = -10;
+  let knocks = 0;
+  let timer = 0;
+  let idle = 0;
+
+  function flyTo(cell: HTMLElement) {
+    // she hovers at the cell's top left corner, clear of its name
+    const x = Math.max(-12, cell.offsetLeft - bee.offsetWidth * 0.3);
+    const y = cell.offsetTop - bee.offsetHeight * 0.22;
+    if (!still && Math.abs(x - at) > 20) {
+      svg.classList.add("flying");
+      svg.classList.toggle("facing-left", x < at);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => svg.classList.remove("flying", "facing-left"), 850);
+    }
+    at = x;
+    bee.style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  function speak(cell: HTMLElement, text: string) {
+    say.textContent = text;
+    const x = Math.min(comb.clientWidth - say.offsetWidth, Math.max(0, cell.offsetLeft + (cell.offsetWidth - say.offsetWidth) / 2));
+    say.style.transform = `translate(${x}px, ${cell.offsetTop + cell.offsetHeight * 0.36}px)`;
+    window.clearTimeout(idle);
+    idle = window.setTimeout(() => (say.textContent = ""), 2400);
+  }
+
+  for (const c of cells) {
+    c.addEventListener("pointerenter", () => flyTo(c));
+    c.addEventListener("focus", () => flyTo(c));
+    if (c.classList.contains("soon"))
+      c.addEventListener("click", () => {
+        flyTo(c);
+        c.classList.remove("no");
+        void c.offsetWidth; // restart the shake
+        c.classList.add("no");
+        speak(c, SOON[knocks++ % SOON.length] ?? "விரைவில்!");
+      });
+  }
+  const open = cells.find((c) => c.classList.contains("open"));
+  const home = () => open && flyTo(open);
+  window.setTimeout(home, still ? 0 : 900);
+  window.addEventListener("resize", home);
+</script>

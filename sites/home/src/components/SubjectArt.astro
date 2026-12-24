@@ -1,0 +1,53 @@
+---
+/** The picture in each honeycomb cell. A new subject needs one more block here (or falls back to its first letter). */
+interface Props {
+  id: string;
+  letter: string;
+}
+const { id, letter } = Astro.props;
+---
+
+<svg class="art" viewBox="0 0 240 200" aria-hidden="true">
+  {id === "tamil" && (
+    <g>
+      {[{ x: 62, y: 92, c: "#e94e77", t: "அ", r: -8 }, { x: 178, y: 96, c: "#3b82f6", t: "ம", r: 8 }].map((b) => (
+        <g transform={`rotate(${b.r} ${b.x} ${b.y})`}>
+          <path d={`M${b.x} ${b.y + 40} q8 22 0 46`} stroke="#7a4a1c" stroke-width="3" fill="none" />
+          <ellipse cx={b.x} cy={b.y} rx="34" ry="40" fill={b.c} /><ellipse cx={b.x - 11} cy={b.y - 15} rx="9" ry="12" fill="#fff" opacity=".55" />
+          <text x={b.x} y={b.y + 14} text-anchor="middle" font-size="38" font-weight="700" fill="#fff">{b.t}</text>
+        </g>
+      ))}
+      <g class="bob"><path d="M120 92 v60" stroke="#7a4a1c" stroke-width="3" /><ellipse cx="120" cy="58" rx="43" ry="50" fill="#22a06b" /><ellipse cx="105" cy="38" rx="11" ry="15" fill="#fff" opacity=".55" /><text x="120" y="77" text-anchor="middle" font-size="52" font-weight="700" fill="#fff">ழ</text></g>
+    </g>
+  )}
+  {id === "english" && (
+    <g>
+      <path d="M34 70 q43 -20 86 6 q43 -26 86 -6 v100 q-43 -20 -86 6 q-43 -26 -86 -6z" fill="#fff" stroke="#1d4f91" stroke-width="5" stroke-linejoin="round" />
+      <path d="M120 76 v100" stroke="#1d4f91" stroke-width="4" />
+      <text x="77" y="142" text-anchor="middle" font-size="54" font-weight="800" fill="#e94e77">Aa</text>
+      <g class="bob"><path d="M164 106 c-26 -14 -34 22 -14 42 c8 7 12 2 15 2 c4 0 8 5 15 -2 c20 -20 10 -56 -16 -42z" fill="#e23b3b" /><path d="M164 106 q0 -14 9 -20" stroke="#7a4a1c" stroke-width="4" fill="none" stroke-linecap="round" /><path d="M168 96 q12 -14 24 -6 q-8 14 -24 6z" fill="#4c9a2a" /><ellipse cx="152" cy="120" rx="4" ry="8" fill="#fff" opacity=".6" /></g>
+      <path d="M58 40 l6 12 l13 2 l-9 9 l2 13 l-12 -6 l-12 6 l2 -13 l-9 -9 l13 -2z" fill="#ffd23f" />
+    </g>
+  )}
+  {id === "maths" && (
+    <g>
+      {[{ x: 40, c: "#e94e77", t: "1", h: 44 }, { x: 98, c: "#f5a623", t: "2", h: 88 }, { x: 156, c: "#22a06b", t: "3", h: 132 }].map((b, i) => (
+        <g class={i === 2 ? "bob" : ""}>
+          {Array.from({ length: i + 1 }, (_, k) => <g><rect x={b.x} y={174 - (k + 1) * 44} width="46" height="42" rx="9" fill={b.c} stroke="#fff" stroke-width="3" /><circle cx={b.x + 14} cy={174 - (k + 1) * 44 + 12} r="5" fill="#fff" opacity=".6" /></g>)}
+          <text x={b.x + 23} y={166 - b.h} text-anchor="middle" font-size="34" font-weight="800" fill="#4a2810">{b.t}</text>
+        </g>
+      ))}
+    </g>
+  )}
+  {id === "science" && (
+    <g>
+      <ellipse cx="120" cy="96" rx="104" ry="30" fill="none" stroke="#fff" stroke-width="5" transform="rotate(-18 120 96)" />
+      <circle cx="120" cy="98" r="54" fill="#3b9df0" />
+      <path d="M84 66 q22 -18 40 -14 q4 16 -14 22 q2 18 -18 20 q-20 -8 -8 -28z M134 96 q26 -10 36 10 q-4 30 -30 40 q-12 -10 -4 -24 q-14 -12 -2 -26z" fill="#63c24b" />
+      <ellipse cx="98" cy="72" rx="14" ry="9" fill="#fff" opacity=".4" />
+      <g class="bob"><circle cx="212" cy="62" r="17" fill="#ffd23f" /><circle cx="206" cy="57" r="4" fill="#e0a800" /></g>
+      <path d="M44 176 q-2 -34 -20 -44 q26 -4 26 24 q6 -30 30 -30 q-4 30 -26 34 v16z" fill="#4c9a2a" stroke="#fff" stroke-width="2.500" />
+    </g>
+  )}
+  {!["tamil", "english", "maths", "science"].includes(id) && <text x="120" y="140" text-anchor="middle" font-size="110" font-weight="800" fill="#fff">{letter}</text>}
+</svg>

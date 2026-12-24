@@ -1,0 +1,254 @@
+---
+/**
+ * The honey shelf under each game, plus Thenee's coach layer.
+ *
+ * - One honey jar per game. Each right answer (first try) Thenee pours in a share; a perfect game
+ *   fills it to the top and it overflows on the last answer.
+ * - A cheeky bear cub hides behind the jar. On a wrong answer he reaches for the honey and
+ *   Thenee stings him on the bottom: he jumps, shouts அச்சச்சோ!, and ducks back. Silly, never scary.
+ *
+ * kind="comb" (two hives): a cell fills per letter, a wasp is the thief, and at the end baby bees dance.
+ * kind="garden" (make a letter): a bud opens per letter, a snail is the thief, and a rainbow comes out.
+ *
+ * Driven by src/lib/thenee.ts. Place this right under the game area.
+ */
+import Bee from "@thaenee/ui/Bee.astro";
+import Bear from "./Bear.astro";
+import Comb from "./Comb.astro";
+import Garden from "./Garden.astro";
+import Snail from "./Snail.astro";
+import Wasp from "./Wasp.astro";
+interface Props {
+  kind?: "jar" | "comb" | "garden";
+}
+const { kind = "jar" } = Astro.props;
+---
+
+<div class="honey-shelf" id="honey-shelf" data-kind={kind}>
+  <div class="bear" id="bear" aria-hidden="true">
+    {kind === "comb" ? <Wasp /> : kind === "garden" ? <Snail /> : <Bear armId="bear-arm" />}
+  </div>
+
+  {kind !== "jar" && (
+    <div class="spots" id="honey-jar" role="img" aria-label={kind === "comb" ? "தேன் அடை" : "பூந்தோட்டம்"}>
+      {kind === "comb" ? <Comb /> : <Garden />}
+    </div>
+  )}
+  {kind === "jar" && (
+  <div class="jar" id="honey-jar" role="img" aria-label="தேன் குடுவை">
+    <svg viewBox="0 0 90 110">
+      <defs>
+        <clipPath id="jar-inside"><path d="M14 30 Q11 33 11 44 L11 94 Q11 104 22 104 L68 104 Q79 104 79 94 L79 44 Q79 33 76 30 Z" /></clipPath>
+        <linearGradient id="jar-honey" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffc83d" />
+          <stop offset="1" stop-color="#e07c00" />
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#jar-inside)">
+        <g class="jar-level" id="jar-level">
+          <rect x="0" y="30" width="90" height="80" fill="url(#jar-honey)" />
+          <path class="jar-wave" d="M0 30 Q11 26 22 30 T45 30 T68 30 T90 30 L90 36 L0 36 Z" fill="#ffd45e" />
+        </g>
+      </g>
+      <path d="M14 30 Q11 33 11 44 L11 94 Q11 104 22 104 L68 104 Q79 104 79 94 L79 44 Q79 33 76 30 Z" fill="rgba(220,240,255,.3)" stroke="#9cc3dd" stroke-width="3" />
+      <path d="M19 44 L19 88" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7" />
+      <g class="jar-overflow" id="jar-overflow">
+        <path d="M8 30 C10 14 80 14 82 30 Z" fill="#ffc83d" stroke="#e07c00" stroke-width="1.5" />
+        <path d="M14 30 q-3 16 1 22 q4 -4 3 -22 z M70 30 q2 20 6 26 q4 -6 1 -26 z M42 30 q0 12 3 14 q3 -2 2 -14 z" fill="#f2a20c" />
+        <path d="M30 22 q12 -6 26 -2" stroke="#fff6cf" stroke-width="3" fill="none" stroke-linecap="round" />
+      </g>
+      <g class="jar-drips" id="jar-drips">
+        <path d="M10 31 q-4 28 -2 58 q1 6 5 6 q4 0 4 -6 q-1 -30 -3 -58 z" fill="#f2a20c" />
+        <path d="M78 31 q3 22 2 44 q0 6 4 6 q4 0 4 -6 q0 -24 -6 -44 z" fill="#f2a20c" />
+        <path d="M50 30 q2 10 1 16 q0 4 3 4 q3 0 2 -4 q-1 -8 -2 -16 z" fill="#f2a20c" />
+      </g>
+      <rect class="jar-lid" id="jar-lid" x="6" y="18" width="78" height="14" rx="5" fill="#a8692a" stroke="#7d4a1c" stroke-width="2" />
+      <rect x="27" y="60" width="36" height="22" rx="5" fill="#fff6dc" stroke="#c9a46a" stroke-width="1.5" />
+      <text x="45" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#7d4a1c">தேன்</text>
+    </svg>
+  </div>
+  )}
+  <div class="honey-puddle" id="honey-puddle" aria-hidden="true"></div>
+  <div class="shelf-plank" aria-hidden="true"></div>
+</div>
+
+<div class="coach" aria-hidden="true">
+  <div class="coach-stream" id="coach-stream"></div>
+  <div class="coach-bee" id="coach-bee"><Bee letter="" label="தேனீ" /></div>
+  <div class="coach-bubble" id="coach-bubble"></div>
+  <div class="coach-bubble coach-bubble-target" id="coach-ouch"></div>
+  <div class="coach-stars" id="coach-stars"><span>⭐</span><span>✨</span><span>⭐</span></div>
+</div>
+
+<style is:global>
+  .honey-shelf {
+    position: relative;
+    height: 128px;
+    margin: 10px auto 0;
+    max-width: 420px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    overflow: clip;
+  }
+  .honey-shelf[data-kind="comb"],
+  .honey-shelf[data-kind="garden"] {
+    height: 140px;
+  }
+  .honey-shelf[data-kind="garden"] {
+    border-radius: 22px;
+    background: linear-gradient(#a9dcff, #eef9ff);
+  }
+  .honey-shelf[data-kind="garden"] .shelf-plank {
+    left: 0;
+    right: 0;
+    background: #58a83c;
+    border-radius: 0;
+  }
+  .spots {
+    position: relative;
+    z-index: 2;
+    margin: 0 auto 10px;
+    transform: translateX(-22px);
+  }
+  .honey-shelf:not([data-kind="jar"]) .bear {
+    left: auto;
+    right: 0;
+    bottom: -20px;
+    z-index: 3;
+  }
+  .honey-shelf:not([data-kind="jar"]) .shelf-plank {
+    z-index: 4;
+  }
+  .honey-shelf[data-kind="garden"] ~ .coach .coach-stream {
+    background: linear-gradient(#c9f0ff, #38b6ff);
+  }
+  .shelf-plank {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: 0;
+    height: 12px;
+    border-radius: 6px;
+    background: linear-gradient(#c98a3a, #8a5420);
+    z-index: 3;
+  }
+  .jar {
+    position: relative;
+    z-index: 2;
+    width: 90px;
+    margin-bottom: 10px;
+  }
+  .jar svg {
+    display: block;
+    width: 90px;
+    overflow: visible;
+  }
+  .jar-level {
+    transform: translateY(80px); /* empty; thenee.ts moves it up */
+    transition: transform 0.8s cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+  .jar-wave {
+    animation: jar-wave 2.4s ease-in-out infinite;
+  }
+  @keyframes jar-wave {
+    50% {
+      transform: translateX(-11px);
+    }
+  }
+  .jar-drips {
+    opacity: 0;
+    transform-box: view-box;
+    transform-origin: 50% 27%;
+  }
+  .jar-lid {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+  }
+  .honey-puddle {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    bottom: 8px;
+    width: 170px;
+    height: 16px;
+    margin-left: -85px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 40%, #ffd45e 0%, #f2a20c 60%, #e07c00 100%);
+    opacity: 0;
+    transform: scaleX(0.1);
+  }
+  .jar-overflow {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .bear {
+    position: absolute;
+    z-index: 1;
+    width: 96px;
+    left: calc(50% + 6px);
+    bottom: 6px;
+    transform: translateY(78px); /* hiding behind the shelf */
+  }
+  .bear svg {
+    display: block;
+    width: 96px;
+  }
+  .coach {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    overflow: hidden;
+  }
+  .coach > * {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .coach-bee,
+  .coach-bee .bee-svg {
+    width: 116px;
+  }
+  .coach-stream {
+    width: 8px;
+    height: 60px;
+    border-radius: 6px;
+    background: linear-gradient(#ffd45e, #f2a20c);
+    transform-origin: 50% 0;
+  }
+  .coach-bubble {
+    padding: 6px 14px;
+    border-radius: 18px;
+    background: white;
+    border: 3px solid var(--honey, #f5a623);
+    font-weight: 700;
+    font-size: 1.25rem;
+    white-space: nowrap;
+    color: var(--brown, #5b3416);
+    box-shadow: 0 6px 16px rgba(91, 52, 22, 0.15);
+  }
+  .coach-bubble-target {
+    border-color: #e94e77;
+    color: #c0264f;
+  }
+  .coach-stars {
+    font-size: 1.4rem;
+    width: 90px;
+    height: 40px;
+  }
+  .coach-stars span {
+    position: absolute;
+    left: 35px;
+    top: 10px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .jar-wave {
+      animation: none;
+    }
+  }
+</style>

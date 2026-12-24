@@ -1,0 +1,16 @@
+{
+  "name": "@thaenee/home",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "thamizhthaenee.com: the front door to every Thaenee learning site.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build"
+  },
+  "dependencies": {
+    "@thaenee/catalog": "*",
+    "@thaenee/ui": "*",
+    "astro": "^7.5.3"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@thaenee/catalog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The one list of learning sites.",
+  "exports": {
+    ".": "./index.ts"
+  }
+}
