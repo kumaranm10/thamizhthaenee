@@ -1,4 +1,4 @@
-// Generated from tamil-letter-tracing assets/data/letters.json. Letters without a recorded clip have audio: null.
+// Letters from tamil-letter-tracing; vowels recorded there, consonants (இக், இங்…) by ElevenLabs "Harini", Dec 2026.
 export type Group = "uyir" | "mei" | "aytham";
 export interface Letter { id: string; char: string; group: Group; order: number; audio: string | null }
 
@@ -99,126 +99,126 @@ export const LETTERS: Letter[] = [
     "char": "க்",
     "group": "mei",
     "order": 1,
-    "audio": null
+    "audio": "/audio/mei_k.mp3"
   },
   {
     "id": "mei_ng",
     "char": "ங்",
     "group": "mei",
     "order": 2,
-    "audio": null
+    "audio": "/audio/mei_ng.mp3"
   },
   {
     "id": "mei_c",
     "char": "ச்",
     "group": "mei",
     "order": 3,
-    "audio": null
+    "audio": "/audio/mei_c.mp3"
   },
   {
     "id": "mei_nj",
     "char": "ஞ்",
     "group": "mei",
     "order": 4,
-    "audio": null
+    "audio": "/audio/mei_nj.mp3"
   },
   {
     "id": "mei_tt",
     "char": "ட்",
     "group": "mei",
     "order": 5,
-    "audio": null
+    "audio": "/audio/mei_tt.mp3"
   },
   {
     "id": "mei_nn",
     "char": "ண்",
     "group": "mei",
     "order": 6,
-    "audio": null
+    "audio": "/audio/mei_nn.mp3"
   },
   {
     "id": "mei_th",
     "char": "த்",
     "group": "mei",
     "order": 7,
-    "audio": null
+    "audio": "/audio/mei_th.mp3"
   },
   {
     "id": "mei_n",
     "char": "ந்",
     "group": "mei",
     "order": 8,
-    "audio": null
+    "audio": "/audio/mei_n.mp3"
   },
   {
     "id": "mei_p",
     "char": "ப்",
     "group": "mei",
     "order": 9,
-    "audio": null
+    "audio": "/audio/mei_p.mp3"
   },
   {
     "id": "mei_m",
     "char": "ம்",
     "group": "mei",
     "order": 10,
-    "audio": null
+    "audio": "/audio/mei_m.mp3"
   },
   {
     "id": "mei_y",
     "char": "ய்",
     "group": "mei",
     "order": 11,
-    "audio": null
+    "audio": "/audio/mei_y.mp3"
   },
   {
     "id": "mei_r",
     "char": "ர்",
     "group": "mei",
     "order": 12,
-    "audio": null
+    "audio": "/audio/mei_r.mp3"
   },
   {
     "id": "mei_l",
     "char": "ல்",
     "group": "mei",
     "order": 13,
-    "audio": null
+    "audio": "/audio/mei_l.mp3"
   },
   {
     "id": "mei_v",
     "char": "வ்",
     "group": "mei",
     "order": 14,
-    "audio": null
+    "audio": "/audio/mei_v.mp3"
   },
   {
     "id": "mei_zh",
     "char": "ழ்",
     "group": "mei",
     "order": 15,
-    "audio": null
+    "audio": "/audio/mei_zh.mp3"
   },
   {
     "id": "mei_ll",
     "char": "ள்",
     "group": "mei",
     "order": 16,
-    "audio": null
+    "audio": "/audio/mei_ll.mp3"
   },
   {
     "id": "mei_rr",
     "char": "ற்",
     "group": "mei",
     "order": 17,
-    "audio": null
+    "audio": "/audio/mei_rr.mp3"
   },
   {
     "id": "mei_nnn",
     "char": "ன்",
     "group": "mei",
     "order": 18,
-    "audio": null
+    "audio": "/audio/mei_nnn.mp3"
   }
 ];
 

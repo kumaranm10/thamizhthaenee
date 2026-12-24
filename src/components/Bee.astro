@@ -267,11 +267,14 @@ const uid = Math.random().toString(36).slice(2, 8);
   .bee-svg.flying .bee-torso {
     transform: var(--bee-torso, translate(-16px, -2px) rotate(64deg));
   }
+  /* both pairs grow from one point: the shoulder, on top of the back just behind the head */
   .bee-svg.flying .wing-pos-left {
-    transform: var(--bee-wing-back, translate(4px, -28px) rotate(28deg));
+    transform-origin: 82px 118px;
+    transform: translate(-14px, -25px) rotate(6deg);
   }
   .bee-svg.flying .wing-pos-right {
-    transform: var(--bee-wing-front, translate(-54px, -30px) rotate(-4deg) scale(0.92));
+    transform-origin: 114px 118px;
+    transform: translate(-44px, -26px) scaleX(-1) rotate(-36deg) scale(0.94);
   }
   /* the basket hangs under her tummy, held by the front arm */
   .bee-svg.flying .bee-basket-pos {
