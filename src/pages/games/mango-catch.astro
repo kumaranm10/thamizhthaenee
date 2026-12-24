@@ -20,7 +20,7 @@ import Monkey from "../../components/Monkey.astro";
   </div>
 
   <div class="target-bar" id="target-bar" hidden>
-    <span>கூடையை நகர்த்தி, இந்த எழுத்தைப் பிடி:</span>
+    <span>இந்த எழுத்தைப் பிடி:</span>
     <button class="target-letter" id="target" type="button" aria-label="எழுத்தின் ஒலி"></button>
   </div>
 
@@ -74,7 +74,7 @@ import Monkey from "../../components/Monkey.astro";
 <style>
   .orchard {
     position: relative;
-    height: clamp(400px, calc(100svh - 236px), 640px);
+    height: clamp(330px, calc(100svh - 236px), 640px);
     overflow: hidden;
     border-radius: 28px;
     background: linear-gradient(#8ed3ff, #e9f7ff 70%);
@@ -85,7 +85,7 @@ import Monkey from "../../components/Monkey.astro";
   }
   @media (min-width: 700px) {
     .orchard {
-      height: clamp(400px, calc(100svh - 290px), 640px);
+      height: clamp(400px, calc(100svh - 290px), 860px);
     }
   }
   /* the grass in front, where the juice is made */
@@ -239,6 +239,11 @@ import Monkey from "../../components/Monkey.astro";
   .say {
     bottom: 30px;
   }
+  @media (max-width: 480px) {
+    .say:not(.up) {
+      width: calc(100% - 172px);
+    }
+  }
   .say.up {
     left: 12px;
     right: 12px;
@@ -256,7 +261,7 @@ import Monkey from "../../components/Monkey.astro";
 <script>
   import { LETTERS, type Letter } from "../../data/letters";
   import { shuffle } from "../../lib/tamil";
-  import { playClip, cheer, oops, fanfare, boing, burp, buzz, giggle, slide, slurp, squish } from "../../lib/sound";
+  import { playClip, playNext, cheer, oops, fanfare, boing, burp, buzz, giggle, slide, slurp, squish } from "../../lib/sound";
   import { wobble } from "../../lib/dragdrop";
   import { pose } from "../../lib/thenee";
   import { showEarnedJar } from "../../lib/pantry";
@@ -270,8 +275,8 @@ import Monkey from "../../components/Monkey.astro";
   const MANGO_H = 84;
   const BASKET_W = 120;
   const GROUND = 108; // the grass strip in front, where Thenee works
-  const JUICED = ["ஜிக் ஜிக் ஜூஸ்! 🥤", "குதி! குதி! 😆", "கால் எல்லாம் ஒட்டுது!", "ம்ம்ம்… வாசனை!", "இன்னும் கொஞ்சம்!", "பாதி கிளாஸ் தாண்டிடுச்சு!", "எச்சில் ஊறுது! 😋", "பொறு, பொறு, குடிக்கலாம்!", "இன்னும் ஒண்ணே ஒண்ணு!", "கிளாஸ் நிறைஞ்சாச்சு! 🎉"];
-  const TEASE = ["🐒 வெவ்வெவ்வே!", "🐒 இது எனக்கு! ஹிஹி!", "🐒 ஏமாந்தியா?"];
+  const JUICED = ["ஜிக் ஜிக் ஜூஸ்! 🥤", "குதி! குதி! 😆", "கால் எல்லாம் ஒட்டுது!", "ம்ம்ம்… வாசனை!", "இன்னும் கொஞ்சம்!", "பாதி கிளாஸ் தாண்டிடுச்சு!", "எச்சில் ஊறுது! 😋", "பொறு, பொறு, குடிக்கலாம்!", "இன்னும் ஒண்ணே ஒண்ணு!", "கிளாஸ் ஃபுல்! 🎉"];
+  const TEASE = ["🐒 வெவ்வே!", "🐒 இது எனக்கு! ஹிஹி!", "🐒 ம்ம்ம்… மாம்பழம்!"];
   const FALL = ["🐒 ஆஆஆ! என் வாலு!", "🐒 ஐயோ அம்மா!", "🐒 சும்மா செஞ்சேன்!"];
 
   interface Mango {
@@ -342,7 +347,7 @@ import Monkey from "../../components/Monkey.astro";
     moveBasket(e.clientX - orchard.getBoundingClientRect().left - BASKET_W / 2);
   });
   orchard.addEventListener("pointermove", (e) => {
-    if (dragging) moveBasket(e.clientX - orchard.getBoundingClientRect().left - BASKET_W / 2);
+    if (dragging && !frozen) moveBasket(e.clientX - orchard.getBoundingClientRect().left - BASKET_W / 2);
   });
   const endDrag = () => (dragging = false);
   orchard.addEventListener("pointerup", endDrag);
@@ -365,9 +370,14 @@ import Monkey from "../../components/Monkey.astro";
     // and clear of the monkey's branch
     let x = 0;
     const room = W() - MANGO_W - 96;
-    for (let i = 0; i < 20; i++) {
+    let free = false;
+    for (let i = 0; i < 20 && !free; i++) {
       x = Math.random() * room;
-      if (!mangoes.some((m) => m.y < 150 && Math.abs(m.x - x) < MANGO_W + 10)) break;
+      free = !mangoes.some((m) => m.y < 170 && Math.abs(m.x - x) < MANGO_W + 10);
+    }
+    if (!free) {
+      el.remove(); // no room yet: the next one comes a little later
+      return;
     }
     const fallTime = 2.2 + Math.random() * 0.6;
     mangoes.push({
@@ -526,7 +536,6 @@ import Monkey from "../../components/Monkey.astro";
       return;
     }
     frozen = true;
-    dragging = false;
     mangoes = mangoes.filter((o) => o !== m);
     await kitchen;
     const mk = box(monkey);
@@ -537,7 +546,7 @@ import Monkey from "../../components/Monkey.astro";
     await run(m.el, [{ transform: m.el.style.transform }, { transform: hold }], 460, "cubic-bezier(.2,.8,.4,1)", true);
     monkey.classList.add("tease");
     giggle();
-    say(TEASE[stung % TEASE.length] ?? "🐒 வெவ்வெவ்வே!");
+    say(TEASE[stung % TEASE.length] ?? "🐒 வெவ்வே!");
     monkey.animate([0, -10, 10, -10, 10, 0].map((r) => ({ transform: `rotate(${r}deg)` })), { duration: 800 });
     await wait(750);
 
@@ -584,7 +593,7 @@ import Monkey from "../../components/Monkey.astro";
     targetBtn.textContent = target.char;
     missedTarget = false;
     stungThisRound = 0;
-    if (target.audio) window.setTimeout(() => playClip(target.audio), 300);
+    if (target.audio) window.setTimeout(() => playNext(target.audio), 300);
   }
 
   function newGame() {

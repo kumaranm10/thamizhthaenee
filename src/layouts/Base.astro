@@ -11,6 +11,7 @@ interface Props {
 const { title, description, home = false, wide = false } = Astro.props;
 const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 const fullTitle = home ? title : `${title} · தமிழ் தேனீ`;
+const isGame = Astro.url.pathname.startsWith("/games/");
 ---
 
 <!doctype html>
@@ -66,6 +67,16 @@ const fullTitle = home ? title : `${title} · தமிழ் தேனீ`;
     </main>
 
     <AdSlot position="bottom" slot={import.meta.env.PUBLIC_AD_SLOT_BOTTOM} />
+
+    {!wide && isGame && (
+      <aside class="turn" id="turn">
+        <svg viewBox="0 0 120 120" width="110" height="110" aria-hidden="true">
+          <g class="turn-phone"><rect x="38" y="16" width="44" height="80" rx="9" fill="#fff" stroke="#5b3416" stroke-width="5" /><circle cx="60" cy="86" r="4" fill="#5b3416" /><text x="60" y="62" text-anchor="middle" font-size="28" font-weight="700" fill="#c0264f">அ</text></g>
+        </svg>
+        <p>போனை நேராகப் பிடி!</p>
+        <button class="big-btn secondary" type="button" onclick="this.parentElement.remove()">இப்படியே விளையாடு</button>
+      </aside>
+    )}
 
     <footer class="site-footer">
       <p>சிறு குழந்தைகளுக்கான இலவச தமிழ் விளையாட்டுகள்</p>

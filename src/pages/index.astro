@@ -339,8 +339,6 @@ const floaters = [
   .scene-copy {
     position: relative;
     z-index: 2;
-    opacity: calc(var(--p, 0) * 3);
-    transform: translateY(calc((1 - min(1, var(--p, 0) * 3)) * 40px));
   }
   .kicker {
     margin: 0;
@@ -600,6 +598,9 @@ const floaters = [
       transform: none !important;
       filter: none !important;
     }
+    .scene {
+      height: auto;
+    }
   }
 </style>
 
@@ -663,7 +664,7 @@ const floaters = [
     bee.style.transform = `translate(${bx}px, ${by}px) rotate(${vx * 7}deg)`;
 
     for (const s of scenes) {
-      const p = progress(s);
+      const p = 0.14 + progress(s) * 0.86; // never an empty stage, even as it slides in
       s.style.setProperty("--p", p.toFixed(4));
       const art = s.querySelector<HTMLElement>(".scene-art");
       const AH = art ? art.clientHeight : 500;

@@ -3,6 +3,16 @@
 const cache = new Map<string, HTMLAudioElement>();
 let ctx: AudioContext | null = null;
 
+let current: HTMLAudioElement | null = null;
+
+/** Play a letter once the one being spoken has finished, so two letters never talk over each other. */
+export function playNext(src: string | null): void {
+  if (current && !current.paused && !current.ended) {
+    const waiting = current;
+    waiting.addEventListener("ended", () => current === waiting && void playClip(src), { once: true });
+  } else void playClip(src);
+}
+
 export function playClip(src: string | null): Promise<void> {
   if (!src) return Promise.resolve();
   let el = cache.get(src);
@@ -11,6 +21,8 @@ export function playClip(src: string | null): Promise<void> {
     el.preload = "auto";
     cache.set(src, el);
   }
+  if (current && current !== el) current.pause();
+  current = el;
   el.currentTime = 0;
   return el.play().catch(() => undefined);
 }

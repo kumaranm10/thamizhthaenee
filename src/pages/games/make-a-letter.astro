@@ -28,8 +28,10 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
       <div class="result" id="result" aria-live="polite">?</div>
     </div>
 
-    <div class="tiles" id="tiles-mei"></div>
-    <div class="tiles" id="tiles-uyir"></div>
+    <div class="rows">
+      <div class="tiles" id="tiles-mei"></div>
+      <div class="tiles" id="tiles-uyir"></div>
+    </div>
     <p class="feedback" id="feedback" aria-live="polite"></p>
   </section>
 
@@ -68,6 +70,14 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     padding: 0 22px;
     min-width: 2em;
     text-align: center;
+  }
+  /* wide screens: both rows side by side, so the garden stays in view */
+  @media (min-width: 700px) {
+    .rows {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+    }
   }
   .bowl {
     display: flex;
@@ -134,6 +144,11 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   let score = 0;
   let firstTry = 0;
   let missed = false;
+  let locked = false; // the answer is right: nothing more to drop until the next letter
+  let clearing = 0; // timer that empties the bowl after a wrong pair
+  let used = new Set<string>();
+  // correct letters that are also rude everyday words
+  const SKIP = ["பீ", "சூ"];
   let target: { mei: Letter; uyir: Letter; char: string };
   let chosen: { mei: Letter | null; uyir: Letter | null } = { mei: null, uyir: null };
   let tileFor: { mei: HTMLElement | null; uyir: HTMLElement | null } = { mei: null, uyir: null };
@@ -178,6 +193,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     round = 0;
     score = 0;
     firstTry = 0;
+    used = new Set();
     scoreEl.textContent = "0";
     resetHoney(ROUNDS);
     $("done").hidden = true;
@@ -187,11 +203,19 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
 
   function nextRound() {
     disable?.();
+    window.clearTimeout(clearing);
+    clearing = 0;
     if (round >= ROUNDS) return finish();
     const starters = CONSONANTS.filter((c) => COMMON.includes(c.id));
-    const mei = shuffle(starters.length ? starters : CONSONANTS)[0] as Letter;
-    const uyir = shuffle(VOWELS)[0] as Letter;
+    let mei: Letter;
+    let uyir: Letter;
+    do {
+      mei = shuffle(starters.length ? starters : CONSONANTS)[0] as Letter;
+      uyir = shuffle(VOWELS)[0] as Letter;
+    } while (SKIP.includes(combine(mei, uyir)) || used.has(combine(mei, uyir)));
     target = { mei, uyir, char: combine(mei, uyir) };
+    used.add(target.char);
+    locked = false;
     missed = false;
     chosen = { mei: null, uyir: null };
     tileFor = { mei: null, uyir: null };
@@ -210,6 +234,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
       zones: [slotMei, slotUyir],
       onPick: (tile) => playClip(byId.get(tile.dataset.id ?? "")?.audio ?? null),
       onDrop: (tile, zone) => {
+        if (locked) return false;
         const letter = byId.get(tile.dataset.id ?? "");
         const group = zone.dataset.group as "mei" | "uyir";
         if (!letter) return false;
@@ -219,6 +244,11 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
           funnySting();
           feedback.textContent = group === "mei" ? "இங்கே புள்ளி உள்ள மெய் எழுத்து வேண்டும்." : "இங்கே உயிர் எழுத்து வேண்டும்.";
           return false;
+        }
+        if (clearing) {
+          // already trying again: leave the bowl alone, don't empty it under the child's hand
+          window.clearTimeout(clearing);
+          clearing = 0;
         }
         if (tileFor[group]) tileFor[group]!.dataset.done = "false"; // swap: old tile goes back
         tileFor[group] = tile;
@@ -240,6 +270,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     void result.offsetWidth;
     result.classList.add("pop");
     if (made === target.char) {
+      locked = true;
       cheer();
       if (!missed) firstTry++;
       score++;
@@ -255,7 +286,10 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
       funnySting();
       feedback.textContent = `இது ${made}. நமக்கு ${target.char} வேண்டும். மீண்டும் முயற்சி செய்!`;
       feedback.className = "feedback";
-      window.setTimeout(clearBowl, 2200);
+      clearing = window.setTimeout(() => {
+        clearing = 0;
+        clearBowl();
+      }, 2200);
     }
   }
 

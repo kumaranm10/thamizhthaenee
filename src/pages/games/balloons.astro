@@ -57,7 +57,7 @@ import JarEarned from "../../components/JarEarned.astro";
   /* one picture: sky on top, the hill Thenee takes off from at the bottom */
   .world {
     position: relative;
-    height: clamp(400px, calc(100svh - 236px), 640px); /* header, title and letter above, all on one screen */
+    height: clamp(330px, calc(100svh - 236px), 640px); /* header, title and letter above, all on one screen */
     overflow: hidden;
     overflow: clip; /* unlike hidden, focusing a balloon can't scroll the scene */
     border-radius: 28px;
@@ -67,7 +67,7 @@ import JarEarned from "../../components/JarEarned.astro";
   }
   @media (min-width: 700px) {
     .world {
-      height: clamp(400px, calc(100svh - 290px), 640px);
+      height: clamp(400px, calc(100svh - 290px), 860px);
     }
   }
   .sky {
@@ -297,7 +297,7 @@ import JarEarned from "../../components/JarEarned.astro";
 <script>
   import { LETTERS, type Letter } from "../../data/letters";
   import { pickOptions, shuffle } from "../../lib/tamil";
-  import { playClip, cheer, oops, fanfare, bang, squeak, slide, boing, burp } from "../../lib/sound";
+  import { playClip, playNext, cheer, oops, fanfare, bang, squeak, slide, boing, burp } from "../../lib/sound";
   import { wobble } from "../../lib/dragdrop";
   import { showEarnedJar } from "../../lib/pantry";
   import { confetti, loop, reducedMotion } from "../../lib/fx";
@@ -495,7 +495,7 @@ import JarEarned from "../../components/JarEarned.astro";
     targetBtn.textContent = target.char;
     missed = false;
     bangsThisRound = 0;
-    if (target.audio) window.setTimeout(() => playClip(target.audio), 250);
+    if (target.audio) window.setTimeout(() => playNext(target.audio), 250);
   }
 
   function tap(b: Balloon) {

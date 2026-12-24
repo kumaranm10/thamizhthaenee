@@ -40,6 +40,7 @@ function play(el: Element, frames: Keyframe[], ms: number, easing = "ease-in-out
 
 const wait = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms));
 let jarFull = false;
+let wanted = 0; // the latest honey level asked for
 
 /** True once the jar has overflowed in this game (the games skip their own fanfare then). */
 export function isJarFull(): boolean {
@@ -163,6 +164,7 @@ function setLevel(count: number) {
 export function resetHoney(n: number): void {
   total = Math.max(1, n);
   jarFull = false;
+  wanted = 0;
   $("honey-shelf")?.classList.remove("party");
   setLevel(0);
   for (const id of ["jar-overflow", "jar-drips", "jar-lid", "honey-puddle", "honey-jar"]) {
@@ -179,11 +181,13 @@ export function honeySettled(): Promise<void> {
 
 /** Pour honey for a right answer; `count` is the honey earned so far, including this one. */
 export function honeyReward(count: number, opts: Opts = {}): Promise<void> {
+  wanted = count;
   return queue(async () => {
     const jar = $("honey-jar");
     const stream = $("coach-stream");
     if (!jar || !stream) return setLevel(count);
-    jar.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
+    // a quick child has already answered more: fill this one at once and pour only for the latest
+    if (count < wanted) return setLevel(count);
     const full = count >= total;
 
     if (reducedMotion()) {
@@ -367,7 +371,6 @@ export function funnySting(opts: Opts = {}): Promise<void> {
   return queue(async () => {
     const arm = $("bear-arm");
     if (!bear) return;
-    bear.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
 
     // the bear sneaks up and reaches for the jar
     await play(

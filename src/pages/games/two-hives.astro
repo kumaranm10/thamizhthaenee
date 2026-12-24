@@ -145,7 +145,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     tilesEl.innerHTML = "";
     const tiles = picks.map((l) => {
       const t = document.createElement("div");
-      t.className = `tile ${l.group === "mei" ? "mei" : ""}`;
+      t.className = "tile"; // one colour for all: the letter, not the tile, must give the answer
       t.textContent = l.char;
       t.dataset.id = l.id;
       t.setAttribute("role", "button");
