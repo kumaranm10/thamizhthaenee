@@ -1,0 +1,325 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base title="பலூன் வெடி" description="மேலே பறக்கும் பலூன்களில் சரியான தமிழ் எழுத்துள்ள பலூனைத் தொட்டு வெடிக்கும் விளையாட்டு.">
+  <div class="game-head">
+    <h1>🎈 பலூன் வெடி</h1>
+    <span class="score" aria-live="polite">🎈 <span id="score">0</span> / <span id="total">10</span></span>
+  </div>
+
+  <div class="target-bar">
+    <span>இந்த எழுத்துள்ள பலூனைத் தொடு:</span>
+    <button class="target-letter" id="target" type="button" aria-label="எழுத்தின் ஒலி"></button>
+  </div>
+
+  <div class="sky" id="sky">
+    <div class="start" id="start-wrap">
+      <button class="big-btn" id="start" type="button">▶ தொடங்கு</button>
+    </div>
+    <div class="cloud c1" aria-hidden="true"></div>
+    <div class="cloud c2" aria-hidden="true"></div>
+  </div>
+  <p class="feedback" id="feedback" aria-live="polite"></p>
+
+  <section class="done-panel" id="done" hidden>
+    <div style="font-size:3rem" aria-hidden="true">🎈🎉</div>
+    <h2>அருமை! நீ <span id="final"></span> பலூன்களை வெடித்தாய்!</h2>
+    <div class="actions">
+      <button class="big-btn" id="again" type="button">மீண்டும் விளையாடு</button>
+      <a class="big-btn secondary" href="/">முகப்பு</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .target-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 6px 0 12px;
+    font-size: 1.1rem;
+  }
+  .target-letter {
+    font: inherit;
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+    font-weight: 700;
+    min-width: 2.2em;
+    padding: 0 14px;
+    border-radius: 22px;
+    border: 4px solid var(--honey);
+    background: white;
+    color: var(--brown);
+    cursor: pointer;
+  }
+  .sky {
+    position: relative;
+    height: clamp(380px, 62vh, 560px);
+    overflow: hidden;
+    border-radius: 28px;
+    background: linear-gradient(#bfe3ff, #eaf6ff 70%, #d9f2c9);
+    touch-action: manipulation;
+  }
+  .start {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    z-index: 5;
+  }
+  .cloud {
+    position: absolute;
+    width: 120px;
+    height: 40px;
+    background: white;
+    border-radius: 40px;
+    opacity: 0.85;
+  }
+  .cloud::before,
+  .cloud::after {
+    content: "";
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+  }
+  .cloud::before {
+    width: 54px;
+    height: 54px;
+    top: -26px;
+    left: 18px;
+  }
+  .cloud::after {
+    width: 40px;
+    height: 40px;
+    top: -18px;
+    left: 62px;
+  }
+  .c1 {
+    top: 40px;
+    left: 8%;
+  }
+  .c2 {
+    top: 110px;
+    right: 6%;
+    transform: scale(0.8);
+  }
+  :global(.balloon) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 86px;
+    height: 104px;
+    border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%;
+    background:
+      radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.75) 0 10%, transparent 26%),
+      var(--c);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 40px;
+    font-weight: 700;
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    z-index: 2;
+    will-change: transform;
+  }
+  :global(.balloon::before) {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    margin-left: -7px;
+    border: 7px solid transparent;
+    border-bottom: 0;
+    border-top: 9px solid var(--c);
+  }
+  :global(.balloon::after) {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 2px;
+    height: 54px;
+    margin-top: 2px;
+    background: #8b6b4f;
+  }
+  :global(.balloon.nope) {
+    filter: grayscale(0.7);
+    opacity: 0.6;
+  }
+</style>
+
+<script>
+  import { LETTERS, type Letter } from "../../data/letters";
+  import { pickOptions, shuffle } from "../../lib/tamil";
+  import { playClip, cheer, oops, fanfare } from "../../lib/sound";
+  import { wobble } from "../../lib/dragdrop";
+  import { confetti, loop } from "../../lib/fx";
+
+  const ROUNDS = 10;
+  const ON_SCREEN = 4;
+  const COLORS = ["#e94e77", "#3b82f6", "#22a06b", "#a855f7", "#f97316", "#0ea5e9", "#d946ef"];
+  const PRAISE = ["அருமை!", "சபாஷ்!", "நன்று!", "டமால்! அருமை!"];
+
+  interface Balloon {
+    el: HTMLElement;
+    letter: Letter;
+    x: number;
+    y: number;
+    speed: number;
+    phase: number;
+  }
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const sky = $("sky");
+  const feedback = $("feedback");
+  const scoreEl = $("score");
+  const targetBtn = $("target");
+
+  let balloons: Balloon[] = [];
+  let targets: Letter[] = [];
+  let target: Letter;
+  let round = 0;
+  let score = 0;
+  let missed = false;
+  let busy = false;
+  let stop: (() => void) | null = null;
+  $("total").textContent = String(ROUNDS);
+
+  const width = () => sky.clientWidth;
+  const height = () => sky.clientHeight;
+
+  function laneX(taken: number[]): number {
+    const lanes = Math.max(3, Math.floor(width() / 96));
+    const laneW = width() / lanes;
+    const free = shuffle([...Array(lanes).keys()]).find((l) => !taken.some((x) => Math.abs(x - l * laneW) < laneW * 0.8));
+    const lane = free ?? Math.floor(Math.random() * lanes);
+    return lane * laneW + (laneW - 86) / 2;
+  }
+
+  function spawn(letter: Letter, startY: number): Balloon {
+    const el = document.createElement("div");
+    el.className = "balloon";
+    el.textContent = letter.char;
+    el.style.setProperty("--c", COLORS[Math.floor(Math.random() * COLORS.length)] ?? "#e94e77");
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-label", letter.char);
+    sky.appendChild(el);
+    const b: Balloon = {
+      el,
+      letter,
+      x: laneX(balloons.map((o) => o.x)),
+      y: startY,
+      speed: height() / (8 + Math.random() * 3), // about 8 to 11 seconds to cross
+      phase: Math.random() * Math.PI * 2,
+    };
+    el.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      tap(b);
+    });
+    return b;
+  }
+
+  function fillSky() {
+    const letters = pickOptions(target, LETTERS, ON_SCREEN);
+    balloons = [];
+    // first balloons start part-way up so the sky is never empty
+    letters.forEach((l, i) => balloons.push(spawn(l, height() * 0.35 + i * height() * 0.24)));
+  }
+
+  function step(dt: number) {
+    const t = performance.now() / 1000;
+    for (const b of balloons) {
+      b.y -= b.speed * dt;
+      const sway = Math.sin(t * 1.4 + b.phase) * 10;
+      b.el.style.transform = `translate(${b.x + sway}px, ${b.y}px)`;
+    }
+    // balloons that float away come back from the bottom; the target letter always stays in play
+    for (const b of balloons.filter((o) => o.y < -170)) {
+      b.el.remove();
+      const keep = b.letter === target || !balloons.some((o) => o !== b && o.letter === target);
+      const others = LETTERS.filter((l) => l !== target && !balloons.some((o) => o.letter === l));
+      const next = keep ? target : (shuffle(others)[0] ?? target);
+      balloons[balloons.indexOf(b)] = spawn(next, height() + 30);
+    }
+  }
+
+  function setTarget() {
+    target = targets[round] as Letter;
+    targetBtn.textContent = target.char;
+    missed = false;
+    if (target.audio) window.setTimeout(() => playClip(target.audio), 250);
+  }
+
+  function tap(b: Balloon) {
+    if (busy) return;
+    if (b.letter === target) {
+      busy = true;
+      cheer();
+      const r = b.el.getBoundingClientRect();
+      const s = sky.getBoundingClientRect();
+      confetti(sky, r.left - s.left + r.width / 2, r.top - s.top + r.height / 2, 22);
+      b.el.animate([{ transform: b.el.style.transform + " scale(1)", opacity: 1 }, { transform: b.el.style.transform + " scale(1.5)", opacity: 0 }], {
+        duration: 220,
+      }).finished.then(() => b.el.remove());
+      if (!missed) score++;
+      scoreEl.textContent = String(score);
+      feedback.textContent = PRAISE[Math.floor(Math.random() * PRAISE.length)] ?? "அருமை!";
+      feedback.className = "feedback good";
+      round++;
+      window.setTimeout(() => {
+        for (const o of balloons) o.el.remove();
+        balloons = [];
+        feedback.textContent = "";
+        busy = false;
+        if (round >= ROUNDS) return finish();
+        setTarget();
+        fillSky();
+      }, 900);
+    } else {
+      missed = true;
+      oops();
+      b.el.classList.add("nope");
+      window.setTimeout(() => b.el.classList.remove("nope"), 500);
+      wobble(targetBtn);
+      feedback.textContent = `இது ${b.letter.char}. ${target.char} உள்ள பலூனைத் தேடு!`;
+      feedback.className = "feedback";
+      if (target.audio) playClip(target.audio);
+    }
+  }
+
+  function newGame() {
+    stop?.();
+    for (const o of balloons) o.el.remove();
+    round = 0;
+    score = 0;
+    scoreEl.textContent = "0";
+    targets = [];
+    while (targets.length < ROUNDS) targets.push(...shuffle(LETTERS));
+    targets = targets.slice(0, ROUNDS);
+    $("done").hidden = true;
+    sky.hidden = false;
+    setTarget();
+    fillSky();
+    stop = loop(step);
+  }
+
+  function finish() {
+    stop?.();
+    fanfare();
+    $("final").textContent = String(score);
+    sky.hidden = true;
+    $("done").hidden = false;
+  }
+
+  targetBtn.addEventListener("click", () => target && playClip(target.audio));
+  $("again").addEventListener("click", newGame);
+  $("start").addEventListener("click", () => {
+    $("start-wrap").remove();
+    newGame();
+  });
+</script>

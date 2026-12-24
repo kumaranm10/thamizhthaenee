@@ -1,0 +1,361 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base title="மாம்பழம் பிடி" description="கூடையை இழுத்து, சரியான தமிழ் எழுத்துள்ள மாம்பழத்தைப் பிடிக்கும் விளையாட்டு.">
+  <div class="game-head">
+    <h1>🥭 மாம்பழம் பிடி</h1>
+    <span class="score" aria-live="polite">🧺 <span id="score">0</span> / <span id="total">10</span></span>
+  </div>
+
+  <div class="target-bar">
+    <span>கூடையை இழுத்து, இந்த எழுத்துள்ள மாம்பழத்தைப் பிடி:</span>
+    <button class="target-letter" id="target" type="button" aria-label="எழுத்தின் ஒலி"></button>
+  </div>
+
+  <div class="orchard" id="orchard">
+    <div class="canopy" aria-hidden="true"></div>
+    <div class="start" id="start-wrap">
+      <button class="big-btn" id="start" type="button">▶ தொடங்கு</button>
+    </div>
+    <div class="basket" id="basket" aria-label="கூடை">
+      <span class="basket-catch" id="catch"></span>
+    </div>
+    <div class="grass" aria-hidden="true"></div>
+  </div>
+  <p class="move-hint">கூடையை விரலால் இழு அல்லது ◀ ▶ பொத்தான்களை அழுத்து.</p>
+  <div class="arrows">
+    <button class="big-btn secondary" id="left" type="button" aria-label="இடது">◀</button>
+    <button class="big-btn secondary" id="right" type="button" aria-label="வலது">▶</button>
+  </div>
+  <p class="feedback" id="feedback" aria-live="polite"></p>
+
+  <section class="done-panel" id="done" hidden>
+    <div style="font-size:3rem" aria-hidden="true">🧺🥭</div>
+    <h2>அருமை! நீ <span id="final"></span> மாம்பழங்களைப் பிடித்தாய்!</h2>
+    <div class="actions">
+      <button class="big-btn" id="again" type="button">மீண்டும் விளையாடு</button>
+      <a class="big-btn secondary" href="/">முகப்பு</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .target-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 6px 0 12px;
+    font-size: 1.05rem;
+    text-align: center;
+  }
+  .target-letter {
+    font: inherit;
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+    font-weight: 700;
+    min-width: 2.2em;
+    padding: 0 14px;
+    border-radius: 22px;
+    border: 4px solid var(--honey);
+    background: white;
+    color: var(--brown);
+    cursor: pointer;
+  }
+  .orchard {
+    position: relative;
+    height: clamp(380px, 60vh, 540px);
+    overflow: hidden;
+    border-radius: 28px;
+    background: linear-gradient(#cdeaff, #f2fbff 75%);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .canopy {
+    position: absolute;
+    top: -60px;
+    left: -10%;
+    right: -10%;
+    height: 120px;
+    background:
+      radial-gradient(circle at 10% 70%, #3f8f2a 0 60px, transparent 61px),
+      radial-gradient(circle at 30% 60%, #4c9a2a 0 70px, transparent 71px),
+      radial-gradient(circle at 52% 72%, #3f8f2a 0 64px, transparent 65px),
+      radial-gradient(circle at 74% 60%, #4c9a2a 0 72px, transparent 73px),
+      radial-gradient(circle at 92% 72%, #3f8f2a 0 60px, transparent 61px);
+    z-index: 1;
+  }
+  .grass {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    background: #7cc45a;
+  }
+  .start {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    z-index: 6;
+  }
+  .basket {
+    position: absolute;
+    bottom: 22px;
+    left: 0;
+    width: 120px;
+    height: 70px;
+    z-index: 4;
+    border-radius: 6px 6px 30px 30px;
+    background: repeating-linear-gradient(#c98a3a 0 10px, #a8692a 10px 14px);
+    border-top: 8px solid #8a5420;
+    cursor: grab;
+    will-change: transform;
+  }
+  .basket::before {
+    content: "";
+    position: absolute;
+    top: -46px;
+    left: 18px;
+    right: 18px;
+    height: 54px;
+    border: 7px solid #8a5420;
+    border-bottom: 0;
+    border-radius: 60px 60px 0 0;
+  }
+  .basket-catch {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+  :global(.mango) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 72px;
+    height: 84px;
+    z-index: 3;
+    border-radius: 55% 45% 50% 50% / 60% 60% 40% 40%;
+    background: radial-gradient(circle at 35% 30%, #fff1a8 0 8%, transparent 30%), linear-gradient(160deg, #ffd23f, #ff9f1c 60%, #f77f00);
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--brown);
+    will-change: transform;
+  }
+  :global(.mango::before) {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 40px;
+    width: 22px;
+    height: 12px;
+    background: #4c9a2a;
+    border-radius: 0 100% 0 100%;
+  }
+  .move-hint {
+    text-align: center;
+    margin: 8px 0 4px;
+    font-size: 0.95rem;
+  }
+  .arrows {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+  }
+  .arrows .big-btn {
+    font-size: 1.6rem;
+    padding: 8px 28px;
+  }
+</style>
+
+<script>
+  import { LETTERS, type Letter } from "../../data/letters";
+  import { shuffle } from "../../lib/tamil";
+  import { playClip, cheer, oops, fanfare } from "../../lib/sound";
+  import { wobble } from "../../lib/dragdrop";
+  import { confetti, loop } from "../../lib/fx";
+
+  const ROUNDS = 10;
+  const MAX_FALLING = 3;
+  const SPAWN_EVERY = 1.5; // seconds
+  const TARGET_CHANCE = 0.45;
+  const MANGO_W = 72;
+  const MANGO_H = 84;
+  const BASKET_W = 120;
+
+  interface Mango {
+    el: HTMLElement;
+    letter: Letter;
+    x: number;
+    y: number;
+    speed: number;
+  }
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const orchard = $("orchard");
+  const basket = $("basket");
+  const feedback = $("feedback");
+  const scoreEl = $("score");
+  const targetBtn = $("target");
+
+  let mangoes: Mango[] = [];
+  let targets: Letter[] = [];
+  let target: Letter;
+  let round = 0;
+  let score = 0;
+  let basketX = 0;
+  let sinceSpawn = 0;
+  let playing = false;
+  let stop: (() => void) | null = null;
+  $("total").textContent = String(ROUNDS);
+
+  const W = () => orchard.clientWidth;
+  const H = () => orchard.clientHeight;
+  const basketTop = () => H() - 22 - 70;
+
+  function moveBasket(x: number) {
+    basketX = Math.max(0, Math.min(W() - BASKET_W, x));
+    basket.style.transform = `translateX(${basketX}px)`;
+  }
+
+  // drag anywhere in the orchard: the basket follows the finger sideways
+  let dragging = false;
+  orchard.addEventListener("pointerdown", (e) => {
+    if (!playing) return;
+    dragging = true;
+    orchard.setPointerCapture(e.pointerId);
+    moveBasket(e.clientX - orchard.getBoundingClientRect().left - BASKET_W / 2);
+  });
+  orchard.addEventListener("pointermove", (e) => {
+    if (dragging) moveBasket(e.clientX - orchard.getBoundingClientRect().left - BASKET_W / 2);
+  });
+  const endDrag = () => (dragging = false);
+  orchard.addEventListener("pointerup", endDrag);
+  orchard.addEventListener("pointercancel", endDrag);
+  $("left").addEventListener("click", () => moveBasket(basketX - 70));
+  $("right").addEventListener("click", () => moveBasket(basketX + 70));
+  window.addEventListener("keydown", (e) => {
+    if (!playing) return;
+    if (e.key === "ArrowLeft") moveBasket(basketX - 50);
+    if (e.key === "ArrowRight") moveBasket(basketX + 50);
+  });
+
+  function spawn() {
+    const isTarget = Math.random() < TARGET_CHANCE || !mangoes.some((m) => m.letter === target) && mangoes.length >= MAX_FALLING - 1;
+    const pool = LETTERS.filter((l) => l !== target);
+    const letter = isTarget ? target : (shuffle(pool)[0] as Letter);
+    const el = document.createElement("div");
+    el.className = "mango";
+    el.textContent = letter.char;
+    orchard.appendChild(el);
+    // keep new mangoes away from ones still near the top
+    let x = 0;
+    for (let i = 0; i < 8; i++) {
+      x = Math.random() * (W() - MANGO_W);
+      if (!mangoes.some((m) => m.y < 140 && Math.abs(m.x - x) < MANGO_W + 10)) break;
+    }
+    mangoes.push({ el, letter, x, y: 20, speed: H() / (5.5 + Math.random() * 1.5) });
+  }
+
+  function remove(m: Mango, how: "fade" | "bounce") {
+    mangoes = mangoes.filter((o) => o !== m);
+    const end = how === "bounce" ? `translate(${m.x + 60}px, ${m.y - 80}px) rotate(90deg)` : `translate(${m.x}px, ${m.y + 20}px)`;
+    m.el.animate([{ transform: m.el.style.transform, opacity: 1 }, { transform: end, opacity: 0 }], { duration: 350 }).finished.then(
+      () => m.el.remove(),
+      () => m.el.remove(),
+    );
+  }
+
+  function step(dt: number) {
+    sinceSpawn += dt;
+    if (sinceSpawn > SPAWN_EVERY && mangoes.length < MAX_FALLING) {
+      sinceSpawn = 0;
+      spawn();
+    }
+    const top = basketTop();
+    for (const m of [...mangoes]) {
+      m.y += m.speed * dt;
+      m.el.style.transform = `translate(${m.x}px, ${m.y}px)`;
+      const bottom = m.y + MANGO_H;
+      const centre = m.x + MANGO_W / 2;
+      const inBasket = centre > basketX && centre < basketX + BASKET_W;
+      if (bottom >= top + 10 && bottom <= top + 50 && inBasket) caught(m);
+      else if (m.y > H()) remove(m, "fade");
+    }
+  }
+
+  function caught(m: Mango) {
+    if (m.letter === target) {
+      mangoes = mangoes.filter((o) => o !== m);
+      m.el.remove();
+      cheer();
+      confetti(orchard, basketX + BASKET_W / 2, basketTop());
+      score++;
+      round++;
+      scoreEl.textContent = String(score);
+      $("catch").textContent = target.char;
+      feedback.textContent = "அருமை! பிடித்துவிட்டாய்!";
+      feedback.className = "feedback good";
+      if (round >= ROUNDS) return finish();
+      window.setTimeout(() => ($("catch").textContent = ""), 700);
+      setTarget();
+    } else {
+      oops();
+      remove(m, "bounce");
+      wobble(targetBtn);
+      feedback.textContent = `இது ${m.letter.char}. ${target.char} உள்ள மாம்பழத்தைப் பிடி!`;
+      feedback.className = "feedback";
+    }
+  }
+
+  function setTarget() {
+    target = targets[round] as Letter;
+    targetBtn.textContent = target.char;
+    if (target.audio) window.setTimeout(() => playClip(target.audio), 300);
+  }
+
+  function newGame() {
+    stop?.();
+    for (const m of mangoes) m.el.remove();
+    mangoes = [];
+    round = 0;
+    score = 0;
+    sinceSpawn = SPAWN_EVERY; // first mango straight away
+    scoreEl.textContent = "0";
+    targets = shuffle(LETTERS).slice(0, ROUNDS);
+    $("done").hidden = true;
+    orchard.hidden = false;
+    moveBasket((W() - BASKET_W) / 2);
+    setTarget();
+    playing = true;
+    stop = loop(step);
+  }
+
+  function finish() {
+    playing = false;
+    stop?.();
+    fanfare();
+    $("final").textContent = String(score);
+    orchard.hidden = true;
+    $("done").hidden = false;
+  }
+
+  targetBtn.addEventListener("click", () => target && playClip(target.audio));
+  $("again").addEventListener("click", newGame);
+  $("start").addEventListener("click", (e) => {
+    e.stopPropagation();
+    $("start-wrap").remove();
+    newGame();
+  });
+  moveBasket((W() - BASKET_W) / 2);
+</script>
