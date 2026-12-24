@@ -98,12 +98,19 @@ import Base from "../../layouts/Base.astro";
   }
   .c1 {
     top: 40px;
-    left: 8%;
+    left: -140px;
+    animation: drift 38s linear infinite;
   }
   .c2 {
-    top: 110px;
-    right: 6%;
-    transform: scale(0.8);
+    top: 120px;
+    left: -140px;
+    scale: 0.8;
+    animation: drift 52s linear infinite -26s;
+  }
+  @keyframes drift {
+    to {
+      translate: calc(100vw + 300px) 0;
+    }
   }
   :global(.balloon) {
     position: absolute;
@@ -126,6 +133,7 @@ import Base from "../../layouts/Base.astro";
     -webkit-user-select: none;
     z-index: 2;
     will-change: transform;
+    transform-origin: 50% 85%;
   }
   :global(.balloon::before) {
     content: "";
@@ -161,7 +169,7 @@ import Base from "../../layouts/Base.astro";
   import { confetti, loop } from "../../lib/fx";
 
   const ROUNDS = 10;
-  const ON_SCREEN = 4;
+  const ON_SCREEN = 5;
   const COLORS = ["#e94e77", "#3b82f6", "#22a06b", "#a855f7", "#f97316", "#0ea5e9", "#d946ef"];
   const PRAISE = ["அருமை!", "சபாஷ்!", "நன்று!", "டமால்! அருமை!"];
 
@@ -214,7 +222,7 @@ import Base from "../../layouts/Base.astro";
       letter,
       x: laneX(balloons.map((o) => o.x)),
       y: startY,
-      speed: height() / (8 + Math.random() * 3), // about 8 to 11 seconds to cross
+      speed: height() / (5.5 + Math.random() * 2), // about 5.5 to 7.5 seconds to cross
       phase: Math.random() * Math.PI * 2,
     };
     el.addEventListener("pointerdown", (e) => {
@@ -228,15 +236,16 @@ import Base from "../../layouts/Base.astro";
     const letters = pickOptions(target, LETTERS, ON_SCREEN);
     balloons = [];
     // first balloons start part-way up so the sky is never empty
-    letters.forEach((l, i) => balloons.push(spawn(l, height() * 0.35 + i * height() * 0.24)));
+    letters.forEach((l, i) => balloons.push(spawn(l, height() * 0.3 + i * height() * 0.2)));
   }
 
   function step(dt: number) {
     const t = performance.now() / 1000;
     for (const b of balloons) {
       b.y -= b.speed * dt;
-      const sway = Math.sin(t * 1.4 + b.phase) * 10;
-      b.el.style.transform = `translate(${b.x + sway}px, ${b.y}px)`;
+      const sway = Math.sin(t * 1.6 + b.phase);
+      const breathe = 1 + Math.sin(t * 2.3 + b.phase) * 0.03;
+      b.el.style.transform = `translate(${b.x + sway * 16}px, ${b.y}px) rotate(${sway * 9}deg) scale(${breathe})`;
     }
     // balloons that float away come back from the bottom; the target letter always stays in play
     for (const b of balloons.filter((o) => o.y < -170)) {
@@ -263,9 +272,16 @@ import Base from "../../layouts/Base.astro";
       const r = b.el.getBoundingClientRect();
       const s = sky.getBoundingClientRect();
       confetti(sky, r.left - s.left + r.width / 2, r.top - s.top + r.height / 2, 22);
-      b.el.animate([{ transform: b.el.style.transform + " scale(1)", opacity: 1 }, { transform: b.el.style.transform + " scale(1.5)", opacity: 0 }], {
-        duration: 220,
-      }).finished.then(() => b.el.remove());
+      balloons = balloons.filter((o) => o !== b); // stop moving it while it pops
+      const at = b.el.style.transform;
+      b.el.animate(
+        [
+          { transform: at + " scale(1)", opacity: 1 },
+          { transform: at + " scale(1.25, 0.8)", opacity: 1, offset: 0.35 },
+          { transform: at + " scale(1.8)", opacity: 0 },
+        ],
+        { duration: 300, easing: "ease-out" },
+      ).finished.then(() => b.el.remove(), () => b.el.remove());
       if (!missed) score++;
       scoreEl.textContent = String(score);
       feedback.textContent = PRAISE[Math.floor(Math.random() * PRAISE.length)] ?? "அருமை!";

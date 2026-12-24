@@ -10,7 +10,7 @@
 export interface DragOptions {
   tiles: HTMLElement[];
   zones: HTMLElement[];
-  onDrop: (tile: HTMLElement, zone: HTMLElement) => boolean;
+  onDrop: (tile: HTMLElement, zone: HTMLElement, how: "drag" | "tap") => boolean;
   onPick?: (tile: HTMLElement) => void;
 }
 
@@ -83,7 +83,7 @@ export function enableDragDrop(opts: DragOptions): () => void {
         tile.classList.remove("is-dragging");
         const zone = zoneAt(e.clientX, e.clientY);
         highlight(null);
-        const kept = zone ? opts.onDrop(tile, zone) : false;
+        const kept = zone ? opts.onDrop(tile, zone, "drag") : false;
         if (!kept) snapBack(tile);
         else tile.style.transform = "";
       } else {
@@ -122,7 +122,7 @@ export function enableDragDrop(opts: DragOptions): () => void {
       if (!selected) return;
       const tile = selected;
       select(null);
-      const kept = opts.onDrop(tile, zone);
+      const kept = opts.onDrop(tile, zone, "tap");
       if (!kept) snapBack(tile);
     };
     zone.addEventListener("click", tap);

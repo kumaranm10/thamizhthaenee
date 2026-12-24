@@ -6,8 +6,9 @@ interface Props {
   title: string;
   description: string;
   home?: boolean;
+  wide?: boolean;
 }
-const { title, description, home = false } = Astro.props;
+const { title, description, home = false, wide = false } = Astro.props;
 const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 const fullTitle = home ? title : `${title} · தமிழ் தேனீ`;
 ---
@@ -47,7 +48,7 @@ const fullTitle = home ? title : `${title} · தமிழ் தேனீ`;
 
     <AdSlot position="top" slot={import.meta.env.PUBLIC_AD_SLOT_TOP} />
 
-    <main>
+    <main class={wide ? "wide" : undefined}>
       <slot />
     </main>
 

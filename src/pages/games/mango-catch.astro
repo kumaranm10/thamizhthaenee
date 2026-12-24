@@ -114,6 +114,7 @@ import Base from "../../layouts/Base.astro";
     border-top: 8px solid #8a5420;
     cursor: grab;
     will-change: transform;
+    transform-origin: 50% 100%;
   }
   .basket::before {
     content: "";
@@ -151,6 +152,7 @@ import Base from "../../layouts/Base.astro";
     font-weight: 700;
     color: var(--brown);
     will-change: transform;
+    transform-origin: 50% -12px;
   }
   :global(.mango::before) {
     content: "";
@@ -198,7 +200,12 @@ import Base from "../../layouts/Base.astro";
     letter: Letter;
     x: number;
     y: number;
-    speed: number;
+    vy: number;
+    g: number; // gravity in px/s², set so the fall to the basket takes 2.2 to 2.8 s
+    hang: number; // seconds left swinging on the branch before it drops
+    rot: number;
+    spin: number;
+    phase: number;
   }
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -264,7 +271,28 @@ import Base from "../../layouts/Base.astro";
       x = Math.random() * (W() - MANGO_W);
       if (!mangoes.some((m) => m.y < 140 && Math.abs(m.x - x) < MANGO_W + 10)) break;
     }
-    mangoes.push({ el, letter, x, y: 20, speed: H() / (5.5 + Math.random() * 1.5) });
+    const fallTime = 2.2 + Math.random() * 0.6;
+    mangoes.push({
+      el,
+      letter,
+      x,
+      y: 24,
+      vy: 0,
+      g: (2 * (basketTop() - 24)) / (fallTime * fallTime),
+      hang: 0.9 + Math.random() * 0.6,
+      rot: 0,
+      spin: (Math.random() < 0.5 ? -1 : 1) * (60 + Math.random() * 90),
+      phase: Math.random() * 6,
+    });
+    rustle();
+  }
+
+  const canopy = document.querySelector<HTMLElement>(".canopy");
+  function rustle() {
+    canopy?.animate(
+      [{ transform: "translateX(0)" }, { transform: "translateX(-6px) rotate(-0.6deg)" }, { transform: "translateX(5px)" }, { transform: "translateX(0)" }],
+      { duration: 500, easing: "ease-in-out" },
+    );
   }
 
   function remove(m: Mango, how: "fade" | "bounce") {
@@ -283,9 +311,20 @@ import Base from "../../layouts/Base.astro";
       spawn();
     }
     const top = basketTop();
+    const t = performance.now() / 1000;
     for (const m of [...mangoes]) {
-      m.y += m.speed * dt;
-      m.el.style.transform = `translate(${m.x}px, ${m.y}px)`;
+      if (m.hang > 0) {
+        // swinging on its stalk, faster and wider just before it lets go
+        m.hang -= dt;
+        const shake = m.hang < 0.35 ? 3 : 1;
+        m.el.style.transform = `translate(${m.x}px, ${m.y}px) rotate(${Math.sin(t * 7 * shake + m.phase) * 8 * shake}deg)`;
+        continue;
+      }
+      m.vy += m.g * dt;
+      m.y += m.vy * dt;
+      // a gentle wobble, not a spin, so the letter stays readable
+      m.rot = Math.sin(t * 4 + m.phase) * 14 * Math.sign(m.spin);
+      m.el.style.transform = `translate(${m.x}px, ${m.y}px) rotate(${m.rot}deg)`;
       const bottom = m.y + MANGO_H;
       const centre = m.x + MANGO_W / 2;
       const inBasket = centre > basketX && centre < basketX + BASKET_W;
@@ -299,6 +338,15 @@ import Base from "../../layouts/Base.astro";
       mangoes = mangoes.filter((o) => o !== m);
       m.el.remove();
       cheer();
+      basket.animate(
+        [
+          { transform: `translateX(${basketX}px) scale(1, 1)` },
+          { transform: `translateX(${basketX}px) scale(1.12, 0.84)`, offset: 0.3 },
+          { transform: `translateX(${basketX}px) scale(0.96, 1.06)`, offset: 0.65 },
+          { transform: `translateX(${basketX}px) scale(1, 1)` },
+        ],
+        { duration: 420, easing: "ease-out" },
+      );
       confetti(orchard, basketX + BASKET_W / 2, basketTop());
       score++;
       round++;
