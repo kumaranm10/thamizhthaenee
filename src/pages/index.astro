@@ -1,9 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import Bee from "../components/Bee.astro";
+import Pantry from "../components/Pantry.astro";
 
 const games = [
-  { href: "/games/balloons/", name: "பலூன் வெடி", text: "பறக்கும் பலூன்களில் சரியான எழுத்தைத் தொட்டு வெடி!", tint: "#ffe3ec" },
+  { href: "/games/balloons/", name: "பலூன் பயணம்", text: "சரியான பலூன்களைப் பிடித்து, தேனீயை வானில் பறக்க விடு!", tint: "#ffe3ec" },
   { href: "/games/mango-catch/", name: "மாம்பழம் பிடி", text: "கூடையை இழுத்து, சரியான மாம்பழத்தைப் பிடி!", tint: "#fff0cc" },
   { href: "/games/feed-the-bee/", name: "தேனீயும் பூக்களும்", text: "ஒலியைக் கேள். தேனீயை சரியான பூவுக்குப் பறக்க விடு.", tint: "#e9e3ff" },
   { href: "/games/two-hives/", name: "இரண்டு கூடுகள்", text: "உயிர், மெய் எழுத்துக்களைத் தனித்தனிக் கூட்டில் வை.", tint: "#e3f4da" },
@@ -37,13 +38,15 @@ const floaters = ["அ", "ஆ", "இ", "க", "ம", "ப", "த", "ஈ", "உ",
     <div class="scroll-cue" aria-hidden="true">⌄</div>
   </section>
 
+  <Pantry />
+
   <!-- SCENE 1: balloons rise as you scroll -->
   <section class="scene" id="scene-balloons" data-scene="balloons">
     <div class="stage sky-stage">
       <div class="scene-copy">
         <p class="kicker">விளையாட்டு 1</p>
-        <h2>பலூன் வெடி</h2>
-        <p>எழுத்துக்கள் பலூன்களில் பறக்கின்றன. சரியான பலூனைத் தொட்டால்… டமால்!</p>
+        <h2>பலூன் பயணம்</h2>
+        <p>சரியான பலூனைத் தொட்டால் தேனீயின் கூடையில் கட்டிக்கொள்ளும். தவறான பலூன்… டமால்!</p>
         <a class="big-btn" href="/games/balloons/">விளையாடு</a>
       </div>
       <div class="scene-art">
@@ -126,7 +129,7 @@ const floaters = ["அ", "ஆ", "இ", "க", "ம", "ப", "த", "ஈ", "உ",
     max-width: 760px;
   }
   .hero-copy h1 {
-    font-size: clamp(2.3rem, 8.5vw, 4.6rem);
+    font-size: clamp(1.8rem, 8.5vw, 4.6rem);
     line-height: 1.12;
     margin: 0 0 18px;
     letter-spacing: -0.01em;
@@ -399,7 +402,7 @@ const floaters = ["அ", "ஆ", "இ", "க", "ம", "ப", "த", "ஈ", "உ",
   }
   .all-games h2 {
     text-align: center;
-    font-size: clamp(1.9rem, 6vw, 3rem);
+    font-size: clamp(1.3rem, 6vw, 3rem);
     margin: 0 0 28px;
   }
   .cards {

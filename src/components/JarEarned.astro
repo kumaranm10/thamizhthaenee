@@ -1,0 +1,39 @@
+---
+/** On each "done" panel: the jar just won, on its way to the pantry. Filled in by showEarnedJar() in lib/pantry.ts. */
+import MiniJar from "./MiniJar.astro";
+---
+
+<a class="jar-earned" id="jar-earned" href="/#pantry">
+  <MiniJar />
+  <span>இந்தத் தேன் குடுவை உனக்கே!<br /><u>தேன் அலமாரியைப் பார் →</u></span>
+</a>
+
+<style>
+  .jar-earned {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 10px;
+    padding: 12px 18px;
+    border-radius: 18px;
+    background: var(--cream);
+    text-decoration: none;
+    text-align: left;
+    font-weight: 700;
+  }
+  .jar-earned :global(.mini-jar) {
+    width: 56px;
+    flex: none;
+    animation: jar-land 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  }
+  @keyframes jar-land {
+    from {
+      transform: translateY(-60px) rotate(-14deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .jar-earned :global(.mini-jar) {
+      animation: none;
+    }
+  }
+</style>

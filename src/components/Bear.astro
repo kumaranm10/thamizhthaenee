@@ -1,0 +1,50 @@
+---
+/** The cheeky bear cub (honey thief). Add class "ouch" to any ancestor .bear-cub for squeezed-shut eyes. */
+interface Props {
+  armId?: string;
+}
+const { armId } = Astro.props;
+---
+
+<svg viewBox="0 0 100 100">
+  <g class="bear-arm" id={armId}>
+    <ellipse cx="22" cy="74" rx="11" ry="9" fill="#9a6338" />
+    <ellipse cx="16" cy="72" rx="5" ry="4" fill="#e0b48a" />
+  </g>
+  <circle cx="22" cy="22" r="13" fill="#8a5530" />
+  <circle cx="78" cy="22" r="13" fill="#8a5530" />
+  <circle cx="22" cy="22" r="7" fill="#d9a27a" />
+  <circle cx="78" cy="22" r="7" fill="#d9a27a" />
+  <ellipse cx="50" cy="52" rx="38" ry="34" fill="#9a6338" />
+  <ellipse cx="50" cy="66" rx="17" ry="13" fill="#e8c29a" />
+  <ellipse cx="50" cy="60" rx="6.5" ry="5" fill="#3a2410" />
+  <path d="M44 70 q6 6 12 0" stroke="#3a2410" stroke-width="2.5" fill="none" stroke-linecap="round" />
+  <g class="bear-eyes-open">
+    <circle cx="35" cy="46" r="5.5" fill="#2a1608" />
+    <circle cx="65" cy="46" r="5.5" fill="#2a1608" />
+    <circle cx="36.8" cy="44.2" r="1.8" fill="#fff" />
+    <circle cx="66.8" cy="44.2" r="1.8" fill="#fff" />
+  </g>
+  <g class="bear-eyes-ouch">
+    <path d="M29 41 l11 5 l-11 5" stroke="#2a1608" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M71 41 l-11 5 l11 5" stroke="#2a1608" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <ellipse cx="27" cy="60" rx="6" ry="3.5" fill="#ff8f8f" opacity=".45" />
+  <ellipse cx="73" cy="60" rx="6" ry="3.5" fill="#ff8f8f" opacity=".45" />
+</svg>
+
+<style is:global>
+  .bear-eyes-ouch {
+    display: none;
+  }
+  .ouch .bear-eyes-ouch {
+    display: inline;
+  }
+  .ouch .bear-eyes-open {
+    display: none;
+  }
+  .bear-arm {
+    transform-box: fill-box;
+    transform-origin: 100% 50%;
+  }
+</style>

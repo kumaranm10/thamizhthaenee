@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import JarEarned from "../../components/JarEarned.astro";
 import TheneeCoach from "../../components/TheneeCoach.astro";
 ---
 
@@ -36,6 +37,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   <section class="done-panel" id="done" hidden>
     <div style="font-size:3rem" aria-hidden="true">🧺🥭</div>
     <h2>அருமை! நீ <span id="final"></span> மாம்பழங்களைப் பிடித்தாய்!</h2>
+    <JarEarned />
     <div class="actions">
       <button class="big-btn" id="again" type="button">மீண்டும் விளையாடு</button>
       <a class="big-btn secondary" href="/">முகப்பு</a>
@@ -203,6 +205,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   import { playClip, cheer, oops, fanfare } from "../../lib/sound";
   import { wobble } from "../../lib/dragdrop";
   import { honeyReward, funnySting, resetHoney, honeySettled, isJarFull } from "../../lib/thenee";
+  import { showEarnedJar } from "../../lib/pantry";
   import { confetti, loop } from "../../lib/fx";
 
   const ROUNDS = 10;
@@ -418,9 +421,10 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
 
   async function finish() {
     await honeySettled();
+    showEarnedJar("mango-catch", honey, ROUNDS);
     playing = false;
     stop?.();
-    fanfare();
+    if (!isJarFull()) fanfare();
     $("final").textContent = String(score);
     orchard.hidden = true;
     $("done").hidden = false;

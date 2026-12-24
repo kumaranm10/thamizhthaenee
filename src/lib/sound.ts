@@ -110,3 +110,49 @@ export function pour(): void {
     /* audio not available */
   }
 }
+
+/** A burst of filtered noise: a balloon going bang. */
+export function bang(): void {
+  try {
+    if (!ctx) ctx = new AudioContext();
+    const len = Math.floor(ctx.sampleRate * 0.18);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3;
+    const src = ctx.createBufferSource();
+    const g = ctx.createGain();
+    g.gain.value = 0.3;
+    src.buffer = buf;
+    src.connect(g).connect(ctx.destination);
+    src.start();
+  } catch {
+    /* audio not available */
+  }
+}
+
+/** Rubbery squeaks: tying a knot in a balloon, or one being blown up too far. */
+export function squeak(n = 2): void {
+  try {
+    for (let i = 0; i < n; i++) sweep(700 + i * 130, 1150 + i * 150, i * 0.13, 0.1, "triangle", 0.1);
+  } catch {
+    /* audio not available */
+  }
+}
+
+/** Slide whistle, up for a lift-off and down for a flop. */
+export function slide(up = true, dur = 1.2): void {
+  try {
+    sweep(up ? 300 : 1100, up ? 1300 : 220, 0, dur, "sine", 0.14, 8);
+  } catch {
+    /* audio not available */
+  }
+}
+
+/** A small silly burp. */
+export function burp(): void {
+  try {
+    sweep(130, 75, 0, 0.38, "sawtooth", 0.1, 30);
+  } catch {
+    /* audio not available */
+  }
+}

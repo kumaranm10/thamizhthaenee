@@ -6,12 +6,15 @@ import Base from "../layouts/Base.astro";
   <article class="policy">
     <h1>தனியுரிமை</h1>
     <p>தமிழ் தேனீ சிறு குழந்தைகளுக்கான இலவச தமிழ் விளையாட்டுத் தளம். நாங்கள் பெயர், மின்னஞ்சல் போன்ற எந்தத் தனிப்பட்ட தகவலையும் கேட்பதில்லை, சேமிப்பதில்லை. கணக்கு உருவாக்கத் தேவையில்லை.</p>
+    <p>விளையாட்டில் கிடைத்த தேன் குடுவைகளின் எண்ணிக்கை இந்தக் கருவியின் உலாவியில் மட்டும் இருக்கும். அது எங்கும் அனுப்பப்படாது.</p>
+    <p><button class="big-btn secondary" id="clear" type="button">தேன் அலமாரியைக் காலி செய்</button> <span id="cleared" role="status"></span></p>
 
     <h2 lang="en">Privacy policy (English)</h2>
     <div lang="en">
       <p>Thamizh Thaenee is a free website of Tamil learning games for young children. Last updated: 24 December 2026.</p>
       <ul>
-        <li><strong>No accounts, no personal data.</strong> We don't ask for or store names, email addresses or any other personal information. Games run in your browser; scores are not saved or sent anywhere.</li>
+        <li><strong>No accounts, no personal data.</strong> We don't ask for or store names, email addresses or any other personal information. Games run in your browser and nothing about play is sent to us.</li>
+        <li><strong>The honey pantry.</strong> The number of honey jars won in each game, and how full the best one was, is kept only in this browser (local storage). It holds no name, age or date. The button above empties it, as does clearing the browser's site data.</li>
         <li><strong>Hosting.</strong> The site is served by Cloudflare, which processes standard technical data (such as IP address) to deliver pages securely.</li>
         <li><strong>Ads.</strong> If ads are shown, they are provided by Google AdSense and appear only at the top and bottom of a page, never inside a game. This site is directed to children, so ad requests are tagged for child-directed treatment: Google turns off personalised (interest-based) ads and remarketing for them.</li>
         <li><strong>Contact.</strong> Questions about this policy: through the Thamizh Thaenee YouTube channel, <a href="https://www.youtube.com/@thamizhthaenee">youtube.com/@thamizhthaenee</a>.</li>
@@ -31,3 +34,12 @@ import Base from "../layouts/Base.astro";
     margin-bottom: 8px;
   }
 </style>
+
+<script>
+  import { clearPantry } from "../lib/pantry";
+  document.getElementById("clear")?.addEventListener("click", () => {
+    clearPantry();
+    const done = document.getElementById("cleared");
+    if (done) done.textContent = "காலி செய்தாயிற்று.";
+  });
+</script>

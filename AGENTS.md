@@ -16,7 +16,7 @@ Free Tamil letter games for young children (about 3 to 8), built on play: things
 8. **Accessible.** Large targets (at least 64 px), readable contrast, `prefers-reduced-motion` respected, labels on controls.
 
 ## Never
-- Collect personal data, add sign-ups, or store anything about a child.
+- Collect personal data, add sign-ups, or store anything about a child. One exception, agreed by Kumaran: `src/lib/pantry.ts` keeps jar counts per game in this browser only (no names, ages, dates; nothing sent). Don't widen it.
 - Add external scripts other than Google AdSense (and only via `AdSlot.astro` / `Base.astro`).
 - Use characters, music or images you don't have the rights to.
 
