@@ -6,11 +6,13 @@ Tamil letters learned through play: drag-and-drop games for children aged about 
 
 | Game | Path | What the child does |
 |---|---|---|
-| தேனீக்கு உணவு (Feed the bee) | `/games/feed-the-bee/` | Hears a vowel and drags the right letter into the honey jar |
+| பலூன் வெடி (Balloons) | `/games/balloons/` | Taps the floating balloon that has the letter shown |
+| மாம்பழம் பிடி (Mango catch) | `/games/mango-catch/` | Drags the basket to catch the falling mango with the letter shown |
+| தேனீயும் பூக்களும் (Bee and flowers) | `/games/feed-the-bee/` | Hears a vowel and drags Thenee the bee to the right flower |
 | இரண்டு கூடுகள் (Two hives) | `/games/two-hives/` | Sorts letters into the உயிர் hive and the மெய் hive |
 | எழுத்து சேர் (Make a letter) | `/games/make-a-letter/` | Drags a மெய் and an உயிர் into the bowl to make the உயிர்மெய் shown |
 
-Every game works by dragging (finger or mouse) or by tapping a tile and then a target.
+Every game is played with objects a child can move or tap: balloons, mangoes, a basket, the bee, flowers and hives. Drag games also work by tapping the object and then the target.
 
 ## Stack
 
