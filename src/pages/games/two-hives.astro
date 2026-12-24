@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import TheneeCoach from "../../components/TheneeCoach.astro";
 ---
 
 <Base title="இரண்டு கூடுகள்" description="தமிழ் உயிர் எழுத்துக்களையும் மெய்யெழுத்துக்களையும் இரண்டு தேன் கூடுகளில் பிரித்து வைக்கும் விளையாட்டு.">
@@ -32,6 +33,7 @@ import Base from "../../layouts/Base.astro";
       <a class="big-btn secondary" href="/">முகப்பு</a>
     </div>
   </section>
+  <TheneeCoach />
 </Base>
 
 <style>
@@ -69,6 +71,7 @@ import Base from "../../layouts/Base.astro";
   import { LETTERS, type Letter } from "../../data/letters";
   import { shuffle } from "../../lib/tamil";
   import { playClip, cheer, oops, fanfare } from "../../lib/sound";
+  import { honeyReward, funnySting, bonk } from "../../lib/thenee";
   import { enableDragDrop, wobble } from "../../lib/dragdrop";
 
   const COUNT = 8;
@@ -119,6 +122,7 @@ import Base from "../../layouts/Base.astro";
         if (!letter) return false;
         if (letter.group === zone.dataset.group) {
           cheer();
+          honeyReward(zone, document.querySelector(".score"));
           const chip = document.createElement("span");
           chip.textContent = letter.char;
           chip.className = "pop";
@@ -132,7 +136,7 @@ import Base from "../../layouts/Base.astro";
           return true;
         }
         oops();
-        wobble(tile);
+        funnySting(tile);
         feedback.textContent = letter.group === "mei" ? "இதில் புள்ளி இருக்கிறது. இது மெய்!" : "புள்ளி இல்லை. இது உயிர்!";
         feedback.className = "feedback";
         return false;

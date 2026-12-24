@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import TheneeCoach from "../../components/TheneeCoach.astro";
 ---
 
 <Base title="எழுத்து சேர்" description="மெய் எழுத்தையும் உயிர் எழுத்தையும் சேர்த்து உயிர்மெய் எழுத்தை உருவாக்கும் தமிழ் விளையாட்டு.">
@@ -40,6 +41,7 @@ import Base from "../../layouts/Base.astro";
       <a class="big-btn secondary" href="/">முகப்பு</a>
     </div>
   </section>
+  <TheneeCoach />
 </Base>
 
 <style>
@@ -106,6 +108,7 @@ import Base from "../../layouts/Base.astro";
   import { CONSONANTS, VOWELS, type Letter } from "../../data/letters";
   import { combine, pickOptions, shuffle } from "../../lib/tamil";
   import { playClip, cheer, oops, fanfare } from "../../lib/sound";
+  import { honeyReward, funnySting, bonk } from "../../lib/thenee";
   import { enableDragDrop, wobble } from "../../lib/dragdrop";
 
   const ROUNDS = 8;
@@ -199,7 +202,7 @@ import Base from "../../layouts/Base.astro";
         if (!letter) return false;
         if (letter.group !== group) {
           oops();
-          wobble(tile);
+          funnySting(tile);
           feedback.textContent = group === "mei" ? "இங்கே புள்ளி உள்ள மெய் எழுத்து வேண்டும்." : "இங்கே உயிர் எழுத்து வேண்டும்.";
           return false;
         }
@@ -223,6 +226,7 @@ import Base from "../../layouts/Base.astro";
     result.classList.add("pop");
     if (made === target.char) {
       cheer();
+      honeyReward(result, document.querySelector(".score"));
       if (!missed) {
         score++;
         scoreEl.textContent = String(score);
@@ -230,13 +234,14 @@ import Base from "../../layouts/Base.astro";
       feedback.textContent = `அருமை! ${chosen.mei.char} + ${chosen.uyir.char} = ${made}`;
       feedback.className = "feedback good";
       round++;
-      window.setTimeout(nextRound, 1500);
+      window.setTimeout(nextRound, 2300);
     } else {
       missed = true;
       oops();
+      funnySting(result);
       feedback.textContent = `இது ${made}. நமக்கு ${target.char} வேண்டும். மீண்டும் முயற்சி செய்!`;
       feedback.className = "feedback";
-      window.setTimeout(clearBowl, 1600);
+      window.setTimeout(clearBowl, 2200);
     }
   }
 

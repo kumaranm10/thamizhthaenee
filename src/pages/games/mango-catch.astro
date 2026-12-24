@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import TheneeCoach from "../../components/TheneeCoach.astro";
 ---
 
 <Base title="மாம்பழம் பிடி" description="கூடையை இழுத்து, சரியான தமிழ் எழுத்துள்ள மாம்பழத்தைப் பிடிக்கும் விளையாட்டு.">
@@ -38,6 +39,7 @@ import Base from "../../layouts/Base.astro";
       <a class="big-btn secondary" href="/">முகப்பு</a>
     </div>
   </section>
+  <TheneeCoach />
 </Base>
 
 <style>
@@ -185,6 +187,7 @@ import Base from "../../layouts/Base.astro";
   import { shuffle } from "../../lib/tamil";
   import { playClip, cheer, oops, fanfare } from "../../lib/sound";
   import { wobble } from "../../lib/dragdrop";
+  import { honeyReward, funnySting, bonk } from "../../lib/thenee";
   import { confetti, loop } from "../../lib/fx";
 
   const ROUNDS = 10;
@@ -338,6 +341,7 @@ import Base from "../../layouts/Base.astro";
       mangoes = mangoes.filter((o) => o !== m);
       m.el.remove();
       cheer();
+      honeyReward(basket, document.querySelector(".score"));
       basket.animate(
         [
           { transform: `translateX(${basketX}px) scale(1, 1)` },
@@ -359,7 +363,12 @@ import Base from "../../layouts/Base.astro";
       setTarget();
     } else {
       oops();
-      remove(m, "bounce");
+      // freeze the wrong mango where it was caught; Thenee stings it, then it rolls away
+      mangoes = mangoes.filter((o) => o !== m);
+      funnySting(m.el).then(() => {
+        mangoes.push(m);
+        remove(m, "bounce");
+      });
       wobble(targetBtn);
       feedback.textContent = `இது ${m.letter.char}. ${target.char} உள்ள மாம்பழத்தைப் பிடி!`;
       feedback.className = "feedback";

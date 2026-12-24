@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import TheneeCoach from "../../components/TheneeCoach.astro";
 ---
 
 <Base title="பலூன் வெடி" description="மேலே பறக்கும் பலூன்களில் சரியான தமிழ் எழுத்துள்ள பலூனைத் தொட்டு வெடிக்கும் விளையாட்டு.">
@@ -30,6 +31,7 @@ import Base from "../../layouts/Base.astro";
       <a class="big-btn secondary" href="/">முகப்பு</a>
     </div>
   </section>
+  <TheneeCoach />
 </Base>
 
 <style>
@@ -166,6 +168,7 @@ import Base from "../../layouts/Base.astro";
   import { pickOptions, shuffle } from "../../lib/tamil";
   import { playClip, cheer, oops, fanfare } from "../../lib/sound";
   import { wobble } from "../../lib/dragdrop";
+  import { honeyReward, funnySting, bonk } from "../../lib/thenee";
   import { confetti, loop } from "../../lib/fx";
 
   const ROUNDS = 10;
@@ -284,6 +287,7 @@ import Base from "../../layouts/Base.astro";
       ).finished.then(() => b.el.remove(), () => b.el.remove());
       if (!missed) score++;
       scoreEl.textContent = String(score);
+      honeyReward(b.el, document.querySelector(".score"));
       feedback.textContent = PRAISE[Math.floor(Math.random() * PRAISE.length)] ?? "அருமை!";
       feedback.className = "feedback good";
       round++;
@@ -295,9 +299,10 @@ import Base from "../../layouts/Base.astro";
         if (round >= ROUNDS) return finish();
         setTarget();
         fillSky();
-      }, 900);
+      }, 1900);
     } else {
       missed = true;
+      funnySting(b.el);
       oops();
       b.el.classList.add("nope");
       window.setTimeout(() => b.el.classList.remove("nope"), 500);

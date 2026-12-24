@@ -57,3 +57,56 @@ export function fanfare(): void {
     /* audio not available */
   }
 }
+
+function sweep(from: number, to: number, start: number, dur: number, type: OscillatorType, gain: number, wobble = 0): void {
+  if (!ctx) ctx = new AudioContext();
+  const t0 = ctx.currentTime + start;
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(from, t0);
+  osc.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+  if (wobble) {
+    const lfo = ctx.createOscillator();
+    const lg = ctx.createGain();
+    lfo.frequency.value = 18;
+    lg.gain.value = wobble;
+    lfo.connect(lg).connect(osc.frequency);
+    lfo.start(t0);
+    lfo.stop(t0 + dur + 0.05);
+  }
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(gain, t0 + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  osc.connect(g).connect(ctx.destination);
+  osc.start(t0);
+  osc.stop(t0 + dur + 0.05);
+}
+
+/** A bee's buzz as Thenee zooms in. */
+export function buzz(): void {
+  try {
+    sweep(170, 240, 0, 0.45, "sawtooth", 0.05, 25);
+  } catch {
+    /* audio not available */
+  }
+}
+
+/** A cartoon "boing" for the poke. */
+export function boing(): void {
+  try {
+    sweep(180, 620, 0, 0.12, "sine", 0.25);
+    sweep(620, 160, 0.12, 0.35, "sine", 0.2, 40);
+  } catch {
+    /* audio not available */
+  }
+}
+
+/** A soft rising "glug" while the honey pours into the jar. */
+export function pour(): void {
+  try {
+    [0, 0.16, 0.32, 0.48].forEach((s, i) => sweep(300 + i * 60, 520 + i * 60, s, 0.12, "sine", 0.12));
+  } catch {
+    /* audio not available */
+  }
+}

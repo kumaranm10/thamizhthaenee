@@ -1,0 +1,103 @@
+---
+/**
+ * Thenee the coach: a layer over the game where she rewards a right answer with honey in a jar
+ * and gives a wrong answer a cheeky (never scary) sting. Driven by src/lib/thenee.ts.
+ */
+import Bee from "./Bee.astro";
+---
+
+<div class="coach" aria-hidden="true">
+  <div class="coach-stream" id="coach-stream"></div>
+  <div class="coach-jar" id="coach-jar">
+    <svg viewBox="0 0 64 76">
+      <defs>
+        <clipPath id="jar-inside"><path d="M10 20 Q8 22 8 30 L8 64 Q8 72 16 72 L48 72 Q56 72 56 64 L56 30 Q56 22 54 20 Z" /></clipPath>
+        <linearGradient id="jar-honey" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffc83d" />
+          <stop offset="1" stop-color="#e88a00" />
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#jar-inside)">
+        <rect class="jar-honey" x="0" y="20" width="64" height="56" fill="url(#jar-honey)" />
+        <path class="jar-honey-top" d="M0 34 Q16 30 32 34 T64 34 L64 40 L0 40 Z" fill="#ffd45e" />
+      </g>
+      <path d="M10 20 Q8 22 8 30 L8 64 Q8 72 16 72 L48 72 Q56 72 56 64 L56 30 Q56 22 54 20 Z" fill="rgba(220,240,255,.35)" stroke="#9cc3dd" stroke-width="2.5" />
+      <path d="M14 30 L14 60" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7" />
+      <rect x="6" y="10" width="52" height="12" rx="4" fill="#a8692a" stroke="#7d4a1c" stroke-width="2" />
+      <rect x="18" y="44" width="28" height="16" rx="4" fill="#fff6dc" stroke="#c9a46a" stroke-width="1.2" />
+      <text x="32" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#7d4a1c">தேன்</text>
+    </svg>
+  </div>
+  <div class="coach-bee" id="coach-bee"><Bee letter="" label="தேனீ" /></div>
+  <div class="coach-bubble" id="coach-bubble"></div>
+  <div class="coach-bubble coach-bubble-target" id="coach-ouch"></div>
+  <div class="coach-stars" id="coach-stars"><span>⭐</span><span>✨</span><span>⭐</span></div>
+</div>
+
+<style is:global>
+  .coach {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    overflow: hidden;
+  }
+  .coach > * {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .coach-bee {
+    width: 116px;
+  }
+  .coach-bee .bee-svg {
+    width: 116px;
+  }
+  .coach-jar {
+    width: 64px;
+  }
+  .coach-jar svg {
+    display: block;
+    width: 64px;
+    overflow: visible;
+  }
+  .coach-jar .jar-honey,
+  .coach-jar .jar-honey-top {
+    transform-box: view-box;
+    transform-origin: 32px 72px;
+  }
+  .coach-stream {
+    width: 8px;
+    height: 60px;
+    border-radius: 6px;
+    background: linear-gradient(#ffd45e, #f2a20c);
+    transform-origin: 50% 0;
+  }
+  .coach-bubble {
+    padding: 6px 14px;
+    border-radius: 18px;
+    background: white;
+    border: 3px solid var(--honey, #f5a623);
+    font-weight: 700;
+    font-size: 1.25rem;
+    white-space: nowrap;
+    color: var(--brown, #5b3416);
+    box-shadow: 0 6px 16px rgba(91, 52, 22, 0.15);
+  }
+  .coach-bubble-target {
+    border-color: #e94e77;
+    color: #c0264f;
+  }
+  .coach-stars {
+    font-size: 1.4rem;
+    width: 90px;
+    height: 40px;
+  }
+  .coach-stars span {
+    position: absolute;
+    left: 35px;
+    top: 10px;
+  }
+</style>
