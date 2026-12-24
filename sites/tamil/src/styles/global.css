@@ -620,3 +620,16 @@ body.reading {
   display: inline-block;
   padding: 8px 4px;
 }
+
+/* the hand that shows what to do (lib/hint.ts) */
+.guide-hand {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  width: 60px;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 45% 5%;
+  filter: drop-shadow(0 5px 5px rgba(60, 40, 10, 0.35));
+}

@@ -268,6 +268,7 @@ const game = GAMES.find((g) => g.id === "mango-catch")!;
   import { playClip, playNext, cheer, oops, fanfare, boing, burp, buzz, giggle, slide, slurp, squish } from "../../lib/sound";
   import { wobble } from "../../lib/dragdrop";
   import { pose } from "../../lib/thenee";
+  import { startGuide } from "../../lib/hint";
   import { showEarnedJar } from "../../lib/pantry";
   import { confetti, loop, reducedMotion } from "../../lib/fx";
 
@@ -698,6 +699,11 @@ const game = GAMES.find((g) => g.id === "mango-catch")!;
     e.stopPropagation();
     $("start-wrap").remove();
     newGame();
+    // show the basket being pulled to the right mango
+    startGuide(() => {
+      const m = playing && !frozen ? mangoes.find((o) => o.letter === target && o.y < 180) : undefined;
+      return m ? { from: basket, to: m.el } : null;
+    });
   });
   moveBasket((W() - BASKET_W) / 2);
 </script>

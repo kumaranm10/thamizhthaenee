@@ -14,24 +14,24 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
     <h1>🌼 தேனீயும் பூக்களும்</h1>
     <span class="score" aria-live="polite">🍯 <span id="score">0</span> / <span id="total">10</span></span>
   </div>
-  <p class="hint">ஒலியைக் கேள். தேனீயை இழுத்து, அந்த எழுத்துள்ள பூவில் விடு.</p>
+  <div class="target-bar" id="target-bar" hidden>
+    <span>ஒலியைக் கேள்! எந்தப் பூ?</span>
+    <button class="target-letter listen" id="replay" type="button" aria-label="மீண்டும் கேள்">🔊</button>
+  </div>
 
+  <!-- one scene, always whole on the screen: flowers above, honey jar and Thenee on the grass -->
   <div class="meadow" id="meadow">
-    <Hills height="62%" />
+    <Hills height="58%" trees={false} />
     <div class="start" id="start-wrap">
       <button class="big-btn" id="start" type="button">▶ தொடங்கு</button>
     </div>
     <div class="flowers" id="flowers"></div>
-    <div class="hive-spot">
-      <button class="big-btn secondary listen" id="replay" type="button" aria-label="மீண்டும் கேள்">🔊</button>
-      <div class="bee-tile" id="bee" role="button" aria-label="தேனீ">
-        <Bee />
-      </div>
+    <div class="jar-corner"><TheneeCoach /></div>
+    <p class="say" id="feedback" aria-live="polite"></p>
+    <div class="bee-tile" id="bee" role="button" aria-label="தேனீ">
+      <Bee />
     </div>
   </div>
-  <p class="feedback" id="feedback" aria-live="polite"></p>
-
-  <TheneeCoach />
 
   <section class="done-panel" id="done" hidden>
     <div style="font-size:3rem" aria-hidden="true">🐝🌼🍯</div>
@@ -47,16 +47,20 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
 
 <style>
   .meadow {
+    --stem: clamp(56px, calc(100svh - 510px), 230px);
     position: relative;
-    min-height: clamp(320px, 45svh, 480px);
+    height: clamp(330px, calc(100svh - 236px), 640px);
     border-radius: 28px;
     background: linear-gradient(#cbbcff, #f3eeff 60%);
     box-shadow: var(--panel-shadow);
-    padding: 20px 12px 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
     overflow: hidden;
+    overflow: clip;
+  }
+  @media (min-width: 700px) {
+    .meadow {
+      --stem: clamp(56px, calc(100svh - 580px), 300px);
+      height: clamp(330px, calc(100svh - 270px), 760px);
+    }
   }
   .start {
     position: absolute;
@@ -66,21 +70,33 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
     z-index: 6;
     background: rgba(255, 255, 255, 0.35);
   }
-  #feedback {
-    min-height: 1.6em;
-    margin: 8px 0 0;
-    font-size: 1.35rem;
-  }
-  .flowers,
-  .hive-spot {
-    position: relative;
+  .listen {
+    cursor: pointer;
   }
   .flowers {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 118px;
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-around;
-    gap: 10px;
-    padding-top: 10px;
+    padding: 0 8px;
+  }
+  .jar-corner {
+    position: absolute;
+    left: 2px;
+    bottom: 6px;
+    width: 196px;
+  }
+  /* what is said, just above Thenee */
+  .say {
+    right: 8px;
+    bottom: 122px;
+    width: auto;
+    max-width: min(60%, 300px);
+  }
+  .say::before {
+    display: none;
   }
   :global(.flower) {
     position: relative;
@@ -96,7 +112,7 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
     font-size: clamp(2rem, 9vw, 2.6rem);
     font-weight: 700;
     color: var(--brown);
-    margin-bottom: 54px;
+    margin-bottom: var(--stem);
     cursor: pointer;
     transition: transform 0.2s;
   }
@@ -106,7 +122,7 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
     top: 100%;
     left: 50%;
     width: 8px;
-    height: 54px;
+    height: calc(var(--stem) + 8px);
     margin-left: -4px;
     background: #3f8f2a;
     border-radius: 4px;
@@ -122,16 +138,6 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
       transform: scale(1.3) rotate(15deg);
     }
   }
-  .hive-spot {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-  }
-  .listen {
-    font-size: 1.6rem;
-    padding: 10px 18px;
-  }
   .bee-tile {
     width: 104px;
     height: 104px;
@@ -139,7 +145,9 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
     display: grid;
     place-items: center;
     cursor: grab;
-    position: relative;
+    position: absolute;
+    right: 10px;
+    bottom: 12px;
     z-index: 5;
     touch-action: none;
   }
@@ -161,10 +169,10 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
   @keyframes sway {
     0%,
     100% {
-      rotate: -5deg;
+      rotate: -2deg;
     }
     50% {
-      rotate: 5deg;
+      rotate: 2deg;
     }
   }
 </style>
@@ -175,6 +183,7 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
   import { playClip, cheer, oops, fanfare } from "../../lib/sound";
   import { enableDragDrop, wobble } from "../../lib/dragdrop";
   import { confetti } from "../../lib/fx";
+  import { startGuide } from "../../lib/hint";
   import { honeyReward, funnySting, resetHoney, honeySettled, isJarFull, pose } from "../../lib/thenee";
   import { showEarnedJar } from "../../lib/pantry";
 
@@ -199,6 +208,7 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
   let round = 0;
   let score = 0;
   let missed = false;
+  let busy = true; // Thenee is off doing something: nothing to drop until she is back
   let answer: Letter;
   let order: Letter[] = [];
   let disable: (() => void) | null = null;
@@ -213,6 +223,8 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
     while (order.length < ROUNDS) order.push(...shuffle(voiced));
     order = order.slice(0, ROUNDS);
     $("done").hidden = true;
+    $("target-bar").hidden = false;
+    window.scrollTo(0, 0);
     meadow.hidden = false;
     nextRound();
   }
@@ -222,8 +234,8 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
     if (round >= ROUNDS) return finish();
     answer = order[round] as Letter;
     missed = false;
+    busy = false;
     feedback.textContent = "";
-    feedback.className = "feedback";
     flowersEl.innerHTML = "";
     const colours = shuffle(PETALS);
     const flowers = pickOptions(answer, voiced, FLOWERS).map((l, i) => {
@@ -245,11 +257,15 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
     disable = enableDragDrop({
       tiles: [bee],
       zones: flowers,
+      bounds: meadow,
+      solo: true, // dragging her or simply tapping a flower both work
       onDrop: (_tile, flower, how) => {
+        if (busy) return false;
+        busy = true;
         if (flower.dataset.id === answer.id) {
           flyTo(flower, how);
-          if (!missed) window.setTimeout(() => honeyReward(score, { actor: bee }), 1200);
           if (!missed) score++;
+          const honey = !missed;
           scoreEl.textContent = String(score);
           cheer();
           flower.classList.add("bloom");
@@ -257,16 +273,26 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
           const m = meadow.getBoundingClientRect();
           confetti(meadow, r.left - m.left + r.width / 2, r.top - m.top + r.height / 2);
           feedback.textContent = PRAISE[Math.floor(Math.random() * PRAISE.length)] ?? "அருமை!";
-          feedback.className = "feedback good";
           round++;
-          window.setTimeout(nextRound, 3400);
+          // the next letter waits until she is home again
+          window.setTimeout(async () => {
+            if (honey) await honeyReward(score, { actor: bee });
+            nextRound();
+          }, 1250);
           return true;
         }
         missed = true;
         oops();
-        funnySting({ actor: bee });
         feedback.textContent = `இது ${flower.textContent}. மீண்டும் கேள்!`;
-        window.setTimeout(() => playClip(answer.audio), 500);
+        // after a drag she is still on her way home: start the scene once she is there
+        window.setTimeout(
+          async () => {
+            await funnySting({ actor: bee });
+            busy = false;
+            playClip(answer.audio);
+          },
+          how === "drag" ? 280 : 0,
+        );
         return false;
       },
     });
@@ -275,10 +301,11 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
 
   /** Thenee flies to the flower (or is already there after a drag), sips, and flies home in an arc. */
   function flyTo(flower: HTMLElement, how: "drag" | "tap") {
+    bee.style.transform = ""; // measure from her home, not from where she was dropped
     const b = bee.getBoundingClientRect();
     const f = flower.getBoundingClientRect();
     const dx = f.left + f.width / 2 - (b.left + b.width / 2);
-    const dy = f.top + f.height * 0.2 - (b.top + b.height / 2);
+    const dy = f.top - f.height * 0.02 - (b.top + b.height / 2);
     const at = (x: number, y: number, r = 0) => `translate(${x}px, ${y}px) rotate(${r}deg)`;
     const frames: Keyframe[] = [];
     if (how === "tap") frames.push({ transform: at(0, 0) }, { transform: at(dx * 0.5, dy * 0.5 - 60, dx < 0 ? -7 : 7), offset: 0.15 });
@@ -306,6 +333,8 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
     if (!isJarFull()) fanfare();
     $("final").textContent = String(score);
     meadow.hidden = true;
+    $("target-bar").hidden = true;
+    window.scrollTo(0, 0);
     $("done").hidden = false;
   }
 
@@ -315,5 +344,12 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
   $("start").addEventListener("click", () => {
     $("start-wrap").remove();
     newGame();
+    // first letter: the hand takes her to the right flower. Later it only shows how to move her.
+    startGuide(() => {
+      if (busy || meadow.hidden) return null;
+      const flowers = [...flowersEl.querySelectorAll(".flower")] as HTMLElement[];
+      const to = round === 0 ? flowers.find((f) => f.dataset.id === answer.id) : flowers[Math.floor(Math.random() * flowers.length)];
+      return to ? { from: bee, to } : null;
+    });
   });
 </script>

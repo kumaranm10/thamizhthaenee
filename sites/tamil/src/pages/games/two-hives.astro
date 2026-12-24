@@ -112,6 +112,7 @@ const game = GAMES.find((g) => g.id === "two-hives")!;
   import { honeyReward, funnySting, resetHoney, honeySettled, isJarFull } from "../../lib/thenee";
   import { showEarnedJar } from "../../lib/pantry";
   import { fitText } from "../../lib/fx";
+  import { startGuide } from "../../lib/hint";
   import { enableDragDrop, wobble } from "../../lib/dragdrop";
 
   const COUNT = 8;
@@ -202,4 +203,11 @@ const game = GAMES.find((g) => g.id === "two-hives")!;
 
   $("again").addEventListener("click", newGame);
   newGame();
+
+  // show the first move: a letter goes to its hive
+  startGuide(() => {
+    const tile = tilesEl.querySelector(".tile");
+    if (!tile || tile.closest("[hidden]")) return null;
+    return { from: tile, to: $(tile.textContent?.includes("\u0bcd") ? "hive-mei" : "hive-uyir") };
+  });
 </script>

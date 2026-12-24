@@ -53,6 +53,8 @@ export function loop(step: (dt: number) => void): () => void {
 
 /** Shrink a letter that is wider than its box (ஔ, நௌ, கொ on small phones). Call after setting the text. */
 export function fitText(el: HTMLElement, box: HTMLElement = el): void {
+  // measured too early, the letter is in a stand-in font: measure again once ours is here
+  if (document.fonts && document.fonts.status !== "loaded") void document.fonts.ready.then(() => el.isConnected && fitText(el, box));
   el.style.fontSize = "";
   const range = document.createRange();
   range.selectNodeContents(el);

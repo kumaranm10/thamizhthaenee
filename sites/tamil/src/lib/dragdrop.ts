@@ -12,6 +12,10 @@ export interface DragOptions {
   zones: HTMLElement[];
   onDrop: (tile: HTMLElement, zone: HTMLElement, how: "drag" | "tap") => boolean;
   onPick?: (tile: HTMLElement) => void;
+  /** a dragged tile never leaves this box */
+  bounds?: HTMLElement;
+  /** only one thing to move: tapping a zone sends it there without picking it up first */
+  solo?: boolean;
 }
 
 const MOVE_THRESHOLD = 6; // px before a press counts as a drag rather than a tap
@@ -50,6 +54,7 @@ export function enableDragDrop(opts: DragOptions): () => void {
     let startY = 0;
     let dragging = false;
     let pointerId: number | null = null;
+    let box = { l: -Infinity, r: Infinity, t: -Infinity, b: Infinity }; // how far this drag may go
 
     const down = (e: PointerEvent) => {
       if (tile.dataset.done === "true") return;
@@ -57,6 +62,11 @@ export function enableDragDrop(opts: DragOptions): () => void {
       startX = e.clientX;
       startY = e.clientY;
       dragging = false;
+      if (opts.bounds) {
+        const o = opts.bounds.getBoundingClientRect();
+        const r = tile.getBoundingClientRect();
+        box = { l: o.left - r.left, r: o.right - r.right, t: o.top - r.top, b: o.bottom - r.bottom };
+      }
       tile.setPointerCapture(e.pointerId);
     };
 
@@ -71,7 +81,9 @@ export function enableDragDrop(opts: DragOptions): () => void {
         opts.onPick?.(tile);
       }
       if (dragging) {
-        tile.style.transform = `translate(${dx}px, ${dy}px) scale(1.08)`;
+        const x = Math.max(box.l, Math.min(box.r, dx));
+        const y = Math.max(box.t, Math.min(box.b, dy));
+        tile.style.transform = `translate(${x}px, ${y}px) scale(1.08)`;
         highlight(zoneAt(e.clientX, e.clientY));
       }
     };
@@ -110,6 +122,7 @@ export function enableDragDrop(opts: DragOptions): () => void {
     tile.addEventListener("pointerup", up);
     tile.addEventListener("pointercancel", cancel);
     cleanups.push(() => {
+      if (pointerId !== null) cancel(); // let go mid-drag: the tile must still come home
       tile.removeEventListener("pointerdown", down);
       tile.removeEventListener("pointermove", move);
       tile.removeEventListener("pointerup", up);
@@ -119,8 +132,8 @@ export function enableDragDrop(opts: DragOptions): () => void {
 
   for (const zone of opts.zones) {
     const tap = () => {
-      if (!selected) return;
-      const tile = selected;
+      const tile = selected ?? (opts.solo ? opts.tiles[0] : null);
+      if (!tile) return;
       select(null);
       const kept = opts.onDrop(tile, zone, "tap");
       if (!kept) snapBack(tile);
@@ -129,7 +142,10 @@ export function enableDragDrop(opts: DragOptions): () => void {
     cleanups.push(() => zone.removeEventListener("click", tap));
   }
 
-  return () => cleanups.forEach((c) => c());
+  return () => {
+    select(null);
+    cleanups.forEach((c) => c());
+  };
 }
 
 /** Shake an element gently (wrong answer). */

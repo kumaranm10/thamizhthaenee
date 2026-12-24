@@ -130,6 +130,7 @@ const game = GAMES.find((g) => g.id === "make-a-letter")!;
   import { honeyReward, funnySting, resetHoney, honeySettled, isJarFull } from "../../lib/thenee";
   import { showEarnedJar } from "../../lib/pantry";
   import { fitText } from "../../lib/fx";
+  import { startGuide } from "../../lib/hint";
   import { enableDragDrop, wobble } from "../../lib/dragdrop";
 
   const ROUNDS = 8;
@@ -308,4 +309,13 @@ const game = GAMES.find((g) => g.id === "make-a-letter")!;
 
   $("again").addEventListener("click", newGame);
   newGame();
+
+  // show the first letter being put together: first the மெய், then the உயிர்
+  let step = 0;
+  startGuide(() => {
+    if (locked || !$("done").hidden) return null;
+    const part = step++ % 2 ? "uyir" : "mei";
+    const right = $(`tiles-${part}`).querySelector(`[data-id="${target[part].id}"]`) ?? $(`tiles-${part}`).querySelector(".tile");
+    return right ? { from: right, to: $(`slot-${part}`) } : null;
+  });
 </script>

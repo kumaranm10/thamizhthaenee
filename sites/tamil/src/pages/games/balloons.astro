@@ -304,6 +304,7 @@ const game = GAMES.find((g) => g.id === "balloons")!;
   import { playClip, playNext, cheer, oops, fanfare, bang, squeak, slide, boing, burp } from "../../lib/sound";
   import { wobble } from "../../lib/dragdrop";
   import { showEarnedJar } from "../../lib/pantry";
+  import { startGuide } from "../../lib/hint";
   import { confetti, loop, reducedMotion } from "../../lib/fx";
 
   const ROUNDS = 10;
@@ -736,5 +737,10 @@ const game = GAMES.find((g) => g.id === "balloons")!;
   $("start").addEventListener("click", () => {
     $("start-wrap").remove();
     newGame();
+    // show a tap on the right balloon
+    startGuide(() => {
+      const b = busy ? undefined : balloons.find((o) => o.letter === target && o.y > 30 && o.y < height() - 150);
+      return b ? { from: b.el } : null;
+    });
   });
 </script>
