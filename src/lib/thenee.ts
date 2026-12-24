@@ -46,12 +46,23 @@ export function isJarFull(): boolean {
   return jarFull;
 }
 
+/** On short screens the shelf can sit below the fold: bring it into view before a scene plays there. */
+async function showShelf(): Promise<void> {
+  const shelf = $("honey-shelf");
+  if (!shelf) return;
+  const r = shelf.getBoundingClientRect();
+  if (r.bottom <= window.innerHeight && r.top >= 0) return;
+  shelf.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
+  await wait(450);
+}
+
 function queue(run: () => Promise<void>): Promise<void> {
   pending++;
   const done = () => {
     pending--;
   };
-  busy = busy.then(run, run).then(done, done);
+  const go = () => showShelf().then(run);
+  busy = busy.then(go, go).then(done, done);
   return busy;
 }
 

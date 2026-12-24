@@ -68,7 +68,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   }
   .orchard {
     position: relative;
-    height: clamp(320px, 48vh, 500px);
+    height: clamp(270px, 40vh, 500px);
     overflow: hidden;
     border-radius: 28px;
     background: linear-gradient(#cdeaff, #f2fbff 75%);
@@ -180,6 +180,20 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   .arrows .big-btn {
     font-size: 1.6rem;
     padding: 8px 28px;
+  }
+  /* phones: keep the orchard, arrows and the honey shelf on one screen */
+  @media (max-height: 900px) {
+    .move-hint {
+      display: none;
+    }
+    .arrows {
+      margin-top: 8px;
+    }
+    #feedback {
+      min-height: 0;
+      margin: 6px 0 0;
+      font-size: 1.15rem;
+    }
   }
 </style>
 
