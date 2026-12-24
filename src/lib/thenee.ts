@@ -94,12 +94,25 @@ function mover(opts: Opts) {
   };
 }
 
+type Dir = "left" | "right" | null;
+
+/** Side-on flying pose (see Bee.astro), facing the way she is going; null = upright to work. */
+export function pose(el: Element | null | undefined, dir: Dir): void {
+  const svg = el?.querySelector(".bee-svg");
+  if (!svg) return;
+  svg.classList.toggle("flying", dir !== null);
+  svg.classList.toggle("facing-left", dir === "left");
+}
+const heading = (fromX: number, toX: number): Dir => (toX < fromX ? "left" : "right");
+const lean = (dir: Dir) => (dir === "left" ? "rotate(-7deg)" : dir === "right" ? "rotate(7deg)" : "rotate(0deg)");
+
 /** Hide the player's bee while the coach stands in for it; returns a function that shows it again. */
 function standIn(m: ReturnType<typeof mover>): () => void {
   if (!m.actor) return () => undefined;
   const a = m.actor;
   a.style.visibility = "hidden";
   return () => {
+    pose(m.el, null);
     m.el.getAnimations().forEach((x) => x.cancel());
     m.el.style.opacity = "0";
     a.style.visibility = "";
@@ -173,16 +186,20 @@ export function honeyReward(count: number, opts: Opts = {}): Promise<void> {
     const by = j.top - 46 - m.size * BASKET.y;
     const enter = m.coach ? { x: m.home.x, y: m.home.y } : m.home;
 
+    const inDir = heading(enter.x, bx);
+    pose(m.el, inDir);
     await play(
       m.el,
       [
-        { transform: m.at(enter.x, enter.y, "rotate(-15deg)"), opacity: 1 },
-        { transform: m.at((enter.x + bx) / 2, Math.min(enter.y, by) - 60, "rotate(-6deg)"), opacity: 1, offset: 0.55 },
+        { transform: m.at(enter.x, enter.y, lean(inDir)), opacity: 1 },
+        { transform: m.at((enter.x + bx) / 2, Math.min(enter.y, by) - 60, lean(inDir)), opacity: 1, offset: 0.55 },
+        { transform: m.at(bx + (inDir === "left" ? -8 : 8), by, lean(inDir)), opacity: 1, offset: 0.88 },
         { transform: m.at(bx, by, "rotate(0deg)"), opacity: 1 },
       ],
-      560,
+      620,
       "cubic-bezier(.3,.7,.3,1)",
     );
+    pose(m.el, null);
 
     // tip the basket and pour
     pour();
@@ -217,17 +234,18 @@ export function honeyReward(count: number, opts: Opts = {}): Promise<void> {
     jar.animate([{ transform: "scale(1)" }, { transform: "scale(1.08, .94)" }, { transform: "scale(1)" }], { duration: 300 });
 
     bubble("coach-bubble", full ? "நிறைஞ்சிடுச்சு! 🍯🎉" : "இந்தா தேன்! 🍯", bx + m.size / 2, by - 44, full ? 1600 : 1000);
+    const out = m.coach ? { x: -170, y: by - 200 } : m.home;
+    const outDir = heading(bx, out.x);
+    window.setTimeout(() => pose(m.el, outDir), 200);
     const leave = play(
       m.el,
       [
         { transform: m.at(bx, by, "rotate(0deg)"), opacity: 1 },
         { transform: m.at(bx, by - 8, "rotate(10deg)"), opacity: 1, offset: 0.15 },
-        { transform: m.at(bx, by - 4, "rotate(-10deg)"), opacity: 1, offset: 0.3 },
-        m.coach
-          ? { transform: m.at(-170, by - 200, "rotate(-25deg)"), opacity: 1 }
-          : { transform: m.at(m.home.x, m.home.y, "rotate(0deg)"), opacity: 1 },
+        { transform: m.at(bx, by - 4, lean(outDir)), opacity: 1, offset: 0.3 },
+        { transform: m.at(out.x, out.y, m.coach ? lean(outDir) : "rotate(0deg)"), opacity: 1 },
       ],
-      700,
+      760,
       "ease-in",
     );
     if (full) await Promise.all([leave, overflow()]);
@@ -357,17 +375,20 @@ export function funnySting(opts: Opts = {}): Promise<void> {
     const by = hitY - m.size * STING.y;
     const enter = m.coach ? { x: window.innerWidth + 30, y: by - 160 } : m.home;
 
+    const inDir = heading(enter.x, bx + 66);
+    pose(m.el, inDir);
     await play(
       m.el,
       [
-        { transform: m.at(enter.x, enter.y, "rotate(0deg)"), opacity: 1 },
-        { transform: m.at(bx + 60, by - 50, "rotate(-10deg)"), opacity: 1, offset: 0.6 },
+        { transform: m.at(enter.x, enter.y, lean(inDir)), opacity: 1 },
+        { transform: m.at(bx + 60, by - 50, lean(inDir)), opacity: 1, offset: 0.6 },
         { transform: m.at(bx + 72, by - 62, "rotate(18deg)"), opacity: 1, offset: 0.82 },
         { transform: m.at(bx + 66, by - 56, "rotate(10deg)"), opacity: 1 },
       ],
-      560,
+      600,
       "cubic-bezier(.3,.7,.3,1)",
     );
+    pose(m.el, null);
     await play(m.el, [{ transform: m.at(bx + 66, by - 56, "rotate(10deg)"), opacity: 1 }, { transform: m.at(bx, by, "rotate(-12deg) scale(1.05)"), opacity: 1 }], 120, "ease-in");
 
     // OUCH: the bear jumps sky high, eyes squeezed shut, then drops back behind the shelf
@@ -405,6 +426,8 @@ export function funnySting(opts: Opts = {}): Promise<void> {
     }
     // Thenee bounces back, somersaults, giggles and goes
     window.setTimeout(() => bubble("coach-bubble", "ஹிஹி! 😜", bx + m.size / 2 + 30, by - 90, 800), 350);
+    const away = m.coach ? { x: window.innerWidth + 40 } : m.home;
+    window.setTimeout(() => pose(m.el, heading(bx + 46, away.x)), 1050 * 0.6);
     const giggle = play(
       m.el,
       [

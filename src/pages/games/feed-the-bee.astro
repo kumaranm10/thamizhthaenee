@@ -157,7 +157,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   import { playClip, cheer, oops, fanfare } from "../../lib/sound";
   import { enableDragDrop, wobble } from "../../lib/dragdrop";
   import { confetti } from "../../lib/fx";
-  import { honeyReward, funnySting, resetHoney, honeySettled, isJarFull } from "../../lib/thenee";
+  import { honeyReward, funnySting, resetHoney, honeySettled, isJarFull, pose } from "../../lib/thenee";
 
   const ROUNDS = 10;
   const FLOWERS = 3;
@@ -262,15 +262,23 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     const dy = f.top + f.height * 0.2 - (b.top + b.height / 2);
     const at = (x: number, y: number, r = 0) => `translate(${x}px, ${y}px) rotate(${r}deg)`;
     const frames: Keyframe[] = [];
-    if (how === "tap") frames.push({ transform: at(0, 0) }, { transform: at(dx * 0.5, dy * 0.5 - 60, -10), offset: 0.15 });
+    if (how === "tap") frames.push({ transform: at(0, 0) }, { transform: at(dx * 0.5, dy * 0.5 - 60, dx < 0 ? -7 : 7), offset: 0.15 });
     frames.push(
       { transform: at(dx, dy), offset: how === "tap" ? 0.3 : 0 },
       { transform: at(dx, dy + 6, 6), offset: how === "tap" ? 0.45 : 0.25 },
       { transform: at(dx, dy - 4, -6), offset: how === "tap" ? 0.6 : 0.5 },
-      { transform: at(dx * 0.5, dy * 0.5 - 70, 10), offset: 0.8 },
+      { transform: at(dx * 0.5, dy * 0.5 - 70, dx < 0 ? 7 : -7), offset: 0.8 },
       { transform: at(0, 0) },
     );
-    bee.animate(frames, { duration: 1150, easing: "ease-in-out" });
+    // fly side-on, facing the way she goes; upright while she sips at the flower
+    const there: "left" | "right" = dx < 0 ? "left" : "right";
+    const back: "left" | "right" = dx < 0 ? "right" : "left";
+    const T = 1150;
+    if (how === "tap") pose(bee, there);
+    window.setTimeout(() => pose(bee, null), T * (how === "tap" ? 0.3 : 0));
+    window.setTimeout(() => pose(bee, back), T * 0.62);
+    window.setTimeout(() => pose(bee, null), T);
+    bee.animate(frames, { duration: T, easing: "ease-in-out" });
   }
 
   async function finish() {

@@ -461,6 +461,7 @@ const floaters = ["அ", "ஆ", "இ", "க", "ம", "ப", "த", "ஈ", "உ",
 
 <script>
   import { loop, reducedMotion } from "../lib/fx";
+  import { pose } from "../lib/thenee";
 
   const still = reducedMotion();
   const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -509,8 +510,10 @@ const floaters = ["அ", "ஆ", "இ", "க", "ம", "ப", "த", "ஈ", "உ",
     // figure-of-eight flight across the hero
     const bx = W / 2 + Math.sin(t * 0.55) * W * 0.38 - 60;
     const by = H * 0.3 + Math.sin(t * 1.1) * H * 0.16 - scrollP * 120;
-    // lean into the direction of travel (no mirroring: the ழ sign must stay readable)
-    bee.style.transform = `translate(${bx}px, ${by}px) rotate(${Math.cos(t * 0.55) * 10}deg)`;
+    // fly side-on, facing the way she is going (the basket letter is counter-flipped so ழ stays readable)
+    const vx = Math.cos(t * 0.55);
+    if (Math.abs(vx) > 0.08) pose(bee, vx < 0 ? "left" : "right");
+    bee.style.transform = `translate(${bx}px, ${by}px) rotate(${vx * 7}deg)`;
 
     for (const s of scenes) {
       const p = progress(s);
@@ -542,7 +545,9 @@ const floaters = ["அ", "ஆ", "இ", "க", "ம", "ப", "த", "ஈ", "உ",
         const fy = flower.offsetTop - sBee.offsetHeight * 0.55;
         const x = 10 + (fx - 10) * q;
         const y = 20 + (fy - 20) * q - Math.sin(q * Math.PI) * AH * 0.25 + Math.sin(t * 3) * 6;
-        sBee.style.transform = `translate(${x}px, ${y}px) rotate(${Math.sin(t * 2.4) * 6}deg)`;
+        // side-on while flying to the flower, upright once she is there
+        pose(sBee, q < 0.97 ? "right" : null);
+        sBee.style.transform = `translate(${x}px, ${y}px) rotate(${q < 0.97 ? 6 : Math.sin(t * 2.4) * 6}deg)`;
         const bloom = clamp((p - 0.68) / 0.15);
         flower.style.transform = `rotate(${Math.sin(t * 1.3) * 4}deg) scale(${1 + Math.sin(bloom * Math.PI) * 0.18 + bloom * 0.04})`;
         void AW;

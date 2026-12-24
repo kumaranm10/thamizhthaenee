@@ -36,18 +36,20 @@ const uid = Math.random().toString(36).slice(2, 8);
   </defs>
 
   <g class="bee-bob">
+  <g class="bee-flip">
     <!-- wings: one pair on each side, fixed at the shoulders behind the body -->
-    <g class="wing wing-left">
+    <g class="wing-pos wing-pos-left"><g class="wing wing-left">
       <path d="M82 116 C56 112 26 96 30 80 C34 66 60 70 82 108 Z" />
       <path d="M82 122 C60 128 34 130 32 119 C30 108 54 106 82 118 Z" />
       <path class="vein" d="M80 112 C62 100 44 88 34 82 M80 120 C64 120 48 120 36 118" />
-    </g>
-    <g class="wing wing-right">
+    </g></g>
+    <g class="wing-pos wing-pos-right"><g class="wing wing-right">
       <path d="M114 116 C140 112 170 96 166 80 C162 66 136 70 114 108 Z" />
       <path d="M114 122 C136 128 162 130 164 119 C166 108 142 106 114 118 Z" />
       <path class="vein" d="M116 112 C134 100 152 88 162 82 M116 120 C132 120 148 120 160 118" />
-    </g>
+    </g></g>
 
+    <g class="bee-torso">
     <!-- stinger: its base is drawn inside the body so it grows out of it -->
     <path d="M76 150 L52 168 L80 163 Z" fill="#2b1a0e" />
 
@@ -67,10 +69,11 @@ const uid = Math.random().toString(36).slice(2, 8);
     <!-- left arm, held out to the side so it reads clearly against the sky -->
     <path d="M70 128 q-12 4 -17 15" stroke="#2b1a0e" stroke-width="7" stroke-linecap="round" fill="none" />
     <circle cx="52" cy="145" r="5.5" fill="#2b1a0e" />
+    </g>
 
     {
       basket && (
-        <g class="bee-basket" transform="translate(150 147) scale(1.35) translate(-150 -147)">
+        <g class="bee-basket-pos"><g class="bee-basket" transform="translate(150 147) scale(1.35) translate(-150 -147)">
           <path d="M136 146 Q150 110 164 146" stroke="#8a5420" stroke-width="4.5" fill="none" stroke-linecap="round" />
           <path d="M129 147 L171 147 L165 178 Q150 184 135 178 Z" fill="#c98a3a" stroke="#8a5420" stroke-width="2.5" stroke-linejoin="round" />
           <path d="M132 158 L168 158 M133.5 168 L166.5 168" stroke="#a8692a" stroke-width="2" />
@@ -78,28 +81,33 @@ const uid = Math.random().toString(36).slice(2, 8);
           <path d="M129 148 C131 132 169 132 171 148 C171 151 129 151 129 148 Z" fill={`url(#bee-honey-${uid})`} stroke="#d97f00" stroke-width="1" />
           <path d="M136 149 q-1 8 2 11 q3 -2 2 -11 z M152 149 q0 11 3 13 q3 -2 2 -13 z M163 149 q0 6 2 7 q2 -1 1 -7 z" fill="#f2a20c" />
           <path d="M139 139 q7 -4 14 -2" stroke="#fff6cf" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".85" />
-          <text x="150" y="174" text-anchor="middle" font-size="18" font-weight="700" fill="#fff3c4" stroke="#5b3416" stroke-width="2.4" paint-order="stroke" stroke-linejoin="round">
+          <text class="bee-letter" x="150" y="174" text-anchor="middle" font-size="18" font-weight="700" fill="#fff3c4" stroke="#5b3416" stroke-width="2.4" paint-order="stroke" stroke-linejoin="round">
             {letter}
           </text>
-        </g>
+        </g></g>
       )
     }
     <!-- right arm reaching the basket handle -->
-    <path d="M120 131 q16 -1 27 -8" stroke="#2b1a0e" stroke-width="7" stroke-linecap="round" fill="none" />
-    <circle cx="150" cy="122" r="5.5" fill="#2b1a0e" />
+    <g class="bee-arm-r">
+      <path d="M120 131 q16 -1 27 -8" stroke="#2b1a0e" stroke-width="7" stroke-linecap="round" fill="none" />
+      <circle cx="150" cy="122" r="5.5" fill="#2b1a0e" />
+    </g>
 
     <!-- antennae -->
+    <g class="bee-antennae">
     <path d="M89 40 q-6 -16 -14 -24" stroke="#2b1a0e" stroke-width="3.5" fill="none" stroke-linecap="round" />
     <path d="M111 40 q6 -16 16 -22" stroke="#2b1a0e" stroke-width="3.5" fill="none" stroke-linecap="round" />
     <circle cx="74" cy="15" r="6" fill="#2b1a0e" />
     <circle cx="128" cy="17" r="6" fill="#2b1a0e" />
     <circle cx="72" cy="13" r="1.8" fill="#fff" opacity=".6" />
     <circle cx="126" cy="15" r="1.8" fill="#fff" opacity=".6" />
+    </g>
 
     <!-- head: dark hood with a heart-shaped hairline, golden face -->
     <circle cx="100" cy="74" r="40" fill="#2b1a0e" />
     <path d="M66 80 C65 60 81 50 100 60 C119 50 135 60 134 80 C133 102 119 113 100 113 C81 113 67 102 66 80 Z" fill={`url(#bee-face-${uid})`} />
 
+    <g class="bee-feat">
     <!-- eyes -->
     <g class="eye">
       <ellipse cx="87" cy="84" rx="11" ry="12" fill="#2b1a0e" />
@@ -124,6 +132,8 @@ const uid = Math.random().toString(36).slice(2, 8);
     <ellipse cx="100" cy="96" rx="3" ry="2.4" fill="#f08a3c" />
     <path d="M93 101 q7 9 14 0 z" fill="#9e2f22" />
     <path d="M96 104.5 q4 3 8 0 q-4 -2 -8 0 z" fill="#ff8a8a" />
+    </g>
+  </g>
   </g>
 </svg>
 
@@ -193,6 +203,64 @@ const uid = Math.random().toString(36).slice(2, 8);
     97% {
       transform: scaleY(0.1);
     }
+  }
+  /*
+   * Flying side-on: add .flying to the svg (heading right) and .facing-left to head left.
+   * The body swings back behind the head, both wing pairs move onto the back, and she looks ahead.
+   */
+  .bee-svg .bee-flip,
+  .bee-svg .bee-torso,
+  .bee-svg .wing-pos,
+  .bee-svg .bee-feat,
+  .bee-svg .bee-antennae,
+  .bee-svg .bee-letter,
+  .bee-svg .bee-basket-pos,
+  .bee-svg .bee-arm-r {
+    transform-box: view-box;
+    transition: transform 0.22s ease-out;
+  }
+  .bee-svg .bee-flip {
+    transform-origin: 100px 100px;
+    transition-duration: 0.16s;
+  }
+  .bee-svg .bee-torso {
+    transform-origin: 100px 108px;
+  }
+  .bee-svg .bee-antennae {
+    transform-origin: 100px 40px;
+  }
+  .bee-svg .bee-letter {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+  }
+  .bee-svg.flying .bee-torso {
+    transform: var(--bee-torso, translate(-16px, -2px) rotate(64deg));
+  }
+  .bee-svg.flying .wing-pos-left {
+    transform: var(--bee-wing-back, translate(4px, -28px) rotate(28deg));
+  }
+  .bee-svg.flying .wing-pos-right {
+    transform: var(--bee-wing-front, translate(-54px, -30px) rotate(-4deg) scale(0.92));
+  }
+  /* the basket hangs under her tummy, held by the front arm */
+  .bee-svg.flying .bee-basket-pos {
+    transform: translate(-48px, 24px);
+  }
+  .bee-svg.flying .bee-arm-r {
+    transform: translate(-50px, 6px) rotate(40deg);
+    transform-origin: 120px 131px;
+  }
+  .bee-svg.flying .bee-feat {
+    transform: translate(9px, 1px);
+  }
+  .bee-svg.flying .bee-antennae {
+    transform: rotate(14deg);
+  }
+  .bee-svg.facing-left .bee-flip {
+    transform: scaleX(-1);
+  }
+  .bee-svg.facing-left .bee-letter {
+    transform: scaleX(-1);
   }
   @media (prefers-reduced-motion: reduce) {
     .bee-svg .wing-left,
