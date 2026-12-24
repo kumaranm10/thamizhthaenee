@@ -60,6 +60,7 @@ const shelf = [
     justify-content: center;
     gap: 14px;
     margin-bottom: 14px;
+    min-height: 150px; /* the cupboard must not move when the words change */
   }
   .keeper-bee {
     flex: none;
@@ -191,10 +192,10 @@ const shelf = [
   function greeting(): string {
     const p = loadPantry();
     const stars = GAME_IDS.filter((g) => (p[g]?.best ?? 0) >= 1).length;
-    if (stars === GAME_IDS.length) return "எல்லாமே நட்சத்திரக் குடுவை! நீ தான் தேன் ராஜா! 👑";
-    if (filled.length === GAME_IDS.length) return "அலமாரி நிறைஞ்சிடுச்சு! என் தொப்பையும் தான்! 😋";
+    if (stars === GAME_IDS.length) return "எல்லாமே நட்சத்திரக் குடுவை! நீதான் தேன் நட்சத்திரம்! ⭐";
+    if (filled.length === GAME_IDS.length) return "அலமாரி நிறைஞ்சிடுச்சு! என் தொப்பையும்தான்! 😋";
     if (filled.length > 0) return "ஆஹா, தேன்! கரடி வந்தால் தட்டி விரட்டு! 🐻";
-    return "அலமாரி காலி… வயிறு கடமுடங்குது! 🥺 ஒரு விளையாட்டு விளையாடலாமா?";
+    return "அலமாரி காலி… வயிறு கடமுடான்னுது! 🥺 ஒரு விளையாட்டு விளையாடலாமா?";
   }
 
   function fill() {
@@ -257,7 +258,7 @@ const shelf = [
     await wait(4200);
     if (state !== "up") return;
     burp();
-    say("🐻 ஏவ்வ்! ஒரே ஒரு நக்கு தான்!");
+    say("🐻 ஏவ்வ்! ஒரே ஒரு வாய்தான்!");
     await wait(900);
     if (state !== "up") return;
     state = "hidden";
@@ -289,7 +290,7 @@ const shelf = [
     confetti(cupboard, w.left - c.left + 30, w.top - c.top + 40, 12);
     if (caught % 5 === 0) {
       cheer();
-      say("நீ தான் என் காவல்காரர்! 💛");
+      say("நீதான் என் தேன் காவல்! 💛");
     }
     up?.cancel();
     thief

@@ -1,8 +1,9 @@
 ---
 /**
  * Balloon lift-off. Right balloon: it flies to Thenee and gets tied to her basket. Wrong balloon:
- * it swells up and goes bang in her face. Ten balloons and she takes off, with the bear cub
- * hanging on the rope. Fewer, and she nearly makes it.
+ * it swells up and goes bang in her face; finding the right one afterwards still ties it on, so
+ * every child gets to ten balloons and sees her take off, with the bear cub hanging on the rope.
+ * All right first time: straight up, and a full jar with a star. Otherwise she flops once first.
  */
 import Base from "../../layouts/Base.astro";
 import Bee from "../../components/Bee.astro";
@@ -16,7 +17,7 @@ import JarEarned from "../../components/JarEarned.astro";
     <span class="score" aria-live="polite">🎈 <span id="score">0</span> / <span id="total">10</span></span>
   </div>
 
-  <div class="target-bar" id="target-bar">
+  <div class="target-bar" id="target-bar" hidden>
     <span>இந்த எழுத்துள்ள பலூனைத் தொடு:</span>
     <button class="target-letter" id="target" type="button" aria-label="எழுத்தின் ஒலி"></button>
   </div>
@@ -44,11 +45,11 @@ import JarEarned from "../../components/JarEarned.astro";
   <section class="done-panel" id="done" hidden>
     <div style="font-size:3rem" aria-hidden="true">🎈🐝🐻</div>
     <h2 id="done-title"></h2>
-    <JarEarned />
     <div class="actions">
       <button class="big-btn" id="again" type="button">மீண்டும் விளையாடு</button>
       <a class="big-btn secondary" href="/">முகப்பு</a>
     </div>
+    <JarEarned />
   </section>
 </Base>
 
@@ -96,9 +97,15 @@ import JarEarned from "../../components/JarEarned.astro";
     position: relative;
     height: clamp(400px, calc(100svh - 236px), 640px); /* header, title and letter above, all on one screen */
     overflow: hidden;
+    overflow: clip; /* unlike hidden, focusing a balloon can't scroll the scene */
     border-radius: 28px;
     background: linear-gradient(#a9d8ff, #e2f3ff 75%);
     touch-action: manipulation;
+  }
+  @media (min-width: 700px) {
+    .world {
+      height: clamp(400px, calc(100svh - 290px), 640px);
+    }
   }
   .sky {
     position: absolute;
@@ -229,8 +236,27 @@ import JarEarned from "../../components/JarEarned.astro";
     font-size: 1.1rem;
     line-height: 1.35;
     font-weight: 700;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word; /* never split a Tamil word if it can be helped */
     pointer-events: none;
+  }
+  @media (max-width: 480px) {
+    .say {
+      width: calc(100% - 158px);
+      right: 6px;
+      padding: 8px 6px;
+      font-size: 0.95rem;
+    }
+  }
+  /* during lift-off: a caption along the grass, clear of the bear */
+  .say.low {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+    font-size: 1.1rem;
+  }
+  .say.low::before {
+    display: none;
   }
   .say:empty {
     display: none;
@@ -376,7 +402,7 @@ import JarEarned from "../../components/JarEarned.astro";
   // one line per balloon tied on: she gets lighter and lighter
   const TIED = [
     "கட்டியாச்சு! 🎈",
-    "இன்னும் ஒண்ணு!",
+    "ரெண்டு ஆச்சு!",
     "ஆஹா! கூடை ஆடுது!",
     "ஐயோ, கூசுது! ஹிஹி!",
     "பாதி வந்தாச்சு!",
@@ -386,7 +412,7 @@ import JarEarned from "../../components/JarEarned.astro";
     "இன்னும் ஒண்ணே ஒண்ணு!",
     "எல்லாம் வந்தாச்சு!",
   ];
-  const BANGED = ["டமால்! 😵", "என் மீசை போச்சு! 😵", "அச்சச்சோ! காது அடைச்சிடுச்சு! 😵", "பட்டுனு வெடிச்சிடுச்சு! 😵"];
+  const BANGED = ["டமால்! 😵", "என் மீசை போச்சு! 😵", "ஐயோ, என் காது! 😵", "பட்டுன்னு வெடிச்சிருச்சு! 😵"];
 
   interface Balloon {
     el: HTMLElement;
@@ -417,8 +443,10 @@ import JarEarned from "../../components/JarEarned.astro";
   let targets: Letter[] = [];
   let target: Letter;
   let round = 0;
-  let score = 0; // balloons tied on: right on the first try
+  let score = 0; // balloons tied on
+  let firstTry = 0; // of those, right on the first try: this is what fills the jar
   let missed = false;
+  let bangsThisRound = 0;
   let busy = true;
   let flying = false; // the ending is moving the rig, so the loop leaves it alone
   let bangs = 0;
@@ -430,11 +458,13 @@ import JarEarned from "../../components/JarEarned.astro";
   const height = () => sky.clientHeight;
   const say = (text: string) => (feedback.textContent = text);
 
-  function laneX(taken: number[]): number {
+  function laneX(taken: number[], isTarget: boolean): number {
     const lanes = Math.max(3, Math.floor(width() / 96));
     const laneW = width() / lanes;
-    const free = shuffle([...Array(lanes).keys()]).find((l) => !taken.some((x) => Math.abs(x - l * laneW) < laneW * 0.8));
-    const lane = free ?? Math.floor(Math.random() * lanes);
+    // the letter to find never rises behind Thenee and her bunch
+    const clear = rig.offsetLeft + 110;
+    const usable = shuffle([...Array(lanes).keys()]).filter((l) => !isTarget || l * laneW + (laneW - 86) / 2 >= clear);
+    const lane = usable.find((l) => !taken.some((x) => Math.abs(x - l * laneW) < laneW * 0.8)) ?? usable[0] ?? lanes - 1;
     return lane * laneW + (laneW - 86) / 2;
   }
 
@@ -452,7 +482,7 @@ import JarEarned from "../../components/JarEarned.astro";
       el,
       letter,
       color,
-      x: laneX(balloons.map((o) => o.x)),
+      x: laneX(balloons.map((o) => o.x), letter === target),
       y: startY,
       speed: height() / (5.5 + Math.random() * 2), // about 5.5 to 7.5 seconds to cross
       phase: Math.random() * Math.PI * 2,
@@ -493,7 +523,7 @@ import JarEarned from "../../components/JarEarned.astro";
     if (i < 0) return;
     const needTarget = !balloons.some((o) => o !== b && o.letter === target);
     const others = LETTERS.filter((l) => l !== target && !balloons.some((o) => o.letter === l));
-    balloons[i] = spawn(needTarget ? target : (shuffle(others)[0] ?? target), height() + 30);
+    balloons[i] = spawn(needTarget ? target : (shuffle(others)[0] ?? target), height() - 10);
   }
 
   function step(dt: number) {
@@ -502,7 +532,7 @@ import JarEarned from "../../components/JarEarned.astro";
       b.y -= b.speed * dt;
       place(b, t);
     }
-    for (const b of balloons.filter((o) => o.y < -170)) {
+    for (const b of balloons.filter((o) => o.y < -110)) {
       b.el.remove();
       replace(b);
     }
@@ -556,6 +586,7 @@ import JarEarned from "../../components/JarEarned.astro";
     target = targets[round] as Letter;
     targetBtn.textContent = target.char;
     missed = false;
+    bangsThisRound = 0;
     if (target.audio) window.setTimeout(() => playClip(target.audio), 250);
   }
 
@@ -568,43 +599,31 @@ import JarEarned from "../../components/JarEarned.astro";
 
   async function right(b: Balloon) {
     cheer();
-    const first = !missed;
-    if (first) {
-      const [x, y] = SLOTS[score] ?? SLOTS[0];
-      await flyBalloon(b, rigPoint(x, y), 0.36, 620);
-      b.el.remove();
-      squeak();
-      tieOn(score, b.letter.char, b.color);
-      score++;
-      scoreEl.textContent = String(score);
-      say(TIED[score - 1] ?? "அருமை!");
-      if (!reducedMotion())
-        run(rider, [{ transform: "none" }, { transform: "translateY(-16px) scale(.94,1.08)" }, { transform: "translateY(3px) scale(1.08,.92)" }, { transform: "none" }], { duration: 520, easing: "ease-out" });
-    } else {
-      // found on a second try: well done, but this one slips away with a wheeze
-      say("சரி! ஆனா இது நழுவிடுச்சு! 💨");
-      slide(false, 0.7);
-      const s = b.el.style.transform;
-      balloons = balloons.filter((o) => o !== b);
-      if (!reducedMotion())
-        await run(
-          b.el,
-          [
-            { transform: s, offset: 0 },
-            { transform: `${s} translate(70px,-60px) rotate(200deg) scale(.8)`, offset: 0.3 },
-            { transform: `${s} translate(-80px,-110px) rotate(-160deg) scale(.55)`, offset: 0.6 },
-            { transform: `${s} translate(60px,-420px) rotate(420deg) scale(.2)`, offset: 1 },
-          ],
-          { duration: 850, easing: "ease-in", fill: "forwards" },
-        );
-      b.el.remove();
-    }
+    const hadFocus = document.activeElement === b.el;
+    const [x, y] = SLOTS[score] ?? SLOTS[0];
+    await flyBalloon(b, rigPoint(x, y), 0.36, 620);
+    b.el.remove();
+    squeak();
+    tieOn(score, b.letter.char, b.color);
+    if (b.letter.audio) window.setTimeout(() => playClip(b.letter.audio), 250); // hear the letter you found
+    score++;
+    if (!missed) firstTry++;
+    scoreEl.textContent = String(score);
+    say(missed ? "அட, கிடைச்சாச்சு! 🎈" : (TIED[score - 1] ?? "அருமை!"));
+    if (!reducedMotion())
+      run(rider, [{ transform: "none" }, { transform: "translateY(-16px) scale(.94,1.08)" }, { transform: "translateY(3px) scale(1.08,.92)" }, { transform: "none" }], { duration: 520, easing: "ease-out" });
     round++;
-    await wait(first ? 850 : 500);
+    await wait(1000);
     if (round >= ROUNDS) return finish();
     setTarget();
     fillSky();
+    if (hadFocus) refocus();
     busy = false;
+  }
+
+  /** Keyboard players keep their place when a balloon goes away. */
+  function refocus() {
+    balloons[0]?.el.focus({ preventScroll: true });
   }
 
   /** Bang! The wrong balloon swells up in front of Thenee's nose. Never the child's fault, always silly. */
@@ -613,15 +632,18 @@ import JarEarned from "../../components/JarEarned.astro";
     oops();
     const color = b.color;
     const slot = balloons.indexOf(b);
+    const hadFocus = document.activeElement === b.el;
+    const quick = bangsThisRound++ > 0; // the full show once a round; after that just a quick pop
     const face = rigPoint(75, 178);
-    say("ம்ம்… இது பெருசாகுதே? 🤨");
-    await flyBalloon(b, face, 0.5, 480);
+    if (!quick) say("ம்ம்… பெருசாகுதே? 🤨");
+    await flyBalloon(b, face, 0.5, quick ? 350 : 480);
     // keep five in the air: the next one drifts up behind the hill
     const others = LETTERS.filter((l) => l !== target && !balloons.some((o) => o.letter === l));
-    balloons.splice(slot, 0, spawn(shuffle(others)[0] ?? target, height() + 30));
-    squeak(4);
+    balloons.splice(slot, 0, spawn(shuffle(others)[0] ?? target, height() - 10));
+    if (hadFocus) refocus();
+    if (!quick) squeak(4);
     const at = `translate(${face.x - 43}px, ${face.y - 52}px)`;
-    if (!reducedMotion())
+    if (!quick && !reducedMotion())
       await run(
         b.el,
         [0.5, 0.75, 0.68, 1, 0.92, 1.35].map((k, i) => ({ transform: `${at} rotate(${i % 2 ? 5 : -5}deg) scale(${k})` })),
@@ -629,11 +651,11 @@ import JarEarned from "../../components/JarEarned.astro";
       );
     b.el.remove();
     bang();
-    boing();
+    if (!quick) boing();
     scatter(face, color);
     beeSvg.classList.add("frazzled");
     say(BANGED[bangs++ % BANGED.length] ?? "டமால்! 😵");
-    if (!reducedMotion())
+    if (!quick && !reducedMotion())
       await run(
         rider,
         [
@@ -646,7 +668,7 @@ import JarEarned from "../../components/JarEarned.astro";
         ],
         { duration: 950, easing: "ease-out" },
       );
-    await wait(reducedMotion() ? 900 : 350);
+    await wait(reducedMotion() ? 900 : quick ? 500 : 350);
     beeSvg.classList.remove("frazzled");
     say(`அது ${b.letter.char}. ${target.char} எங்கே?`);
     wobble(targetBtn);
@@ -677,6 +699,7 @@ import JarEarned from "../../components/JarEarned.astro";
   /** All ten balloons: up she goes, and the bear cub, who only wanted the honey, goes too. */
   async function liftOff() {
     const H = world.clientHeight;
+    feedback.classList.add("low");
     const from = -lift;
     say("மூணு… ரெண்டு… ஒண்ணு…");
     await run(
@@ -704,7 +727,7 @@ import JarEarned from "../../components/JarEarned.astro";
     // the bear looks down. Oh.
     hanger.classList.add("ouch");
     boing();
-    say("🐻 அய்யய்யோ! நான் ஏன் மேலே வர்றேன்?!");
+    say("🐻 ஐயோ! நானுமா?!");
     const x = world.clientWidth * 0.22;
     await run(
       rig,
@@ -721,10 +744,10 @@ import JarEarned from "../../components/JarEarned.astro";
     });
   }
 
-  /** Not enough balloons: a brave little hop, a wheeze and a bump. */
+  /** After a game with a slip or two: a brave little hop and a bump first. Her tummy is to blame, not the child. */
   async function flop() {
     const from = -lift;
-    const top = from - 30 - score * 9;
+    const top = from - 70;
     say("மூணு… ரெண்டு… ஒண்ணு… பற!");
     slide(true, 0.8);
     await run(rig, [{ transform: `translateY(${from}px)` }, { transform: `translateY(${top}px) rotate(4deg)` }], { duration: 1000, easing: "cubic-bezier(.2,.7,.4,1)", fill: "forwards" });
@@ -733,25 +756,28 @@ import JarEarned from "../../components/JarEarned.astro";
     slide(false, 0.45);
     await run(rig, [{ transform: `translateY(${top + 8}px)` }, { transform: "translateY(4px) scale(1.15,.8)", offset: 0.55 }, { transform: "translateY(-14px)", offset: 0.78 }, { transform: "translateY(0)" }], { duration: 750, easing: "ease-in", fill: "forwards" });
     burp();
-    say("தொப்! 🙈 இன்னும் சில பலூன் வேணும்!");
-    await wait(1300);
+    say("தொப்! என் தொப்பை கனம்! 🙈");
+    await wait(1200);
+    lift = 0;
   }
 
   async function finish() {
     clearSky();
     flying = true;
-    const perfect = score >= ROUNDS;
+    const perfect = firstTry >= ROUNDS;
     if (reducedMotion()) {
-      say(perfect ? "பறக்கிறேன்! 🎉" : "இன்னும் சில பலூன் வேணும்!");
-      if (perfect) fanfare();
+      say("பறக்கிறேன்! 🎉");
+      fanfare();
       await wait(1500);
-    } else if (perfect) await liftOff();
-    else await flop();
+    } else {
+      if (!perfect) await flop();
+      await liftOff();
+    }
     stop?.();
-    showEarnedJar("balloons", score, ROUNDS);
-    $("done-title").textContent = perfect
-      ? "அருமை! தேனீ வானத்தில் பறந்துவிட்டது! கரடியும் கூடவே!"
-      : `நன்று! ${score} பலூன்கள் கட்டினாய். பத்தும் கட்டினால் தேனீ பறக்கும்!`;
+    showEarnedJar("balloons", firstTry, ROUNDS);
+    const first =
+      firstTry === 0 ? "" : firstTry === 1 ? " ஓர் எழுத்து முதல் முயற்சியிலேயே சரி!" : ` ${firstTry} எழுத்துக்கள் முதல் முயற்சியிலேயே சரி!`;
+    $("done-title").textContent = perfect ? "அருமை! எல்லாம் சரி! தேனீயும் கரடியும் பறந்துவிட்டன!" : `நன்று! தேனீ பறந்துவிட்டது!${first}`;
     world.hidden = true;
     $("target-bar").hidden = true;
     window.scrollTo(0, 0);
@@ -770,7 +796,9 @@ import JarEarned from "../../components/JarEarned.astro";
     $("rope").style.transform = "scaleY(0)";
     round = 0;
     score = 0;
+    firstTry = 0;
     lift = 0;
+    feedback.classList.remove("low");
     flying = false;
     scoreEl.textContent = "0";
     targets = [];
@@ -787,7 +815,11 @@ import JarEarned from "../../components/JarEarned.astro";
     stop = loop(step);
   }
 
-  targetBtn.addEventListener("click", () => target && playClip(target.audio));
+  targetBtn.addEventListener("click", () => {
+    if (!target) return;
+    if (target.audio) playClip(target.audio);
+    else wobble(targetBtn); // no recording for this letter yet
+  });
   $("again").addEventListener("click", newGame);
   $("start").addEventListener("click", () => {
     $("start-wrap").remove();
