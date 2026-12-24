@@ -37,26 +37,26 @@ const uid = Math.random().toString(36).slice(2, 8);
     </g>
 
     <!-- stinger -->
-    <path d="M57 146 l-15 7 l17 2 z" fill="#2b1a0e" />
+    <path d="M52 152 l-16 8 l18 2 z" fill="#2b1a0e" />
 
     <!-- legs -->
-    <path d="M72 158 q-4 11 -9 15" stroke="#2b1a0e" stroke-width="7" stroke-linecap="round" fill="none" />
-    <path d="M94 159 q2 11 -2 16" stroke="#2b1a0e" stroke-width="7" stroke-linecap="round" fill="none" />
+    <path d="M71 166 q-4 11 -9 15" stroke="#2b1a0e" stroke-width="7" stroke-linecap="round" fill="none" />
+    <path d="M95 167 q2 11 -2 16" stroke="#2b1a0e" stroke-width="7" stroke-linecap="round" fill="none" />
 
     <!-- body -->
     <clipPath id={`bee-body-${uid}`}>
-      <ellipse cx="82" cy="136" rx="29" ry="26" transform="rotate(-14 82 136)" />
+      <ellipse cx="82" cy="140" rx="33" ry="30" transform="rotate(-14 82 140)" />
     </clipPath>
-    <ellipse cx="82" cy="136" rx="29" ry="26" transform="rotate(-14 82 136)" fill={`url(#bee-bodyfill-${uid})`} />
+    <ellipse cx="82" cy="140" rx="33" ry="30" transform="rotate(-14 82 140)" fill={`url(#bee-bodyfill-${uid})`} />
     <g clip-path={`url(#bee-body-${uid})`} fill="#2b1a0e">
       <rect x="30" y="112" width="110" height="10" transform="rotate(-14 82 136)" />
-      <rect x="30" y="133" width="110" height="9" transform="rotate(-14 82 136)" />
-      <rect x="30" y="149" width="110" height="9" transform="rotate(-14 82 136)" />
+      <rect x="30" y="136" width="110" height="10" transform="rotate(-14 82 140)" />
+      <rect x="30" y="154" width="110" height="10" transform="rotate(-14 82 140)" />
     </g>
-    <ellipse cx="82" cy="136" rx="29" ry="26" transform="rotate(-14 82 136)" fill="none" stroke="#2b1a0e" stroke-width="2.5" />
+    <ellipse cx="82" cy="140" rx="33" ry="30" transform="rotate(-14 82 140)" fill="none" stroke="#2b1a0e" stroke-width="2.5" />
 
     <!-- left arm -->
-    <path d="M62 126 q-6 9 -2 16" stroke="#2b1a0e" stroke-width="7" stroke-linecap="round" fill="none" />
+    <path d="M58 130 q-7 10 -3 18" stroke="#2b1a0e" stroke-width="7" stroke-linecap="round" fill="none" />
 
     {
       sign && (
@@ -68,7 +68,7 @@ const uid = Math.random().toString(36).slice(2, 8);
       )
     }
     <!-- right arm holding the sign -->
-    <path d="M104 128 q10 -2 16 -10" stroke="#2b1a0e" stroke-width="7" stroke-linecap="round" fill="none" />
+    <path d="M106 130 q10 -3 15 -12" stroke="#2b1a0e" stroke-width="7" stroke-linecap="round" fill="none" />
     <circle cx="120" cy="118" r="5.5" fill="#2b1a0e" />
 
     <!-- antennae -->
