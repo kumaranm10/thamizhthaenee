@@ -16,5 +16,5 @@
 
 ## After
 - Ads: apply to AdSense once the site is live. Ad slots stay off until the three `PUBLIC_AD*`
-  build variables are set. Top and bottom only, child-directed.
+  build variables are set. Home and other content pages only; game and study pages never have them.
 - To undo a bad release: Cloudflare > the Worker > Deployments > roll back.

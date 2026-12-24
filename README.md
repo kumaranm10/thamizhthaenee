@@ -39,7 +39,7 @@ Ads are off until Google AdSense approves the site. To switch them on, set these
 | `PUBLIC_AD_SLOT_TOP` | ad unit id for the top slot |
 | `PUBLIC_AD_SLOT_BOTTOM` | ad unit id for the bottom slot |
 
-Ads only ever appear at the top and bottom of a page, never inside a game, and are tagged as child-directed (see `src/components/AdSlot.astro`).
+Ads appear only on ordinary content pages (those that pass `ads` to `Base.astro`; now just the home page), at the top and bottom. Game and study pages never load them. They are tagged as child-directed (see `src/components/AdSlot.astro`).
 
 ## Known gaps
 

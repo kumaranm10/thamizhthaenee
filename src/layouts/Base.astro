@@ -7,11 +7,15 @@ interface Props {
   description: string;
   home?: boolean;
   wide?: boolean;
+  /** Allow ads. Only for ordinary content pages; never where a child plays or studies. */
+  ads?: boolean;
 }
-const { title, description, home = false, wide = false } = Astro.props;
-const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const { title, description, home = false, wide = false, ads = false } = Astro.props;
 const fullTitle = home ? title : `${title} · தமிழ் தேனீ`;
 const isGame = Astro.url.pathname.startsWith("/games/");
+if (ads && isGame) throw new Error(`${Astro.url.pathname}: game pages must not carry ads`);
+// without `ads`, not even Google's script is loaded
+const client = ads ? import.meta.env.PUBLIC_ADSENSE_CLIENT : undefined;
 ---
 
 <!doctype html>
@@ -60,13 +64,13 @@ const isGame = Astro.url.pathname.startsWith("/games/");
       </nav>
     </header>
 
-    <AdSlot position="top" slot={import.meta.env.PUBLIC_AD_SLOT_TOP} />
+    {ads && <AdSlot position="top" slot={import.meta.env.PUBLIC_AD_SLOT_TOP} />}
 
     <main class={wide ? "wide" : undefined}>
       <slot />
     </main>
 
-    <AdSlot position="bottom" slot={import.meta.env.PUBLIC_AD_SLOT_BOTTOM} />
+    {ads && <AdSlot position="bottom" slot={import.meta.env.PUBLIC_AD_SLOT_BOTTOM} />}
 
     {!wide && isGame && (
       <aside class="turn" id="turn">
