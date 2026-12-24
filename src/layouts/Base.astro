@@ -1,0 +1,61 @@
+---
+import AdSlot from "../components/AdSlot.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  home?: boolean;
+}
+const { title, description, home = false } = Astro.props;
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const fullTitle = home ? title : `${title} · தமிழ் தேனீ`;
+---
+
+<!doctype html>
+<html lang="ta">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f5a623" />
+    <link rel="icon" type="image/png" href="/images/bee-192.png" />
+    <link rel="apple-touch-icon" href="/images/bee-192.png" />
+    <link rel="preload" href="/fonts/NotoSansTamil.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL("/images/bee-512.webp", Astro.site)} />
+    {
+      client && (
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`}
+          crossorigin="anonymous"
+        />
+      )
+    }
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="/" class="brand" aria-label="தமிழ் தேனீ முகப்பு">
+        <img src="/images/bee-160.webp" width="48" height="48" alt="" />
+        <span>தமிழ் தேனீ</span>
+      </a>
+    </header>
+
+    <AdSlot position="top" slot={import.meta.env.PUBLIC_AD_SLOT_TOP} />
+
+    <main>
+      <slot />
+    </main>
+
+    <AdSlot position="bottom" slot={import.meta.env.PUBLIC_AD_SLOT_BOTTOM} />
+
+    <footer class="site-footer">
+      <p>சிறு குழந்தைகளுக்கான இலவச தமிழ் விளையாட்டுகள்</p>
+      <p><a href="/privacy/">தனியுரிமை</a> · <a href="https://www.youtube.com/@thamizhthaenee">யூடியூப்</a></p>
+    </footer>
+  </body>
+</html>

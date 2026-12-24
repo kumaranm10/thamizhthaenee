@@ -1,0 +1,27 @@
+# Rules for agents working on thamizhthaenee.com
+
+Read this before every change. These rules come from the owner, Kumaran.
+
+## What this site is
+Free Tamil letter games for young children (about 3 to 8), built on play: things to drag, sort, match and build. Not text lessons.
+
+## Must
+1. **Tamil-only interface.** Every word a child or parent sees is Tamil. The only exceptions are the English half of the privacy policy and code comments.
+2. **Learning through play.** Each new activity has something to move (drag, sort, match, build) and gives instant, kind feedback. A wrong answer wobbles back with a hint; it never scolds.
+3. **Both input styles.** Use `src/lib/dragdrop.ts` so every game works by drag and by tap-then-target.
+4. **Correct Tamil.** Letters, words and spellings are checked. Example words must be real, common, child-friendly words. Mark anything unverified in the pull request.
+5. **Small and fast.** No UI framework, no heavy libraries, no trackers or analytics scripts. Keep each page under about 300 KB before audio.
+6. **Ads only top and bottom**, through `AdSlot.astro`, tagged child-directed. Never inside a game, never pop-ups, sticky ads or vignettes.
+7. **Tests.** Logic (letter combining, scoring, picking options) gets a Vitest test. `npm test` and `npm run build` must pass.
+8. **Accessible.** Large targets (at least 64 px), readable contrast, `prefers-reduced-motion` respected, labels on controls.
+
+## Never
+- Collect personal data, add sign-ups, or store anything about a child.
+- Add external scripts other than Google AdSense (and only via `AdSlot.astro` / `Base.astro`).
+- Use characters, music or images you don't have the rights to.
+
+## Ideas queue (next games)
+1. எழுத்தும் படமும் (Letter to picture): drag a letter onto the picture of a word that starts with it. Needs real-life pictures.
+2. விடுபட்ட எழுத்து (Finish the word): drag the missing letter into a word.
+3. நினைவு அட்டைகள் (Memory pairs): match a letter with its picture.
+4. தேன் வரைதல் (Trace for honey): letter tracing, ported from the Flutter app.

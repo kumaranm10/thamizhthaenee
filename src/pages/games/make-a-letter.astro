@@ -1,0 +1,252 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base title="எழுத்து சேர்" description="மெய் எழுத்தையும் உயிர் எழுத்தையும் சேர்த்து உயிர்மெய் எழுத்தை உருவாக்கும் தமிழ் விளையாட்டு.">
+  <div class="game-head">
+    <h1>✨ எழுத்து சேர்</h1>
+    <span class="score" aria-live="polite">🍯 <span id="score">0</span> / <span id="total">8</span></span>
+  </div>
+  <p class="hint">மெய்யும் உயிரும் சேர்ந்தால் உயிர்மெய்! மேலே காட்டும் எழுத்தைச் செய்ய, ஒரு மெய்யையும் ஒரு உயிரையும் கிண்ணத்தில் போடு.</p>
+
+  <section id="play">
+    <div class="target">
+      <span class="target-label">இதைச் செய்:</span>
+      <span class="target-char" id="target"></span>
+    </div>
+
+    <div class="bowl">
+      <div class="zone slot mei-slot" id="slot-mei" data-group="mei" aria-label="மெய்">
+        <span class="slot-char" id="char-mei">மெய்</span>
+      </div>
+      <span class="plus" aria-hidden="true">+</span>
+      <div class="zone slot" id="slot-uyir" data-group="uyir" aria-label="உயிர்">
+        <span class="slot-char" id="char-uyir">உயிர்</span>
+      </div>
+      <span class="plus" aria-hidden="true">=</span>
+      <div class="result" id="result" aria-live="polite">?</div>
+    </div>
+
+    <div class="tiles" id="tiles-mei"></div>
+    <div class="tiles" id="tiles-uyir"></div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+  </section>
+
+  <section class="done-panel" id="done" hidden>
+    <div style="font-size:3rem" aria-hidden="true">✨🐝</div>
+    <h2>அருமை! நீ <span id="final"></span> உயிர்மெய் எழுத்துக்களைச் செய்தாய்!</h2>
+    <div class="actions">
+      <button class="big-btn" id="again" type="button">மீண்டும் விளையாடு</button>
+      <a class="big-btn secondary" href="/">முகப்பு</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .target {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 8px 0 16px;
+  }
+  .target-label {
+    font-size: 1.2rem;
+  }
+  .target-char {
+    font-size: clamp(3rem, 14vw, 4.5rem);
+    font-weight: 700;
+    background: white;
+    border: 4px solid var(--honey);
+    border-radius: 24px;
+    padding: 0 22px;
+    min-width: 2em;
+    text-align: center;
+  }
+  .bowl {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(6px, 2vw, 14px);
+    flex-wrap: wrap;
+  }
+  .slot {
+    width: calc(var(--tile) + 18px);
+    height: calc(var(--tile) + 18px);
+  }
+  .mei-slot {
+    border-color: var(--leaf);
+  }
+  .slot-char {
+    font-size: 1rem;
+    opacity: 0.55;
+  }
+  .slot.filled .slot-char {
+    font-size: calc(var(--tile) * 0.5);
+    font-weight: 700;
+    opacity: 1;
+  }
+  .plus {
+    font-size: 2rem;
+    font-weight: 700;
+  }
+  .result {
+    width: calc(var(--tile) + 18px);
+    height: calc(var(--tile) + 18px);
+    display: grid;
+    place-items: center;
+    border-radius: 28px;
+    background: var(--honey-light);
+    font-size: calc(var(--tile) * 0.55);
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  import { CONSONANTS, VOWELS, type Letter } from "../../data/letters";
+  import { combine, pickOptions, shuffle } from "../../lib/tamil";
+  import { playClip, cheer, oops, fanfare } from "../../lib/sound";
+  import { enableDragDrop, wobble } from "../../lib/dragdrop";
+
+  const ROUNDS = 8;
+  // Targets use the consonants children meet first; the options can still be any consonant.
+  const COMMON = ["mei_k", "mei_c", "mei_th", "mei_p", "mei_m", "mei_n", "mei_y", "mei_r", "mei_l", "mei_v", "mei_tt"];
+  const OPTIONS = 3;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const byId = new Map([...CONSONANTS, ...VOWELS].map((l) => [l.id, l]));
+  const slotMei = $("slot-mei");
+  const slotUyir = $("slot-uyir");
+  const feedback = $("feedback");
+  const result = $("result");
+  const scoreEl = $("score");
+
+  let round = 0;
+  let score = 0;
+  let missed = false;
+  let target: { mei: Letter; uyir: Letter; char: string };
+  let chosen: { mei: Letter | null; uyir: Letter | null } = { mei: null, uyir: null };
+  let tileFor: { mei: HTMLElement | null; uyir: HTMLElement | null } = { mei: null, uyir: null };
+  let disable: (() => void) | null = null;
+  $("total").textContent = String(ROUNDS);
+
+  function makeTiles(letters: Letter[], host: HTMLElement): HTMLElement[] {
+    host.innerHTML = "";
+    return letters.map((l) => {
+      const t = document.createElement("div");
+      t.className = `tile ${l.group === "mei" ? "mei" : ""}`;
+      t.textContent = l.char;
+      t.dataset.id = l.id;
+      t.setAttribute("role", "button");
+      t.setAttribute("aria-label", l.char);
+      host.appendChild(t);
+      return t;
+    });
+  }
+
+  function setSlot(group: "mei" | "uyir", letter: Letter | null) {
+    const slot = group === "mei" ? slotMei : slotUyir;
+    const label = $(`char-${group}`);
+    slot.classList.toggle("filled", Boolean(letter));
+    label.textContent = letter ? letter.char : group === "mei" ? "மெய்" : "உயிர்";
+  }
+
+  function clearBowl() {
+    for (const g of ["mei", "uyir"] as const) {
+      if (tileFor[g]) tileFor[g]!.dataset.done = "false";
+      tileFor[g] = null;
+      chosen[g] = null;
+      setSlot(g, null);
+    }
+    result.textContent = "?";
+  }
+
+  function newGame() {
+    round = 0;
+    score = 0;
+    scoreEl.textContent = "0";
+    $("done").hidden = true;
+    $("play").hidden = false;
+    nextRound();
+  }
+
+  function nextRound() {
+    disable?.();
+    if (round >= ROUNDS) return finish();
+    const starters = CONSONANTS.filter((c) => COMMON.includes(c.id));
+    const mei = shuffle(starters.length ? starters : CONSONANTS)[0] as Letter;
+    const uyir = shuffle(VOWELS)[0] as Letter;
+    target = { mei, uyir, char: combine(mei, uyir) };
+    missed = false;
+    chosen = { mei: null, uyir: null };
+    tileFor = { mei: null, uyir: null };
+    clearBowl();
+    feedback.textContent = "";
+    feedback.className = "feedback";
+    $("target").textContent = target.char;
+
+    const tiles = [
+      ...makeTiles(pickOptions(mei, CONSONANTS, OPTIONS), $("tiles-mei")),
+      ...makeTiles(pickOptions(uyir, VOWELS, OPTIONS), $("tiles-uyir")),
+    ];
+
+    disable = enableDragDrop({
+      tiles,
+      zones: [slotMei, slotUyir],
+      onPick: (tile) => playClip(byId.get(tile.dataset.id ?? "")?.audio ?? null),
+      onDrop: (tile, zone) => {
+        const letter = byId.get(tile.dataset.id ?? "");
+        const group = zone.dataset.group as "mei" | "uyir";
+        if (!letter) return false;
+        if (letter.group !== group) {
+          oops();
+          wobble(tile);
+          feedback.textContent = group === "mei" ? "இங்கே புள்ளி உள்ள மெய் எழுத்து வேண்டும்." : "இங்கே உயிர் எழுத்து வேண்டும்.";
+          return false;
+        }
+        if (tileFor[group]) tileFor[group]!.dataset.done = "false"; // swap: old tile goes back
+        tileFor[group] = tile;
+        chosen[group] = letter;
+        tile.dataset.done = "true";
+        setSlot(group, letter);
+        check();
+        return false; // the tile stays in its row, greyed out; the slot shows the letter
+      },
+    });
+  }
+
+  function check() {
+    if (!chosen.mei || !chosen.uyir) return;
+    const made = combine(chosen.mei, chosen.uyir);
+    result.textContent = made;
+    result.classList.remove("pop");
+    void result.offsetWidth;
+    result.classList.add("pop");
+    if (made === target.char) {
+      cheer();
+      if (!missed) {
+        score++;
+        scoreEl.textContent = String(score);
+      }
+      feedback.textContent = `அருமை! ${chosen.mei.char} + ${chosen.uyir.char} = ${made}`;
+      feedback.className = "feedback good";
+      round++;
+      window.setTimeout(nextRound, 1500);
+    } else {
+      missed = true;
+      oops();
+      feedback.textContent = `இது ${made}. நமக்கு ${target.char} வேண்டும். மீண்டும் முயற்சி செய்!`;
+      feedback.className = "feedback";
+      window.setTimeout(clearBowl, 1600);
+    }
+  }
+
+  function finish() {
+    fanfare();
+    $("final").textContent = String(score);
+    $("play").hidden = true;
+    $("done").hidden = false;
+  }
+
+  $("again").addEventListener("click", newGame);
+  newGame();
+</script>

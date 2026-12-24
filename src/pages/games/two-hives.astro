@@ -1,0 +1,151 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base title="இரண்டு கூடுகள்" description="தமிழ் உயிர் எழுத்துக்களையும் மெய்யெழுத்துக்களையும் இரண்டு தேன் கூடுகளில் பிரித்து வைக்கும் விளையாட்டு.">
+  <div class="game-head">
+    <h1>🐝 இரண்டு கூடுகள்</h1>
+    <span class="score" aria-live="polite">🍯 <span id="score">0</span> / <span id="total">8</span></span>
+  </div>
+  <p class="hint">ஒவ்வொரு எழுத்தையும் சரியான கூட்டில் வை. எழுத்தைத் தொட்டால் அதன் ஒலி கேட்கும்.</p>
+
+  <section id="play">
+    <div class="hives">
+      <div class="zone hive" id="hive-uyir" data-group="uyir">
+        <strong>உயிர்</strong>
+        <div class="inside" id="in-uyir"></div>
+      </div>
+      <div class="zone hive" id="hive-mei" data-group="mei">
+        <strong>மெய்</strong>
+        <div class="inside" id="in-mei"></div>
+      </div>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+  </section>
+
+  <section class="done-panel" id="done" hidden>
+    <div style="font-size:3rem" aria-hidden="true">🐝🐝</div>
+    <h2>அருமை! எல்லா எழுத்துக்களும் அவற்றின் கூட்டில்!</h2>
+    <div class="actions">
+      <button class="big-btn" id="again" type="button">மீண்டும் விளையாடு</button>
+      <a class="big-btn secondary" href="/">முகப்பு</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hives {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .hive {
+    min-height: 170px;
+    padding: 12px;
+    align-content: start;
+    gap: 8px;
+    border-radius: 46% 46% 30px 30px;
+    background: #fff3d6;
+  }
+  .hive strong {
+    font-size: 1.5rem;
+  }
+  #hive-mei {
+    border-color: var(--leaf);
+    background: #eef8e8;
+  }
+  .inside {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  import { LETTERS, type Letter } from "../../data/letters";
+  import { shuffle } from "../../lib/tamil";
+  import { playClip, cheer, oops, fanfare } from "../../lib/sound";
+  import { enableDragDrop, wobble } from "../../lib/dragdrop";
+
+  const COUNT = 8;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const tilesEl = $("tiles");
+  const feedback = $("feedback");
+  const scoreEl = $("score");
+  const zones = [$("hive-uyir"), $("hive-mei")];
+  const byId = new Map(LETTERS.map((l) => [l.id, l]));
+
+  let placed = 0;
+  let disable: (() => void) | null = null;
+  $("total").textContent = String(COUNT);
+
+  function newGame() {
+    disable?.();
+    placed = 0;
+    scoreEl.textContent = "0";
+    feedback.textContent = "";
+    $("in-uyir").innerHTML = "";
+    $("in-mei").innerHTML = "";
+    $("done").hidden = true;
+    $("play").hidden = false;
+
+    // half vowels, half consonants (the āytham ஃ is neither, so it sits out)
+    const uyir = shuffle(LETTERS.filter((l) => l.group === "uyir")).slice(0, COUNT / 2);
+    const mei = shuffle(LETTERS.filter((l) => l.group === "mei")).slice(0, COUNT / 2);
+    const picks: Letter[] = shuffle([...uyir, ...mei]);
+
+    tilesEl.innerHTML = "";
+    const tiles = picks.map((l) => {
+      const t = document.createElement("div");
+      t.className = `tile ${l.group === "mei" ? "mei" : ""}`;
+      t.textContent = l.char;
+      t.dataset.id = l.id;
+      t.setAttribute("role", "button");
+      t.setAttribute("aria-label", l.char);
+      tilesEl.appendChild(t);
+      return t;
+    });
+
+    disable = enableDragDrop({
+      tiles,
+      zones,
+      onPick: (tile) => playClip(byId.get(tile.dataset.id ?? "")?.audio ?? null),
+      onDrop: (tile, zone) => {
+        const letter = byId.get(tile.dataset.id ?? "");
+        if (!letter) return false;
+        if (letter.group === zone.dataset.group) {
+          cheer();
+          const chip = document.createElement("span");
+          chip.textContent = letter.char;
+          chip.className = "pop";
+          $(`in-${letter.group}`).appendChild(chip);
+          tile.remove();
+          placed++;
+          scoreEl.textContent = String(placed);
+          feedback.textContent = "அருமை!";
+          feedback.className = "feedback good";
+          if (placed === COUNT) window.setTimeout(finish, 700);
+          return true;
+        }
+        oops();
+        wobble(tile);
+        feedback.textContent = letter.group === "mei" ? "இதில் புள்ளி இருக்கிறது. இது மெய்!" : "புள்ளி இல்லை. இது உயிர்!";
+        feedback.className = "feedback";
+        return false;
+      },
+    });
+  }
+
+  function finish() {
+    fanfare();
+    $("play").hidden = true;
+    $("done").hidden = false;
+  }
+
+  $("again").addEventListener("click", newGame);
+  newGame();
+</script>

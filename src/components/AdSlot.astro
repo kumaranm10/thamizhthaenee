@@ -1,0 +1,35 @@
+---
+/**
+ * One ad slot. Renders nothing until AdSense is approved and both values are set
+ * at build time (PUBLIC_ADSENSE_CLIENT, plus the slot id passed in). Ads go only at
+ * the top and bottom of a page, never inside a game.
+ *
+ * This site is made for children: ad requests are tagged for child-directed
+ * treatment, so only non-personalised ads can show. Check Google's current tag
+ * name (age treatment) before switching ads on.
+ */
+interface Props {
+  slot?: string;
+  position: "top" | "bottom";
+}
+const { slot, position } = Astro.props;
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const enabled = Boolean(client && slot);
+---
+
+{
+  enabled && (
+    <aside class={`ad ad-${position}`} aria-label="விளம்பரம்">
+      <ins
+        class="adsbygoogle"
+        style="display:block"
+        data-ad-client={client}
+        data-ad-slot={slot}
+        data-ad-format="horizontal"
+        data-full-width-responsive="true"
+        data-tag-for-child-directed-treatment="1"
+      />
+      <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  )
+}

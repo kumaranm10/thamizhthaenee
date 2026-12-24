@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+
+const games = [
+  {
+    href: "/games/feed-the-bee/",
+    icon: "🍯",
+    name: "தேனீக்கு உணவு",
+    text: "ஒலியைக் கேள். சரியான எழுத்தைத் தேன் குடுவையில் போடு.",
+  },
+  {
+    href: "/games/two-hives/",
+    icon: "🐝",
+    name: "இரண்டு கூடுகள்",
+    text: "உயிர் எழுத்துக்களையும் மெய்யெழுத்துக்களையும் தனித்தனிக் கூட்டில் வை.",
+  },
+  {
+    href: "/games/make-a-letter/",
+    icon: "✨",
+    name: "எழுத்து சேர்",
+    text: "மெய்யும் உயிரும் சேர்ந்தால் உயிர்மெய்! க் + ஆ = கா",
+  },
+];
+---
+
+<Base
+  title="தமிழ் தேனீ · விளையாடிக் கொண்டே தமிழ் கற்போம்"
+  description="சிறு குழந்தைகளுக்கான இலவச தமிழ் எழுத்து விளையாட்டுகள். இழுத்து விடு, கேள், கற்றுக்கொள்."
+  home
+>
+  <section class="hero">
+    <img src="/images/bee-512.webp" width="120" height="120" alt="தேனீ" />
+    <h1>விளையாடிக் கொண்டே தமிழ் கற்போம்!</h1>
+    <p>ஒரு விளையாட்டைத் தொடு.</p>
+  </section>
+
+  <section class="game-grid" aria-label="விளையாட்டுகள்">
+    {
+      games.map((g) => (
+        <a class="game-card" href={g.href}>
+          <span class="icon" aria-hidden="true">{g.icon}</span>
+          <h2>{g.name}</h2>
+          <p>{g.text}</p>
+        </a>
+      ))
+    }
+  </section>
+</Base>

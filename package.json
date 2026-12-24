@@ -1,0 +1,25 @@
+{
+  "name": "thamizhthaenee",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "தமிழ் தேனீ: Tamil letters learned through play. Drag-and-drop games for young children.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "deploy": "astro build && wrangler deploy"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

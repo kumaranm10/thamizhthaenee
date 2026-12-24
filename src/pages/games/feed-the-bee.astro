@@ -1,0 +1,161 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base title="தேனீக்கு உணவு" description="ஒலியைக் கேட்டு, சரியான தமிழ் உயிர் எழுத்தைத் தேனீயின் குடுவையில் போடும் விளையாட்டு.">
+  <div class="game-head">
+    <h1>🍯 தேனீக்கு உணவு</h1>
+    <span class="score" aria-live="polite">🍯 <span id="score">0</span> / <span id="total">10</span></span>
+  </div>
+  <p class="hint">ஒலியைக் கேள். சரியான எழுத்தைத் தேன் குடுவையில் போடு.</p>
+
+  <p style="text-align:center" id="start-wrap">
+    <button class="big-btn" id="start" type="button">▶ தொடங்கு</button>
+  </p>
+
+  <section id="play" hidden>
+    <div class="bee-row">
+      <img src="/images/bee-512.webp" alt="தேனீ" width="110" height="110" class="bee" id="bee" />
+      <div class="zone jar" id="jar" aria-label="தேன் குடுவை">
+        <span aria-hidden="true">🍯</span>
+      </div>
+    </div>
+    <p style="text-align:center">
+      <button class="big-btn secondary" id="replay" type="button">🔊 மீண்டும் கேள்</button>
+    </p>
+    <div class="tiles" id="tiles"></div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+  </section>
+
+  <section class="done-panel" id="done" hidden>
+    <div style="font-size:3rem" aria-hidden="true">🐝🍯</div>
+    <h2>அருமை! நீ <span id="final"></span> தேன் துளிகள் சேர்த்தாய்!</h2>
+    <div class="actions">
+      <button class="big-btn" id="again" type="button">மீண்டும் விளையாடு</button>
+      <a class="big-btn secondary" href="/">முகப்பு</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .bee-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .jar {
+    width: clamp(130px, 38vw, 180px);
+    height: clamp(130px, 38vw, 180px);
+    border-radius: 40px 40px 56px 56px;
+    font-size: clamp(64px, 18vw, 96px);
+  }
+  .bee {
+    transition: transform 0.3s ease;
+  }
+</style>
+
+<script>
+  import { VOWELS, type Letter } from "../../data/letters";
+  import { pickOptions, shuffle } from "../../lib/tamil";
+  import { playClip, cheer, oops, fanfare } from "../../lib/sound";
+  import { enableDragDrop, wobble } from "../../lib/dragdrop";
+
+  const ROUNDS = 10;
+  const OPTIONS = 4;
+  const PRAISE = ["அருமை!", "சபாஷ்!", "நன்று!", "மிக நன்று!"];
+
+  const voiced = VOWELS.filter((v) => v.audio);
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const tilesEl = $("tiles");
+  const jar = $("jar");
+  const bee = $("bee");
+  const feedback = $("feedback");
+  const scoreEl = $("score");
+
+  let round = 0;
+  let score = 0;
+  let missedThisRound = false;
+  let answer: Letter;
+  let order: Letter[] = [];
+  let disable: (() => void) | null = null;
+
+  $("total").textContent = String(ROUNDS);
+
+  function newGame() {
+    round = 0;
+    score = 0;
+    scoreEl.textContent = "0";
+    order = [];
+    while (order.length < ROUNDS) order.push(...shuffle(voiced));
+    order = order.slice(0, ROUNDS);
+    $("done").hidden = true;
+    $("play").hidden = false;
+    nextRound();
+  }
+
+  function nextRound() {
+    disable?.();
+    if (round >= ROUNDS) return finish();
+    answer = order[round] as Letter;
+    missedThisRound = false;
+    feedback.textContent = "";
+    feedback.className = "feedback";
+    tilesEl.innerHTML = "";
+    const options = pickOptions(answer, voiced, OPTIONS);
+    const tiles = options.map((l) => {
+      const b = document.createElement("div");
+      b.className = "tile";
+      b.textContent = l.char;
+      b.dataset.id = l.id;
+      b.setAttribute("role", "button");
+      b.setAttribute("aria-label", l.char);
+      tilesEl.appendChild(b);
+      return b;
+    });
+    disable = enableDragDrop({
+      tiles,
+      zones: [jar],
+      onDrop: (tile) => {
+        if (tile.dataset.id === answer.id) {
+          if (!missedThisRound) {
+            score++;
+            scoreEl.textContent = String(score);
+          }
+          tile.dataset.done = "true";
+          cheer();
+          bee.classList.remove("pop");
+          void bee.offsetWidth;
+          bee.classList.add("pop");
+          feedback.textContent = PRAISE[Math.floor(Math.random() * PRAISE.length)] ?? "அருமை!";
+          feedback.className = "feedback good";
+          round++;
+          window.setTimeout(nextRound, 1100);
+          return true;
+        }
+        missedThisRound = true;
+        oops();
+        wobble(tile);
+        feedback.textContent = "மீண்டும் கேள், மீண்டும் முயற்சி செய்!";
+        window.setTimeout(() => playClip(answer.audio), 500);
+        return false;
+      },
+    });
+    window.setTimeout(() => playClip(answer.audio), 350);
+  }
+
+  function finish() {
+    fanfare();
+    $("final").textContent = String(score);
+    $("play").hidden = true;
+    $("done").hidden = false;
+  }
+
+  $("replay").addEventListener("click", () => playClip(answer.audio));
+  $("again").addEventListener("click", newGame);
+  // Browsers only allow sound after a tap, so the game starts from a button.
+  $("start").addEventListener("click", () => {
+    $("start-wrap").hidden = true;
+    newGame();
+  });
+</script>
