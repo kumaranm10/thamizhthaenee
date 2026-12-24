@@ -64,8 +64,9 @@ const uid = Math.random().toString(36).slice(2, 8);
     </g>
     <ellipse cx="97" cy="140" rx="33" ry="30" transform="rotate(-14 97 140)" fill="none" stroke="#2b1a0e" stroke-width="2.5" />
 
-    <!-- left arm -->
-    <path d="M73 130 q-7 10 -3 18" stroke="#2b1a0e" stroke-width="7" stroke-linecap="round" fill="none" />
+    <!-- left arm, held out to the side so it reads clearly against the sky -->
+    <path d="M70 128 q-12 4 -17 15" stroke="#2b1a0e" stroke-width="7" stroke-linecap="round" fill="none" />
+    <circle cx="52" cy="145" r="5.5" fill="#2b1a0e" />
 
     {
       basket && (
@@ -77,8 +78,7 @@ const uid = Math.random().toString(36).slice(2, 8);
           <path d="M129 148 C131 132 169 132 171 148 C171 151 129 151 129 148 Z" fill={`url(#bee-honey-${uid})`} stroke="#d97f00" stroke-width="1" />
           <path d="M136 149 q-1 8 2 11 q3 -2 2 -11 z M152 149 q0 11 3 13 q3 -2 2 -13 z M163 149 q0 6 2 7 q2 -1 1 -7 z" fill="#f2a20c" />
           <path d="M139 139 q7 -4 14 -2" stroke="#fff6cf" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".85" />
-          <circle cx="150" cy="167" r="10" fill="#fff6dc" stroke="#8a5420" stroke-width="1.5" />
-          <text x="150" y="173" text-anchor="middle" font-size="15" font-weight="700" fill="#5b3416">
+          <text x="150" y="174" text-anchor="middle" font-size="18" font-weight="700" fill="#fff3c4" stroke="#5b3416" stroke-width="2.4" paint-order="stroke" stroke-linejoin="round">
             {letter}
           </text>
         </g>
