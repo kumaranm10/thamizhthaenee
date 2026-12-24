@@ -1,41 +1,112 @@
 ---
-/** Thenee the bee, drawn in SVG so the wings can flap. Size with CSS (width). */
+/**
+ * Thenee the bee, drawn in SVG to match the Thamizh Thaenee logo, so the wings can flap.
+ * Upright, front-facing, holding the wooden ழ sign. Size with CSS (width).
+ */
 interface Props {
   class?: string;
   id?: string;
   label?: string;
+  sign?: boolean;
 }
-const { class: cls = "", id, label = "தேனீ" } = Astro.props;
+const { class: cls = "", id, label = "தேனீ", sign = true } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 8);
 ---
 
-<svg class={`bee-svg ${cls}`} id={id} viewBox="0 0 140 120" role="img" aria-label={label}>
+<svg class={`bee-svg ${cls}`} id={id} viewBox="0 0 170 190" role="img" aria-label={label}>
+  <defs>
+    <radialGradient id={`bee-face-${uid}`} cx="45%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#ffe680" />
+      <stop offset="0.7" stop-color="#ffd23f" />
+      <stop offset="1" stop-color="#f2b51f" />
+    </radialGradient>
+    <radialGradient id={`bee-bodyfill-${uid}`} cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#ffdb55" />
+      <stop offset="1" stop-color="#f0ac10" />
+    </radialGradient>
+  </defs>
   <g class="bee-bob">
+    <!-- wings, behind the body on the left like the logo -->
     <g class="wing wing-back">
-      <ellipse cx="66" cy="34" rx="20" ry="30" transform="rotate(-25 66 34)" />
+      <path d="M58 104 C30 104 14 92 18 80 C22 68 44 70 60 92 Z" />
+      <path class="vein" d="M58 98 C44 92 30 86 22 82 M50 96 C42 88 36 80 32 76" />
     </g>
     <g class="wing wing-front">
-      <ellipse cx="84" cy="34" rx="20" ry="30" transform="rotate(20 84 34)" />
+      <path d="M62 92 C40 74 34 46 48 38 C62 30 76 52 70 88 Z" />
+      <path class="vein" d="M64 86 C56 70 52 56 50 44 M66 72 C62 60 60 50 58 42" />
     </g>
-    <path d="M28 72 l-16 6 l16 4z" fill="#3a2410" />
-    <ellipse cx="66" cy="76" rx="40" ry="28" fill="#ffc928" stroke="#3a2410" stroke-width="3" />
-    <clipPath id="bee-body-clip"><ellipse cx="66" cy="76" rx="38.5" ry="26.5" /></clipPath>
-    <g clip-path="url(#bee-body-clip)" fill="#3a2410">
-      <rect x="42" y="44" width="10" height="64" />
-      <rect x="62" y="44" width="10" height="64" />
+
+    <!-- stinger -->
+    <path d="M57 146 l-15 7 l17 2 z" fill="#2b1a0e" />
+
+    <!-- legs -->
+    <path d="M72 158 q-4 11 -9 15" stroke="#2b1a0e" stroke-width="7" stroke-linecap="round" fill="none" />
+    <path d="M94 159 q2 11 -2 16" stroke="#2b1a0e" stroke-width="7" stroke-linecap="round" fill="none" />
+
+    <!-- body -->
+    <clipPath id={`bee-body-${uid}`}>
+      <ellipse cx="82" cy="136" rx="29" ry="26" transform="rotate(-14 82 136)" />
+    </clipPath>
+    <ellipse cx="82" cy="136" rx="29" ry="26" transform="rotate(-14 82 136)" fill={`url(#bee-bodyfill-${uid})`} />
+    <g clip-path={`url(#bee-body-${uid})`} fill="#2b1a0e">
+      <rect x="30" y="112" width="110" height="10" transform="rotate(-14 82 136)" />
+      <rect x="30" y="133" width="110" height="9" transform="rotate(-14 82 136)" />
+      <rect x="30" y="149" width="110" height="9" transform="rotate(-14 82 136)" />
     </g>
-    <circle cx="106" cy="64" r="22" fill="#ffd54a" stroke="#3a2410" stroke-width="3" />
-    <path d="M86 52 q20 -16 40 0 l-2 8 q-18 -10 -36 0z" fill="#fff" stroke="#c9c2b4" stroke-width="1.5" />
-    <path d="M96 46 q-6 -18 -14 -22" stroke="#3a2410" stroke-width="3" fill="none" stroke-linecap="round" />
-    <path d="M114 46 q4 -18 12 -24" stroke="#3a2410" stroke-width="3" fill="none" stroke-linecap="round" />
-    <circle cx="82" cy="23" r="4.5" fill="#3a2410" />
-    <circle cx="126" cy="21" r="4.5" fill="#3a2410" />
-    <circle class="eye" cx="100" cy="66" r="4.2" fill="#2a1a0c" />
-    <circle class="eye" cx="115" cy="66" r="4.2" fill="#2a1a0c" />
-    <circle cx="101.4" cy="64.6" r="1.4" fill="#fff" />
-    <circle cx="116.4" cy="64.6" r="1.4" fill="#fff" />
-    <path d="M100 76 q8 7 16 0" stroke="#3a2410" stroke-width="3" fill="none" stroke-linecap="round" />
-    <circle cx="95" cy="74" r="3.5" fill="#ff9a9a" opacity=".7" />
-    <circle cx="121" cy="74" r="3.5" fill="#ff9a9a" opacity=".7" />
+    <ellipse cx="82" cy="136" rx="29" ry="26" transform="rotate(-14 82 136)" fill="none" stroke="#2b1a0e" stroke-width="2.5" />
+
+    <!-- left arm -->
+    <path d="M62 126 q-6 9 -2 16" stroke="#2b1a0e" stroke-width="7" stroke-linecap="round" fill="none" />
+
+    {
+      sign && (
+        <g class="bee-sign">
+          <rect x="118" y="78" width="6" height="74" rx="3" fill="#b07a4a" transform="rotate(14 121 115)" />
+          <rect x="114" y="52" width="44" height="44" rx="9" fill="#a8754a" stroke="#7d5232" stroke-width="2.5" transform="rotate(14 136 74)" />
+          <text x="136" y="84" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" transform="rotate(14 136 74)">ழ</text>
+        </g>
+      )
+    }
+    <!-- right arm holding the sign -->
+    <path d="M104 128 q10 -2 16 -10" stroke="#2b1a0e" stroke-width="7" stroke-linecap="round" fill="none" />
+    <circle cx="120" cy="118" r="5.5" fill="#2b1a0e" />
+
+    <!-- antennae -->
+    <path d="M74 40 q-6 -16 -14 -24" stroke="#2b1a0e" stroke-width="3.5" fill="none" stroke-linecap="round" />
+    <path d="M96 40 q6 -16 16 -22" stroke="#2b1a0e" stroke-width="3.5" fill="none" stroke-linecap="round" />
+    <circle cx="59" cy="15" r="6" fill="#2b1a0e" />
+    <circle cx="113" cy="17" r="6" fill="#2b1a0e" />
+    <circle cx="57" cy="13" r="1.8" fill="#fff" opacity=".6" />
+    <circle cx="111" cy="15" r="1.8" fill="#fff" opacity=".6" />
+
+    <!-- head: dark hood with a heart-shaped hairline, yellow face -->
+    <circle cx="85" cy="74" r="40" fill="#2b1a0e" />
+    <path d="M51 80 C50 60 66 50 85 60 C104 50 120 60 119 80 C118 102 104 113 85 113 C66 113 52 102 51 80 Z" fill={`url(#bee-face-${uid})`} />
+
+    <!-- eyes -->
+    <g class="eye">
+      <ellipse cx="72" cy="84" rx="11" ry="12" fill="#2b1a0e" />
+      <ellipse cx="72" cy="85" rx="9" ry="10" fill="#8a5426" />
+      <circle cx="72" cy="86" r="4.8" fill="#2b1a0e" />
+      <circle cx="68.5" cy="80.5" r="3.8" fill="#fff" />
+      <circle cx="75" cy="89" r="1.5" fill="#fff" />
+      <path d="M62 79 l-5 -3 M63 75 l-4 -5" stroke="#2b1a0e" stroke-width="2" stroke-linecap="round" />
+    </g>
+    <g class="eye">
+      <ellipse cx="98" cy="84" rx="11" ry="12" fill="#2b1a0e" />
+      <ellipse cx="98" cy="85" rx="9" ry="10" fill="#8a5426" />
+      <circle cx="98" cy="86" r="4.8" fill="#2b1a0e" />
+      <circle cx="94.5" cy="80.5" r="3.8" fill="#fff" />
+      <circle cx="101" cy="89" r="1.5" fill="#fff" />
+      <path d="M108 79 l5 -3 M107 75 l4 -5" stroke="#2b1a0e" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    <!-- cheeks, nose, smile -->
+    <ellipse cx="62" cy="99" rx="6.5" ry="4" fill="#ff8f8f" opacity=".55" />
+    <ellipse cx="108" cy="99" rx="6.5" ry="4" fill="#ff8f8f" opacity=".55" />
+    <ellipse cx="85" cy="96" rx="3" ry="2.4" fill="#f08a3c" />
+    <path d="M78 101 q7 9 14 0 z" fill="#9e2f22" />
+    <path d="M81 104.5 q4 3 8 0 q-4 -2 -8 0 z" fill="#ff8a8a" />
   </g>
 </svg>
 
@@ -46,15 +117,20 @@ const { class: cls = "", id, label = "தேனீ" } = Astro.props;
     overflow: visible;
     display: block;
   }
-  .bee-svg .wing ellipse {
-    fill: rgba(225, 245, 255, 0.85);
-    stroke: #8fb8d4;
+  .bee-svg .wing path {
+    fill: rgba(255, 246, 226, 0.88);
+    stroke: #d6b88c;
     stroke-width: 2;
+  }
+  .bee-svg .wing .vein {
+    fill: none;
+    stroke: #d9c29d;
+    stroke-width: 1.2;
   }
   .bee-svg .wing {
     transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: bee-flap 0.13s ease-in-out infinite alternate;
+    transform-origin: 100% 100%;
+    animation: bee-flap 0.12s ease-in-out infinite alternate;
   }
   .bee-svg .wing-back {
     animation-delay: -0.06s;
@@ -69,10 +145,10 @@ const { class: cls = "", id, label = "தேனீ" } = Astro.props;
   }
   @keyframes bee-flap {
     from {
-      transform: scaleY(1) rotate(0deg);
+      transform: scale(1, 1) rotate(0deg);
     }
     to {
-      transform: scaleY(0.35) rotate(-6deg);
+      transform: scale(0.82, 0.45) rotate(10deg);
     }
   }
   @keyframes bee-bob {
