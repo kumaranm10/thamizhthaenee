@@ -1,33 +1,85 @@
 ---
 /**
- * Thenee the coach: a layer over the game where she rewards a right answer with honey in a jar
- * and gives a wrong answer a cheeky (never scary) sting. Driven by src/lib/thenee.ts.
+ * The honey shelf under each game, plus Thenee's coach layer.
+ *
+ * - One honey jar per game. Each right answer (first try) Thenee pours in a share; a perfect game
+ *   fills it to the top and it overflows on the last answer.
+ * - A cheeky bear cub hides behind the jar. On a wrong answer he reaches for the honey and
+ *   Thenee stings him on the bottom: he jumps, shouts அச்சச்சோ!, and ducks back. Silly, never scary.
+ *
+ * Driven by src/lib/thenee.ts. Place this right under the game area.
  */
 import Bee from "./Bee.astro";
 ---
 
-<div class="coach" aria-hidden="true">
-  <div class="coach-stream" id="coach-stream"></div>
-  <div class="coach-jar" id="coach-jar">
-    <svg viewBox="0 0 64 76">
+<div class="honey-shelf" id="honey-shelf">
+  <div class="bear" id="bear" aria-hidden="true">
+    <svg viewBox="0 0 100 100">
+      <g class="bear-arm" id="bear-arm">
+        <ellipse cx="22" cy="74" rx="11" ry="9" fill="#9a6338" />
+        <ellipse cx="16" cy="72" rx="5" ry="4" fill="#e0b48a" />
+      </g>
+      <circle cx="22" cy="22" r="13" fill="#8a5530" />
+      <circle cx="78" cy="22" r="13" fill="#8a5530" />
+      <circle cx="22" cy="22" r="7" fill="#d9a27a" />
+      <circle cx="78" cy="22" r="7" fill="#d9a27a" />
+      <ellipse cx="50" cy="52" rx="38" ry="34" fill="#9a6338" />
+      <ellipse cx="50" cy="66" rx="17" ry="13" fill="#e8c29a" />
+      <ellipse cx="50" cy="60" rx="6.5" ry="5" fill="#3a2410" />
+      <path d="M44 70 q6 6 12 0" stroke="#3a2410" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <g class="bear-eyes-open">
+        <circle cx="35" cy="46" r="5.5" fill="#2a1608" />
+        <circle cx="65" cy="46" r="5.5" fill="#2a1608" />
+        <circle cx="36.8" cy="44.2" r="1.8" fill="#fff" />
+        <circle cx="66.8" cy="44.2" r="1.8" fill="#fff" />
+      </g>
+      <g class="bear-eyes-ouch">
+        <path d="M29 41 l11 5 l-11 5" stroke="#2a1608" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M71 41 l-11 5 l11 5" stroke="#2a1608" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <ellipse cx="27" cy="60" rx="6" ry="3.5" fill="#ff8f8f" opacity=".45" />
+      <ellipse cx="73" cy="60" rx="6" ry="3.5" fill="#ff8f8f" opacity=".45" />
+    </svg>
+  </div>
+
+  <div class="jar" id="honey-jar" role="img" aria-label="தேன் குடுவை">
+    <svg viewBox="0 0 90 110">
       <defs>
-        <clipPath id="jar-inside"><path d="M10 20 Q8 22 8 30 L8 64 Q8 72 16 72 L48 72 Q56 72 56 64 L56 30 Q56 22 54 20 Z" /></clipPath>
+        <clipPath id="jar-inside"><path d="M14 30 Q11 33 11 44 L11 94 Q11 104 22 104 L68 104 Q79 104 79 94 L79 44 Q79 33 76 30 Z" /></clipPath>
         <linearGradient id="jar-honey" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#ffc83d" />
-          <stop offset="1" stop-color="#e88a00" />
+          <stop offset="1" stop-color="#e07c00" />
         </linearGradient>
       </defs>
       <g clip-path="url(#jar-inside)">
-        <rect class="jar-honey" x="0" y="20" width="64" height="56" fill="url(#jar-honey)" />
-        <path class="jar-honey-top" d="M0 34 Q16 30 32 34 T64 34 L64 40 L0 40 Z" fill="#ffd45e" />
+        <g class="jar-level" id="jar-level">
+          <rect x="0" y="30" width="90" height="80" fill="url(#jar-honey)" />
+          <path class="jar-wave" d="M0 30 Q11 26 22 30 T45 30 T68 30 T90 30 L90 36 L0 36 Z" fill="#ffd45e" />
+        </g>
       </g>
-      <path d="M10 20 Q8 22 8 30 L8 64 Q8 72 16 72 L48 72 Q56 72 56 64 L56 30 Q56 22 54 20 Z" fill="rgba(220,240,255,.35)" stroke="#9cc3dd" stroke-width="2.5" />
-      <path d="M14 30 L14 60" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7" />
-      <rect x="6" y="10" width="52" height="12" rx="4" fill="#a8692a" stroke="#7d4a1c" stroke-width="2" />
-      <rect x="18" y="44" width="28" height="16" rx="4" fill="#fff6dc" stroke="#c9a46a" stroke-width="1.2" />
-      <text x="32" y="56" text-anchor="middle" font-size="10" font-weight="700" fill="#7d4a1c">தேன்</text>
+      <path d="M14 30 Q11 33 11 44 L11 94 Q11 104 22 104 L68 104 Q79 104 79 94 L79 44 Q79 33 76 30 Z" fill="rgba(220,240,255,.3)" stroke="#9cc3dd" stroke-width="3" />
+      <path d="M19 44 L19 88" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7" />
+      <g class="jar-overflow" id="jar-overflow">
+        <path d="M8 30 C10 14 80 14 82 30 Z" fill="#ffc83d" stroke="#e07c00" stroke-width="1.5" />
+        <path d="M14 30 q-3 16 1 22 q4 -4 3 -22 z M70 30 q2 20 6 26 q4 -6 1 -26 z M42 30 q0 12 3 14 q3 -2 2 -14 z" fill="#f2a20c" />
+        <path d="M30 22 q12 -6 26 -2" stroke="#fff6cf" stroke-width="3" fill="none" stroke-linecap="round" />
+      </g>
+      <g class="jar-drips" id="jar-drips">
+        <path d="M10 31 q-4 28 -2 58 q1 6 5 6 q4 0 4 -6 q-1 -30 -3 -58 z" fill="#f2a20c" />
+        <path d="M78 31 q3 22 2 44 q0 6 4 6 q4 0 4 -6 q0 -24 -6 -44 z" fill="#f2a20c" />
+        <path d="M50 30 q2 10 1 16 q0 4 3 4 q3 0 2 -4 q-1 -8 -2 -16 z" fill="#f2a20c" />
+      </g>
+      <rect class="jar-lid" id="jar-lid" x="6" y="18" width="78" height="14" rx="5" fill="#a8692a" stroke="#7d4a1c" stroke-width="2" />
+      <rect x="27" y="60" width="36" height="22" rx="5" fill="#fff6dc" stroke="#c9a46a" stroke-width="1.5" />
+      <text x="45" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#7d4a1c">தேன்</text>
     </svg>
   </div>
+  <div class="honey-puddle" id="honey-puddle" aria-hidden="true"></div>
+  <div class="shelf-plank" aria-hidden="true"></div>
+</div>
+
+<div class="coach" aria-hidden="true">
+  <div class="coach-stream" id="coach-stream"></div>
   <div class="coach-bee" id="coach-bee"><Bee letter="" label="தேனீ" /></div>
   <div class="coach-bubble" id="coach-bubble"></div>
   <div class="coach-bubble coach-bubble-target" id="coach-ouch"></div>
@@ -35,6 +87,102 @@ import Bee from "./Bee.astro";
 </div>
 
 <style is:global>
+  .honey-shelf {
+    position: relative;
+    height: 128px;
+    margin: 10px auto 0;
+    max-width: 420px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .shelf-plank {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: 0;
+    height: 12px;
+    border-radius: 6px;
+    background: linear-gradient(#c98a3a, #8a5420);
+    z-index: 3;
+  }
+  .jar {
+    position: relative;
+    z-index: 2;
+    width: 90px;
+    margin-bottom: 10px;
+  }
+  .jar svg {
+    display: block;
+    width: 90px;
+    overflow: visible;
+  }
+  .jar-level {
+    transform: translateY(80px); /* empty; thenee.ts moves it up */
+    transition: transform 0.8s cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+  .jar-wave {
+    animation: jar-wave 2.4s ease-in-out infinite;
+  }
+  @keyframes jar-wave {
+    50% {
+      transform: translateX(-11px);
+    }
+  }
+  .jar-drips {
+    opacity: 0;
+    transform-box: view-box;
+    transform-origin: 50% 27%;
+  }
+  .jar-lid {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+  }
+  .honey-puddle {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    bottom: 8px;
+    width: 170px;
+    height: 16px;
+    margin-left: -85px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 40%, #ffd45e 0%, #f2a20c 60%, #e07c00 100%);
+    opacity: 0;
+    transform: scaleX(0.1);
+  }
+  .jar-overflow {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .bear {
+    position: absolute;
+    z-index: 1;
+    width: 96px;
+    left: calc(50% + 6px);
+    bottom: 6px;
+    transform: translateY(78px); /* hiding behind the shelf */
+  }
+  .bear svg {
+    display: block;
+    width: 96px;
+  }
+  .bear-eyes-ouch {
+    display: none;
+  }
+  .bear.ouch .bear-eyes-ouch {
+    display: inline;
+  }
+  .bear.ouch .bear-eyes-open {
+    display: none;
+  }
+  .bear-arm {
+    transform-box: fill-box;
+    transform-origin: 100% 50%;
+  }
+
   .coach {
     position: fixed;
     inset: 0;
@@ -49,24 +197,9 @@ import Bee from "./Bee.astro";
     opacity: 0;
     will-change: transform, opacity;
   }
-  .coach-bee {
-    width: 116px;
-  }
+  .coach-bee,
   .coach-bee .bee-svg {
     width: 116px;
-  }
-  .coach-jar {
-    width: 64px;
-  }
-  .coach-jar svg {
-    display: block;
-    width: 64px;
-    overflow: visible;
-  }
-  .coach-jar .jar-honey,
-  .coach-jar .jar-honey-top {
-    transform-box: view-box;
-    transform-origin: 32px 72px;
   }
   .coach-stream {
     width: 8px;
@@ -99,5 +232,10 @@ import Bee from "./Bee.astro";
     position: absolute;
     left: 35px;
     top: 10px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .jar-wave {
+      animation: none;
+    }
   }
 </style>

@@ -31,6 +31,8 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   </div>
   <p class="feedback" id="feedback" aria-live="polite"></p>
 
+  <TheneeCoach />
+
   <section class="done-panel" id="done" hidden>
     <div style="font-size:3rem" aria-hidden="true">🧺🥭</div>
     <h2>அருமை! நீ <span id="final"></span> மாம்பழங்களைப் பிடித்தாய்!</h2>
@@ -39,7 +41,6 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
       <a class="big-btn secondary" href="/">முகப்பு</a>
     </div>
   </section>
-  <TheneeCoach />
 </Base>
 
 <style>
@@ -67,7 +68,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   }
   .orchard {
     position: relative;
-    height: clamp(380px, 60vh, 540px);
+    height: clamp(320px, 48vh, 500px);
     overflow: hidden;
     border-radius: 28px;
     background: linear-gradient(#cdeaff, #f2fbff 75%);
@@ -187,7 +188,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   import { shuffle } from "../../lib/tamil";
   import { playClip, cheer, oops, fanfare } from "../../lib/sound";
   import { wobble } from "../../lib/dragdrop";
-  import { honeyReward, funnySting, bonk } from "../../lib/thenee";
+  import { honeyReward, funnySting, resetHoney, honeySettled, isJarFull } from "../../lib/thenee";
   import { confetti, loop } from "../../lib/fx";
 
   const ROUNDS = 10;
@@ -226,6 +227,8 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   let basketX = 0;
   let sinceSpawn = 0;
   let playing = false;
+  let honey = 0;
+  let missedTarget = false;
   let stop: (() => void) | null = null;
   $("total").textContent = String(ROUNDS);
 
@@ -341,7 +344,8 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
       mangoes = mangoes.filter((o) => o !== m);
       m.el.remove();
       cheer();
-      honeyReward(basket, document.querySelector(".score"));
+      if (!missedTarget) honeyReward(++honey);
+      missedTarget = false;
       basket.animate(
         [
           { transform: `translateX(${basketX}px) scale(1, 1)` },
@@ -363,12 +367,9 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
       setTarget();
     } else {
       oops();
-      // freeze the wrong mango where it was caught; Thenee stings it, then it rolls away
-      mangoes = mangoes.filter((o) => o !== m);
-      funnySting(m.el).then(() => {
-        mangoes.push(m);
-        remove(m, "bounce");
-      });
+      missedTarget = true;
+      remove(m, "bounce");
+      funnySting();
       wobble(targetBtn);
       feedback.textContent = `இது ${m.letter.char}. ${target.char} உள்ள மாம்பழத்தைப் பிடி!`;
       feedback.className = "feedback";
@@ -388,6 +389,9 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     round = 0;
     score = 0;
     sinceSpawn = SPAWN_EVERY; // first mango straight away
+    honey = 0;
+    missedTarget = false;
+    resetHoney(ROUNDS);
     scoreEl.textContent = "0";
     targets = shuffle(LETTERS).slice(0, ROUNDS);
     $("done").hidden = true;
@@ -398,7 +402,8 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     stop = loop(step);
   }
 
-  function finish() {
+  async function finish() {
+    await honeySettled();
     playing = false;
     stop?.();
     fanfare();

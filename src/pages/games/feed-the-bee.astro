@@ -25,6 +25,8 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   </div>
   <p class="feedback" id="feedback" aria-live="polite"></p>
 
+  <TheneeCoach />
+
   <section class="done-panel" id="done" hidden>
     <div style="font-size:3rem" aria-hidden="true">🐝🌼🍯</div>
     <h2>அருமை! தேனீ <span id="final"></span> பூக்களில் தேன் குடித்தது!</h2>
@@ -33,13 +35,12 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
       <a class="big-btn secondary" href="/">முகப்பு</a>
     </div>
   </section>
-  <TheneeCoach />
 </Base>
 
 <style>
   .meadow {
     position: relative;
-    min-height: clamp(380px, 60vh, 520px);
+    min-height: clamp(340px, 50vh, 480px);
     border-radius: 28px;
     background: linear-gradient(#d6efff, #f3fbff 55%, #bfe6a5 56%, #9fd67f);
     padding: 20px 12px 16px;
@@ -156,8 +157,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   import { playClip, cheer, oops, fanfare } from "../../lib/sound";
   import { enableDragDrop, wobble } from "../../lib/dragdrop";
   import { confetti } from "../../lib/fx";
-  import { honeyReward, bonk } from "../../lib/thenee";
-  import { buzz } from "../../lib/sound";
+  import { honeyReward, funnySting, resetHoney, honeySettled, isJarFull } from "../../lib/thenee";
 
   const ROUNDS = 10;
   const FLOWERS = 3;
@@ -189,6 +189,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     round = 0;
     score = 0;
     scoreEl.textContent = "0";
+    resetHoney(ROUNDS);
     order = [];
     while (order.length < ROUNDS) order.push(...shuffle(voiced));
     order = order.slice(0, ROUNDS);
@@ -228,7 +229,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
       onDrop: (_tile, flower, how) => {
         if (flower.dataset.id === answer.id) {
           flyTo(flower, how);
-          window.setTimeout(() => honeyReward(flower, document.querySelector(".score"), { jarOnly: true }), 600);
+          if (!missed) window.setTimeout(() => honeyReward(score, { actor: bee }), 1200);
           if (!missed) score++;
           scoreEl.textContent = String(score);
           cheer();
@@ -239,12 +240,12 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
           feedback.textContent = PRAISE[Math.floor(Math.random() * PRAISE.length)] ?? "அருமை!";
           feedback.className = "feedback good";
           round++;
-          window.setTimeout(nextRound, 2000);
+          window.setTimeout(nextRound, 3400);
           return true;
         }
         missed = true;
         oops();
-        stingFlower(flower);
+        funnySting({ actor: bee });
         feedback.textContent = `இது ${flower.textContent}. மீண்டும் கேள்!`;
         window.setTimeout(() => playClip(answer.audio), 500);
         return false;
@@ -272,32 +273,9 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     bee.animate(frames, { duration: 1150, easing: "ease-in-out" });
   }
 
-  /** The child's bee winds up, pokes the wrong flower with her stinger (boing!), spins and flies home giggling. */
-  function stingFlower(flower: HTMLElement) {
-    buzz();
-    const b = bee.getBoundingClientRect();
-    const f = flower.getBoundingClientRect();
-    // stinger tip (bottom left of the bee) to the flower's upper right
-    const dx = f.left + f.width * 0.65 - (b.left + b.width * 0.26);
-    const dy = f.top + f.height * 0.3 - (b.top + b.height * 0.84);
-    const at = (x: number, y: number, r = 0) => `translate(${x}px, ${y}px) rotate(${r}deg)`;
-    bee.animate(
-      [
-        { transform: at(0, 0) },
-        { transform: at(dx + 50, dy - 50, 16), offset: 0.3 },
-        { transform: at(dx + 56, dy - 56, 22), offset: 0.4 },
-        { transform: at(dx, dy, -12), offset: 0.48 },
-        { transform: at(dx + 30, dy - 40, 120), offset: 0.62 },
-        { transform: at(dx + 34, dy - 46, 360), offset: 0.75 },
-        { transform: at(0, 0, 360) },
-      ],
-      { duration: 1500, easing: "ease-in-out" },
-    );
-    window.setTimeout(() => bonk(flower), 700);
-  }
-
-  function finish() {
-    fanfare();
+  async function finish() {
+    await honeySettled();
+    if (!isJarFull()) fanfare();
     $("final").textContent = String(score);
     meadow.hidden = true;
     $("done").hidden = false;

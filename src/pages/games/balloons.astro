@@ -23,6 +23,8 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   </div>
   <p class="feedback" id="feedback" aria-live="polite"></p>
 
+  <TheneeCoach />
+
   <section class="done-panel" id="done" hidden>
     <div style="font-size:3rem" aria-hidden="true">🎈🎉</div>
     <h2>அருமை! நீ <span id="final"></span> பலூன்களை வெடித்தாய்!</h2>
@@ -31,7 +33,6 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
       <a class="big-btn secondary" href="/">முகப்பு</a>
     </div>
   </section>
-  <TheneeCoach />
 </Base>
 
 <style>
@@ -58,7 +59,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   }
   .sky {
     position: relative;
-    height: clamp(380px, 62vh, 560px);
+    height: clamp(320px, 50vh, 520px);
     overflow: hidden;
     border-radius: 28px;
     background: linear-gradient(#bfe3ff, #eaf6ff 70%, #d9f2c9);
@@ -168,7 +169,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   import { pickOptions, shuffle } from "../../lib/tamil";
   import { playClip, cheer, oops, fanfare } from "../../lib/sound";
   import { wobble } from "../../lib/dragdrop";
-  import { honeyReward, funnySting, bonk } from "../../lib/thenee";
+  import { honeyReward, funnySting, resetHoney, honeySettled, isJarFull } from "../../lib/thenee";
   import { confetti, loop } from "../../lib/fx";
 
   const ROUNDS = 10;
@@ -287,7 +288,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
       ).finished.then(() => b.el.remove(), () => b.el.remove());
       if (!missed) score++;
       scoreEl.textContent = String(score);
-      honeyReward(b.el, document.querySelector(".score"));
+      if (!missed) honeyReward(score);
       feedback.textContent = PRAISE[Math.floor(Math.random() * PRAISE.length)] ?? "அருமை!";
       feedback.className = "feedback good";
       round++;
@@ -302,7 +303,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
       }, 1900);
     } else {
       missed = true;
-      funnySting(b.el);
+      funnySting();
       oops();
       b.el.classList.add("nope");
       window.setTimeout(() => b.el.classList.remove("nope"), 500);
@@ -319,6 +320,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     round = 0;
     score = 0;
     scoreEl.textContent = "0";
+    resetHoney(ROUNDS);
     targets = [];
     while (targets.length < ROUNDS) targets.push(...shuffle(LETTERS));
     targets = targets.slice(0, ROUNDS);
@@ -329,7 +331,8 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     stop = loop(step);
   }
 
-  function finish() {
+  async function finish() {
+    await honeySettled();
     stop?.();
     fanfare();
     $("final").textContent = String(score);

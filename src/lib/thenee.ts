@@ -1,58 +1,49 @@
 /**
- * Thenee's reactions, played on the coach layer (components/TheneeCoach.astro).
+ * Thenee's reactions, using the honey shelf and coach layer in components/TheneeCoach.astro.
  *
- * honeyReward(target): she flies in, tips honey from her basket into a jar that fills up,
- *   and the jar flies into the score badge.
- * funnySting(target): she winds up, gives the wrong object a cheeky poke with her stinger,
- *   it boings with dizzy stars and "அச்சச்சோ!", and she giggles "ஹிஹி!". Silly, never scary.
+ * resetHoney(total)   empty the jar at the start of a game.
+ * honeyReward(count)  Thenee flies to the jar, tips her basket and pours; the jar fills to count/total.
+ *                     On the last right answer of a perfect game it overflows.
+ * funnySting()        the bear cub reaches for the honey; Thenee stings him on the bottom, he jumps
+ *                     with dizzy stars and "அச்சச்சோ!", and ducks back. Silly, never scary.
  *
- * Each returns a promise that settles when the animation is done. With reduced motion,
- * only the speech bubble shows.
+ * By default a coach Thenee flies in from off screen. A game whose player is already Thenee
+ * (bee and flowers) passes { actor } so that bee does it and returns home.
  */
-import { reducedMotion } from "./fx";
-import { boing, buzz, pour } from "./sound";
+import { reducedMotion, confetti } from "./fx";
+import { boing, buzz, pour, fanfare } from "./sound";
 
-const BEE = 116; // px, matches .coach-bee width
 const STING = { x: 0.26, y: 0.84 }; // stinger tip, as a share of the bee box
 const BASKET = { x: 0.75, y: 0.86 }; // basket mouth, as a share of the bee box
+const JAR_EMPTY = 80; // jar-level translateY when empty (px in the jar's own units)
 
 const $ = (id: string) => document.getElementById(id);
+let total = 10;
 let busy: Promise<void> = Promise.resolve();
-let pending = 0; // reactions waiting or playing
+let pending = 0;
 
-function centre(el: Element) {
+interface Opts {
+  actor?: HTMLElement;
+}
+
+function rect(el: Element) {
   const r = el.getBoundingClientRect();
-  return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, top: r.top };
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, left: r.left, top: r.top };
 }
 
-const at = (x: number, y: number, extra = "") => `translate(${x}px, ${y}px) ${extra}`;
-
-function play(el: HTMLElement, frames: Keyframe[], ms: number, easing = "ease-in-out"): Promise<void> {
-  return el
-    .animate(frames, { duration: ms, easing, fill: "forwards" })
-    .finished.then(
-      () => undefined,
-      () => undefined,
-    );
-}
-
-function bubble(id: string, text: string, x: number, y: number, ms: number): Promise<void> {
-  const b = $(id);
-  if (!b) return Promise.resolve();
-  b.textContent = text;
-  const w = b.offsetWidth || 120;
-  const bx = Math.max(8, Math.min(window.innerWidth - w - 8, x - w / 2));
-  return play(
-    b,
-    [
-      { transform: at(bx, y + 10, "scale(.6)"), opacity: 0 },
-      { transform: at(bx, y, "scale(1.08)"), opacity: 1, offset: 0.15 },
-      { transform: at(bx, y, "scale(1)"), opacity: 1, offset: 0.25 },
-      { transform: at(bx, y - 6, "scale(1)"), opacity: 1, offset: 0.85 },
-      { transform: at(bx, y - 16, "scale(.9)"), opacity: 0 },
-    ],
-    ms,
+function play(el: Element, frames: Keyframe[], ms: number, easing = "ease-in-out"): Promise<void> {
+  return el.animate(frames, { duration: ms, easing, fill: "forwards" }).finished.then(
+    () => undefined,
+    () => undefined,
   );
+}
+
+const wait = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms));
+let jarFull = false;
+
+/** True once the jar has overflowed in this game (the games skip their own fanfare then). */
+export function isJarFull(): boolean {
+  return jarFull;
 }
 
 function queue(run: () => Promise<void>): Promise<void> {
@@ -64,241 +55,361 @@ function queue(run: () => Promise<void>): Promise<void> {
   return busy;
 }
 
-/** Honey for a right answer. `target` is where the answer was (a balloon, the basket, a flower). */
-export function honeyReward(target: Element, scoreEl?: Element | null, opts: { jarOnly?: boolean } = {}): Promise<void> {
-  const t = centre(target);
+/**
+ * The coach bee does the flying. With { actor }, she takes off from where the player's bee is and
+ * lands back there, and the player's bee is hidden meanwhile, so it looks like the same bee.
+ */
+function mover(opts: Opts) {
+  const el = $("coach-bee") as HTMLElement;
+  const size = el?.offsetWidth || 116;
+  if (opts.actor) {
+    const r = opts.actor.getBoundingClientRect();
+    return {
+      el,
+      size,
+      home: { x: r.left + r.width / 2 - size / 2, y: r.top + r.height / 2 - size / 2 },
+      at: (x: number, y: number, extra = "") => `translate(${x}px, ${y}px) ${extra}`,
+      coach: false,
+      actor: opts.actor,
+    };
+  }
+  return {
+    el,
+    size,
+    home: { x: window.innerWidth + 40, y: -160 },
+    at: (x: number, y: number, extra = "") => `translate(${x}px, ${y}px) ${extra}`,
+    coach: true,
+    actor: undefined as HTMLElement | undefined,
+  };
+}
+
+/** Hide the player's bee while the coach stands in for it; returns a function that shows it again. */
+function standIn(m: ReturnType<typeof mover>): () => void {
+  if (!m.actor) return () => undefined;
+  const a = m.actor;
+  a.style.visibility = "hidden";
+  return () => {
+    m.el.getAnimations().forEach((x) => x.cancel());
+    m.el.style.opacity = "0";
+    a.style.visibility = "";
+  };
+}
+
+function bubble(id: string, text: string, x: number, y: number, ms: number): Promise<void> {
+  const b = $(id);
+  if (!b) return Promise.resolve();
+  b.textContent = text;
+  const w = b.offsetWidth || 120;
+  const bx = Math.max(8, Math.min(window.innerWidth - w - 8, x - w / 2));
+  const t = (yy: number, s: string) => `translate(${bx}px, ${yy}px) scale(${s})`;
+  return play(
+    b,
+    [
+      { transform: t(y + 10, ".6"), opacity: 0 },
+      { transform: t(y, "1.08"), opacity: 1, offset: 0.15 },
+      { transform: t(y, "1"), opacity: 1, offset: 0.25 },
+      { transform: t(y - 6, "1"), opacity: 1, offset: 0.85 },
+      { transform: t(y - 16, ".9"), opacity: 0 },
+    ],
+    ms,
+  );
+}
+
+function setLevel(count: number) {
+  const level = $("jar-level");
+  const share = Math.max(0, Math.min(1, count / total));
+  if (level) level.style.transform = `translateY(${JAR_EMPTY * (1 - share)}px)`;
+}
+
+/** Empty the jar and hide the overflow, for a new game of `n` right answers. */
+export function resetHoney(n: number): void {
+  total = Math.max(1, n);
+  jarFull = false;
+  setLevel(0);
+  for (const id of ["jar-overflow", "jar-drips", "jar-lid", "honey-puddle", "honey-jar"]) {
+    const el = $(id);
+    el?.getAnimations().forEach((a) => a.cancel());
+    if (el && id !== "jar-lid" && id !== "honey-jar") el.style.opacity = "0";
+  }
+}
+
+/** Resolves once every queued honey or sting scene has played out. */
+export function honeySettled(): Promise<void> {
+  return busy;
+}
+
+/** Pour honey for a right answer; `count` is the honey earned so far, including this one. */
+export function honeyReward(count: number, opts: Opts = {}): Promise<void> {
   return queue(async () => {
-    const bee = $("coach-bee");
-    const jar = $("coach-jar");
+    const jar = $("honey-jar");
     const stream = $("coach-stream");
-    if (!bee || !jar || !stream) return;
-    const W = window.innerWidth;
-    const H = window.innerHeight;
-    // the jar sits just below the answer, kept on screen
-    const jx = Math.max(10, Math.min(W - 74, t.x - 32));
-    const jy = Math.max(90, Math.min(H - 96, t.y + t.h / 2 - 20));
-    // Thenee hovers so the basket mouth is above the jar
-    const bx = jx + 32 - BEE * BASKET.x;
-    const by = jy - 70 - BEE * BASKET.y;
+    if (!jar || !stream) return setLevel(count);
+    jar.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
+    const full = count >= total;
 
     if (reducedMotion()) {
-      await bubble("coach-bubble", "தேன்! 🍯", t.x, t.top - 50, 1200);
+      setLevel(count);
+      if (full) await overflow();
       return;
     }
 
-    jar.querySelectorAll<SVGElement>(".jar-honey, .jar-honey-top").forEach((h) => (h.style.transform = "scaleY(0)"));
-    if (opts.jarOnly) {
-      pour();
-      await play(jar, [{ transform: at(jx, jy + 20, "scale(.4)"), opacity: 0 }, { transform: at(jx, jy, "scale(1.12)"), opacity: 1, offset: 0.6 }, { transform: at(jx, jy, "scale(1)"), opacity: 1 }], 380, "ease-out");
-      await Promise.all(
-        [...jar.querySelectorAll<SVGElement>(".jar-honey, .jar-honey-top")].map((h) =>
-          h.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: 600, easing: "ease-out", fill: "forwards" }).finished.catch(() => undefined),
-        ),
-      );
-      await jarToScore(jar, jx, jy, scoreEl);
-      return;
-    }
-    // fly in from the top right corner with a swoop
-    const fly = play(
-      bee,
+    const m = mover(opts);
+    if (!m.el) return setLevel(count);
+    const restore = standIn(m);
+    const j = rect(jar);
+    // hover so the basket mouth sits above the jar's mouth
+    const bx = j.x - m.size * BASKET.x;
+    const by = j.top - 46 - m.size * BASKET.y;
+    const enter = m.coach ? { x: m.home.x, y: m.home.y } : m.home;
+
+    await play(
+      m.el,
       [
-        { transform: at(W + 40, -140, "rotate(-20deg)"), opacity: 1 },
-        { transform: at((W + bx) / 2, by - 80, "rotate(-8deg)"), opacity: 1, offset: 0.55 },
-        { transform: at(bx, by, "rotate(0deg)"), opacity: 1 },
+        { transform: m.at(enter.x, enter.y, "rotate(-15deg)"), opacity: 1 },
+        { transform: m.at((enter.x + bx) / 2, Math.min(enter.y, by) - 60, "rotate(-6deg)"), opacity: 1, offset: 0.55 },
+        { transform: m.at(bx, by, "rotate(0deg)"), opacity: 1 },
       ],
-      520,
+      560,
       "cubic-bezier(.3,.7,.3,1)",
     );
-    const jarIn = play(
-      jar,
-      [
-        { transform: at(jx, jy + 20, "scale(.4)"), opacity: 0 },
-        { transform: at(jx, jy, "scale(1.12)"), opacity: 1, offset: 0.7 },
-        { transform: at(jx, jy, "scale(1)"), opacity: 1 },
-      ],
-      380,
-      "ease-out",
-    );
-    await Promise.all([fly, jarIn]);
 
     // tip the basket and pour
     pour();
-    const sx = jx + 28;
-    const sy = by + BEE * BASKET.y + 4;
-    const len = Math.max(20, jy + 18 - sy);
+    const sx = bx + m.size * BASKET.x - 4;
+    const sy = by + m.size * BASKET.y + 4;
+    const len = Math.max(16, j.top + 24 - sy);
     stream.style.height = `${len}px`;
-    const tilt = play(
-      bee,
-      [
-        { transform: at(bx, by, "rotate(0deg)"), opacity: 1 },
-        { transform: at(bx - 6, by + 4, "rotate(-14deg)"), opacity: 1, offset: 0.2 },
-        { transform: at(bx - 6, by + 6, "rotate(-14deg)"), opacity: 1, offset: 0.8 },
-        { transform: at(bx, by, "rotate(0deg)"), opacity: 1 },
-      ],
-      760,
-    );
-    const flow = play(
-      stream,
-      [
-        { transform: at(sx, sy, "scaleY(0)"), opacity: 1 },
-        { transform: at(sx, sy, "scaleY(1)"), opacity: 1, offset: 0.25 },
-        { transform: at(sx, sy + len * 0.6, "scaleY(.4)"), opacity: 1, offset: 0.8 },
-        { transform: at(sx, sy + len, "scaleY(0)"), opacity: 0 },
-      ],
-      760,
-    );
-    const fills = [...jar.querySelectorAll<SVGElement>(".jar-honey, .jar-honey-top")].map((h) =>
-      h
-        .animate([{ transform: "scaleY(0)" }, { transform: "scaleY(0)", offset: 0.2 }, { transform: "scaleY(1)" }], {
-          duration: 760,
-          easing: "ease-out",
-          fill: "forwards",
-        })
-        .finished.catch(() => undefined),
-    );
-    await Promise.all([tilt, flow, ...fills]);
+    const s = (yy: number, k: string) => `translate(${sx}px, ${yy}px) scaleY(${k})`;
+    window.setTimeout(() => setLevel(count), 250);
+    await Promise.all([
+      play(
+        m.el,
+        [
+          { transform: m.at(bx, by, "rotate(0deg)"), opacity: 1 },
+          { transform: m.at(bx - 6, by + 4, "rotate(-14deg)"), opacity: 1, offset: 0.2 },
+          { transform: m.at(bx - 6, by + 6, "rotate(-14deg)"), opacity: 1, offset: 0.8 },
+          { transform: m.at(bx, by, "rotate(0deg)"), opacity: 1 },
+        ],
+        800,
+      ),
+      play(
+        stream,
+        [
+          { transform: s(sy, "0"), opacity: 1 },
+          { transform: s(sy, "1"), opacity: 1, offset: 0.25 },
+          { transform: s(sy + len * 0.6, ".4"), opacity: 1, offset: 0.8 },
+          { transform: s(sy + len, "0"), opacity: 0 },
+        ],
+        800,
+      ),
+    ]);
+    jar.animate([{ transform: "scale(1)" }, { transform: "scale(1.08, .94)" }, { transform: "scale(1)" }], { duration: 300 });
 
-    // the jar hops into the score badge; Thenee waves and zooms off
-    const toScore = jarToScore(jar, jx, jy, scoreEl);
-    const off = play(
-      bee,
+    bubble("coach-bubble", full ? "நிறைஞ்சிடுச்சு! 🍯🎉" : "இந்தா தேன்! 🍯", bx + m.size / 2, by - 44, full ? 1600 : 1000);
+    const leave = play(
+      m.el,
       [
-        { transform: at(bx, by, "rotate(0deg)"), opacity: 1 },
-        { transform: at(bx, by - 8, "rotate(10deg)"), opacity: 1, offset: 0.15 },
-        { transform: at(bx, by - 4, "rotate(-10deg)"), opacity: 1, offset: 0.3 },
-        { transform: at(-160, by - 160, "rotate(-25deg)"), opacity: 1 },
+        { transform: m.at(bx, by, "rotate(0deg)"), opacity: 1 },
+        { transform: m.at(bx, by - 8, "rotate(10deg)"), opacity: 1, offset: 0.15 },
+        { transform: m.at(bx, by - 4, "rotate(-10deg)"), opacity: 1, offset: 0.3 },
+        m.coach
+          ? { transform: m.at(-170, by - 200, "rotate(-25deg)"), opacity: 1 }
+          : { transform: m.at(m.home.x, m.home.y, "rotate(0deg)"), opacity: 1 },
       ],
       700,
       "ease-in",
     );
-    bubble("coach-bubble", "இந்தா தேன்! 🍯", bx + BEE / 2, by - 44, 1100);
-    await Promise.all([toScore, off]);
+    if (full) await Promise.all([leave, overflow()]);
+    else await leave;
+    restore();
   });
 }
 
-async function jarToScore(jar: HTMLElement, jx: number, jy: number, scoreEl?: Element | null): Promise<void> {
-  const s = scoreEl ? centre(scoreEl) : { x: window.innerWidth - 60, y: 60 };
-  await play(
-    jar,
-    [
-      { transform: at(jx, jy, "scale(1)"), opacity: 1 },
-      { transform: at(jx, jy - 30, "scale(1.15) rotate(-8deg)"), opacity: 1, offset: 0.25 },
-      { transform: at((jx + s.x) / 2, Math.min(jy, s.y) - 60, "scale(.8) rotate(10deg)"), opacity: 1, offset: 0.6 },
-      { transform: at(s.x - 16, s.y - 18, "scale(.35)"), opacity: 0 },
-    ],
-    620,
-    "ease-in-out",
-  );
-  if (scoreEl instanceof HTMLElement) {
-    scoreEl.animate([{ transform: "scale(1)" }, { transform: "scale(1.25)" }, { transform: "scale(1)" }], { duration: 350 });
+/** The jar brims over: honey heaps above the rim, drips down, confetti and a fanfare. */
+async function overflow(): Promise<void> {
+  const over = $("jar-overflow");
+  const jar = $("honey-jar");
+  const shelf = $("honey-shelf");
+  if (!over || !jar) return;
+  jarFull = true;
+  const keep = { fill: "forwards" as FillMode };
+  const drips = $("jar-drips");
+  const lid = $("jar-lid");
+  const puddle = $("honey-puddle");
+  fanfare();
+  if (reducedMotion()) {
+    for (const el of [over, drips, puddle]) if (el) el.style.opacity = "1";
+    if (puddle) puddle.style.transform = "scaleX(1)";
+    return;
   }
-}
-
-/** The wrong object boings, with dizzy stars and "அச்சச்சோ!". Used by funnySting, and by games whose own bee does the poke. */
-export function bonk(target: HTMLElement, t = centre(target)): Promise<void> {
-  const stars = $("coach-stars");
+  // the lid pops off with a wobble and lands on the shelf beside the jar
+  lid?.animate(
+    [
+      { transform: "translate(0, 0) rotate(0)" },
+      { transform: "translate(-16px, -46px) rotate(-160deg)", offset: 0.4 },
+      { transform: "translate(-80px, 86px) rotate(-350deg)", offset: 0.85 },
+      { transform: "translate(-84px, 81px) rotate(-360deg)" },
+    ],
+    { duration: 900, easing: "cubic-bezier(.3,.6,.4,1)", ...keep },
+  );
   boing();
-  const r = getComputedStyle(target).transform;
-  const base = r && r !== "none" ? r : "";
-  target.animate(
+  // the jar does a happy squish while the honey bubbles over the rim
+  jar.animate(
     [
-      { transform: `${base} scale(1,1)` },
-      { transform: `${base} scale(1.25,.7)`, offset: 0.15 },
-      { transform: `${base} translateY(-22px) scale(.9,1.15)`, offset: 0.4 },
-      { transform: `${base} translateY(0) scale(1.08,.92)`, offset: 0.65 },
-      { transform: `${base} rotate(-6deg)`, offset: 0.8 },
-      { transform: `${base} scale(1,1)` },
+      { transform: "scale(1, 1)" },
+      { transform: "scale(1.18, 0.86)", offset: 0.25 },
+      { transform: "scale(0.92, 1.12)", offset: 0.5 },
+      { transform: "scale(1.06, 0.95)", offset: 0.75 },
+      { transform: "scale(1, 1)" },
     ],
-    { duration: 650, easing: "ease-out" },
+    { duration: 800, easing: "ease-out" },
   );
-  bubble("coach-ouch", "அச்சச்சோ!", t.x, t.top - 72, 1100);
-  if (!stars || reducedMotion()) return Promise.resolve();
-  const sx = t.x - 45;
-  const sy = t.top - 30;
-  stars.querySelectorAll<HTMLElement>("span").forEach((s, i) => {
-    s.animate(
-      Array.from({ length: 9 }, (_, k) => {
-        const a = (k / 8) * Math.PI * 2 + (i * Math.PI * 2) / 3;
-        return { transform: `translate(${Math.cos(a) * 34}px, ${Math.sin(a) * 10}px)` };
-      }),
-      { duration: 900 },
-    );
-  });
-  return play(
-    stars,
+  const rim = play(
+    over,
     [
-      { transform: at(sx, sy), opacity: 0 },
-      { transform: at(sx, sy), opacity: 1, offset: 0.1 },
-      { transform: at(sx, sy), opacity: 1, offset: 0.8 },
-      { transform: at(sx, sy - 10), opacity: 0 },
+      { opacity: 0, transform: "scaleY(0.2)" },
+      { opacity: 1, transform: "scaleY(1.3)", offset: 0.6 },
+      { opacity: 1, transform: "scaleY(1)" },
     ],
-    950,
+    700,
+    "ease-out",
   );
+  if (shelf) {
+    const j = jar.getBoundingClientRect();
+    const s = shelf.getBoundingClientRect();
+    confetti(shelf, j.left - s.left + j.width / 2, j.top - s.top + 20, 30);
+  }
+  await rim;
+  // drips run down the outside of the jar and spread into a puddle on the shelf
+  drips?.animate(
+    [
+      { opacity: 1, transform: "scaleY(0.05)" },
+      { opacity: 1, transform: "scaleY(1)" },
+    ],
+    { duration: 1100, easing: "cubic-bezier(.5,0,.6,1)", ...keep },
+  );
+  pour();
+  await wait(700);
+  await puddle?.animate(
+    [
+      { opacity: 0, transform: "scaleX(0.1)" },
+      { opacity: 1, transform: "scaleX(1.08)", offset: 0.7 },
+      { opacity: 1, transform: "scaleX(1)" },
+    ],
+    { duration: 900, easing: "ease-out", ...keep },
+  ).finished;
 }
 
-/** A cheeky sting for a wrong answer. `target` is the wrong object; it boings. */
-export function funnySting(target: HTMLElement): Promise<void> {
-  const t0 = centre(target);
-  // if Thenee is already busy, don't make the child wait: the object just boings
-  if (pending > 0) return bonk(target, t0);
+export function funnySting(opts: Opts = {}): Promise<void> {
+  const bear = $("bear");
+  // already busy? don't make the child wait: the bear just peeks and ducks
+  if (pending > 0 && bear) {
+    buzz();
+    return play(bear, [{ transform: "translateY(78px)" }, { transform: "translateY(40px)" }, { transform: "translateY(78px)" }], 500);
+  }
   return queue(async () => {
-    const bee = $("coach-bee");
-    if (!bee) return;
-    // re-measure if the target is still on screen (it may have moved), else use where it was
-    const t = target.isConnected ? centre(target) : t0;
-    const W = window.innerWidth;
+    const arm = $("bear-arm");
+    if (!bear) return;
+    bear.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
+
+    // the bear sneaks up and reaches for the jar
+    await play(
+      bear,
+      [
+        { transform: "translateY(78px) rotate(0deg)" },
+        { transform: "translateY(26px) rotate(-4deg)", offset: 0.7 },
+        { transform: "translateY(20px) rotate(-10deg)" },
+      ],
+      420,
+      "ease-out",
+    );
+    arm?.animate([{ transform: "rotate(0deg)" }, { transform: "rotate(-35deg) translateX(-8px)" }], { duration: 300, fill: "forwards" });
     buzz();
 
+    const b = rect(bear);
     if (reducedMotion()) {
-      await bubble("coach-ouch", "அச்சச்சோ!", t.x, t.top - 50, 1200);
+      bear.classList.add("ouch");
+      await bubble("coach-ouch", "அச்சச்சோ!", b.x, b.top - 40, 1000);
+      bear.classList.remove("ouch");
+      arm?.getAnimations().forEach((a) => a.cancel());
+      await play(bear, [{ transform: "translateY(20px)" }, { transform: "translateY(78px)" }], 300);
       return;
     }
 
-    // stinger tip lands on the target's upper right
-    const hitX = t.x + t.w * 0.15;
-    const hitY = t.y - t.h * 0.15;
-    const bx = hitX - BEE * STING.x;
-    const by = hitY - BEE * STING.y;
-    const from = t.x > W / 2 ? -150 : W + 30;
+    const m = mover(opts);
+    if (!m.el) return;
+    const restore = standIn(m);
+    // Thenee aims her stinger at the bear's bottom (lower right of his head, peeking over the shelf)
+    const hitX = b.left + b.w * 0.8;
+    const hitY = b.top + b.h * 0.55;
+    const bx = hitX - m.size * STING.x;
+    const by = hitY - m.size * STING.y;
+    const enter = m.coach ? { x: window.innerWidth + 30, y: by - 160 } : m.home;
 
     await play(
-      bee,
+      m.el,
       [
-        { transform: at(from, by - 120, "rotate(0deg)"), opacity: 1 },
-        { transform: at(bx + 60, by - 50, "rotate(-10deg)"), opacity: 1, offset: 0.6 },
-        // wind up: lean back, wiggle
-        { transform: at(bx + 70, by - 60, "rotate(18deg)"), opacity: 1, offset: 0.8 },
-        { transform: at(bx + 66, by - 56, "rotate(10deg)"), opacity: 1 },
+        { transform: m.at(enter.x, enter.y, "rotate(0deg)"), opacity: 1 },
+        { transform: m.at(bx + 60, by - 50, "rotate(-10deg)"), opacity: 1, offset: 0.6 },
+        { transform: m.at(bx + 72, by - 62, "rotate(18deg)"), opacity: 1, offset: 0.82 },
+        { transform: m.at(bx + 66, by - 56, "rotate(10deg)"), opacity: 1 },
       ],
-      520,
+      560,
       "cubic-bezier(.3,.7,.3,1)",
     );
-    // the poke
-    await play(
-      bee,
+    await play(m.el, [{ transform: m.at(bx + 66, by - 56, "rotate(10deg)"), opacity: 1 }, { transform: m.at(bx, by, "rotate(-12deg) scale(1.05)"), opacity: 1 }], 120, "ease-in");
+
+    // OUCH: the bear jumps sky high, eyes squeezed shut, then drops back behind the shelf
+    boing();
+    bear.classList.add("ouch");
+    arm?.getAnimations().forEach((a) => a.cancel());
+    const stars = $("coach-stars");
+    const jump = play(
+      bear,
       [
-        { transform: at(bx + 66, by - 56, "rotate(10deg)"), opacity: 1 },
-        { transform: at(bx, by, "rotate(-12deg) scale(1.05)"), opacity: 1 },
+        { transform: "translateY(20px) rotate(-10deg)" },
+        { transform: "translateY(-46px) rotate(12deg) scale(1.08,.94)", offset: 0.25 },
+        { transform: "translateY(-30px) rotate(-8deg)", offset: 0.45 },
+        { transform: "translateY(-38px) rotate(6deg)", offset: 0.6 },
+        { transform: "translateY(10px) rotate(0deg)", offset: 0.8 },
+        { transform: "translateY(78px) rotate(0deg)" },
       ],
-      120,
-      "ease-in",
+      1200,
+      "ease-in-out",
     );
-    const dizzy = bonk(target, t);
-    // Thenee bounces back, does a happy spin, giggles and flies off
+    bubble("coach-ouch", "அச்சச்சோ!", b.x, b.top - 110, 1100);
+    if (stars) {
+      const sx = b.x - 45;
+      const sy = b.top - 60;
+      stars.querySelectorAll<HTMLElement>("span").forEach((sp, i) => {
+        sp.animate(
+          Array.from({ length: 9 }, (_, k) => {
+            const a = (k / 8) * Math.PI * 2 + (i * Math.PI * 2) / 3;
+            return { transform: `translate(${Math.cos(a) * 34}px, ${Math.sin(a) * 10}px)` };
+          }),
+          { duration: 900 },
+        );
+      });
+      play(stars, [{ transform: `translate(${sx}px, ${sy}px)`, opacity: 0 }, { transform: `translate(${sx}px, ${sy}px)`, opacity: 1, offset: 0.1 }, { transform: `translate(${sx}px, ${sy}px)`, opacity: 1, offset: 0.8 }, { transform: `translate(${sx}px, ${sy - 10}px)`, opacity: 0 }], 950);
+    }
+    // Thenee bounces back, somersaults, giggles and goes
+    window.setTimeout(() => bubble("coach-bubble", "ஹிஹி! 😜", bx + m.size / 2 + 30, by - 90, 800), 350);
     const giggle = play(
-      bee,
+      m.el,
       [
-        { transform: at(bx, by, "rotate(-12deg)"), opacity: 1 },
-        { transform: at(bx + 40, by - 40, "rotate(20deg)"), opacity: 1, offset: 0.2 },
-        { transform: at(bx + 46, by - 50, "rotate(200deg) scale(.95)"), opacity: 1, offset: 0.45 },
-        { transform: at(bx + 46, by - 50, "rotate(360deg)"), opacity: 1, offset: 0.6 },
-        { transform: at(bx + 50, by - 54, "rotate(368deg)"), opacity: 1, offset: 0.7 },
-        { transform: at(from, by - 180, "rotate(380deg)"), opacity: 1 },
+        { transform: m.at(bx, by, "rotate(-12deg)"), opacity: 1 },
+        { transform: m.at(bx + 40, by - 40, "rotate(20deg)"), opacity: 1, offset: 0.2 },
+        { transform: m.at(bx + 46, by - 50, "rotate(200deg) scale(.95)"), opacity: 1, offset: 0.45 },
+        { transform: m.at(bx + 46, by - 50, "rotate(360deg)"), opacity: 1, offset: 0.6 },
+        m.coach
+          ? { transform: m.at(window.innerWidth + 40, by - 200, "rotate(380deg)"), opacity: 1 }
+          : { transform: m.at(m.home.x, m.home.y, "rotate(360deg)"), opacity: 1 },
       ],
       1050,
       "ease-in-out",
     );
-    window.setTimeout(() => bubble("coach-bubble", "ஹிஹி! 😜", bx + BEE / 2 + 40, by - 100, 800), 350);
-    await Promise.all([dizzy, giggle]);
+    await Promise.all([jump, giggle]);
+    bear.classList.remove("ouch");
+    restore();
   });
 }

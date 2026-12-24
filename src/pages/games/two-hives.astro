@@ -25,6 +25,8 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     <p class="feedback" id="feedback" aria-live="polite"></p>
   </section>
 
+  <TheneeCoach />
+
   <section class="done-panel" id="done" hidden>
     <div style="font-size:3rem" aria-hidden="true">🐝🐝</div>
     <h2>அருமை! எல்லா எழுத்துக்களும் அவற்றின் கூட்டில்!</h2>
@@ -33,7 +35,6 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
       <a class="big-btn secondary" href="/">முகப்பு</a>
     </div>
   </section>
-  <TheneeCoach />
 </Base>
 
 <style>
@@ -71,7 +72,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   import { LETTERS, type Letter } from "../../data/letters";
   import { shuffle } from "../../lib/tamil";
   import { playClip, cheer, oops, fanfare } from "../../lib/sound";
-  import { honeyReward, funnySting, bonk } from "../../lib/thenee";
+  import { honeyReward, funnySting, resetHoney, honeySettled, isJarFull } from "../../lib/thenee";
   import { enableDragDrop, wobble } from "../../lib/dragdrop";
 
   const COUNT = 8;
@@ -83,12 +84,17 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
   const byId = new Map(LETTERS.map((l) => [l.id, l]));
 
   let placed = 0;
+  let honey = 0;
+  const missedIds = new Set<string>();
   let disable: (() => void) | null = null;
   $("total").textContent = String(COUNT);
 
   function newGame() {
     disable?.();
     placed = 0;
+    honey = 0;
+    missedIds.clear();
+    resetHoney(COUNT);
     scoreEl.textContent = "0";
     feedback.textContent = "";
     $("in-uyir").innerHTML = "";
@@ -122,7 +128,7 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
         if (!letter) return false;
         if (letter.group === zone.dataset.group) {
           cheer();
-          honeyReward(zone, document.querySelector(".score"));
+          if (!missedIds.has(letter.id)) honeyReward(++honey);
           const chip = document.createElement("span");
           chip.textContent = letter.char;
           chip.className = "pop";
@@ -136,7 +142,8 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
           return true;
         }
         oops();
-        funnySting(tile);
+        missedIds.add(letter.id);
+        funnySting();
         feedback.textContent = letter.group === "mei" ? "இதில் புள்ளி இருக்கிறது. இது மெய்!" : "புள்ளி இல்லை. இது உயிர்!";
         feedback.className = "feedback";
         return false;
@@ -144,8 +151,9 @@ import TheneeCoach from "../../components/TheneeCoach.astro";
     });
   }
 
-  function finish() {
-    fanfare();
+  async function finish() {
+    await honeySettled();
+    if (!isJarFull()) fanfare();
     $("play").hidden = true;
     $("done").hidden = false;
   }
