@@ -10,7 +10,7 @@ export const GET = () =>
         languages: ["ta", "en"],
         free: true,
         signUpRequired: false,
-        subjects: SUBJECTS.map((s) => ({ id: s.id, name: { ta: s.ta, en: s.en }, description: s.about, ages: s.ages, status: s.status, url: s.status === "open" ? s.url : null, guide: s.status === "open" ? `${s.url}llms.txt` : null })),
+        subjects: SUBJECTS.map((s) => ({ id: s.id, name: { ta: s.ta, en: s.en }, description: s.about, ages: s.ages, interfaceLanguage: s.id === "tamil" ? "ta" : "en", status: s.status, url: s.status === "open" ? s.url : null, guide: s.status === "open" ? `${s.url}llms.txt` : null })),
       },
       null,
       2,

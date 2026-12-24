@@ -8,8 +8,8 @@ import Hills from "@thaenee/ui/Hills.astro";
 import { HOME, ORG_ID, SUBJECTS } from "@thaenee/catalog";
 import SubjectArt from "../components/SubjectArt.astro";
 
-const title = "Thamizh Thaenee · தமிழ் தேனீ | Free Learning Games for Kids";
-const description = "Free learning games for young children, by subject: Tamil letters now; English, maths and science coming. No sign-up, no ads while they play. விளையாடிக் கொண்டே கற்போம்.";
+const title = "Thamizh Thaenee | Free Learning Games for Kids";
+const description = "Free learning games for young children, by subject: Tamil letters now; English, maths and science coming. No sign-up, and no ads while they play.";
 const ld = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
@@ -20,7 +20,7 @@ const ld = JSON.stringify({
 ---
 
 <!doctype html>
-<html lang="ta">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -33,7 +33,7 @@ const ld = JSON.stringify({
     <link rel="canonical" href={HOME} />
     <link rel="alternate" type="application/json" href="/catalog.json" title="Catalogue of learning sites" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Site guide for AI assistants" />
-    <link rel="preload" href="/fonts/BalooThambi2.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/BalooThambi2-Latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -62,11 +62,11 @@ const ld = JSON.stringify({
     <main>
       <header>
         <img src="/images/bee-160.webp" width="64" height="64" alt="" />
-        <h1>தமிழ் தேனீ <span lang="en">Thamizh Thaenee</span></h1>
-        <p>இன்று என்ன கற்கலாம்? <span lang="en">What shall we learn today?</span></p>
+        <h1>Thamizh Thaenee</h1>
+        <p>What shall we learn today?</p>
       </header>
 
-      <nav class="comb" id="comb" aria-label="பாடங்கள்" style={`--n:${SUBJECTS.length};--cols:${Math.min(4, SUBJECTS.length)}`}>
+      <nav class="comb" id="comb" aria-label="Subjects" style={`--n:${SUBJECTS.length};--cols:${Math.min(4, SUBJECTS.length)}`}>
         {
           SUBJECTS.map((s, i) => {
             const Tag = s.status === "open" ? "a" : "button";
@@ -75,9 +75,9 @@ const ld = JSON.stringify({
               <Tag class={`cell ${s.status} s-${s.id}`} data-i={i} style={`--i:${i}`} {...props}>
                 <span class="hex">
                   <SubjectArt id={s.id} letter={s.ta.charAt(0)} />
-                  <span class="name">{s.ta}<small lang="en">{s.en}</small></span>
+                  <span class="name">{s.id === "tamil" ? <Fragment><span lang="ta">{s.ta}</span><small>{s.en}</small></Fragment> : s.en}</span>
                 </span>
-                {s.status === "soon" ? <span class="tag">விரைவில் <span lang="en">Soon</span></span> : <span class="tag go">▶ விளையாடு <span lang="en">Play</span></span>}
+                {s.status === "soon" ? <span class="tag">Coming soon</span> : <span class="tag go">▶ {s.id === "tamil" ? <span lang="ta">விளையாடு</span> : "Play"}</span>}
               </Tag>
             );
           })
@@ -88,11 +88,11 @@ const ld = JSON.stringify({
     </main>
 
     <footer>
-      <p lang="en">Free learning games for young children. No sign-up, nothing to install.</p>
+      <p>Free learning games for young children. No sign-up, nothing to install.</p>
       <p>
-        <a href="https://tamil.thamizhthaenee.com/parents/">பெற்றோர் <span lang="en">Parents</span></a>
-        <a href="https://www.youtube.com/@thamizhthaenee">யூடியூப் <span lang="en">YouTube</span></a>
-        <a href="https://tamil.thamizhthaenee.com/privacy/">தனியுரிமை <span lang="en">Privacy</span></a>
+        <a href="https://tamil.thamizhthaenee.com/parents/">Parents</a>
+        <a href="https://www.youtube.com/@thamizhthaenee">YouTube</a>
+        <a href="https://tamil.thamizhthaenee.com/privacy/">Privacy</a>
       </p>
     </footer>
   </body>
@@ -111,6 +111,13 @@ const ld = JSON.stringify({
     font-weight: 700;
     font-display: swap;
     unicode-range: U+0B82-0BFA, U+200C-200D;
+  }
+  @font-face {
+    font-family: "Baloo Thambi 2";
+    src: url("/fonts/BalooThambi2-Latin.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+2010-2027;
   }
   :root {
     --ink: #4a2810;
@@ -287,19 +294,12 @@ const ld = JSON.stringify({
     font-size: clamp(2.1rem, 6vw, 4rem);
     line-height: 1.1;
   }
-  h1 span {
-    display: block;
-    font-size: 0.38em;
-    letter-spacing: 0.06em;
-  }
   header p {
-    margin: 8px 0 0;
+    font-family: "Baloo Thambi 2", system-ui, sans-serif;
+    font-weight: 700;
+    margin: 6px 0 0;
     font-size: clamp(1.1rem, 2.4vw, 1.5rem);
     line-height: 1.35;
-  }
-  header p span {
-    display: block;
-    font-size: 0.75em;
   }
   .comb {
     position: relative;
@@ -526,8 +526,6 @@ const ld = JSON.stringify({
   /* a phone held sideways */
   @media (max-height: 520px) and (orientation: landscape) {
     header img,
-    header p span,
-    h1 span,
     footer p:first-child {
       display: none;
     }
@@ -577,7 +575,7 @@ const ld = JSON.stringify({
   const svg = bee.querySelector(".bee-svg") as SVGElement;
   const cells = [...comb.querySelectorAll<HTMLElement>(".cell")];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const SOON = ["கதவு பூட்டியிருக்கு! 🔒 விரைவில்!", "ம்ம்ம்… உள்ளே தேன் தயாராகுது! 🍯", "பொறு, பொறு! கொஞ்ச நாள்தான்! 🐝", "டொக் டொக்! யாரும் இல்லையே! 😄"];
+  const SOON = ["Knock knock! Nobody home yet! 😄", "Shh… the honey is still cooking! 🍯", "Oops, my key doesn’t fit! 🔑", "Almost ready! Come back soon! 🐝"];
   let at = -10;
   let knocks = 0;
   let timer = 0;
@@ -614,7 +612,7 @@ const ld = JSON.stringify({
         c.classList.remove("no");
         void c.offsetWidth; // restart the shake
         c.classList.add("no");
-        speak(c, SOON[knocks++ % SOON.length] ?? "விரைவில்!");
+        speak(c, SOON[knocks++ % SOON.length] ?? "Coming soon!");
       });
   }
   const open = cells.find((c) => c.classList.contains("open"));

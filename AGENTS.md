@@ -16,7 +16,8 @@ Thamizh Thaenee is a family of free learning sites for children aged about 3 to 
 2. **Web addresses are forever.** Never rename or remove a published page. If one must move, add a redirect in `public/_redirects`.
 3. **Data only grows.** In `catalog.json` and `data/*.json`, add fields; never rename or remove them. A breaking change needs a new file name and `schemaVersion`.
 4. **Plain web standards.** Pages are static HTML that can be read with scripts off. No frameworks in the browser, nothing loaded from other companies' servers. Fonts, sounds and pictures live in the repository.
-5. **Works for everyone.** Drag and tap, keyboard, reduced motion, 320 px phones to classroom screens.
+5. **One language per site.** Only `sites/tamil` is in Tamil. The front page and every other subject are in English only.
+6. **Works for everyone.** Drag and tap, keyboard, reduced motion, 320 px phones to classroom screens.
 
 ## Open a new subject
 

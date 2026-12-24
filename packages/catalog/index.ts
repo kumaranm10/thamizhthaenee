@@ -4,11 +4,9 @@
  */
 export interface Subject {
   id: "tamil" | "english" | "maths" | "science" | (string & {});
+  /** Tamil name, for the data only: just the Tamil site is shown in Tamil */
   ta: string;
   en: string;
-  /** what a child does there, a few words each */
-  textTa: string;
-  textEn: string;
   /** for search engines and AI assistants */
   about: string;
   ages: string;
@@ -21,20 +19,20 @@ export const ORG_ID = `${HOME}#org`;
 
 export const SUBJECTS: Subject[] = [
   {
-    id: "tamil", ta: "தமிழ்", en: "Tamil", textTa: "எழுத்துக்களோடு விளையாடு!", textEn: "Play with letters",
+    id: "tamil", ta: "தமிழ்", en: "Tamil",
     about: "Free games that teach Tamil letters (uyir, mei and uyirmei), a letter chart with sound, and guides for parents.",
     ages: "3-8", url: "https://tamil.thamizhthaenee.com/", status: "open",
   },
   {
-    id: "english", ta: "ஆங்கிலம்", en: "English", textTa: "சொற்களோடு விளையாடு!", textEn: "Play with words",
+    id: "english", ta: "ஆங்கிலம்", en: "English",
     about: "Playful first English letters, sounds and words.", ages: "4-8", url: "https://english.thamizhthaenee.com/", status: "soon",
   },
   {
-    id: "maths", ta: "கணிதம்", en: "Maths", textTa: "எண்களோடு விளையாடு!", textEn: "Play with numbers",
+    id: "maths", ta: "கணிதம்", en: "Maths",
     about: "Counting, tens and ones, adding and times tables with real-life examples.", ages: "4-8", url: "https://maths.thamizhthaenee.com/", status: "soon",
   },
   {
-    id: "science", ta: "அறிவியல்", en: "Science", textTa: "உலகைக் கண்டுபிடி!", textEn: "Discover the world",
+    id: "science", ta: "அறிவியல்", en: "Science",
     about: "Living and non-living things, plants, animals and how the world works.", ages: "4-8", url: "https://science.thamizhthaenee.com/", status: "soon",
   },
 ];
