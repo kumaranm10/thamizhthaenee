@@ -2,9 +2,11 @@
 /** The picture on each game card: a tiny scene that shows a child what to do without reading. */
 import Bee from "@thaenee/ui/Bee.astro";
 import { balloonShape, flowerShape, leafShape, type FlowerKind } from "@thaenee/ui/art.ts";
+import type { GameId } from "../data/games";
+import strokes from "../data/strokes.json";
 const KINDS: FlowerKind[] = ["cosmos", "daisy", "sunflower"];
 interface Props {
-  game: "balloons" | "mango-catch" | "feed-the-bee" | "two-hives" | "make-a-letter";
+  game: GameId;
 }
 const { game } = Astro.props;
 const uid = Math.random().toString(36).slice(2, 7);
@@ -23,6 +25,10 @@ const hives = [
   { x: 92, a: "#ffc94d", b: "#eda51f", t: "உயிர்" },
   { x: 228, a: "#a6d982", b: "#76b94f", t: "மெய்" },
 ];
+const a = strokes.uyir_a;
+const aStroke = a.strokes[0]!;
+const aPoints = aStroke.slice(0, Math.floor(aStroke.length * 0.29) * 2).join(" "); // honey a little over half way
+const aHead = aPoints.split(" ").slice(-2).map(Number) as [number, number];
 const tiles = [
   { x: 62, c: "#4c9a2a", t: "க்" },
   { x: 160, c: "#f5a623", t: "ஆ" },
@@ -103,6 +109,19 @@ const tiles = [
       </g>
     ))}
 
+    {game === "trace" && (
+      <g>
+        <defs><clipPath id={`tr-${uid}`}><path d={a.outline} /></clipPath></defs>
+        <path d="M84 176 l-14 22 M236 176 l14 22" stroke="#8a5420" stroke-width="10" stroke-linecap="round" />
+        <rect x="50" y="14" width="220" height="166" rx="20" fill="#a8692a" /><rect x="60" y="24" width="200" height="146" rx="13" fill="#fff3d0" />
+        <g transform="translate(70 1) scale(1.8)">
+          <path d={a.outline} fill="#e3c184" />
+          <polyline points={aPoints} clip-path={`url(#tr-${uid})`} fill="none" stroke="#f5a01c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+          <polyline points={aPoints} fill="none" stroke="#ffe08a" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+    )}
+
     {game === "make-a-letter" && (
       <g>
         <path d="M0 150 q26 -18 53 0 t53 0 t53 0 t53 0 t54 0 t54 0 V200 H0Z" fill="#f7b52c" />
@@ -125,6 +144,7 @@ const tiles = [
       <svg class="art-over" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><path d="M106 146 h72 l-8 38 q-28 10 -56 0z" fill="#cf9142" stroke="#8a5420" stroke-width="3" stroke-linejoin="round" /><path d="M109 158 h66 M112 171 h60" stroke="#a8692a" stroke-width="3" /></svg>
     </Fragment>
   )}
+  {game === "trace" && <div class="art-bee" style={`left:${((70 + aHead[0] * 1.8) / 320) * 100 - 19}%;top:${((1 + aHead[1] * 1.8) / 200) * 100 - 33}%`}><Bee letter="" /></div>}
   {(game === "feed-the-bee" || game === "two-hives") && <div class="art-bee"><Bee letter="" class="flying" /></div>}
 </div>
 

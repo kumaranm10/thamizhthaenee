@@ -2,10 +2,10 @@
  * Thenee's pantry: the honey jars won in each game.
  *
  * Kept only in this browser (localStorage): for each game, how many jars were won and how full the
- * best one was. No name, no age, no dates, nothing sent anywhere. The privacy page has a button to
+ * best one was; the game opened last; and which letters have been traced. No name, no age, no dates, nothing sent anywhere. The privacy page has a button to
  * empty it. Every read is defensive: storage can be off, empty or edited.
  */
-export const GAME_IDS = ["balloons", "mango-catch", "feed-the-bee", "two-hives", "make-a-letter"] as const;
+export const GAME_IDS = ["balloons", "feed-the-bee", "trace", "mango-catch", "two-hives", "make-a-letter"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 
 export interface Shelf {
@@ -17,6 +17,10 @@ export interface Shelf {
 export type Pantry = Partial<Record<GameId, Shelf>>;
 
 const KEY = "thenee-pantry-v1";
+/** The game opened last, so the home page can offer it again. Written by layouts/Base.astro. */
+export const LAST_KEY = "thenee-last-v1";
+/** Letters the child has traced (ids), so tracing carries on where it stopped. */
+const TRACED_KEY = "thenee-traced-v1";
 const MAX_JARS = 999;
 
 export function parsePantry(raw: string | null): Pantry {
@@ -54,9 +58,33 @@ export function loadPantry(): Pantry {
 
 export function clearPantry(): void {
   try {
-    localStorage.removeItem(KEY);
+    for (const k of [KEY, LAST_KEY, TRACED_KEY]) localStorage.removeItem(k);
   } catch {
     /* storage is off: nothing was kept */
+  }
+}
+
+/** Letter ids from storage, keeping only ones we know. */
+export function parseTraced(raw: string | null, known: readonly string[]): Set<string> {
+  try {
+    const data: unknown = JSON.parse(raw ?? "[]");
+    return new Set(Array.isArray(data) ? known.filter((id) => data.includes(id)) : []);
+  } catch {
+    return new Set();
+  }
+}
+export function loadTraced(known: readonly string[]): Set<string> {
+  try {
+    return parseTraced(localStorage.getItem(TRACED_KEY), known);
+  } catch {
+    return new Set();
+  }
+}
+export function saveTraced(ids: Set<string>): void {
+  try {
+    localStorage.setItem(TRACED_KEY, JSON.stringify([...ids]));
+  } catch {
+    /* storage is off: tracing still works, it just starts from அ next time */
   }
 }
 

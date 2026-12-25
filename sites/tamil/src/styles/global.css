@@ -105,7 +105,29 @@ main {
   height: 30px;
   flex: none;
 }
-@media (max-width: 700px) {
+.site-nav a[aria-current] {
+  background: var(--honey-light);
+}
+.brand-pic {
+  position: relative;
+  display: block;
+  height: 46px;
+}
+/* a little house on the bee: she takes you home */
+.brand-pic svg {
+  position: absolute;
+  right: -7px;
+  bottom: -4px;
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 1px 2px rgba(60, 40, 10, 0.4));
+}
+@media (max-width: 370px) {
+  .brand-name {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
   .site-nav span {
     position: absolute;
     width: 1px;
@@ -674,5 +696,100 @@ body.reading {
 @media (max-width: 359px) {
   .world .say {
     font-size: 0.86rem; /* long Tamil words stay whole on the smallest phones */
+  }
+}
+
+/* a game as a picture button (components/GameTile.astro) */
+.game-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px 8px;
+  border: 4px solid transparent;
+  border-radius: 26px;
+  background: none;
+  font: inherit;
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: normal; /* Tamil words stay whole */
+  color: var(--brown);
+  cursor: pointer;
+}
+.tile-pic {
+  display: grid;
+  place-items: center;
+  width: clamp(78px, 24vw, 112px);
+  aspect-ratio: 1;
+  border-radius: 28px;
+  border: 5px solid #fff;
+  background: radial-gradient(circle at 35% 25%, #fff, transparent 55%), var(--c);
+  box-shadow: 0 6px 0 rgba(91, 52, 22, 0.22), 0 12px 18px rgba(91, 52, 22, 0.16);
+  font-size: clamp(2.5rem, 12vw, 3.6rem);
+  line-height: 1;
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.tile-pic.word {
+  font-family: "Noto Sans Tamil", system-ui, sans-serif;
+  font-size: clamp(1.9rem, 9vw, 2.7rem);
+}
+.game-tile:hover .tile-pic,
+.game-tile:active .tile-pic {
+  transform: scale(1.06) rotate(-3deg);
+}
+.game-tile:focus-visible {
+  outline: 4px solid var(--brown);
+}
+.game-tile[aria-current] {
+  border-color: var(--honey);
+  background: #fff;
+}
+.tile-star {
+  position: absolute;
+  right: 8px;
+  top: 0;
+  font-size: 1.7rem;
+  font-style: normal;
+}
+.tile-star[hidden] {
+  display: none;
+}
+.tile-tag {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 1px 12px;
+  border-radius: 999px;
+  background: #c0264f;
+  color: #fff;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.done-actions {
+  display: flex;
+  justify-content: center;
+  gap: clamp(6px, 3vw, 22px);
+  margin: 18px 0 8px;
+}
+.done-actions .game-tile {
+  flex: 0 1 150px;
+  min-width: 0;
+}
+.done-actions .next .tile-pic {
+  animation: call 1.6s ease-in-out infinite;
+}
+@keyframes call {
+  50% {
+    transform: scale(1.09);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .done-actions .next .tile-pic {
+    animation: none;
   }
 }

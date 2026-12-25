@@ -9,6 +9,7 @@ import Base from "../../layouts/Base.astro";
 import Bee from "@thaenee/ui/Bee.astro";
 import Canopy from "../../components/Canopy.astro";
 import Hills from "@thaenee/ui/Hills.astro";
+import DoneActions from "../../components/DoneActions.astro";
 import JarEarned from "../../components/JarEarned.astro";
 import Monkey from "../../components/Monkey.astro";
 import ForParents from "../../components/ForParents.astro";
@@ -66,10 +67,7 @@ const game = GAMES.find((g) => g.id === "mango-catch")!;
   <section class="done-panel" id="done" hidden>
     <div style="font-size:3rem" aria-hidden="true">🥭🥤🐒</div>
     <h2 id="done-title"></h2>
-    <div class="actions">
-      <button class="big-btn" id="again" type="button">மீண்டும் விளையாடு</button>
-      <a class="big-btn secondary" href="/">முகப்பு</a>
-    </div>
+    <DoneActions game="mango-catch" />
     <JarEarned />
   </section>
   <ForParents game="mango-catch" />

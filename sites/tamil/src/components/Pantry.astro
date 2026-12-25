@@ -7,14 +7,9 @@
 import Bee from "@thaenee/ui/Bee.astro";
 import Bear from "./Bear.astro";
 import MiniJar from "./MiniJar.astro";
+import { GAMES } from "../data/games";
 
-const shelf = [
-  { id: "balloons", href: "/games/balloons/", name: "பலூன் பயணம்", label: "🎈" },
-  { id: "mango-catch", href: "/games/mango-catch/", name: "மாம்பழம் பிடி", label: "🥭" },
-  { id: "feed-the-bee", href: "/games/feed-the-bee/", name: "தேனீயும் பூக்களும்", label: "🌸" },
-  { id: "two-hives", href: "/games/two-hives/", name: "இரண்டு கூடுகள்", label: "🐝" },
-  { id: "make-a-letter", href: "/games/make-a-letter/", name: "எழுத்து சேர்", label: "கா" },
-];
+const shelf = GAMES.map((g) => ({ id: g.id, href: `/games/${g.id}/`, name: g.name, label: g.icon }));
 ---
 
 <section class="pantry" id="pantry">
@@ -88,7 +83,7 @@ const shelf = [
   .cupboard {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: 26px 8px;
     padding: 26px 18px 18px;
     border-radius: 26px;
@@ -103,9 +98,6 @@ const shelf = [
     }
     .slot {
       grid-column: span 2;
-    }
-    .slot:nth-of-type(4) {
-      grid-column: 2 / span 2;
     }
   }
   .slot {

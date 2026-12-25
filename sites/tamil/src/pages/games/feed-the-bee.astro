@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Bee from "@thaenee/ui/Bee.astro";
+import DoneActions from "../../components/DoneActions.astro";
 import JarEarned from "../../components/JarEarned.astro";
 import Hills from "@thaenee/ui/Hills.astro";
 import TheneeCoach from "../../components/TheneeCoach.astro";
@@ -36,10 +37,7 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
   <section class="done-panel" id="done" hidden>
     <div style="font-size:3rem" aria-hidden="true">🐝🌼🍯</div>
     <h2>அருமை! தேனீ தேன் குடித்த பூக்கள்: <span id="final"></span></h2>
-    <div class="actions">
-      <button class="big-btn" id="again" type="button">மீண்டும் விளையாடு</button>
-      <a class="big-btn secondary" href="/">முகப்பு</a>
-    </div>
+    <DoneActions game="feed-the-bee" />
     <JarEarned />
   </section>
   <ForParents game="feed-the-bee" />

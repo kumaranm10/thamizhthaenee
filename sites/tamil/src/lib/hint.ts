@@ -7,7 +7,7 @@
  */
 import { reducedMotion } from "./fx";
 
-const HAND = `<svg viewBox="0 0 64 72" aria-hidden="true"><path d="M23 8 q0 -6 6 -6 t6 6 v22 l3 -1 q3 -5 8 -2 q3 -4 8 -1 q6 -1 6 6 v18 q0 20 -18 20 h-8 q-9 0 -14 -8 l-13 -20 q-4 -7 3 -9 q4 -1 8 4 l5 6 z" fill="#fff" stroke="#4a2810" stroke-width="4" stroke-linejoin="round"/></svg>`;
+export const HAND = `<svg viewBox="0 0 64 72" aria-hidden="true"><path d="M23 8 q0 -6 6 -6 t6 6 v22 l3 -1 q3 -5 8 -2 q3 -4 8 -1 q6 -1 6 6 v18 q0 20 -18 20 h-8 q-9 0 -14 -8 l-13 -20 q-4 -7 3 -9 q4 -1 8 4 l5 6 z" fill="#fff" stroke="#4a2810" stroke-width="4" stroke-linejoin="round"/></svg>`;
 const IDLE = 9000;
 
 export interface Move {

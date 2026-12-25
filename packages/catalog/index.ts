@@ -20,7 +20,7 @@ export const ORG_ID = `${HOME}#org`;
 export const SUBJECTS: Subject[] = [
   {
     id: "tamil", ta: "தமிழ்", en: "Tamil",
-    about: "Free games that teach Tamil letters (uyir, mei and uyirmei), a letter chart with sound, and guides for parents.",
+    about: "Free games that teach Tamil letters (uyir, mei and uyirmei), letter tracing, a letter chart with sound, and guides for parents.",
     ages: "3-8", url: "https://tamil.thamizhthaenee.com/", status: "open",
   },
   {

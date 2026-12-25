@@ -1,0 +1,92 @@
+---
+/**
+ * All games in one tap from any page: the red game-pad in the header opens this sheet of pictures.
+ * Without JavaScript the same button simply goes to the games on the home page.
+ */
+import { GAMES } from "../data/games";
+import GameTile from "./GameTile.astro";
+interface Props {
+  current?: string;
+}
+---
+
+<dialog class="games-menu" id="games-menu" aria-label="விளையாட்டுகள்">
+  <button class="menu-close" id="close-games" type="button" aria-label="மூடு">✕</button>
+  <div class="menu-tiles">
+    {GAMES.map((g) => <GameTile game={g} current={g.id === Astro.props.current}><i class="tile-star" hidden aria-hidden="true">⭐</i></GameTile>)}
+  </div>
+</dialog>
+
+<style>
+  .games-menu {
+    width: min(94vw, 620px);
+    max-height: 94svh;
+    padding: 58px 18px 20px;
+    border: 6px solid var(--honey);
+    border-radius: 34px;
+    background: linear-gradient(#d9f0ff, #fff8e7 70%);
+    color: var(--brown);
+    overflow: auto;
+  }
+  .games-menu[open] {
+    animation: menu-in 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .games-menu::backdrop {
+    background: rgba(60, 35, 10, 0.55);
+  }
+  @keyframes menu-in {
+    from {
+      transform: translateY(-40px) scale(0.9);
+      opacity: 0;
+    }
+  }
+  .menu-close {
+    position: absolute;
+    right: 10px;
+    top: 8px;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: #e94e77;
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .menu-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px 10px;
+  }
+  @media (max-width: 420px) {
+    .menu-tiles {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .games-menu[open] {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { loadPantry, type GameId } from "../lib/pantry";
+  const menu = document.getElementById("games-menu") as HTMLDialogElement;
+  document.getElementById("open-games")?.addEventListener("click", (e) => {
+    const me = e as MouseEvent;
+    if (me.ctrlKey || me.metaKey || me.shiftKey || !menu.showModal) return; // open in a new tab as usual
+    e.preventDefault();
+    const p = loadPantry();
+    menu.querySelectorAll<HTMLElement>(".game-tile").forEach((t) => {
+      (t.querySelector(".tile-star") as HTMLElement).hidden = (p[t.dataset.game as GameId]?.best ?? 0) < 1;
+    });
+    menu.showModal();
+  });
+  document.getElementById("close-games")?.addEventListener("click", () => menu.close());
+  // a tap beside the sheet closes it
+  menu.addEventListener("click", (e) => {
+    if (e.target === menu) menu.close();
+  });
+</script>

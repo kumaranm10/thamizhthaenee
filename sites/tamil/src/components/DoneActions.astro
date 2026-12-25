@@ -1,0 +1,19 @@
+---
+/** What to do after a game, as pictures: on to the next game, or the same one again. The bee in the header goes home. */
+import { GAMES, nextGame, type GameId } from "../data/games";
+import GameTile from "./GameTile.astro";
+interface Props {
+  game: GameId;
+  again?: string;
+}
+const { game, again = "மீண்டும் விளையாடு" } = Astro.props;
+const g = GAMES.find((x) => x.id === game)!;
+---
+
+<div class="done-actions">
+  <button class="game-tile" id="again" type="button" style={`--c:${g.color}`}>
+    <span class="tile-pic" aria-hidden="true">🔁</span>
+    <span class="tile-name">{again}</span>
+  </button>
+  <GameTile game={nextGame(game)} class="next"><span class="tile-tag">அடுத்து ▶</span></GameTile>
+</div>

@@ -12,11 +12,11 @@ const schema = [{ "@type": "LearningResource", name: "Tamil letter chart with so
   <p class="hint">எழுத்தைத் தொடு, ஒலியைக் கேள்! <span lang="en" class="en">Tamil letters chart: tap to hear.</span></p>
 
   <h2>உயிர் எழுத்துக்கள் <small lang="en">12 vowels</small></h2>
-  <div class="grid">{VOWELS.map((l) => <button class="tile" type="button" data-audio={l.audio}>{l.char}</button>)}</div>
+  <div class="grid">{VOWELS.map((l) => <button class="tile" type="button" data-id={l.id} data-audio={l.audio}>{l.char}</button>)}</div>
   <h2>ஆய்த எழுத்து <small lang="en">aytham</small></h2>
-  <div class="grid"><button class="tile" type="button" data-audio={aytham.audio}>{aytham.char}</button></div>
+  <div class="grid"><button class="tile" type="button" data-id={aytham.id} data-audio={aytham.audio}>{aytham.char}</button></div>
   <h2>மெய் எழுத்துக்கள் <small lang="en">18 consonants</small></h2>
-  <div class="grid">{CONSONANTS.map((l) => <button class="tile mei" type="button" data-audio={l.audio}>{l.char}</button>)}</div>
+  <div class="grid">{CONSONANTS.map((l) => <button class="tile mei" type="button" data-id={l.id} data-audio={l.audio}>{l.char}</button>)}</div>
 
   <h2>உயிர்மெய் எழுத்துக்கள் <small lang="en">216 combined letters</small></h2>
   <div class="scroll" tabindex="0" role="region" aria-label="உயிர்மெய் எழுத்துக்கள் அட்டவணை">
@@ -25,6 +25,7 @@ const schema = [{ "@type": "LearningResource", name: "Tamil letter chart with so
       <tbody>{CONSONANTS.map((c) => <tr><th scope="row">{c.char}</th>{VOWELS.map((v) => <td>{combine(c, v)}</td>)}</tr>)}</tbody>
     </table>
   </div>
+  <a class="write" id="write" href="/games/trace/" hidden><b></b><span>✍️ எழுதிப் பார்</span></a>
   <p class="play"><a class="big-btn" href="/#games">▶ விளையாடு</a></p>
   <p class="foot" lang="en">Parents: see <a href="/parents/teach-tamil-letters-at-home/">how to teach these letters at home</a>.</p>
 </Base>
@@ -87,6 +88,40 @@ const schema = [{ "@type": "LearningResource", name: "Tamil letter chart with so
     left: 0;
     background: #e6f5db;
   }
+  /* after a letter is tapped: go and write it */
+  .write {
+    position: fixed;
+    z-index: 20;
+    left: 50%;
+    bottom: 18px;
+    translate: -50% 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 22px 8px 10px;
+    border: 4px solid #fff;
+    border-radius: 999px;
+    background: linear-gradient(#ffd65c, #f5a01c);
+    box-shadow: 0 10px 24px rgba(91, 52, 22, 0.35);
+    font-family: var(--display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .write[hidden] {
+    display: none;
+  }
+  .write b {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #fff;
+    font-family: "Noto Sans Tamil", system-ui, sans-serif;
+    font-size: 1.5rem;
+  }
   .play,
   .foot {
     text-align: center;
@@ -111,6 +146,10 @@ const schema = [{ "@type": "LearningResource", name: "Tamil letter chart with so
       on = t;
       t.classList.add("on");
       playClip(t.dataset.audio ?? null);
+      const write = document.getElementById("write") as HTMLAnchorElement;
+      write.href = `/games/trace/#${t.dataset.id}`;
+      write.querySelector("b")!.textContent = t.textContent;
+      write.hidden = false;
       window.setTimeout(() => t.classList.remove("on"), 900);
     }),
   );

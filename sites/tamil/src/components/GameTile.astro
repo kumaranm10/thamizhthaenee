@@ -1,0 +1,16 @@
+---
+/** One game as a big picture button a child can recognise without reading. */
+import type { GAMES } from "../data/games";
+interface Props {
+  game: (typeof GAMES)[number];
+  current?: boolean;
+  [attr: string]: unknown;
+}
+const { game, current = false, class: cls, ...rest } = Astro.props;
+---
+
+<a class:list={["game-tile", cls as string]} href={`/games/${game.id}/`} data-game={game.id} aria-current={current ? "page" : undefined} style={`--c:${game.color}`} {...rest}>
+  <span class:list={["tile-pic", game.icon === "கா" && "word"]} aria-hidden="true">{game.icon}</span>
+  <span class="tile-name">{game.name}</span>
+  <slot />
+</a>

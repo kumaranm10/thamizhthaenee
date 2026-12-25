@@ -1,10 +1,11 @@
 ---
 import Article from "../../layouts/Article.astro";
 import { GAMES } from "../../data/games";
-const order = ["balloons", "feed-the-bee", "mango-catch", "two-hives", "make-a-letter"].map((id) => GAMES.find((g) => g.id === id)!);
+const order = GAMES;
 const ready = [
   "They find most balloons without help.",
   "They pick the right flower after one listen.",
+  "They write a letter without waiting for the little hand.",
   "They catch the right mango even when others fall beside it.",
   "They sort all eight letters without looking for a clue.",
   "They can say the joined letter before the picture shows it.",
@@ -12,8 +13,8 @@ const ready = [
 ---
 
 <Article slug="which-tamil-game-first">
-  <p class="box" lang="ta">சுருக்கமாக: முதலில் பலூன், பிறகு பூக்கள், மாம்பழம், இரண்டு கூடுகள், கடைசியில் எழுத்து சேர். குழந்தைக்குப் பிடித்ததை மீண்டும் மீண்டும் விளையாடலாம்.</p>
-  <p>Any order is fine: children learn most from the game they want to play again. If you would like a path, this one goes from seeing letters, to hearing them, to building new ones.</p>
+  <p class="box" lang="ta">சுருக்கமாக: முதலில் பலூன், பிறகு பூக்கள், எழுதிப் பழகு, மாம்பழம், இரண்டு கூடுகள், கடைசியில் எழுத்து சேர். குழந்தைக்குப் பிடித்ததை மீண்டும் மீண்டும் விளையாடலாம்.</p>
+  <p>Any order is fine: children learn most from the game they want to play again. If you would like a path, this one goes from seeing letters, to hearing and writing them, to building new ones.</p>
   <table>
     <thead><tr><th>Step</th><th>Game</th><th>What it teaches</th><th>Ready to move on when…</th></tr></thead>
     <tbody>

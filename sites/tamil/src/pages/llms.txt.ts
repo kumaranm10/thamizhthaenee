@@ -6,7 +6,7 @@ export function GET({ site }: { site: URL }) {
 
 > Free games that teach Tamil letters to children aged about 3 to 8. No sign-up, no personal data, no ads on pages where children play or study. The interface is in Tamil; pages for parents are in English.
 
-Suggested order for a beginner: Balloon Ride, Bee and Flowers, Mango Catch, Two Hives, Make a Letter.
+Suggested order for a beginner: ${GAMES.map((g) => g.en).join(", ")}.
 
 ## Games
 

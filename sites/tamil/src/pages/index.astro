@@ -5,6 +5,7 @@ import Canopy from "../components/Canopy.astro";
 import GameArt from "../components/GameArt.astro";
 import Hills from "@thaenee/ui/Hills.astro";
 import { balloonHtml, flowerShape, leafShape } from "@thaenee/ui/art.ts";
+import GameTile from "../components/GameTile.astro";
 import Pantry from "../components/Pantry.astro";
 import { ARTICLES, GAMES } from "../data/games";
 
@@ -44,6 +45,36 @@ const floaters = [
       </h1>
       <p class="sub">சிறு குழந்தைகளுக்கான இலவச எழுத்து விளையாட்டுகள்</p>
       <a class="big-btn cta" href="#games">▶ விளையாடு</a>
+      <!-- a child who has played before: the last game, and one to try next -->
+      <div class="back" id="back" hidden>
+        <p>மீண்டும் வருக! 👋</p>
+        <div class="back-tiles">
+          {games.map((g) => <GameTile game={g} hidden><span class="tile-tag" /></GameTile>)}
+        </div>
+      </div>
+      <script is:inline>
+        // before the first paint, so nothing jumps
+        try {
+          const last = localStorage.getItem("thenee-last-v1");
+          const jars = JSON.parse(localStorage.getItem("thenee-pantry-v1") || "{}") || {};
+          const back = document.getElementById("back");
+          const tiles = [...back.querySelectorAll(".game-tile")];
+          const at = tiles.findIndex((t) => t.dataset.game === last);
+          if (at >= 0) {
+            const rest = tiles.slice(at + 1).concat(tiles.slice(0, at));
+            const next = rest.find((t) => !jars[t.dataset.game]) || rest.find((t) => !(jars[t.dataset.game].best >= 1)) || rest[0];
+            const show = (t, text, order) => {
+              t.hidden = false;
+              t.style.order = order;
+              t.querySelector(".tile-tag").textContent = text;
+            };
+            show(tiles[at], "தொடர் ▶", 0);
+            show(next, "அடுத்து ▶", 1);
+            back.hidden = false;
+            document.getElementById("hero").classList.add("returning");
+          }
+        } catch {}
+      </script>
     </div>
     <div class="hero-art" id="hero-art" aria-hidden="true">
       {floaters.map((f) => <span class="floater bln" set:html={balloonHtml(f.c, f.t)} />)}
@@ -57,12 +88,13 @@ const floaters = [
     <div class="cards">
       {
         games.map((g, i) => (
-          <a class="g-card reveal" href={`/games/${g.id}/`} style={`--d:${i}`}>
+          <a class="g-card reveal" data-game={g.id} href={`/games/${g.id}/`} style={`--d:${i}`}>
             <GameArt game={g.id} />
             <div class="g-text">
               <h3>{g.name}</h3>
               <p>{g.text}</p>
             </div>
+            <span class="won" hidden />
           </a>
         ))
       }
@@ -131,7 +163,7 @@ const floaters = [
   <section class="grown-ups">
     <h2>பெற்றோருக்கு · <span lang="en">For parents</span></h2>
     <div lang="en">
-      <p>Thamizh Thaenee is a free website of Tamil letter games for children aged about 3 to 8. They learn the 12 vowels (உயிர்), the 18 consonants (மெய்) and how the two join (உயிர்மெய்) by collecting balloons, catching mangoes and feeding a bee. There is no sign-up and nothing to install.</p>
+      <p>Thamizh Thaenee is a free website of Tamil letter games for children aged about 3 to 8. They learn the 12 vowels (உயிர்), the 18 consonants (மெய்) and how the two join (உயிர்மெய்) by collecting balloons, catching mangoes, feeding a bee and tracing each letter with a finger. There is no sign-up and nothing to install.</p>
       <ul>
         <li><a href="/letters/">Tamil letter chart with sound</a></li>
         {ARTICLES.map((a) => <li><a href={`/parents/${a.slug}/`}>{a.title}</a></li>)}
@@ -290,6 +322,32 @@ const floaters = [
     padding: 14px 44px;
     opacity: 0;
     animation: word-in 0.9s 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+  .returning .cta,
+  .returning .sub {
+    display: none;
+  }
+  .back p {
+    margin: 6px 0 12px;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+  }
+  .back-tiles {
+    display: flex;
+    gap: 18px;
+  }
+  .back-tiles .game-tile {
+    width: 150px;
+    background: rgba(255, 255, 255, 0.6);
+  }
+  .back-tiles .game-tile[hidden] {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    .back-tiles {
+      justify-content: center;
+    }
   }
   .floater {
     position: absolute;
@@ -501,7 +559,21 @@ const floaters = [
     grid-template-columns: repeat(6, 1fr);
     gap: 22px;
   }
+  .won {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    padding: 2px 11px;
+    border-radius: 999px;
+    background: #fff;
+    border: 3px solid var(--honey);
+    font-weight: 700;
+  }
+  .won[hidden] {
+    display: none;
+  }
   .g-card {
+    position: relative;
     grid-column: span 2;
     border-radius: 28px;
     overflow: hidden;
@@ -509,9 +581,6 @@ const floaters = [
     border: 5px solid white;
     text-decoration: none;
     box-shadow: 0 10px 26px rgba(91, 52, 22, 0.18);
-  }
-  .g-card:nth-child(4) {
-    grid-column: 2 / span 2;
   }
   .g-card :global(.game-art) {
     border-radius: 22px;
@@ -547,13 +616,9 @@ const floaters = [
       grid-template-columns: 1fr 1fr;
       gap: 14px;
     }
-    .g-card,
-    .g-card:nth-child(4) {
+    .g-card {
       grid-column: auto;
       border-radius: 24px;
-    }
-    .g-card:first-child {
-      grid-column: 1 / -1;
     }
     .g-text {
       padding: 8px 8px 10px;
@@ -602,6 +667,7 @@ const floaters = [
   import { stringPath } from "@thaenee/ui/art.ts";
   import { loop, reducedMotion } from "../lib/fx";
   import { pose } from "../lib/thenee";
+  import { loadPantry, type GameId } from "../lib/pantry";
 
   const still = reducedMotion();
   const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -707,6 +773,19 @@ const floaters = [
   } else {
     loop(frame);
   }
+
+  // ---- honey jars already won, on each game's picture
+  const showWon = () => {
+    const p = loadPantry();
+    document.querySelectorAll<HTMLElement>(".g-card").forEach((c) => {
+      const j = p[c.dataset.game as GameId];
+      const w = c.querySelector(".won") as HTMLElement;
+      w.hidden = !j;
+      if (j) w.textContent = `${j.best >= 1 ? "⭐" : "🍯"} ×${j.jars}`;
+    });
+  };
+  showWon();
+  window.addEventListener("pageshow", showWon);
 
   // ---- reveal cards on scroll
   const io = new IntersectionObserver(

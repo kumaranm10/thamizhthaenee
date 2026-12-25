@@ -10,6 +10,7 @@ Tamil letters learned through play: drag-and-drop games for children aged about 
 | மாம்பழம் பிடி (Mango catch) | `/games/mango-catch/` | Drags the basket to catch the falling mango with the letter shown |
 | தேனீயும் பூக்களும் (Bee and flowers) | `/games/feed-the-bee/` | Hears a vowel and drags Thenee the bee to the right flower |
 | இரண்டு கூடுகள் (Two hives) | `/games/two-hives/` | Sorts letters into the உயிர் hive and the மெய் hive |
+| எழுதிப் பழகு (Trace a letter) | `/games/trace/` | Leads Thenee along the letter with a finger; honey fills the strokes in the right order |
 | எழுத்து சேர் (Make a letter) | `/games/make-a-letter/` | Drags a மெய் and an உயிர் into the bowl to make the உயிர்மெய் shown |
 
 Every game is played with objects a child can move or tap: balloons, mangoes, a basket, the bee, flowers and hives. Drag games also work by tapping the object and then the target.
