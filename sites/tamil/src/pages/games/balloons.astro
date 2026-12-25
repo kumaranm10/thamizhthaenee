@@ -45,6 +45,9 @@ const game = GAMES.find((g) => g.id === "balloons")!;
     <p class="say" id="feedback" aria-live="polite"></p>
   </div>
 
+  <!-- the letter to find, shown big in the middle at the start of every round -->
+  <div class="spot" id="spot" aria-hidden="true" hidden><i></i><b></b></div>
+
   <section class="done-panel" id="done" hidden>
     <div style="font-size:3rem" aria-hidden="true">🎈🐝🐻</div>
     <h2 id="done-title"></h2>
@@ -191,6 +194,52 @@ const game = GAMES.find((g) => g.id === "balloons")!;
     height: 9px;
     border-radius: 60% 40% 70% 30%;
   }
+  .spot {
+    --d: clamp(170px, 48vw, 260px);
+    position: fixed;
+    z-index: 40;
+    left: 0;
+    top: 0;
+    width: var(--d);
+    height: var(--d);
+    margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+    display: grid;
+    place-items: center;
+    pointer-events: none; /* a quick child can already tap the balloon behind it */
+  }
+  .spot[hidden] {
+    display: none;
+  }
+  .spot i {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(#fff8d6 34%, rgba(255, 226, 122, 0.75) 52%, transparent 71%),
+      repeating-conic-gradient(rgba(255, 196, 40, 0.75) 0 12deg, transparent 12deg 24deg);
+    -webkit-mask: radial-gradient(#000 48%, transparent 71%);
+    mask: radial-gradient(#000 48%, transparent 71%);
+    animation: rays 9s linear infinite;
+  }
+  .spot b {
+    position: relative;
+    font-size: calc(var(--d) * 0.46);
+    line-height: 1;
+    color: #c2185b;
+    -webkit-text-stroke: 10px #fff;
+    paint-order: stroke fill;
+    filter: drop-shadow(0 5px 4px rgba(90, 40, 0, 0.35));
+  }
+  @keyframes rays {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spot i {
+      animation: none;
+    }
+  }
   .start {
     position: absolute;
     inset: 0;
@@ -273,7 +322,10 @@ const game = GAMES.find((g) => g.id === "balloons")!;
   const ROUNDS = 10;
   const calm = reducedMotion();
   const ON_SCREEN = 5;
-  const COLORS = ["#e94e77", "#3b82f6", "#22a06b", "#a855f7", "#f97316", "#0ea5e9", "#d946ef"];
+  const COLORS = [
+    "#e11d2e", "#f97316", "#f5b301", "#7cb518", "#16a34a", "#0d9488", "#06a7d6",
+    "#2563eb", "#5b4be1", "#9333ea", "#d62ad0", "#ec4899", "#ff6b5e", "#a3541f",
+  ];
   // where each tied balloon sits above Thenee, in the rig's own 150 x 250 box
   const SLOTS = [[75, 102], [44, 92], [106, 92], [60, 66], [91, 66], [29, 58], [121, 58], [44, 31], [106, 31], [75, 20]] as const;
   // one line per balloon tied on: she gets lighter and lighter
@@ -348,7 +400,7 @@ const game = GAMES.find((g) => g.id === "balloons")!;
 
   function spawn(letter: Letter, startY: number): Balloon {
     const el = document.createElement("div");
-    const color = COLORS[Math.floor(Math.random() * COLORS.length)] ?? "#e94e77";
+    const color = shuffle(COLORS.filter((c) => !balloons.some((o) => o.color === c)))[0] ?? "#e11d2e"; // never two alike in the sky
     el.className = "balloon bln";
     el.innerHTML = balloonHtml(color, letter.char);
     el.setAttribute("role", "button");
@@ -408,8 +460,9 @@ const game = GAMES.find((g) => g.id === "balloons")!;
 
   function step(dt: number) {
     const t = performance.now() / 1000;
+    const pace = $("spot").hidden ? 1 : 0.3; // the balloons wait while the letter is shown
     for (const b of balloons) {
-      b.y -= b.speed * dt;
+      b.y -= b.speed * dt * pace;
       place(b, t);
     }
     for (const b of balloons.filter((o) => o.y < -110)) {
@@ -463,17 +516,59 @@ const game = GAMES.find((g) => g.id === "balloons")!;
     });
   }
 
+  /** The letter to find pops up big in the middle, then flies into its box at the top. */
+  let spotRun = 0;
+  async function spotlight() {
+    const me = ++spotRun; // a newer one takes over
+    const spot = $("spot");
+    const letter = spot.querySelector("b") as HTMLElement;
+    spot.getAnimations().forEach((a) => a.cancel());
+    letter.textContent = target.char;
+    letter.style.scale = target.char === "ஔ" ? "0.75" : "";
+    spot.hidden = false;
+    const w = world.getBoundingClientRect();
+    const t = targetBtn.getBoundingClientRect();
+    const mid = `translate(${w.left + w.width / 2}px, ${w.top + w.height * 0.42}px)`;
+    const box = `translate(${t.left + t.width / 2}px, ${t.top + t.height / 2}px)`;
+    spot.style.transform = mid;
+    if (calm) await wait(1300);
+    else {
+      await run(
+        spot,
+        [
+          { transform: `${mid} scale(0)`, opacity: 0, easing: "ease-out" },
+          { transform: `${mid} scale(1.18)`, opacity: 1, offset: 0.17, easing: "ease-in-out" },
+          { transform: `${mid} scale(.94)`, offset: 0.27, easing: "ease-in-out" },
+          { transform: `${mid} scale(1)`, offset: 0.34 },
+          { transform: `${mid} scale(1.1)`, offset: 0.52, easing: "ease-in-out" },
+          { transform: `${mid} scale(1)`, offset: 0.7, easing: "cubic-bezier(.5,0,.6,1)" },
+          { transform: `${box} scale(.3)`, opacity: 0.9 },
+        ],
+        { duration: 1750 },
+      );
+    }
+    if (me !== spotRun) return;
+    spot.hidden = true;
+    if (!calm) targetBtn.animate([{ scale: "1" }, { scale: "1.28", boxShadow: "0 0 0 8px rgba(255, 205, 60, .75)" }, { scale: ".95" }, { scale: "1" }], { duration: 480, easing: "ease-out" });
+  }
+  function hideSpot() {
+    spotRun++;
+    $("spot").hidden = true;
+  }
+
   function setTarget() {
     target = targets[round] as Letter;
     targetBtn.textContent = target.char;
     missed = false;
     bangsThisRound = 0;
+    void spotlight();
     if (target.audio) window.setTimeout(() => playNext(target.audio), 250);
   }
 
   function tap(b: Balloon) {
     if (busy || !balloons.includes(b)) return;
     busy = true;
+    hideSpot();
     if (b.letter === target) right(b);
     else wrong(b);
   }
@@ -552,7 +647,7 @@ const game = GAMES.find((g) => g.id === "balloons")!;
     await wait(reducedMotion() ? 900 : quick ? 500 : 350);
     beeSvg.classList.remove("frazzled");
     say(`அது ${b.letter.char}. ${target.char} எங்கே?`);
-    wobble(targetBtn);
+    void spotlight(); // show it again
     if (target.audio) playClip(target.audio);
     busy = false;
   }

@@ -646,6 +646,8 @@ body.reading {
 }
 .bln b {
   position: relative;
+  -webkit-text-stroke: 0.13em rgba(40, 16, 50, 0.5); /* keeps white letters clear on yellow and lime */
+  paint-order: stroke fill;
   margin-bottom: 14%;
 }
 .bln-body {
@@ -667,4 +669,10 @@ body.reading {
   stroke: #fffaf0;
   stroke-width: 2.6;
   stroke-linecap: round;
+}
+
+@media (max-width: 359px) {
+  .world .say {
+    font-size: 0.86rem; /* long Tamil words stay whole on the smallest phones */
+  }
 }
