@@ -120,7 +120,8 @@ const game = GAMES.find((g) => g.id === "balloons")!;
     height: 250px;
     overflow: visible;
   }
-  .strings :global(line) {
+  .strings :global(path) {
+    fill: none;
     stroke: #8b6b4f;
     stroke-width: 1.6;
   }
@@ -173,19 +174,10 @@ const game = GAMES.find((g) => g.id === "balloons")!;
     position: absolute;
     left: 0;
     top: 0;
-    width: 31px;
-    height: 37px;
-    margin: -18px 0 0 -15px;
-    border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%;
-    background:
-      radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.75) 0 10%, transparent 26%),
-      var(--c);
-    display: grid;
-    place-items: center;
-    color: white;
+    width: 34px;
+    height: 41px;
+    margin: -20px 0 0 -17px;
     font-size: 15px;
-    font-weight: 700;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
   }
   .scraps {
     position: absolute;
@@ -255,42 +247,12 @@ const game = GAMES.find((g) => g.id === "balloons")!;
     top: 0;
     width: 86px;
     height: 104px;
-    border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%;
-    background:
-      radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.75) 0 10%, transparent 26%),
-      var(--c);
-    display: grid;
-    place-items: center;
-    color: white;
+    border-radius: 50%;
     font-size: 40px;
-    font-weight: 700;
-    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
     cursor: pointer;
-    user-select: none;
-    -webkit-user-select: none;
     z-index: 2;
     will-change: transform;
     transform-origin: 50% 85%;
-  }
-  :global(.balloon::before) {
-    content: "";
-    position: absolute;
-    bottom: -7px;
-    left: 50%;
-    margin-left: -7px;
-    border: 7px solid transparent;
-    border-bottom: 0;
-    border-top: 9px solid var(--c);
-  }
-  :global(.balloon::after) {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    width: 2px;
-    height: 54px;
-    margin-top: 2px;
-    background: #8b6b4f;
   }
   :global(.balloon:focus-visible) {
     outline: 4px solid var(--brown);
@@ -304,10 +266,12 @@ const game = GAMES.find((g) => g.id === "balloons")!;
   import { playClip, playNext, cheer, oops, fanfare, bang, squeak, slide, boing, burp } from "../../lib/sound";
   import { wobble } from "../../lib/dragdrop";
   import { showEarnedJar } from "../../lib/pantry";
+  import { balloonHtml, stringPath } from "@thaenee/ui/art.ts";
   import { startGuide } from "../../lib/hint";
   import { confetti, loop, reducedMotion } from "../../lib/fx";
 
   const ROUNDS = 10;
+  const calm = reducedMotion();
   const ON_SCREEN = 5;
   const COLORS = ["#e94e77", "#3b82f6", "#22a06b", "#a855f7", "#f97316", "#0ea5e9", "#d946ef"];
   // where each tied balloon sits above Thenee, in the rig's own 150 x 250 box
@@ -329,6 +293,7 @@ const game = GAMES.find((g) => g.id === "balloons")!;
 
   interface Balloon {
     el: HTMLElement;
+    string: SVGPathElement;
     letter: Letter;
     color: string;
     x: number;
@@ -384,15 +349,15 @@ const game = GAMES.find((g) => g.id === "balloons")!;
   function spawn(letter: Letter, startY: number): Balloon {
     const el = document.createElement("div");
     const color = COLORS[Math.floor(Math.random() * COLORS.length)] ?? "#e94e77";
-    el.className = "balloon";
-    el.textContent = letter.char;
-    el.style.setProperty("--c", color);
+    el.className = "balloon bln";
+    el.innerHTML = balloonHtml(color, letter.char);
     el.setAttribute("role", "button");
     el.setAttribute("aria-label", letter.char);
     el.tabIndex = 0;
     sky.appendChild(el);
     const b: Balloon = {
       el,
+      string: el.querySelector(".bln-string path") as SVGPathElement,
       letter,
       color,
       x: laneX(balloons.map((o) => o.x), letter === target),
@@ -415,6 +380,8 @@ const game = GAMES.find((g) => g.id === "balloons")!;
 
   function place(b: Balloon, t: number) {
     const sway = Math.sin(t * 1.6 + b.phase);
+    // the string trails behind the drift and ripples
+    if (!calm) b.string.setAttribute("d", stringPath(t, b.phase, 78, Math.cos(t * 1.6 + b.phase) * 20));
     const breathe = 1 + Math.sin(t * 2.3 + b.phase) * 0.03;
     b.el.style.transform = `translate(${b.x + sway * 16}px, ${b.y}px) rotate(${sway * 9}deg) scale(${breathe})`;
   }
@@ -460,14 +427,15 @@ const game = GAMES.find((g) => g.id === "balloons")!;
 
   function tieOn(slot: number, letter: string, color: string) {
     const [x, y] = SLOTS[slot] ?? SLOTS[0];
-    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
     const rim = x < 75 || (x === 75 && slot === 0) ? 38 : 112;
-    for (const [k, v] of Object.entries({ x1: x, y1: y + 18, x2: rim, y2: 206 })) line.setAttribute(k, String(v));
+    // pulled upwards but never quite taut: each one bows a little its own way
+    const bow = (slot % 2 ? 1 : -1) * (7 + (slot % 3) * 4);
+    line.setAttribute("d", `M${x} ${y + 20} C${x + bow} ${y + 60} ${rim - bow} 160 ${rim} 206`);
     strings.appendChild(line);
     const m = document.createElement("div");
-    m.className = "mini-balloon";
-    m.textContent = letter;
-    m.style.setProperty("--c", color);
+    m.className = "mini-balloon bln";
+    m.innerHTML = balloonHtml(color, letter, false);
     m.style.transform = `translate(${x}px, ${y}px)`;
     rig.insertBefore(m, rider);
     if (!reducedMotion())

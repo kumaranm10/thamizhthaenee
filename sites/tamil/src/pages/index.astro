@@ -4,6 +4,7 @@ import Bee from "@thaenee/ui/Bee.astro";
 import Canopy from "../components/Canopy.astro";
 import GameArt from "../components/GameArt.astro";
 import Hills from "@thaenee/ui/Hills.astro";
+import { balloonHtml, flowerShape, leafShape } from "@thaenee/ui/art.ts";
 import Pantry from "../components/Pantry.astro";
 import { ARTICLES, GAMES } from "../data/games";
 
@@ -45,7 +46,7 @@ const floaters = [
       <a class="big-btn cta" href="#games">▶ விளையாடு</a>
     </div>
     <div class="hero-art" id="hero-art" aria-hidden="true">
-      {floaters.map((f) => <span class="floater" style={`--c:${f.c}`}>{f.t}</span>)}
+      {floaters.map((f) => <span class="floater bln" set:html={balloonHtml(f.c, f.t)} />)}
       <div class="hero-bee" id="hero-bee"><Bee /></div>
     </div>
   </section>
@@ -80,9 +81,9 @@ const floaters = [
         <a class="big-btn" href="/games/balloons/">விளையாடு</a>
       </div>
       <div class="scene-art">
-        <div class="s-balloon" style="--c:#e94e77;--x:8%;--lag:0">அ</div>
-        <div class="s-balloon" style="--c:#3b82f6;--x:42%;--lag:.18">க</div>
-        <div class="s-balloon" style="--c:#22a06b;--x:72%;--lag:.34">ம</div>
+        <div class="s-balloon bln" style="--x:8%;--lag:0" set:html={balloonHtml("#e94e77", "அ")} />
+        <div class="s-balloon bln" style="--x:42%;--lag:.18" set:html={balloonHtml("#3b82f6", "க")} />
+        <div class="s-balloon bln" style="--x:72%;--lag:.34" set:html={balloonHtml("#22a06b", "ம")} />
       </div>
     </div>
   </section>
@@ -114,7 +115,14 @@ const floaters = [
         <a class="big-btn" href="/games/feed-the-bee/">விளையாடு</a>
       </div>
       <div class="scene-art">
-        <div class="s-flower" id="s-flower"><span>இ</span></div>
+        <div class="s-flower" id="s-flower">
+          <svg viewBox="-60 -60 120 120">
+            <path d="M0 0 C-8 50 12 84 2 134" stroke="#2f7f1e" stroke-width="8" stroke-linecap="round" fill="none" /><path d="M-1 0 C-9 50 11 84 1 134" stroke="#86cf62" stroke-width="2.600" stroke-linecap="round" fill="none" />
+            <g transform="translate(2 82) rotate(-24)" set:html={leafShape()} /><g transform="translate(4 104) scale(-1 1) rotate(-20)" set:html={leafShape()} />
+            <g set:html={flowerShape("cosmos", "#ff6f91")} />
+          </svg>
+          <span>இ</span>
+        </div>
         <div class="s-bee" id="s-bee"><Bee label="தேனீ" /></div>
       </div>
     </div>
@@ -176,8 +184,9 @@ const floaters = [
     width: 150px;
     height: 46px;
     border-radius: 46px;
-    background: white;
-    opacity: 0.95;
+    background: linear-gradient(#fff, #e3f1ff);
+    opacity: 0.97;
+    filter: drop-shadow(0 10px 8px rgba(60, 110, 170, 0.2));
     animation: cloud 26s ease-in-out infinite alternate;
   }
   .cloud::before,
@@ -286,30 +295,12 @@ const floaters = [
     position: absolute;
     left: 0;
     top: 0;
-    width: clamp(56px, 7vw, 92px);
-    aspect-ratio: 0.84;
-    border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%;
-    background:
-      radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.8) 0 9%, transparent 28%),
-      var(--c);
-    display: grid;
-    place-items: center;
+    width: clamp(60px, 7.6vw, 104px);
+    aspect-ratio: 0.83;
     font-size: clamp(1.7rem, 3.6vw, 2.8rem);
-    font-weight: 700;
-    color: white;
-    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
     will-change: transform;
-    user-select: none;
   }
-  .floater::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    width: 2px;
-    height: 46px;
-    background: #8b6b4f;
-  }
+
   .hero-bee {
     position: absolute;
     left: 0;
@@ -394,26 +385,10 @@ const floaters = [
     position: absolute;
     left: var(--x);
     bottom: 0;
-    width: clamp(78px, 18vw, 120px);
-    aspect-ratio: 0.82;
-    border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%;
-    background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.8) 0 9%, transparent 26%), var(--c);
-    display: grid;
-    place-items: center;
-    color: #fff;
+    width: clamp(82px, 19vw, 132px);
+    aspect-ratio: 0.83;
     font-size: clamp(2rem, 6vw, 3rem);
-    font-weight: 700;
-    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
     will-change: transform;
-  }
-  .s-balloon::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    width: 2px;
-    height: 70px;
-    background: #8b6b4f;
   }
 
   /* mango scene */
@@ -475,30 +450,27 @@ const floaters = [
   .s-flower {
     position: absolute;
     right: 12%;
-    bottom: 14%;
-    width: clamp(110px, 24vw, 160px);
+    bottom: 18%;
+    width: clamp(130px, 28vw, 200px);
     aspect-ratio: 1;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle, #ffd34d 0 33%, transparent 34%),
-      repeating-conic-gradient(#ff8fab 0 30deg, #ffb3c6 30deg 60deg);
     display: grid;
     place-items: center;
-    font-size: clamp(2.2rem, 6vw, 3rem);
+    font-size: clamp(2.4rem, 7vw, 3.6rem);
     font-weight: 700;
-    transform-origin: 50% 160%;
+    transform-origin: 50% 150%;
     will-change: transform;
   }
-  .s-flower::after {
-    content: "";
+  .s-flower svg {
     position: absolute;
-    top: 96%;
-    left: 50%;
-    width: 9px;
-    height: 70%;
-    margin-left: -4px;
-    background: #3f8f2a;
-    border-radius: 5px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 6px 6px rgba(50, 20, 60, 0.25));
+  }
+  .s-flower span {
+    position: relative;
+    line-height: 1;
   }
   .s-bee {
     position: absolute;
@@ -627,6 +599,7 @@ const floaters = [
 </style>
 
 <script>
+  import { stringPath } from "@thaenee/ui/art.ts";
   import { loop, reducedMotion } from "../lib/fx";
   import { pose } from "../lib/thenee";
 
@@ -641,6 +614,7 @@ const floaters = [
   const SPOTS = [[0.04, 0.16], [0.4, 0.0], [0.78, 0.14], [0.02, 0.66], [0.82, 0.62]] as const;
   const floaters = [...document.querySelectorAll<HTMLElement>(".floater")].map((el, i) => ({
     el,
+    string: el.querySelector(".bln-string path"),
     bx: SPOTS[i]?.[0] ?? 0,
     by: SPOTS[i]?.[1] ?? 0,
     depth: 0.4 + ((i * 37) % 10) / 10,
@@ -675,6 +649,7 @@ const floaters = [
     for (const f of floaters) {
       const dx = Math.sin(t * 0.5 + f.ph) * 10 - px * 40 * f.depth;
       const dy = Math.cos(t * 0.8 + f.ph) * 12 - py * 30 * f.depth - scrollP * 220 * f.depth;
+      if (!still) f.string?.setAttribute("d", stringPath(t, f.ph, 84, Math.cos(t * 0.5 + f.ph) * 14));
       f.el.style.transform = `translate(${f.bx * W + dx}px, ${f.by * H + dy}px) rotate(${Math.sin(t * 0.4 + f.ph) * 8}deg)`;
     }
     // a lazy figure of eight among her balloons
@@ -696,6 +671,7 @@ const floaters = [
           const q = clamp((p - lag * 0.5) / 0.9);
           const y = -(q * q * (3 - 2 * q)) * (AH + 160) + 60; // smoothstep: mid-screen at the middle of the scroll
           const sway = Math.sin(t * 1.5 + lag * 9) * 7;
+          if (!still) b.querySelector(".bln-string path")?.setAttribute("d", stringPath(t, lag * 9, 110, Math.cos(t * 1.5 + lag * 9) * 22));
           b.style.transform = `translate(${sway * 2}px, ${y}px) rotate(${sway}deg)`;
         }
       } else if (s.dataset.scene === "mango") {
@@ -719,7 +695,7 @@ const floaters = [
         pose(sBee, q < 0.97 ? "right" : null);
         sBee.style.transform = `translate(${x}px, ${y}px) rotate(${q < 0.97 ? 6 : Math.sin(t * 2.4) * 6}deg)`;
         const bloom = clamp((p - 0.68) / 0.15);
-        flower.style.transform = `rotate(${Math.sin(t * 1.3) * 4}deg) scale(${1 + Math.sin(bloom * Math.PI) * 0.18 + bloom * 0.04})`;
+        flower.style.transform = `rotate(${Math.sin(t * 1.3) * 4}deg) scale(${0.78 + Math.sin(bloom * Math.PI) * 0.12 + bloom * 0.32})`;
         void AW;
       }
     }

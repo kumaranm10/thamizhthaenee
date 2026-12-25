@@ -1,5 +1,6 @@
 ---
 /** The picture in each honeycomb cell. A new subject needs one more block here (or falls back to its first letter). */
+import { balloonShape } from "@thaenee/ui/art.ts";
 interface Props {
   id: string;
   letter: string;
@@ -10,14 +11,13 @@ const { id, letter } = Astro.props;
 <svg class="art" viewBox="0 0 240 200" aria-hidden="true">
   {id === "tamil" && (
     <g>
-      {[{ x: 62, y: 92, c: "#e94e77", t: "அ", r: -8 }, { x: 178, y: 96, c: "#3b82f6", t: "ம", r: 8 }].map((b) => (
-        <g transform={`rotate(${b.r} ${b.x} ${b.y})`}>
-          <path d={`M${b.x} ${b.y + 40} q8 22 0 46`} stroke="#7a4a1c" stroke-width="3" fill="none" />
-          <ellipse cx={b.x} cy={b.y} rx="34" ry="40" fill={b.c} /><ellipse cx={b.x - 11} cy={b.y - 15} rx="9" ry="12" fill="#fff" opacity=".55" />
-          <text x={b.x} y={b.y + 14} text-anchor="middle" font-size="38" font-weight="700" fill="#fff">{b.t}</text>
+      {[{ x: 60, y: 92, k: 0.72, c: "#e94e77", t: "அ", f: 36, d: "M0 0 q-10 14 2 27 t-3 28" }, { x: 180, y: 96, k: 0.72, c: "#3b82f6", t: "ம", f: 36, d: "M0 0 q10 13 -2 25 t4 26" }, { x: 120, y: 56, k: 0.94, c: "#22a06b", t: "ழ", f: 50, d: "M0 0 q-9 15 3 29 t-2 32" }].map((b, i) => (
+        <g class={i === 2 ? "bob" : ""}>
+          <path transform={`translate(${b.x} ${b.y + 59 * b.k + 6})`} d={b.d} stroke="#7a4a1c" stroke-width="2.600" fill="none" stroke-linecap="round" />
+          <g transform={`translate(${b.x - 50 * b.k} ${b.y - 54 * b.k}) scale(${b.k})`} set:html={balloonShape(b.c)} />
+          <text x={b.x} y={b.y + b.f * 0.36} text-anchor="middle" font-size={b.f} font-weight="700" fill="#fff">{b.t}</text>
         </g>
       ))}
-      <g class="bob"><path d="M120 92 v60" stroke="#7a4a1c" stroke-width="3" /><ellipse cx="120" cy="58" rx="43" ry="50" fill="#22a06b" /><ellipse cx="105" cy="38" rx="11" ry="15" fill="#fff" opacity=".55" /><text x="120" y="77" text-anchor="middle" font-size="52" font-weight="700" fill="#fff">ழ</text></g>
     </g>
   )}
   {id === "english" && (

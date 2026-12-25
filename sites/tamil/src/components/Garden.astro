@@ -1,4 +1,5 @@
 ---
+import { flowerShape } from "@thaenee/ui/art.ts";
 /** Eight sleepy buds on Thenee's garden path. Bud n opens with .on; .party brings out the rainbow. */
 const colors = ["#e94e77", "#f97316", "#a855f7", "#3b82f6", "#ff8fab", "#eab308", "#d946ef", "#0ea5e9"];
 const buds = colors.map((c, i) => ({ c, x: 20 + i * 33, y: 62 + (i % 2) * 10 }));
@@ -14,10 +15,7 @@ const bow = ["#ef4444", "#f97316", "#facc15", "#22c55e", "#3b82f6", "#8b5cf6"];
       <path d={`M${b.x} 94 q10 -12 15 -3 q-6 8 -15 3z`} fill="#4c9a2a" />
       <path class="bud-shut" d={`M${b.x - 6} ${b.y + 2} q0 -15 6 -18 q6 3 6 18 q-6 5 -12 0z`} fill="#7cc45a" stroke="#3f8f2a" stroke-width="1.5" />
       <g class="bud-open">
-        {[0, 60, 120, 180, 240, 300].map((a) => <ellipse cx={b.x} cy={b.y - 15} rx="6.5" ry="9" fill={b.c} transform={`rotate(${a} ${b.x} ${b.y - 4})`} />)}
-        <circle cx={b.x} cy={b.y - 4} r="7" fill="#ffd34d" />
-        <path d={`M${b.x - 2.5} ${b.y - 5} h.1 M${b.x + 2.5} ${b.y - 5} h.1`} stroke="#5b3416" stroke-width="2.4" stroke-linecap="round" />
-        <path d={`M${b.x - 2.5} ${b.y - 2} q2.5 2.500 5 0`} stroke="#5b3416" stroke-width="1.2" fill="none" />
+        <g transform={`translate(${b.x} ${b.y - 4}) scale(.3)`} set:html={flowerShape(i % 2 ? "daisy" : "cosmos", b.c)} />
       </g>
     </g>
   ))}

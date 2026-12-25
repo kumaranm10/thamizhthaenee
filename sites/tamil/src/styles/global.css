@@ -633,3 +633,38 @@ body.reading {
   transform-origin: 45% 5%;
   filter: drop-shadow(0 5px 5px rgba(60, 40, 10, 0.35));
 }
+
+/* a letter balloon (drawn by @thaenee/ui/art.ts): body, loose string, letter */
+.bln {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bln b {
+  position: relative;
+  margin-bottom: 14%;
+}
+.bln-body {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 6px rgba(30, 50, 90, 0.22));
+}
+.bln-string {
+  position: absolute;
+  left: 50%;
+  top: 97%;
+  overflow: visible;
+}
+.bln-string path {
+  fill: none;
+  stroke: #fffaf0;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}

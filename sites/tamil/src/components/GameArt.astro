@@ -1,6 +1,8 @@
 ---
 /** The picture on each game card: a tiny scene that shows a child what to do without reading. */
 import Bee from "@thaenee/ui/Bee.astro";
+import { balloonShape, flowerShape, leafShape, type FlowerKind } from "@thaenee/ui/art.ts";
+const KINDS: FlowerKind[] = ["cosmos", "daisy", "sunflower"];
 interface Props {
   game: "balloons" | "mango-catch" | "feed-the-bee" | "two-hives" | "make-a-letter";
 }
@@ -13,9 +15,9 @@ const balloons = [
   { x: 268, y: 92, c: "#a855f7", t: "இ" },
 ];
 const flowers = [
-  { x: 66, c: "#ff8fab", t: "அ" },
-  { x: 160, c: "#b995ff", t: "இ" },
-  { x: 254, c: "#6bb6ff", t: "உ" },
+  { x: 66, c: "#ff6f91", t: "அ" },
+  { x: 160, c: "#9b6bff", t: "இ" },
+  { x: 254, c: "#ff8a3d", t: "உ" },
 ];
 const hives = [
   { x: 92, a: "#ffc94d", b: "#eda51f", t: "உயிர்" },
@@ -51,12 +53,11 @@ const tiles = [
 
     {game === "balloons" && (
       <g>
-        {balloons.slice(0, 3).map((b) => <path d={`M${b.x} ${b.y + 26} L${b.x < 142 ? 118 : b.x > 142 ? 166 : 142} 150`} stroke="#8b6b4f" stroke-width="2" />)}
-        <path d="M268 118 q6 18 -2 34" stroke="#8b6b4f" stroke-width="2" fill="none" />
+        {balloons.slice(0, 3).map((b) => <path d={`M${b.x} ${b.y + 26} L${b.x < 142 ? 118 : b.x > 142 ? 166 : 142} 150`} stroke="#fffaf0" stroke-width="2" />)}
+        <path d="M268 124 q9 10 0 21 t2 22" stroke="#fffaf0" stroke-width="2.200" fill="none" stroke-linecap="round" />
         {balloons.map((b) => (
           <g>
-            <ellipse cx={b.x} cy={b.y} rx="24" ry="28" fill={b.c} />
-            <ellipse cx={b.x} cy={b.y} rx="24" ry="28" fill={`url(#shine-${uid})`} />
+            <g transform={`translate(${b.x - 25} ${b.y - 28}) scale(.5)`} set:html={balloonShape(b.c)} />
             <text x={b.x} y={b.y + 9} text-anchor="middle" font-size="24" font-weight="700" fill="#fff">{b.t}</text>
           </g>
         ))}
@@ -81,13 +82,13 @@ const tiles = [
       </g>
     )}
 
-    {game === "feed-the-bee" && flowers.map((f) => (
+    {game === "feed-the-bee" && flowers.map((f, i) => (
       <g>
-        <path d={`M${f.x} 126 q6 30 0 56`} stroke="#3f8f2a" stroke-width="7" fill="none" stroke-linecap="round" />
-        <path d={`M${f.x + 2} 162 q22 -20 30 -4 q-14 14 -30 4z`} fill="#4c9a2a" />
-        {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <ellipse cx={f.x} cy="82" rx="13" ry="20" fill={f.c} stroke="#fff" stroke-opacity=".5" stroke-width="1.5" transform={`rotate(${a} ${f.x} 108)`} />)}
-        <circle cx={f.x} cy="108" r="21" fill="#ffd34d" stroke="#f0ac10" stroke-width="2" />
-        <text x={f.x} y="117" text-anchor="middle" font-size="24" font-weight="700" fill="#5b3416">{f.t}</text>
+        <path d={`M${f.x} 108 C${f.x - 7} 140 ${f.x + 9} 160 ${f.x + 1} 188`} stroke="#2f7f1e" stroke-width="6" fill="none" stroke-linecap="round" />
+        <g transform={`translate(${f.x + 2} 164) scale(.62) rotate(-22)`} set:html={leafShape()} />
+        <g transform={`translate(${f.x + 1} 176) scale(-.55 .55) rotate(-18)`} set:html={leafShape()} />
+        <g transform={`translate(${f.x} 104) scale(.8)`} set:html={flowerShape(KINDS[i] ?? "daisy", f.c)} />
+        <text x={f.x} y="113" text-anchor="middle" font-size="25" font-weight="700" fill="#4a2810">{f.t}</text>
       </g>
     ))}
 

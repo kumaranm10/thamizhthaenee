@@ -1,41 +1,54 @@
 ---
-/** Rolling hills with trees and flowers, for the bottom of a scene. Fills the width of its (positioned) parent. */
+/** Rolling countryside for the bottom of a scene. Fills the width of its (positioned) parent. */
 interface Props {
   height?: string;
   trees?: boolean;
 }
 const { height = "clamp(120px, 26vh, 260px)", trees = true } = Astro.props;
-const flowers = [60, 190, 330, 520, 640, 830, 1010, 1160, 1290].map((x, i) => ({ x, y: 246 + ((i * 37) % 40), c: ["#ff8fab", "#fff", "#c9a2ff", "#ffd23f"][i % 4] }));
+const u = Math.random().toString(36).slice(2, 7);
+const flowers = [60, 190, 330, 455, 560, 640, 760, 870, 1010, 1100, 1190, 1310].map((x, i) => ({ x, y: 248 + ((i * 37) % 38), c: ["#ff8fab", "#fff", "#c9a2ff", "#ffd23f"][i % 4], s: 0.85 + ((i * 7) % 5) / 10 }));
+const tufts = Array.from({ length: 34 }, (_, i) => ({ x: 14 + i * 41 + ((i * 17) % 23), y: 238 + ((i * 29) % 56), s: 0.7 + ((i * 13) % 7) / 10 }));
+const wood = [[150, 92, 1], [214, 100, 0.72], [560, 94, 0.85], [905, 90, 1.08], [978, 98, 0.7], [1250, 86, 0.95]] as const;
+const bushes = [[330, 176, 1], [702, 186, 1.15], [1080, 176, 0.9], [40, 190, 0.8]] as const;
 ---
 
 <svg class="hills" viewBox="0 0 1400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style={`height:${height}`}>
-  <path d="M0 130 Q180 40 390 110 T800 90 T1160 100 T1400 70 V300 H0Z" fill="#b7e39b" />
-  {
-    trees && (
-      <g>
-        {[[150, 88, 1], [560, 92, 0.8], [905, 86, 1.05], [1250, 82, 0.9]].map(([x, y, s]) => (
-          <g transform={`translate(${x} ${y}) scale(${s})`}>
-            <rect x="-6" y="-8" width="12" height="44" rx="4" fill="#9a6338" />
-            <circle cx="-20" cy="-20" r="24" fill="#5fae43" />
-            <circle cx="20" cy="-18" r="24" fill="#4c9a2a" />
-            <circle cx="0" cy="-40" r="28" fill="#6fc04f" />
-            <circle cx="-8" cy="-48" r="9" fill="#93d873" opacity=".7" />
-          </g>
-        ))}
-      </g>
-    )
-  }
-  <path d="M0 190 Q240 100 520 170 T1000 160 T1400 150 V300 H0Z" fill="#8fd070" />
-  <path d="M0 240 Q300 170 700 226 T1400 214 V300 H0Z" fill="#6bbb4c" />
-  {
-    flowers.map((f) => (
-      <g transform={`translate(${f.x} ${f.y})`}>
-        <path d="M0 0 v16" stroke="#3f8f2a" stroke-width="3" />
-        {[0, 72, 144, 216, 288].map((a) => <circle cx="0" cy="-6" r="4.6" fill={f.c} transform={`rotate(${a})`} />)}
-        <circle r="3.6" fill="#f5a623" />
-      </g>
-    ))
-  }
+  <defs>
+    <linearGradient id={`h1${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdeeb0" /><stop offset="1" stop-color="#8fce72" /></linearGradient>
+    <linearGradient id={`h2${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5dc84" /><stop offset="1" stop-color="#63b244" /></linearGradient>
+    <linearGradient id={`h3${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fca5f" /><stop offset="1" stop-color="#3f9428" /></linearGradient>
+    <radialGradient id={`lf${u}`} cx=".34" cy=".26" r=".8"><stop offset="0" stop-color="#a9e283" /><stop offset=".5" stop-color="#5fb040" /><stop offset="1" stop-color="#2f7d22" /></radialGradient>
+    <linearGradient id={`tk${u}`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b57a48" /><stop offset="1" stop-color="#6d4120" /></linearGradient>
+    <g id={`tr${u}`}>
+      <ellipse cx="6" cy="36" rx="36" ry="7" fill="#1f5a12" opacity=".2" />
+      <path d="M-7 36 Q-4 14 -6 -8 L6 -8 Q4 14 9 36 Q1 32 -7 36Z" fill={`url(#tk${u})`} />
+      <path d="M0 4 L-14 -10 M1 -2 L13 -14" stroke="#7d4d28" stroke-width="4" stroke-linecap="round" />
+      {[[-24, -18, 21], [23, -17, 21], [-13, -39, 22], [14, -40, 21], [0, -26, 24], [1, -56, 18]].map(([cx, cy, r]) => <circle cx={cx} cy={cy} r={r} fill={`url(#lf${u})`} />)}
+      <g fill="#d6f5b4" opacity=".55"><circle cx="-20" cy="-42" r="4" /><circle cx="-8" cy="-58" r="3.500" /><circle cx="8" cy="-46" r="3" /><circle cx="-30" cy="-24" r="3" /><circle cx="16" cy="-24" r="3" /></g>
+    </g>
+    <g id={`bu${u}`}>
+      <ellipse cx="0" cy="15" rx="42" ry="6" fill="#1f5a12" opacity=".2" />
+      {[[-24, 2, 15], [22, 3, 15], [-8, -8, 18], [10, -7, 17]].map(([cx, cy, r]) => <circle cx={cx} cy={cy} r={r} fill={`url(#lf${u})`} />)}
+      <g fill="#ff9db5"><circle cx="-18" cy="-4" r="3" /><circle cx="2" cy="-14" r="3" /><circle cx="16" cy="0" r="3" /><circle cx="-4" cy="4" r="3" /></g>
+    </g>
+    <path id={`gr${u}`} d="M-9 6 Q-8 -4 -12 -11 Q-3 -6 -3 6 M-3 6 Q-2 -9 1 -16 Q5 -7 3 6 M3 6 Q5 -5 12 -10 Q10 -2 9 6" fill="#4fa336" stroke="#8fd76a" stroke-width=".8" />
+    <g id={`fl${u}`}>
+      <path d="M0 0 Q3 9 0 18" stroke="#2f7a1d" stroke-width="2.600" fill="none" /><path d="M1 12 q8 -8 12 -2 q-5 6 -12 2z" fill="#6cc04a" />
+      {[0, 60, 120, 180, 240, 300].map((a) => <ellipse cx="0" cy="-6.500" rx="3.800" ry="5.600" fill="currentColor" stroke="#3b0d2e" stroke-opacity=".15" stroke-width=".6" transform={`rotate(${a})`} />)}
+      <circle r="3.600" fill="#f5a623" /><circle cx="-1" cy="-1" r="1.300" fill="#ffe08a" />
+    </g>
+  </defs>
+  <path d="M0 112 Q120 40 250 82 Q380 20 540 78 Q700 34 850 84 Q1010 26 1160 76 Q1290 44 1400 70 V300 H0Z" fill="#a9d6c4" opacity=".55" />
+  <path d="M0 130 Q180 40 390 110 T800 90 T1160 100 T1400 70 V300 H0Z" fill={`url(#h1${u})`} />
+  <path d="M0 130 Q180 40 390 110 T800 90 T1160 100 T1400 70" fill="none" stroke="#e9fbd6" stroke-width="4" opacity=".8" />
+  {trees && wood.map(([x, y, k]) => <use href={`#tr${u}`} transform={`translate(${x} ${y}) scale(${k})`} />)}
+  <path d="M0 190 Q240 100 520 170 T1000 160 T1400 150 V300 H0Z" fill={`url(#h2${u})`} />
+  <path d="M0 190 Q240 100 520 170 T1000 160 T1400 150" fill="none" stroke="#d3f3b5" stroke-width="4" opacity=".7" />
+  {bushes.map(([x, y, k]) => <use href={`#bu${u}`} transform={`translate(${x} ${y}) scale(${k})`} />)}
+  <path d="M0 240 Q300 170 700 226 T1400 214 V300 H0Z" fill={`url(#h3${u})`} />
+  <path d="M0 240 Q300 170 700 226 T1400 214" fill="none" stroke="#b9ea94" stroke-width="4" opacity=".7" />
+  {tufts.map((t) => <use href={`#gr${u}`} transform={`translate(${t.x} ${t.y}) scale(${t.s})`} />)}
+  {flowers.map((f) => <use href={`#fl${u}`} color={f.c} transform={`translate(${f.x} ${f.y}) scale(${f.s})`} />)}
 </svg>
 
 <style>
