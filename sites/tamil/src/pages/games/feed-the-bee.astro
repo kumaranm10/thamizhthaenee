@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import Bee from "@thaenee/ui/Bee.astro";
 import DoneActions from "../../components/DoneActions.astro";
 import JarEarned from "../../components/JarEarned.astro";
-import Hills from "@thaenee/ui/Hills.astro";
+import Grove from "../../components/Grove.astro";
 import TheneeCoach from "../../components/TheneeCoach.astro";
 import ForParents from "../../components/ForParents.astro";
 import { GAMES, gameSchema } from "../../data/games";
@@ -22,7 +22,7 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
 
   <!-- one scene, always whole on the screen: flowers above, honey jar and Thenee on the grass -->
   <div class="meadow" id="meadow">
-    <Hills height="58%" trees={false} />
+    <Grove height="58%" trees={false} />
     <div class="start" id="start-wrap">
       <button class="big-btn" id="start" type="button">▶ தொடங்கு</button>
     </div>
@@ -48,7 +48,7 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
     position: relative;
     height: clamp(330px, calc(100svh - 236px), 640px);
     border-radius: 28px;
-    background: linear-gradient(#cbbcff, #f3eeff 60%);
+    background: linear-gradient(#f7a9b8, #ffe9d2 60%);
     box-shadow: var(--panel-shadow);
     overflow: hidden;
     overflow: clip;

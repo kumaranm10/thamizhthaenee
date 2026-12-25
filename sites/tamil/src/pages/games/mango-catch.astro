@@ -8,7 +8,7 @@
 import Base from "../../layouts/Base.astro";
 import Bee from "@thaenee/ui/Bee.astro";
 import Canopy from "../../components/Canopy.astro";
-import Hills from "@thaenee/ui/Hills.astro";
+import Grove from "../../components/Grove.astro";
 import DoneActions from "../../components/DoneActions.astro";
 import JarEarned from "../../components/JarEarned.astro";
 import Monkey from "../../components/Monkey.astro";
@@ -29,7 +29,7 @@ const game = GAMES.find((g) => g.id === "mango-catch")!;
   </div>
 
   <div class="orchard" id="orchard">
-    <Hills height="54%" />
+    <Grove height="54%" />
     <div class="front" aria-hidden="true"></div>
     <Canopy />
     <div class="branch" aria-hidden="true"></div>
@@ -79,7 +79,7 @@ const game = GAMES.find((g) => g.id === "mango-catch")!;
     height: clamp(330px, calc(100svh - 236px), 640px);
     overflow: hidden;
     border-radius: 28px;
-    background: linear-gradient(#8ed3ff, #e9f7ff 70%);
+    background: linear-gradient(#ffc777, #fff0cf 70%);
     box-shadow: var(--panel-shadow);
     touch-action: none;
     user-select: none;
@@ -95,8 +95,8 @@ const game = GAMES.find((g) => g.id === "mango-catch")!;
     position: absolute;
     inset: auto 0 0;
     height: 114px;
-    background: linear-gradient(#86cc65, #58a83c);
-    border-top: 5px solid #a5df86;
+    background: linear-gradient(#a3b545, #7a9834);
+    border-top: 5px solid #d9dd84;
   }
   .branch {
     position: absolute;

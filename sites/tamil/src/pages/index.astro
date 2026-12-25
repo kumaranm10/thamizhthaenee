@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Bee from "@thaenee/ui/Bee.astro";
 import Canopy from "../components/Canopy.astro";
 import GameArt from "../components/GameArt.astro";
-import Hills from "@thaenee/ui/Hills.astro";
+import Grove from "../components/Grove.astro";
 import { balloonHtml, flowerShape, leafShape } from "@thaenee/ui/art.ts";
 import GameTile from "../components/GameTile.astro";
 import Pantry from "../components/Pantry.astro";
@@ -37,7 +37,7 @@ const floaters = [
     <div class="cloud k1" aria-hidden="true"></div>
     <div class="cloud k2" aria-hidden="true"></div>
     <div class="cloud k3" aria-hidden="true"></div>
-    <Hills height="clamp(150px, 34vh, 330px)" />
+    <Grove height="clamp(170px, 36vh, 350px)" kolam />
     <div class="hero-copy">
       <h1>
         <span class="w" style="--d:0">விளையாடிக்</span>{" "}<span class="w" style="--d:1">கொண்டே</span><br />
@@ -106,7 +106,7 @@ const floaters = [
   <!-- SCENE 1: balloons rise as you scroll -->
   <section class="scene" id="scene-balloons" data-scene="balloons">
     <div class="stage sky-stage">
-      <Hills />
+      <Grove />
       <div class="scene-copy">
                 <h2>பலூன் பயணம்</h2>
         <p>சரியான பலூனைத் தொட்டால், அது தேனீயின் கூடையில் சேரும். தவறான பலூன்… டமால்!</p>
@@ -123,7 +123,7 @@ const floaters = [
   <!-- SCENE 2: a mango drops into the basket -->
   <section class="scene" id="scene-mango" data-scene="mango">
     <div class="stage orchard-stage">
-      <Hills />
+      <Grove />
       <div class="scene-copy">
                 <h2>மாம்பழம் பிடி</h2>
         <p>சரியான எழுத்துள்ள பழத்தைக் கூடையில் பிடித்தால், தேனீ ஜூஸ் செய்யும். குரங்கு வருது, ஜாக்கிரதை!</p>
@@ -140,7 +140,7 @@ const floaters = [
   <!-- SCENE 3: Thenee flies to the flower -->
   <section class="scene" id="scene-bee" data-scene="bee">
     <div class="stage meadow-stage">
-      <Hills />
+      <Grove />
       <div class="scene-copy">
                 <h2>தேனீயும் பூக்களும்</h2>
         <p>ஒலியைக் கேள். தேனீயைச் சரியான பூவுக்கு இழுத்துச் செல். பூ மலரும், தேன் கிடைக்கும்!</p>
@@ -187,7 +187,7 @@ const floaters = [
     align-items: center;
     gap: 20px;
     overflow: hidden;
-    background: linear-gradient(#5dbbff, #b9e4ff 55%, #fff3cf 82%);
+    background: linear-gradient(#ffb066, #ffd596 50%, #fff0cf 80%);
     padding: 24px clamp(20px, 6vw, 96px) clamp(90px, 18vh, 170px);
   }
   .hero-copy {
@@ -198,8 +198,8 @@ const floaters = [
     font-size: clamp(2.2rem, 4.3vw, 4.6rem);
     line-height: 1.12;
     margin: 0 0 12px;
-    color: #4a2810;
-    text-shadow: 0 3px 0 rgba(255, 255, 255, 0.75);
+    color: #5b1236;
+    text-shadow: 0 3px 0 rgba(255, 246, 228, 0.6);
   }
   .sun {
     position: absolute;
@@ -208,17 +208,17 @@ const floaters = [
     width: clamp(70px, 11vw, 150px);
     aspect-ratio: 1;
     border-radius: 50%;
-    background: radial-gradient(circle, #fff6c4, #ffd23f 70%);
-    box-shadow: 0 0 0 18px rgba(255, 226, 120, 0.35), 0 0 0 42px rgba(255, 226, 120, 0.2);
+    background: radial-gradient(circle at 40% 35%, #ffa35c, #ff8033 75%);
+    box-shadow: 0 0 0 18px rgba(255, 240, 190, 0.4), 0 0 0 44px rgba(255, 240, 190, 0.25);
   }
   .cloud {
     position: absolute;
     width: 150px;
     height: 46px;
     border-radius: 46px;
-    background: linear-gradient(#fff, #e3f1ff);
+    background: linear-gradient(#fffaf0, #ffe9cc);
     opacity: 0.97;
-    filter: drop-shadow(0 10px 8px rgba(60, 110, 170, 0.2));
+    filter: drop-shadow(0 10px 8px rgba(170, 80, 30, 0.18));
     animation: cloud 26s ease-in-out infinite alternate;
   }
   .cloud::before,
@@ -298,7 +298,7 @@ const floaters = [
     animation-delay: calc(var(--d) * 0.14s + 0.1s);
   }
   .hl {
-    color: #c0264f;
+    color: #a8124f;
   }
   @keyframes word-in {
     to {
@@ -390,13 +390,13 @@ const floaters = [
     padding: 24px clamp(16px, 5vw, 64px);
   }
   .sky-stage {
-    background: linear-gradient(#7cc8ff, #e6f6ff);
+    background: linear-gradient(#ffb27a, #ffeccc);
   }
   .orchard-stage {
-    background: linear-gradient(#ffd98a, #fff4d6);
+    background: linear-gradient(#ffcf6b, #fff3d0);
   }
   .meadow-stage {
-    background: linear-gradient(#cbbcff, #f6f1ff);
+    background: linear-gradient(#f7a9b8, #ffeedd);
   }
   .scene-copy {
     position: relative;
@@ -545,10 +545,14 @@ const floaters = [
   .all-games {
     max-width: 1180px;
     margin: 0 auto;
-    padding: 44px 20px 28px;
+    padding: 44px 20px 52px;
     scroll-margin-top: 56px;
+    background: #7a1b4b;
+    box-shadow: 0 0 0 100vmax #7a1b4b;
+    clip-path: inset(0 -100vmax);
   }
   .all-games h2 {
+    color: #ffe3a3;
     text-align: center;
     font-size: clamp(1.7rem, 6vw, 3rem);
     line-height: 1.2;
@@ -577,10 +581,10 @@ const floaters = [
     grid-column: span 2;
     border-radius: 28px;
     overflow: hidden;
-    background: white;
-    border: 5px solid white;
+    background: #fff6e4;
+    border: 5px solid #fff6e4;
     text-decoration: none;
-    box-shadow: 0 10px 26px rgba(91, 52, 22, 0.18);
+    box-shadow: 0 9px 0 #55102f;
   }
   .g-card :global(.game-art) {
     border-radius: 22px;

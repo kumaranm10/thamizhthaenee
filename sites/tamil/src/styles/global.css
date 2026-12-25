@@ -169,7 +169,7 @@ h3 {
 /* ---------- games ---------- */
 /* every game page stands in the same soft countryside */
 body.game {
-  background: linear-gradient(#bfe5ff 0, #fff8e7 460px) no-repeat var(--cream);
+  background: linear-gradient(#ffc488 0, #fff3dc 460px) no-repeat var(--cream);
 }
 .game-head {
   display: flex;
@@ -354,14 +354,14 @@ body.game {
   padding: 12px 26px;
   border-radius: 999px;
   border: none;
-  background: linear-gradient(#ffcb4d, #f5a623);
-  color: #4a2810;
+  background: #a8124f;
+  color: #fff;
   cursor: pointer;
-  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.65) inset, 0 6px 0 #c47f0a, 0 12px 20px rgba(91, 52, 22, 0.22);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.3) inset, 0 6px 0 #5f0a2c, 0 12px 20px rgba(91, 18, 54, 0.25);
 }
 .big-btn:active {
   transform: translateY(4px);
-  box-shadow: 0 2px 0 #c47f0a;
+  box-shadow: 0 2px 0 #5f0a2c;
 }
 .big-btn.secondary {
   background: white;
@@ -530,7 +530,7 @@ body.game {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background: linear-gradient(#7cc8ff, #fff3cf);
+    background: linear-gradient(#ffb066, #fff0cf);
     text-align: center;
   }
   .turn p {
@@ -556,7 +556,7 @@ body.game {
 
 /* ---------- reading pages (for parents) ---------- */
 body.reading {
-  background: linear-gradient(#bfe5ff 0, #fff8e7 320px) no-repeat var(--cream);
+  background: linear-gradient(#ffc488 0, #fff3dc 320px) no-repeat var(--cream);
 }
 .prose {
   max-width: 760px;

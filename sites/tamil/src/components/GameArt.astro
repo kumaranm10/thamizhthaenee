@@ -40,8 +40,8 @@ const tiles = [
   <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
     <defs>
       <linearGradient id={`sky-${uid}`} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color={game === "feed-the-bee" ? "#cfc2ff" : game === "make-a-letter" ? "#ffd98a" : "#8fd0ff"} />
-        <stop offset="1" stop-color={game === "make-a-letter" ? "#fff0c9" : "#eaf7ff"} />
+        <stop offset="0" stop-color={game === "feed-the-bee" ? "#f7a9b8" : game === "make-a-letter" ? "#ffd98a" : "#ffb66e"} />
+        <stop offset="1" stop-color={game === "make-a-letter" ? "#fff0c9" : "#ffeccb"} />
       </linearGradient>
       <radialGradient id={`shine-${uid}`} cx=".32" cy=".25" r=".5">
         <stop offset="0" stop-color="#fff" stop-opacity=".85" />
@@ -52,8 +52,8 @@ const tiles = [
     {game !== "make-a-letter" && (
       <g>
         <g fill="#fff" opacity=".9"><circle cx="40" cy="36" r="13" /><circle cx="56" cy="30" r="17" /><circle cx="74" cy="37" r="12" /><rect x="32" y="36" width="50" height="13" rx="6" /></g>
-        <path d="M0 160 Q90 122 180 152 T320 142 V200 H0Z" fill="#a6dc86" />
-        <path d="M0 178 Q120 150 320 172 V200 H0Z" fill="#73c053" />
+        <path d="M0 160 Q90 122 180 152 T320 142 V200 H0Z" fill="#c3c75c" />
+        <path d="M0 178 Q120 150 320 172 V200 H0Z" fill="#8aa83a" />
       </g>
     )}
 

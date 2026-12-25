@@ -1,12 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
 import Bee from "@thaenee/ui/Bee.astro";
-import Hills from "@thaenee/ui/Hills.astro";
+import Grove from "../components/Grove.astro";
 ---
 
 <Base title="பக்கம் இல்லை" description="இந்தப் பக்கம் கிடைக்கவில்லை." wide noindex>
   <section class="lost">
-    <Hills />
+    <Grove />
     <div class="lost-bee"><Bee class="frazzled" letter="?" /></div>
     <h1>அச்சச்சோ! தேனீ வழி தவறிவிட்டது!</h1>
     <a class="big-btn" href="/">முகப்புக்குப் போ</a>
@@ -29,7 +29,7 @@ import Hills from "@thaenee/ui/Hills.astro";
     padding: 20px 20px 180px;
     overflow: hidden;
     text-align: center;
-    background: linear-gradient(#7cc8ff, #e6f6ff);
+    background: linear-gradient(#ffb066, #fff0cf);
   }
   .lost > * {
     z-index: 1;

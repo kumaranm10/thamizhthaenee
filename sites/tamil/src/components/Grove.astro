@@ -1,0 +1,38 @@
+---
+/** Tamil countryside at sunset: paddy fields and palmyra palms. Fills the width of its (positioned) parent. */
+interface Props {
+  height?: string;
+  trees?: boolean;
+  /** a terracotta border with a kolam line along the bottom */
+  kolam?: boolean;
+}
+const { height = "clamp(120px, 26vh, 260px)", trees = true, kolam = false } = Astro.props;
+const u = Math.random().toString(36).slice(2, 7);
+const palms = [[120, 118, 0.62], [186, 122, 0.48], [560, 104, 0.52], [905, 104, 0.68], [976, 108, 0.5], [1262, 92, 0.6]] as const;
+const flowers = [60, 190, 330, 455, 560, 640, 760, 870, 1010, 1100, 1190, 1310].map((x, i) => ({ x, y: 250 + ((i * 37) % 34), c: ["#d81b60", "#fff6e4", "#ffb01f", "#fff6e4"][i % 4] }));
+const rows = Array.from({ length: 12 }, (_, i) => `M${i * 130 - 60} 300Q${i * 122 + 10} 232 ${i * 116 + 60} 196`).join("");
+---
+
+<svg class="hills" viewBox="0 0 1400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style={`height:${height}`}>
+  <defs>
+    <linearGradient id={`g1${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9cf6a" /><stop offset="1" stop-color="#a9b344" /></linearGradient>
+    <linearGradient id={`g2${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3bb48" /><stop offset="1" stop-color="#6f9132" /></linearGradient>
+    <g id={`pm${u}`}><path d="M-7 0Q-3-90-5-176H7Q5-90 11 0z" fill="#7a4a2a" /><path d="M-6-40H8M-5-80H7M-5-120H7" stroke="#5b3416" stroke-width="3" /><path d="M0-178L73 -169L59 -148z" fill="#4f7d2c" /><path d="M0-178L54 -128L29 -119z" fill="#6b9a35" /><path d="M0-178L14 -105L-11 -113z" fill="#4f7d2c" /><path d="M0-178L-31 -111L-47 -132z" fill="#6b9a35" /><path d="M0-178L-65 -142L-65 -168z" fill="#4f7d2c" /><path d="M0-178L-73 -187L-59 -208z" fill="#6b9a35" /><path d="M0-178L-54 -228L-29 -237z" fill="#4f7d2c" /><path d="M0-178L-14 -251L11 -243z" fill="#6b9a35" /><path d="M0-178L31 -245L47 -224z" fill="#4f7d2c" /><path d="M0-178L65 -214L65 -188z" fill="#6b9a35" /><g fill="#5a2338"><circle cx="-9" cy="-166" r="9" /><circle cx="8" cy="-164" r="10" /><circle cx="0" cy="-156" r="9" /></g></g>
+    <pattern id={`ko${u}`} width="44" height="34" patternUnits="userSpaceOnUse" y="266">
+      <path d="M0 0H44V34H0z" fill="#a63d24" />
+      <path d="M0 17q11-19 22 0t22 0M0 17q11 19 22 0t22 0" fill="none" stroke="#fff6e4" stroke-width="3" />
+      <circle cx="11" cy="17" r="3.200" fill="#ffd44f" /><circle cx="33" cy="17" r="3.200" fill="#ffd44f" />
+    </pattern>
+  </defs>
+  <path d="M0 112 Q120 40 250 82 Q380 20 540 78 Q700 34 850 84 Q1010 26 1160 76 Q1290 44 1400 70 V300 H0Z" fill="#e8b36a" opacity=".6" />
+  <path d="M0 130 Q180 40 390 110 T800 90 T1160 100 T1400 70 V300 H0Z" fill={`url(#g1${u})`} />
+  {trees && palms.map(([x, y, k]) => <use href={`#pm${u}`} transform={`translate(${x} ${y}) scale(${k})`} />)}
+  <path d="M0 200 Q240 120 520 184 T1000 174 T1400 164 V300 H0Z" fill={`url(#g2${u})`} />
+  <path d={rows} stroke="#cddb7a" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round" />
+  {!kolam && flowers.map((f) => <g transform={`translate(${f.x} ${f.y})`}>{[0, 72, 144, 216, 288].map((a) => <ellipse cy="-6" rx="4" ry="6" fill={f.c} transform={`rotate(${a})`} />)}<circle r="3.600" fill="#7a1b4b" /></g>)}
+  {kolam && <path d="M0 266H1400V300H0z" fill={`url(#ko${u})`} />}
+</svg>
+
+<style>
+  .hills { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; overflow: visible; pointer-events: none; }
+</style>

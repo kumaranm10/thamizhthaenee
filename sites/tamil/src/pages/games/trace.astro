@@ -9,7 +9,7 @@
  */
 import Base from "../../layouts/Base.astro";
 import Bee from "@thaenee/ui/Bee.astro";
-import Hills from "@thaenee/ui/Hills.astro";
+import Grove from "../../components/Grove.astro";
 import DoneActions from "../../components/DoneActions.astro";
 import ForParents from "../../components/ForParents.astro";
 import JarEarned from "../../components/JarEarned.astro";
@@ -32,7 +32,7 @@ const game = GAMES.find((g) => g.id === "trace")!;
   </div>
 
   <div class="world" id="world">
-    <Hills height="46%" trees={false} />
+    <Grove height="46%" trees={false} />
     <div class="start" id="start-wrap">
       <button class="big-btn" id="start" type="button">▶ தொடங்கு</button>
     </div>
@@ -113,7 +113,7 @@ const game = GAMES.find((g) => g.id === "trace")!;
     overflow: hidden;
     overflow: clip;
     border-radius: 28px;
-    background: linear-gradient(#8fd3ff, #e8f7ff 65%);
+    background: linear-gradient(#ffb98a, #ffeccf 65%);
     box-shadow: var(--panel-shadow);
   }
   @media (min-width: 700px) {

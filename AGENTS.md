@@ -6,7 +6,10 @@ Thamizh Thaenee is a family of free learning sites for children aged about 3 to 
 |---|---|---|
 | `sites/home` | Front door: one screen linking to every subject | thamizhthaenee.com |
 | `sites/tamil` | Tamil letters through games (own `AGENTS.md`) | tamil.thamizhthaenee.com |
-| `packages/ui` | Shared look: Thenee the bee, hills | |
+| `sites/english` | First letters, sounds and words: Honey Harbour | english.thamizhthaenee.com |
+| `sites/maths` | Counting to place value: Number Town | maths.thamizhthaenee.com |
+| `packages/ui` | Shared look: Thenee the bee, hills, balloons, the word pictures | |
+| `packages/play` | The game kit: stage, sound, dragging, tracing, honey jars, header, home page | |
 | `packages/catalog` | The one list of subjects | |
 | `tools/check.mjs` | Checks the built sites; runs in CI | |
 
@@ -21,10 +24,14 @@ Thamizh Thaenee is a family of free learning sites for children aged about 3 to 
 
 ## Open a new subject
 
-1. Create `sites/<id>` (copy the shape of `sites/tamil`: `astro.config.mjs`, `wrangler.jsonc`, `package.json`, `src/`).
+1. Create `sites/<id>` (copy the shape of `sites/maths`, the smallest one, which gets nearly everything from `packages/play`: `astro.config.mjs`, `wrangler.jsonc`, `package.json`, `src/`).
 2. In `packages/catalog/index.ts` set the subject to `status: "open"`. The front page, search data, `catalog.json` and `llms.txt` update themselves.
 3. If the subject is not in the list yet, add it there and add its picture to `sites/home/src/components/SubjectArt.astro`.
 4. Every site must publish `llms.txt`, `sitemap.xml`, `robots.txt`, a manifest and `images/og.jpg`. `npm run check` fails if one is missing.
+
+## Voices
+
+English and Maths clips are made for free with `tools/voices.py` (Kokoro, voice `bf_emma`); it only makes missing ones. Tamil clips come from ElevenLabs. A test fails if a game asks for a clip that is not there.
 
 ## Before you finish
 

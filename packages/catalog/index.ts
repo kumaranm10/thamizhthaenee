@@ -25,11 +25,11 @@ export const SUBJECTS: Subject[] = [
   },
   {
     id: "english", ta: "ஆங்கிலம்", en: "English",
-    about: "Playful first English letters, sounds and words.", ages: "4-8", url: "https://english.thamizhthaenee.com/", status: "soon",
+    about: "Free games for first English letters, letter sounds, spelling and sight words, with a picture word book.", ages: "4-8", url: "https://english.thamizhthaenee.com/", status: "open",
   },
   {
     id: "maths", ta: "கணிதம்", en: "Maths",
-    about: "Counting, tens and ones, adding and times tables with real-life examples.", ages: "4-8", url: "https://maths.thamizhthaenee.com/", status: "soon",
+    about: "Free games for counting, number order, more and fewer, making ten, adding, and tens and ones, with a 1 to 100 chart.", ages: "4-8", url: "https://maths.thamizhthaenee.com/", status: "open",
   },
   {
     id: "science", ta: "அறிவியல்", en: "Science",
