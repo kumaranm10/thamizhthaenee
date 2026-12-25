@@ -47,7 +47,7 @@
   "see": [
    {
     "pic": "moon",
-    "text": "Bed time is at night"
+    "text": "Bedtime is at night"
    },
    {
     "pic": "book",
@@ -89,7 +89,7 @@
   "see": [
    {
     "pic": "bed",
-    "text": "Read one at bed time"
+    "text": "Read one at bedtime"
    },
    {
     "pic": "star",
@@ -429,7 +429,7 @@
    },
    {
     "pic": "bed",
-    "text": "See it at bed time"
+    "text": "See it at bedtime"
    }
   ]
  },
@@ -537,7 +537,7 @@
   "see": [
    {
     "pic": "bed",
-    "text": "Take it off at bed time"
+    "text": "Take it off at bedtime"
    },
    {
     "pic": "box",

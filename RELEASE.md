@@ -4,7 +4,7 @@
 - [ ] Kumaran: listen to the 18 மெய் voices (ந்/ண்/ன், ல்/ள்/ழ், ர்/ற் above all)
 - [ ] Kumaran: play all the games (six Tamil, six English, six Maths) on a real iPhone and a real Android phone
 - [x] Kumaran: create github.com/kumaranm10/thamizhthaenee (Public, empty)
-- [ ] Kumaran: listen to the English letter sounds (`sites/english/public/audio/sound/`); a computer voice made them
+- [ ] Kumaran: listen to the English and Maths voices; a computer voice made them
 - [ ] Kumaran: read the three `/parents/` articles; they speak in his site's name
 - [ ] Push `main`; CI (tests and build) is green
 - [ ] Kumaran: Cloudflare > Workers & Pages > Create > import the repo, four times (settings in README.md):

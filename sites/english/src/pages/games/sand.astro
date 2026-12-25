@@ -106,7 +106,7 @@ import { $, calm, game, shuffle, speak, wait } from "@thaenee/play/stage.ts";
   });
   function ask() {
     g.say(paths[k] ? "Follow me!" : "Now tap the dot!");
-    void speak(`name/${letter}`, `sound/${letter}`);
+    void speak(`for/${letter}`);
   }
   const goal = (): Pt => (paths[k] ? tracer.head() : DOTS[letter]!);
   function begin(n: number) {
@@ -176,7 +176,7 @@ import { $, calm, game, shuffle, speak, wait } from "@thaenee/play/stage.ts";
     arrows.replaceChildren();
     done = new Set([...done, `write-${letter}`]);
     saveDone(done);
-    void speak(`sound/${letter}`);
+    void speak(`name/${letter}`);
     const tide = (async () => {
       await wait(1500);
       void speak("say-wave");

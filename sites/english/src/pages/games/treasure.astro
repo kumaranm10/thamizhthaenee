@@ -78,7 +78,7 @@ import { $, calm, el, game, grab, move, pick, shuffle, speak, wait } from "@thae
   });
   function ask() {
     g.say(`Find 3 things that start with ${letter}`);
-    void speak("say-dig", `sound/${letter}`);
+    void speak("say-dig", `for/${letter}`);
   }
   /** first tap digs and says what it is; the next tap puts it in the chest */
   async function dig(h: HTMLElement) {
@@ -111,7 +111,7 @@ import { $, calm, el, game, grab, move, pick, shuffle, speak, wait } from "@thae
       const cr = $("chest").getBoundingClientRect();
       void g.beeAt({ x: cr.left - w0.left - 20, y: cr.top - w0.top }, 700);
       const fly = slot.animate([{ transform: `translate(${from.left + from.width / 2 - to.left - to.width / 2}px, ${from.top + from.height / 2 - to.top - to.height / 2}px) scale(${k})` }, { transform: `translate(0, -120px) scale(${k * 0.8})`, offset: 0.7 }, { transform: "none" }], { duration: calm ? 1 : 800, easing: "ease-in-out" }).finished;
-      void speak(`sound/${letter}`, `word/${w}`);
+      void speak(`name/${letter}`, `word/${w}`);
       await g.right($("chest"), fly);
     } else {
       void speak(`word/${w}`);

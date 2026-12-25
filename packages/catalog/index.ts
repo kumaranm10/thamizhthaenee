@@ -25,7 +25,7 @@ export const SUBJECTS: Subject[] = [
   },
   {
     id: "english", ta: "ஆங்கிலம்", en: "English",
-    about: "Free games for first English letters, letter sounds, spelling and sight words, with a picture word book.", ages: "4-8", url: "https://english.thamizhthaenee.com/", status: "open",
+    about: "Free games for first English letters, spelling and sight words, with a picture word book.", ages: "4-8", url: "https://english.thamizhthaenee.com/", status: "open",
   },
   {
     id: "maths", ta: "கணிதம்", en: "Maths",

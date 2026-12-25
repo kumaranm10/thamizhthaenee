@@ -7,10 +7,10 @@ import letters from "../data/letters.json";
 const list = Object.entries(letters) as Array<[string, PictureId]>;
 ---
 
-<Site subject={SUBJECT} title="English Alphabet Chart with Sounds and Pictures" description="All 26 English letters, big and small. Tap a letter to hear its name, its sound and a word, then write it in the sand." schema={[crumbs(SUBJECT, "Letters", `${SUBJECT.url}letters/`)]}>
+<Site subject={SUBJECT} title="English Alphabet Chart with Voice and Pictures" description="All 26 English letters, big and small. Tap a letter to hear its name and a word, then write it in the sand." schema={[crumbs(SUBJECT, "Letters", `${SUBJECT.url}letters/`)]}>
   <main class="page">
     <h1>Letters</h1>
-    <p class="lead">Tap a letter. Hear its name, its sound and a word.</p>
+    <p class="lead">Tap a letter. Hear its name and a word.</p>
     <div class="chart">
       {list.map(([l, w], i) => (
         <button type="button" id={l} data-l={l} style={`--c:${["#ffb3a6", "#9fe6e6", "#ffe07a", "#d9caff"][i % 4]}`}>
@@ -44,7 +44,7 @@ const list = Object.entries(letters) as Array<[string, PictureId]>;
     b.addEventListener("click", () => {
       const l = b.dataset.l!;
       all.forEach((x) => x.classList.toggle("on", x === b));
-      void speak(`name/${l}`, `sound/${l}`);
+      void speak(`for/${l}`);
       write.href = `/games/sand/#${l}`;
       write.querySelector("b")!.textContent = l;
       write.hidden = false;

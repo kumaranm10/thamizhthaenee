@@ -79,7 +79,7 @@ import { $, calm, el, game, grab, move, pick, shuffle, speak, wait } from "@thae
   function ask() {
     g.say("Which fish says it?");
     clue.innerHTML = picture(KEY[target]!, KEY[target]);
-    void speak(`sound/${target}`);
+    void speak(`for/${target}`);
   }
   const clue = el("clue");
   g.world.appendChild(clue);
@@ -120,7 +120,7 @@ import { $, calm, el, game, grab, move, pick, shuffle, speak, wait } from "@thae
       await g.right(f.e, lift);
     } else {
       cord.style.height = "";
-      void speak(`sound/${f.letter}`).then(() => !g.busy && ask());
+      void speak(`name/${f.letter}`).then(() => !g.busy && ask());
       await g.wrong(f.e, false);
       f.held = false;
       f.v = Math.sign(f.v || 1) * 0.12; // darts away

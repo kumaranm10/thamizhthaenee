@@ -6,7 +6,7 @@ Thamizh Thaenee is a family of free learning sites for children aged about 3 to 
 |---|---|---|
 | `sites/home` | Front door: one screen linking to every subject | thamizhthaenee.com |
 | `sites/tamil` | Tamil letters through games (own `AGENTS.md`) | tamil.thamizhthaenee.com |
-| `sites/english` | First letters, sounds and words: Honey Harbour | english.thamizhthaenee.com |
+| `sites/english` | First letters and words: Honey Harbour | english.thamizhthaenee.com |
 | `sites/maths` | Counting to place value: Number Town | maths.thamizhthaenee.com |
 | `packages/ui` | Shared look: Thenee the bee, hills, balloons, the word pictures | |
 | `packages/play` | The game kit: stage, sound, dragging, tracing, honey jars, header, home page | |
@@ -31,7 +31,7 @@ Thamizh Thaenee is a family of free learning sites for children aged about 3 to 
 
 ## Voices
 
-English and Maths clips are made for free with `tools/voices.py` (Kokoro, voice `bf_emma`); it only makes missing ones. Tamil clips come from ElevenLabs. A test fails if a game asks for a clip that is not there.
+English and Maths clips are made for free with `tools/voices.py` (Kokoro, voice `bf_isabella`); it only makes missing ones, and a speech recogniser checks each. Kokoro cannot say a single letter sound ("sss"), so clips say "S is for sun"; never add bare sounds from it. Tamil clips come from ElevenLabs. A test fails if a game asks for a clip that is not there.
 
 ## Before you finish
 

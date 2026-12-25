@@ -16,10 +16,14 @@ describe("English", () => {
       for (const v of w.see) expect(PICTURES, v.pic).toHaveProperty([v.pic]);
       expect(has("english", `word/${w.id}`), w.id).toBe(true);
       expect(has("english", `about/${w.id}`), w.id).toBe(true);
+      expect(has("english", `see/${w.id}-0`) && has("english", `see/${w.id}-1`), w.id).toBe(true);
     }
   });
   it("can trace all 26 letters", () => {
-    for (const l of "abcdefghijklmnopqrstuvwxyz") expect(ABC[l]?.length, l).toBeGreaterThan(0);
+    for (const l of "abcdefghijklmnopqrstuvwxyz") {
+      expect(ABC[l]?.length, l).toBeGreaterThan(0);
+      expect(has("english", `name/${l}`) && has("english", `for/${l}`), l).toBe(true);
+    }
   });
 });
 

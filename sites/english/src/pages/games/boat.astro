@@ -75,12 +75,12 @@ import { $, calm, el, game, grab, move, pick, shuffle, speak, wait } from "@thae
   });
   function ask() {
     g.say(at ? `${word.slice(0, at).split("").join(", ")} … what comes next?` : "Build the word!");
-    void speak(`word/${word}`, `sound/${word[at]}`);
+    void speak(`word/${word}`, `name/${word[at]}`);
   }
   async function load(c: HTMLElement) {
     if (g.busy || c.dataset.off) return;
     if (c.dataset.l !== word[at]) {
-      void speak(`sound/${c.dataset.l}`);
+      void speak(`name/${c.dataset.l}`);
       return void g.wrong(c, false);
     }
     g.busy = true;
@@ -100,7 +100,7 @@ import { $, calm, el, game, grab, move, pick, shuffle, speak, wait } from "@thae
     if (at < word.length) {
       g.busy = false;
       g.say(`${word.slice(0, at).split("").join(", ")} … what comes next?`);
-      void speak(`sound/${word[at]}`);
+      void speak(`name/${word[at]}`);
       return;
     }
     const w = word;

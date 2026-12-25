@@ -22,7 +22,7 @@ const bg = BG[words.indexOf(w) % BG.length];
       <div class="big" style={`--c:${bg}`} set:html={picture(w.id as PictureId, w.id)} />
       <div class="info">
         <h1>{w.id}</h1>
-        {w.id.length < 9 && !w.id.includes("-") && <p class="spell">{w.id.split("").map((l) => <button type="button" data-say={`sound/${l}`} aria-label={`Sound of ${l}`}>{l}</button>)}</p>}
+        {w.id.length < 9 && !w.id.includes("-") && <p class="spell">{w.id.split("").map((l) => <button type="button" data-say={`name/${l}`} aria-label={`Letter ${l}`}>{l}</button>)}</p>}
         <button class="hear" type="button" data-say={`word/${w.id} about/${w.id}`} aria-label={`Hear ${w.id}`}><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 11h6l8-7v22l-8-7H4z" fill="#5b3416" /><path d="M22 10q4 5 0 10M25 6q8 9 0 18" stroke="#5b3416" stroke-width="2.600" fill="none" stroke-linecap="round" /></svg></button>
         <p class="means">{w.text}</p>
       </div>
