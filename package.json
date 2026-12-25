@@ -16,7 +16,13 @@
     "test": "vitest run",
     "check": "npm test && npm run build && node tools/check.mjs",
     "deploy:home": "npm run build:home && wrangler deploy -c sites/home/wrangler.jsonc",
-    "deploy:tamil": "npm run build:tamil && wrangler deploy -c sites/tamil/wrangler.jsonc"
+    "deploy:tamil": "npm run build:tamil && wrangler deploy -c sites/tamil/wrangler.jsonc",
+    "dev:english": "npm run dev -w sites/english",
+    "build:english": "npm run build -w sites/english",
+    "deploy:english": "npm run build:english && wrangler deploy -c sites/english/wrangler.jsonc",
+    "dev:maths": "npm run dev -w sites/maths",
+    "build:maths": "npm run build -w sites/maths",
+    "deploy:maths": "npm run build:maths && wrangler deploy -c sites/maths/wrangler.jsonc"
   },
   "devDependencies": {
     "typescript": "^5.9.0",

@@ -1,0 +1,106 @@
+---
+import GamePage from "@thaenee/play/GamePage.astro";
+import { SUBJECT } from "../../data/subject";
+import { SCENES } from "../../data/art";
+---
+
+<GamePage subject={SUBJECT} id="shells" scene={SCENES["shells"]}>
+<div class="play" id="beach"></div>
+</GamePage>
+
+<style is:global>
+#beach { position: absolute; left: 3%; right: 3%; top: 29%; bottom: 7%; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; justify-items: center; align-items: center; }
+@container (max-aspect-ratio: 1 / 1) { #beach { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); bottom: 12%; } }
+.shell { width: min(100%, 26cqh, 210px); aspect-ratio: 1; }
+@container (max-aspect-ratio: 1 / 1) { .shell { width: min(100%, 19cqh); } }
+.shell .wide, .shell.open .shut { display: none; }
+.shell.open .wide { display: inline; animation: pop-in 0.3s cubic-bezier(0.3, 1.5, 0.5, 1); transform-origin: 0 0; }
+.shell .glow { opacity: 0; transition: opacity 0.3s; }
+.shell.twin .glow { opacity: 0.95; }
+.shell.twin { pointer-events: none; }
+</style>
+
+<script>
+import { $, calm, el, game, grab, move, pick, shuffle, speak, wait } from "@thaenee/play/stage.ts";
+  import words from "../../data/letters.json";
+  const P = [["#ff9d8c", "#e2604f", "#ffc4b5"], ["#b79cf0", "#8464cf", "#d9caff"], ["#7fdcd8", "#2ca3a6", "#bff3ef"], ["#ffd15c", "#d9971a", "#ffe9a6"]] as const;
+  // letters whose twins look different are worth more practice, so they come up first
+  const bag = [...shuffle("abdeghnqrtmfily".split("")), ...shuffle("cjkopsuvwxz".split(""))];
+  const PAIRS = 4;
+  const beach = $("beach");
+  let open: HTMLElement | null = null;
+  let left = 0;
+  let misses = 0;
+
+  const g = game({
+    id: "shells",
+    rounds: 8,
+    round(n) {
+      open = null;
+      if (n % PAIRS) return; // same beach, next pair
+      const ls = bag.splice(0, PAIRS);
+      bag.push(...ls);
+      left = PAIRS;
+      beach.replaceChildren(
+        ...shuffle(ls.flatMap((l) => [l, l.toUpperCase()])).map((ch, i) => {
+          const [c, d, e] = pick(P);
+          const s = el("pick shell", `<svg viewBox="-100 -128 200 200"><g class="shut"><path d="M-80 10Q-84-74 0-78T80 10Q0 34-80 10z" fill="${c}"/><path d="M0-76V22M-40-68L-26 20M40-68L26 20M-68-36L-52 14M68-36L52 14" stroke="${d}" stroke-width="6"/><path d="M-80 10Q0 34 80 10Q66 46 0 48T-80 10z" fill="${d}"/></g><g class="wide"><circle class="glow" cy="-34" r="98" fill="#fff7b8"/><path d="M-80 6Q-78-112 0-112T80 6z" fill="${c}"/><path d="M0-110V0M-40-100L-24 0M40-100L24 0M-68-62L-46 0M68-62L46 0" stroke="${d}" stroke-width="6"/><ellipse cy="10" rx="82" ry="34" fill="${e}"/><path d="M-82 8Q0 74 82 8Q70 48 0 52T-82 8z" fill="${d}"/><circle cy="-22" r="48" fill="#fffaf0" stroke="${e}" stroke-width="5"/><text y="0" text-anchor="middle" font-size="64" font-weight="700" fill="#0b3f57">${ch}</text></g></svg>`, "button");
+          s.dataset.ch = ch;
+          s.setAttribute("aria-label", `Shell ${i + 1}`);
+          s.addEventListener("click", () => void turn(s));
+          return s;
+        }),
+      );
+      ask();
+    },
+    ask,
+    guide: () => {
+      const s = [...beach.querySelectorAll<HTMLElement>(".shell:not(.open)")];
+      return s[0] ? { from: s[0] } : null;
+    },
+  });
+  function ask() {
+    g.say("Find the twins: A and a");
+    void speak("say-shells");
+  }
+  const shut = (s: HTMLElement) => {
+    s.classList.remove("open");
+    s.setAttribute("aria-label", "Closed shell");
+  };
+  async function turn(s: HTMLElement) {
+    if (g.busy || s.classList.contains("open")) return;
+    s.classList.add("open");
+    const ch = s.dataset.ch!;
+    s.setAttribute("aria-label", `${ch === ch.toUpperCase() ? "Big" : "Small"} ${ch}`);
+    void speak(`name/${ch.toLowerCase()}`);
+    if (!open) {
+      open = s;
+      g.say(`Where is ${ch === ch.toUpperCase() ? "little " + ch.toLowerCase() : "big " + ch.toUpperCase()}?`);
+      return;
+    }
+    const a = open;
+    open = null;
+    if (a.dataset.ch!.toLowerCase() === ch.toLowerCase()) {
+      a.classList.add("twin");
+      s.classList.add("twin");
+      left--;
+      misses = 0;
+      void g.beeAt(s, 500);
+      g.letter(ch.toLowerCase());
+      await g.right(s, speak(`name/${ch.toLowerCase()}`, "say-twins"));
+      return;
+    }
+    // a first look is not a mistake; only the crab gets cheeky after a few
+    g.busy = true;
+    await wait(900);
+    if (++misses > 5) {
+      misses = 0;
+      await g.wrong(s, false);
+    } else g.say("Not twins. Try again!");
+    shut(a);
+    shut(s);
+    g.busy = false;
+  }
+  void words;
+  void g.beeAt({ x: g.world.clientWidth * 0.8, y: g.world.clientHeight * 0.25 }, 0);
+</script>

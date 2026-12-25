@@ -1,0 +1,112 @@
+---
+/**
+ * The page around every English-language subject: same header, footer and games menu everywhere,
+ * colours from the subject's own theme (CSS variables on <html data-subject>).
+ */
+import type { Subject } from "./subject";
+import "./play.css";
+interface Props {
+  subject: Subject;
+  title: string;
+  description: string;
+  home?: boolean;
+  game?: string;
+  schema?: object[];
+}
+const { subject: s, title, description, home = false, game, schema = [] } = Astro.props;
+const org = { "@type": "Organization", "@id": "https://thamizhthaenee.com/#org", name: "Thamizh Thaenee", alternateName: ["தமிழ் தேனீ", "Tamil Thenee", "Tamizh Thaenee"], url: "https://thamizhthaenee.com/", logo: "https://thamizhthaenee.com/images/bee-192.png", sameAs: ["https://www.youtube.com/@thamizhthaenee"] };
+const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": [org, ...schema] }).replace(/</g, "\\u003c");
+const full = home ? title : `${title} | Thamizh Thaenee ${s.name}`;
+const path = Astro.url.pathname;
+const here = new URL(path, Astro.site);
+---
+
+<!doctype html>
+<html lang="en" data-subject={s.id}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f5a623" />
+    <link rel="icon" type="image/png" href="/images/bee-192.png" />
+    <link rel="apple-touch-icon" href="/images/bee-192.png" />
+    <link rel="preload" href="/fonts/Andika-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/BalooThambi2-Latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Site guide for AI assistants" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href={here} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={here} />
+    <meta property="og:site_name" content="Thamizh Thaenee" />
+    <meta property="og:image" content={new URL("/images/og.jpg", Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={ld} />
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="/" class="brand" aria-label={`Thamizh Thaenee ${s.name}, home`}>
+        <span class="brand-pic">
+          <img src="/images/bee-160.webp" width="46" height="46" alt="" />
+          {!home && <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff" /><path d="M4.500 12.500 12 5.500l7.500 7M7 11.500V18h10v-6.500" fill="#e94e77" stroke="#e94e77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><rect x="10.500" y="13" width="3" height="5" fill="#fff" /></svg>}
+        </span>
+        <span class="brand-name">Thaenee <b>{s.name}</b></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/#games" id="open-games">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9h14a7 7 0 0 1 7 8l-1 6a3.600 3.600 0 0 1-6.500 1.500L20 21h-8l-2.500 3.500A3.600 3.600 0 0 1 3 23l-1-6a7 7 0 0 1 7-8z" fill="#e94e77" /><path d="M10 12v6M7 15h6" stroke="#fff" stroke-width="2.600" stroke-linecap="round" /><circle cx="21" cy="13.500" r="1.900" fill="#fff" /><circle cx="24" cy="16.800" r="1.900" fill="#fff" /></svg>
+          <span>Games</span>
+        </a>
+        {s.extra.map((x) => (
+          <a href={x.href} aria-current={path.startsWith(x.href) ? "page" : undefined}>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill={x.href === "/words/" ? "#22a06b" : "#3b82f6"} />{x.href === "/words/" ? <path d="M6 24l7-9 5 6 3-4 5 7z M20 9.500a2.500 2.500 0 1 1 0 .1z" fill="#fff" /> : <text x="16" y="22.500" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">{x.href === "/numbers/" ? "1" : "a"}</text>}</svg>
+            <span>{x.name}</span>
+          </a>
+        ))}
+        <a href="/#shelf">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 10q-2 2-2 5v10q0 4 4 4h14q4 0 4-4V15q0-3-2-5z" fill="#f5a623" stroke="#b9750a" stroke-width="1.500" /><rect x="5" y="4" width="22" height="7" rx="2.500" fill="#a8692a" /><rect x="10" y="16" width="12" height="8" rx="2" fill="#fff6dc" /></svg>
+          <span>Honey shelf</span>
+        </a>
+      </nav>
+    </header>
+
+    <slot />
+
+    {!home && (
+      <dialog class="games-menu" id="games-menu" aria-label="Games">
+        <button class="menu-close" id="close-games" type="button" aria-label="Close">✕</button>
+        <div class="menu-tiles">
+          {s.games.map((g) => (
+            <a class="menu-tile" href={`/games/${g.id}/`} data-game={g.id} aria-current={g.id === game ? "page" : undefined}>
+              <svg viewBox="0 0 360 230" aria-hidden="true" set:html={g.art} />
+              <span>{g.name}</span><i hidden aria-hidden="true">⭐</i>
+            </a>
+          ))}
+        </div>
+      </dialog>
+    )}
+    {game && <script is:inline set:html={`try{localStorage.setItem("thaenee-last-v1",${JSON.stringify(game)})}catch{}`} />}
+
+    <footer class="site-footer">
+      <p>Free learning games for young children</p>
+      <p><a href="https://thamizhthaenee.com/">All subjects</a> · {s.extra.map((x) => <><a href={x.href}>{x.name}</a> · </>)}<a href="/privacy/">Privacy</a> · <a href="https://www.youtube.com/@thamizhthaenee">YouTube</a></p>
+    </footer>
+  </body>
+</html>
+
+<script>
+  import { loadShelf } from "./progress";
+  const menu = document.getElementById("games-menu") as HTMLDialogElement | null;
+  document.getElementById("open-games")?.addEventListener("click", (e) => {
+    const m = e as MouseEvent;
+    if (!menu?.showModal || m.ctrlKey || m.metaKey || m.shiftKey) return;
+    e.preventDefault();
+    const shelf = loadShelf();
+    menu.querySelectorAll<HTMLElement>(".menu-tile").forEach((t) => ((t.querySelector("i") as HTMLElement).hidden = (shelf[t.dataset.game!]?.best ?? 0) < 1));
+    menu.showModal();
+  });
+  document.getElementById("close-games")?.addEventListener("click", () => menu?.close());
+  menu?.addEventListener("click", (e) => e.target === menu && menu.close());
+</script>

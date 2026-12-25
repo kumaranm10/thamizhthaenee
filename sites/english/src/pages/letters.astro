@@ -1,0 +1,53 @@
+---
+import Site from "@thaenee/play/Site.astro";
+import { crumbs } from "@thaenee/play/subject.ts";
+import { picture, type PictureId } from "@thaenee/ui/pictures.ts";
+import { SUBJECT } from "../data/subject";
+import letters from "../data/letters.json";
+const list = Object.entries(letters) as Array<[string, PictureId]>;
+---
+
+<Site subject={SUBJECT} title="English Alphabet Chart with Sounds and Pictures" description="All 26 English letters, big and small. Tap a letter to hear its name, its sound and a word, then write it in the sand." schema={[crumbs(SUBJECT, "Letters", `${SUBJECT.url}letters/`)]}>
+  <main class="page">
+    <h1>Letters</h1>
+    <p class="lead">Tap a letter. Hear its name, its sound and a word.</p>
+    <div class="chart">
+      {list.map(([l, w], i) => (
+        <button type="button" id={l} data-l={l} style={`--c:${["#ffb3a6", "#9fe6e6", "#ffe07a", "#d9caff"][i % 4]}`}>
+          <b>{l.toUpperCase()}{l}</b><span set:html={picture(w)} /><small set:html={l === "x" ? "bo<u>x</u>" : `<u>${w[0]}</u>${w.slice(1)}`} />
+        </button>
+      ))}
+    </div>
+    <a class="write big-btn" id="write" href="/games/sand/" hidden>Write <b></b></a>
+  </main>
+</Site>
+
+<style>
+  .chart { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 14px; padding-bottom: 70px; }
+  .chart button { padding: 8px 8px 12px; border: 0; border-radius: 26px; background: var(--c); box-shadow: 0 7px 0 rgba(11, 63, 87, 0.22); color: var(--ink); cursor: pointer; transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  .chart button.on { transform: scale(1.08) rotate(-2deg); outline: 5px solid var(--act); }
+  .chart b { display: block; font-size: 2.3rem; line-height: 1.2; }
+  .chart span { display: block; border-radius: 18px; background: #fff; }
+  .chart span :global(svg) { display: block; height: 92px; margin: 6px auto; }
+  .chart small { font-size: 1.15rem; font-weight: 700; }
+  .chart u { text-decoration-thickness: 4px; text-decoration-color: var(--act); text-underline-offset: 4px; }
+  .write { position: fixed; z-index: 20; left: 50%; bottom: 18px; translate: -50% 0; }
+  .write[hidden] { display: none; }
+  .write b { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #fff; color: var(--ink); font-family: "Andika", sans-serif; font-size: 2rem; line-height: 1; }
+</style>
+
+<script>
+  import { speak } from "@thaenee/play/stage.ts";
+  const write = document.getElementById("write") as HTMLAnchorElement;
+  const all = document.querySelectorAll<HTMLElement>(".chart button");
+  all.forEach((b) =>
+    b.addEventListener("click", () => {
+      const l = b.dataset.l!;
+      all.forEach((x) => x.classList.toggle("on", x === b));
+      void speak(`name/${l}`, `sound/${l}`);
+      write.href = `/games/sand/#${l}`;
+      write.querySelector("b")!.textContent = l;
+      write.hidden = false;
+    }),
+  );
+</script>

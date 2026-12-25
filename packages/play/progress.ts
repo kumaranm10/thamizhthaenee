@@ -1,0 +1,65 @@
+/**
+ * What a child has done on this site, kept only in this browser (localStorage): honey jars per game,
+ * the game opened last, and which letters have been written. No name, no age, nothing sent anywhere.
+ */
+export interface Shelf {
+  jars: number;
+  /** fullest jar so far, 0 to 1 */
+  best: number;
+}
+const KEY = "thaenee-shelf-v1";
+export const LAST_KEY = "thaenee-last-v1";
+const DONE = "thaenee-done-v1";
+const MAX = 999;
+
+export function parseShelf(raw: string | null): Record<string, Shelf> {
+  const out: Record<string, Shelf> = {};
+  try {
+    const data: unknown = JSON.parse(raw ?? "{}");
+    if (typeof data !== "object" || data === null) return out;
+    for (const [k, v] of Object.entries(data as Record<string, Partial<Shelf> | null>)) {
+      if (!v || !Number.isFinite(v.jars) || !Number.isFinite(v.best) || v.jars! < 1) continue;
+      out[k] = { jars: Math.min(MAX, Math.floor(v.jars!)), best: Math.max(0, Math.min(1, v.best!)) };
+    }
+  } catch {
+    /* edited or broken: start again */
+  }
+  return out;
+}
+const read = (k: string) => {
+  try {
+    return localStorage.getItem(k);
+  } catch {
+    return null;
+  }
+};
+const write = (k: string, v: unknown) => {
+  try {
+    localStorage.setItem(k, JSON.stringify(v));
+  } catch {
+    /* storage is off: the games still work */
+  }
+};
+export const loadShelf = () => parseShelf(read(KEY));
+export function addJar(id: string, share: number): void {
+  const s = loadShelf();
+  const old = s[id];
+  s[id] = { jars: Math.min(MAX, (old?.jars ?? 0) + 1), best: Math.max(old?.best ?? 0, share) };
+  write(KEY, s);
+}
+export function loadDone(): Set<string> {
+  try {
+    const d: unknown = JSON.parse(read(DONE) ?? "[]");
+    return new Set(Array.isArray(d) ? d.filter((x): x is string => typeof x === "string") : []);
+  } catch {
+    return new Set();
+  }
+}
+export const saveDone = (d: Set<string>) => write(DONE, [...d]);
+export function forget(): void {
+  try {
+    for (const k of [KEY, LAST_KEY, DONE]) localStorage.removeItem(k);
+  } catch {
+    /* nothing was kept */
+  }
+}

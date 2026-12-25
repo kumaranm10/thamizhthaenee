@@ -1,0 +1,138 @@
+---
+/** Home page of a subject: big moving picture, games, whatever the subject adds, honey shelf. */
+import Bee from "@thaenee/ui/Bee.astro";
+import Jar from "./Jar.astro";
+import Site from "./Site.astro";
+import { homeSchema, type Subject } from "./subject";
+interface Props {
+  subject: Subject;
+  headline: string;
+  sub: string;
+  pickTitle: string;
+  hero: string; // SVG inside 1280 x 620
+  letter: string;
+}
+const { subject: s, headline, sub, pickTitle, hero, letter } = Astro.props;
+---
+
+<Site subject={s} title={s.title} description={s.description} home schema={homeSchema(s)}>
+  <main>
+    <section class="hero" id="hero">
+      <svg viewBox="0 0 1280 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true" set:html={hero} />
+      <div class="hero-bee"><Bee letter={letter} label="Thaenee the bee" /></div>
+      <div class="hero-in">
+        <h1>{headline}</h1>
+        <p class="first">{sub}</p>
+        <a class="big-btn first" href="#games"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M3 3l18 10L3 23z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" /></svg>Play</a>
+        <div class="again" id="again" hidden>
+          <p>Welcome back! 👋</p>
+          <div>{s.games.map((g) => <a class="menu-tile" href={`/games/${g.id}/`} data-game={g.id} hidden><b></b><svg viewBox="0 0 360 230" aria-hidden="true" set:html={g.art} /><span>{g.name}</span></a>)}</div>
+        </div>
+        <script is:inline>
+          // before the first paint, so nothing jumps
+          try {
+            const last = localStorage.getItem("thaenee-last-v1"), jars = JSON.parse(localStorage.getItem("thaenee-shelf-v1") || "{}") || {};
+            const t = [...document.querySelectorAll("#again .menu-tile")], at = t.findIndex((x) => x.dataset.game === last);
+            if (at >= 0) {
+              const rest = t.slice(at + 1).concat(t.slice(0, at));
+              const next = rest.find((x) => !jars[x.dataset.game]) || rest.find((x) => !(jars[x.dataset.game].best >= 1)) || rest[0];
+              const show = (x, w, o) => { x.hidden = false; x.style.order = o; x.querySelector("b").textContent = w; };
+              show(t[at], "Go on ▶", 0);
+              show(next, "Next ▶", 1);
+              document.getElementById("again").hidden = false;
+              document.getElementById("hero").classList.add("returning");
+            }
+          } catch {}
+        </script>
+      </div>
+    </section>
+
+    <section class="games" id="games">
+      <h2>{pickTitle}</h2>
+      <div class="grid">
+        {s.games.map((g, i) => (
+          <a class="card" href={`/games/${g.id}/`} data-game={g.id}>
+            <svg viewBox="0 0 360 230" aria-hidden="true" set:html={g.art} />
+            <h3><i>{i + 1}</i>{g.name}</h3>
+            <p>{g.text}</p>
+            <span class="won" hidden />
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <slot />
+
+    <section class="shelf" id="shelf">
+      <div class="shelf-bee"><Bee letter="" label="" /></div>
+      <div class="shelf-text"><h2>Honey shelf</h2><p>Finish a game to win a jar. Watch out for Snip the crab, he likes honey too!</p></div>
+      <div class="jars">{s.games.map((g) => <a href={`/games/${g.id}/`} data-game={g.id} aria-label={g.name}><Jar /><span>{g.name}</span></a>)}</div>
+    </section>
+  </main>
+</Site>
+
+<style>
+  .hero { position: relative; height: clamp(480px, calc(100svh - 110px), 720px); overflow: hidden; background: var(--sky, linear-gradient(#5fd0e6, #c9f3f1 56%, #fff2cf 72%)); }
+  .hero > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-in { position: relative; max-width: 1200px; margin: 0 auto; padding: clamp(28px, 8vh, 76px) clamp(18px, 4vw, 40px); }
+  .hero h1 { max-width: 520px; font-size: clamp(2.6rem, 9vw, 4.6rem); line-height: 1; }
+  .hero-in > p { max-width: 420px; margin: 14px 0 22px; font-size: clamp(1.1rem, 2.6vw, 1.35rem); }
+  .hero-bee { position: absolute; left: 56%; bottom: 36%; width: clamp(130px, 20vw, 220px); animation: bob 3.4s ease-in-out infinite; }
+  .hero-bee :global(.bee-svg) { width: 100%; }
+  @keyframes bob { 50% { transform: translateY(-14px) rotate(2deg); } }
+  @media (max-width: 760px) {
+    .hero-in { text-align: center; }
+    .hero h1, .hero-in > p { margin-inline: auto; }
+    .hero > svg { left: -348px; width: calc(100% + 348px); } /* the boat, not the open sea, in the middle */
+    .hero-bee { left: 50%; margin-left: -70px; bottom: 25%; width: 140px; }
+  }
+  .returning .first { display: none; }
+  .again p { margin: 12px 0; font-family: var(--display); font-weight: 700; font-size: 1.5rem; }
+  .again > div { display: flex; gap: 14px; }
+  @media (max-width: 760px) { .again > div { justify-content: center; } }
+  .again .menu-tile { width: 170px; background: var(--deep); padding-top: 22px; box-shadow: 0 6px 0 var(--deep2); }
+  .again .menu-tile[hidden] { display: none; }
+  .again b { position: absolute; left: 50%; top: -10px; translate: -50% 0; padding: 0 14px; border-radius: 99px; background: var(--act); white-space: nowrap; font-size: 1rem; line-height: 1.7; }
+  .games { padding: 46px 18px 60px; background: linear-gradient(var(--deep), var(--deep2)); color: #fff; }
+  .games h2 { text-align: center; font-size: clamp(2rem, 6vw, 3rem); margin-bottom: 26px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 24px; max-width: 1160px; margin: 0 auto; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; gap: 24px 12px; } }
+  .card { position: relative; color: #fff; text-align: center; text-decoration: none; }
+  .card > svg { display: block; width: 100%; transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  .card:hover > svg { transform: translateY(-8px) scale(1.03); }
+  .card h3 { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: clamp(1.15rem, 3.4vw, 1.75rem); }
+  .card i { flex: none; display: grid; place-items: center; width: 1.45em; height: 1.45em; border-radius: 50%; background: #ffd44f; color: #5b3416; font-style: normal; font-size: 0.86em; }
+  .card p { margin: 4px 0 0; color: #f0f6ff; line-height: 1.35; }
+  .won { position: absolute; right: 4%; top: 0; padding: 2px 12px; border: 3px solid var(--honey); border-radius: 99px; background: #fff; color: #5b3416; font-weight: 700; }
+  .won[hidden] { display: none; }
+  .shelf { display: grid; grid-template-columns: auto 1fr; gap: 8px 24px; align-items: center; max-width: 1000px; margin: 0 auto; padding: 44px 18px; }
+  .shelf h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); }
+  .shelf p { margin: 4px 0; font-size: 1.1rem; }
+  .shelf-bee { width: clamp(90px, 16vw, 130px); }
+  .shelf-bee :global(.bee-svg) { width: 100%; }
+  .jars { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding: 20px 14px 14px; border-radius: 26px; border: 10px solid #8a4a1c; background: #f1cf8c; }
+  @media (max-width: 700px) { .jars { grid-template-columns: repeat(3, 1fr); } }
+  .jars a { position: relative; display: block; color: #5b3416; text-align: center; text-decoration: none; font-weight: 700; font-size: 0.95rem; line-height: 1.2; }
+  .jars :global(.honey-jar) { width: 74px; margin: 0 auto 6px; }
+  .jars a:not(.has) :global(.honey-jar) { opacity: 0.55; }
+</style>
+
+<script>
+  import { loadShelf } from "./progress";
+  const show = () => {
+    const s = loadShelf();
+    document.querySelectorAll<HTMLElement>(".card").forEach((c) => {
+      const j = s[c.dataset.game!];
+      const w = c.querySelector(".won") as HTMLElement;
+      w.hidden = !j;
+      if (j) w.textContent = `${j.best >= 1 ? "⭐" : "🍯"} ×${j.jars}`;
+    });
+    document.querySelectorAll<HTMLElement>(".jars a").forEach((a) => {
+      const j = s[a.dataset.game!];
+      a.classList.toggle("has", !!j);
+      (a.querySelector(".honey-jar") as HTMLElement).style.setProperty("--fill", String(j?.best ?? 0));
+    });
+  };
+  show();
+  window.addEventListener("pageshow", show);
+</script>

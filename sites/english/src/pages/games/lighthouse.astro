@@ -1,0 +1,135 @@
+---
+import GamePage from "@thaenee/play/GamePage.astro";
+import { SUBJECT } from "../../data/subject";
+import { SCENES, TOWER } from "../../data/art";
+---
+
+<GamePage subject={SUBJECT} id="lighthouse" scene={SCENES["lighthouse"]}>
+<svg class="tower" id="tower" viewBox="0 130 380 480" aria-hidden="true" set:html={TOWER} />
+<svg class="beam" id="beam" aria-hidden="true"><defs><linearGradient id="beam-g" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff3a8" stop-opacity=".95" /><stop offset="1" stop-color="#ffe07a" stop-opacity=".5" /></linearGradient></defs><path id="ray" d="" fill="url(#beam-g)" /></svg>
+  <div class="play" id="bay"></div>
+</GamePage>
+
+<style is:global>
+.beam { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+#bay { position: absolute; left: 3%; right: 3%; top: 46%; bottom: 8%; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; align-content: space-evenly; justify-content: center; gap: 0 3%; touch-action: none; }
+#bay { left: 34%; }
+.tower { position: absolute; z-index: 2; left: -1%; bottom: 0; width: min(36cqw, 66cqh); overflow: visible; pointer-events: none; }
+@container (max-aspect-ratio: 1 / 1) { #bay { left: 3%; top: 58%; bottom: 12%; } .tower { left: -7%; bottom: 42%; width: min(56cqw, 34cqh); } }
+.wordboat { width: clamp(104px, 25cqmin, 190px); aspect-ratio: 190 / 176; }
+.wordboat svg { animation: rock 3.2s ease-in-out var(--d) infinite; }
+@keyframes rock { 50% { transform: translateY(-7px) rotate(3deg); } }
+.wordboat .mast { stroke: #2a2866; }
+.wordboat .cloth { fill: #6d66ad; }
+.wordboat .hull { fill: #3a3580; }
+.wordboat text { fill: #2a2866; }
+.wordboat .mast, .wordboat .cloth, .wordboat .hull, .wordboat text { transition: 0.2s; }
+.wordboat.lit .mast { stroke: #8a4a1c; }
+.wordboat.lit .cloth { fill: #fffaf0; }
+.wordboat.lit .hull { fill: #ef5b4c; }
+.wordboat.lit text { fill: #0b3f57; }
+.wordboat.home svg { animation: home 0.9s ease-in-out; }
+@keyframes home { 40% { transform: translateY(-34px) rotate(-6deg) scale(1.15); } }
+</style>
+
+<script>
+import { $, calm, el, game, grab, move, pick, shuffle, speak, wait } from "@thaenee/play/stage.ts";
+  import { loop } from "@thaenee/play/fx.ts";
+  import list from "../../data/sight.json";
+  const WORDS = list as string[];
+  const tower = $("tower");
+  const bay = $("bay");
+  const ray = $("ray") as unknown as SVGPathElement;
+  const queue = shuffle(WORDS.slice(0, 14)).concat(shuffle(WORDS.slice(14)));
+  let target = "the";
+  let boats: HTMLElement[] = [];
+  let aim = { x: 0, y: 0 };
+  let cur = { x: 0, y: 0 };
+  let led = false; // the child is moving the light
+  let turn = 0;
+
+  const sail = (w: string) => `<svg viewBox="0 0 190 176"><path d="M95 6V130" class="mast" stroke-width="7"/><path d="M8 116Q18 26 95 10 172 26 182 116Q95 98 8 116z" class="cloth"/><path d="M14 130H176Q164 170 130 170H60Q26 170 14 130z" class="hull"/><text x="95" y="86" text-anchor="middle" font-size="${w.length > 4 ? 42 : 52}" font-weight="700">${w}</text></svg>`;
+  const g = game({
+    id: "lighthouse",
+    rounds: 8,
+    round(n) {
+      target = queue[turn++ % queue.length]!;
+      const others = shuffle(WORDS.filter((w) => w !== target)).slice(0, n < 2 ? 2 : n < 5 ? 3 : 4);
+      const set = shuffle([target, ...others]);
+      boats = set.map((w, i) => {
+        const b = el("pick wordboat", sail(w), "button");
+        b.dataset.w = w;
+        b.setAttribute("aria-label", `Boat with the word ${w}`);
+        b.style.setProperty("--d", `${-i * 0.7}s`);
+        b.addEventListener("click", () => void choose(b));
+        return b;
+      });
+      bay.replaceChildren(...boats);
+      bay.dataset.n = String(set.length);
+      ask();
+    },
+    ask,
+    guide: () => {
+      const b = boats.find((x) => x.dataset.w === target);
+      return b ? { from: b } : null;
+    },
+  });
+  function ask() {
+    g.say(`Find “${target}”`);
+    void speak("say-light", `sight/${target}`);
+  }
+  const at = (e: Element) => {
+    const w = g.world.getBoundingClientRect();
+    const r = e.getBoundingClientRect();
+    return { x: r.left - w.left + r.width / 2, y: r.top - w.top + r.height / 2 };
+  };
+  async function choose(b: HTMLElement) {
+    if (g.busy) return;
+    aim = at(b);
+    if (b.dataset.w === target) {
+      b.classList.add("home");
+      void g.beeAt({ x: aim.x, y: aim.y - b.offsetHeight * 0.75 }, 500);
+      void speak(`sight/${target}`);
+      await g.right(b);
+    } else {
+      void speak(`sight/${b.dataset.w}`).then(() => !g.busy && speak(`sight/${target}`));
+      await g.wrong(b, false);
+      g.say(`Find “${target}”`);
+    }
+  }
+  const lead = (e: PointerEvent) => {
+    const w = g.world.getBoundingClientRect();
+    led = true;
+    aim = { x: e.clientX - w.left, y: e.clientY - w.top };
+  };
+  g.world.addEventListener("pointermove", lead);
+  g.world.addEventListener("pointerdown", lead);
+
+  loop((dt) => {
+    const [W, H] = [g.world.clientWidth, g.world.clientHeight];
+    const tr = tower.getBoundingClientRect();
+    const wr = g.world.getBoundingClientRect();
+    const lamp = { x: tr.left - wr.left + tr.width * 0.484, y: tr.top - wr.top + tr.height * 0.165 };
+    if (!led) {
+      const t = performance.now() / 1000;
+      aim = { x: W * (0.6 + 0.3 * Math.sin(t * 0.7)), y: H * (0.6 + 0.16 * Math.sin(t * 1.1)) };
+    }
+    const f = calm ? 1 : Math.min(1, dt * 9);
+    cur.x += (aim.x - cur.x) * f;
+    cur.y += (aim.y - cur.y) * f;
+    const a = Math.atan2(cur.y - lamp.y, cur.x - lamp.x);
+    const far = Math.hypot(W, H) * 1.2;
+    const half = 0.2;
+    const p = (d: number, r: number) => `${(lamp.x + Math.cos(a + d) * r).toFixed(1)} ${(lamp.y + Math.sin(a + d) * r).toFixed(1)}`;
+    ray.setAttribute("d", `M${p(-1.4, 7)} L${p(-half, far)} L${p(half, far)} L${p(1.4, 7)}z`);
+    const grad = document.getElementById("beam-g")!;
+    for (const [n, v] of [["x1", lamp.x], ["y1", lamp.y], ["x2", lamp.x + Math.cos(a) * far * 0.7], ["y2", lamp.y + Math.sin(a) * far * 0.7]] as const) grad.setAttribute(n, String(v));
+    for (const b of boats) {
+      const q = at(b);
+      let d = Math.atan2(q.y - lamp.y, q.x - lamp.x) - a;
+      d = Math.atan2(Math.sin(d), Math.cos(d));
+      b.classList.toggle("lit", Math.abs(d) < half + 0.02);
+    }
+  });
+  void g.beeAt({ x: g.world.clientWidth * 0.5, y: g.world.clientHeight * 0.32 }, 0);
+</script>

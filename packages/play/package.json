@@ -1,0 +1,10 @@
+{
+  "name": "@thaenee/play",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The game kit: layout, stage, honey jar, crab, sounds, dragging, tracing. Used by every subject.",
+  "exports": { "./*": "./*" },
+  "dependencies": { "@thaenee/ui": "*" },
+  "peerDependencies": { "astro": ">=7" }
+}

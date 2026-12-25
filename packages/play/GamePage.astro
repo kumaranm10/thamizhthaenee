@@ -1,0 +1,45 @@
+---
+/** One game: a scene that fills the screen, the bee, the jar, the crab, the start and the end. */
+import Bee from "@thaenee/ui/Bee.astro";
+import Crab from "./Crab.astro";
+import Jar from "./Jar.astro";
+import Site from "./Site.astro";
+import { gameSchema, nextOf, type Subject } from "./subject";
+interface Props {
+  subject: Subject;
+  id: string;
+  /** SVG inside a 1024 x 656 box, drawn behind everything */
+  scene: string;
+}
+const { subject, id, scene } = Astro.props;
+const g = subject.games.find((x) => x.id === id)!;
+const next = nextOf(subject, id);
+---
+
+<Site subject={subject} title={g.name} description={g.seo} game={id} schema={gameSchema(subject, g)}>
+  <main class="world" id="world" data-game={id}>
+    <svg class="scene" viewBox="0 0 1024 656" preserveAspectRatio="xMidYMax slice" aria-hidden="true" set:html={scene} />
+    <slot />
+    <div class="bar">
+      <h1>{g.name}</h1>
+      <button class="listen" id="listen" type="button" aria-label="Hear it again"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 11h6l8-7v22l-8-7H4z" fill="#5b3416" /><path d="M22 10q4 5 0 10M25 6q8 9 0 18" stroke="#5b3416" stroke-width="2.600" fill="none" stroke-linecap="round" /></svg></button>
+      <p class="score" aria-live="polite"><span id="score">0</span> of <span id="total">5</span></p>
+    </div>
+    <p class="say" id="say" aria-live="polite" hidden></p>
+    <div class="bee" id="bee" aria-hidden="true"><Bee letter="" label="" /></div>
+    <div class="crab" id="crab"><Crab /></div>
+    <Jar id="jar" />
+    <div class="start-wrap" id="start-wrap"><button class="big-btn" id="start" type="button"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M3 3l18 10L3 23z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" /></svg>Play</button></div>
+    <section class="done" id="done" hidden>
+      <div class="done-card">
+        <Jar id="big-jar" /><span class="star" id="star" hidden aria-label="Gold star">⭐</span>
+        <h2>You did it!</h2>
+        <div class="done-go">
+          <button class="go" id="again" type="button"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M44 18A19 19 0 1 0 49 34" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" /><path d="M48 6v16H32z" fill="#fff" /></svg><span>Again</span></button>
+          <a class="go next" href={`/games/${next.id}/`}><svg viewBox="0 0 360 230" aria-hidden="true" set:html={next.art} /><span>{next.name} ▶</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <details class="for-parents"><summary>For parents</summary><p><b>What it teaches.</b> {g.teaches}</p><p><b>How to help.</b> {g.help}</p></details>
+</Site>

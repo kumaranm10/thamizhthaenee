@@ -1,0 +1,115 @@
+---
+import GamePage from "@thaenee/play/GamePage.astro";
+import { SUBJECT } from "../../data/subject";
+import { SCENES } from "../../data/art";
+---
+
+<GamePage subject={SUBJECT} id="boat" scene={SCENES["boat"]}>
+<div class="ship" id="ship"><svg viewBox="0 0 600 420" aria-hidden="true"><path d="M20 270H590Q572 410 480 410H130Q38 410 20 270z" fill="#ef5b4c" /><path d="M20 270H590l-6 27H26z" fill="#fff" /><path d="M46 352H562" stroke="#c93a2b" stroke-width="8" /><path d="M462 270V158h100v112z" fill="#fffaf0" /><rect x="482" y="178" width="60" height="42" rx="8" fill="#66d3e6" /><path d="M490 158V82h40v76z" fill="#0b5c7a" /><path d="M490 96h40v18h-40z" fill="#ffd44f" /><g class="smoke" fill="#fff"><circle cx="518" cy="54" r="18" /><circle cx="546" cy="30" r="24" /></g></svg><div class="slots" id="slots"></div></div>
+  <div class="sea-front"></div>
+  <div class="dock play" id="dock"></div>
+</GamePage>
+
+<style is:global>
+.ship { position: absolute; z-index: 3; left: 50%; bottom: 25%; width: min(92cqw, 76cqh, 620px); margin-left: calc(min(92cqw, 76cqh, 620px) / -2); }
+.ship svg { display: block; width: 100%; overflow: visible; }
+.smoke { animation: smoke 2.4s ease-out infinite; }
+@keyframes smoke { from { opacity: 0.95; } to { transform: translate(24px, -40px); opacity: 0; } }
+.slots { position: absolute; left: 6%; width: 68%; bottom: 36.500%; display: flex; gap: 3%; }
+.slots i { position: relative; flex: 1; aspect-ratio: 1; border: 4px dashed #0b3f57; border-radius: 14px; background: rgba(255, 255, 255, 0.55); z-index: 6; }
+.slots i.full { border-color: transparent; background: none; }
+.slots i svg { position: absolute; inset: -4px; width: calc(100% + 8px); }
+.sea-front { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: 28%; background: linear-gradient(#12809d, #0b5676); -webkit-mask: radial-gradient(60px 26px at 60px 0, transparent 98%, #000) 0 0 / 120px 100%; mask: radial-gradient(60px 26px at 60px 0, transparent 98%, #000) 0 0 / 120px 100%; }
+.dock { position: absolute; z-index: 5; left: 0; right: 0; bottom: 3%; height: 19%; display: flex; align-items: flex-end; justify-content: center; gap: clamp(6px, 2cqw, 20px); padding: 0 80px 14px 12px; }
+.dock::before { content: ""; position: absolute; left: 0; right: 0; bottom: -20px; height: 34px; background: linear-gradient(#c98a3a 10px, #8a5420 10px); }
+.crate { width: min(17cqw, 17cqh, 104px); aspect-ratio: 1; }
+.crate.used { visibility: hidden; }
+.world[data-game="boat"] .clue { position: absolute; z-index: 10; right: 12px; top: 76px; width: clamp(84px, 21cqmin, 150px); aspect-ratio: 1; padding: 8px; border-radius: 50%; border: 5px solid var(--honey); background: #fff; }
+.clue svg { display: block; width: 100%; }
+@container (max-width: 560px) { .world[data-game="boat"] .say { left: 12px; translate: 0 0; max-width: calc(100% - 130px); } }
+</style>
+
+<script>
+import { $, calm, el, game, grab, move, pick, shuffle, speak, wait } from "@thaenee/play/stage.ts";
+  import { slide } from "@thaenee/play/sound.ts";
+  import { picture, type PictureId } from "@thaenee/ui/pictures.ts";
+  const WORDS: PictureId[] = shuffle(["cat", "sun", "bus", "pig", "dog", "cup", "bed", "pen", "net", "box", "fan", "hen", "van", "web", "zip", "hat", "jar"]);
+  const ship = $("ship");
+  const slots = $("slots");
+  const dock = $("dock");
+  const clue = el("clue");
+  $("world").appendChild(clue);
+  let word: PictureId = "cat";
+  let at = 0;
+  let turn = 0;
+
+  const crate = (l: string) => `<svg viewBox="-52 -52 104 104"><rect x="-48" y="-48" width="96" height="96" rx="11" fill="#e8b974" stroke="#8a4a1c" stroke-width="7"/><path d="M-44-26H44M-44 26H44" stroke="#c98f45" stroke-width="6"/><circle r="35" fill="#fffaf0"/><text y="19" text-anchor="middle" font-size="58" font-weight="700" fill="#0b3f57">${l}</text></svg>`;
+
+  const g = game({
+    id: "boat",
+    rounds: 6,
+    round(n) {
+      word = WORDS[turn++ % WORDS.length]!;
+      at = 0;
+      clue.innerHTML = picture(word, word);
+      slots.innerHTML = word.split("").map(() => "<i></i>").join("");
+      ship.getAnimations().forEach((a) => a.cancel());
+      if (!calm) ship.animate([{ translate: "-120% 0" }, { translate: "0 0" }], { duration: 900, easing: "cubic-bezier(.2,.8,.3,1)" });
+      const extra = shuffle("abcdeghimnopstu".split("").filter((l) => !word.includes(l))).slice(0, n < 2 ? 1 : 2);
+      dock.replaceChildren(
+        ...shuffle([...word, ...extra]).map((l) => {
+          const c = el("pick crate", crate(l), "button");
+          c.dataset.l = l;
+          c.setAttribute("aria-label", `Letter ${l}`);
+          grab(c, () => [slots], () => void load(c));
+          return c;
+        }),
+      );
+      ask();
+    },
+    ask,
+    guide: () => {
+      const c = [...dock.querySelectorAll<HTMLElement>(".crate:not(.used)")].find((x) => x.dataset.l === word[at]);
+      return c ? { from: c, to: slots.children[at] } : null;
+    },
+  });
+  function ask() {
+    g.say(at ? `${word.slice(0, at).split("").join(", ")} … what comes next?` : "Build the word!");
+    void speak(`word/${word}`, `sound/${word[at]}`);
+  }
+  async function load(c: HTMLElement) {
+    if (g.busy || c.dataset.off) return;
+    if (c.dataset.l !== word[at]) {
+      void speak(`sound/${c.dataset.l}`);
+      return void g.wrong(c, false);
+    }
+    g.busy = true;
+    c.dataset.off = "1";
+    const slot = slots.children[at] as HTMLElement;
+    const a = c.getBoundingClientRect();
+    slot.innerHTML = crate(c.dataset.l!);
+    slot.classList.add("full");
+    c.classList.add("used");
+    const b = slot.getBoundingClientRect();
+    // the crane swings it over: up, across, down
+    const x = a.left - b.left;
+    const y = a.top - b.top;
+    void g.beeAt({ x: b.left - g.world.getBoundingClientRect().left + b.width / 2, y: b.top - g.world.getBoundingClientRect().top - 60 }, 600);
+    await move(slot, [{ translate: `${x}px ${y}px`, scale: String(a.width / b.width) }, { translate: `${x * 0.9}px -90px`, offset: 0.35 }, { translate: "0 -90px", offset: 0.7 }, { translate: "0 0", scale: "1" }], 850);
+    at++;
+    if (at < word.length) {
+      g.busy = false;
+      g.say(`${word.slice(0, at).split("").join(", ")} … what comes next?`);
+      void speak(`sound/${word[at]}`);
+      return;
+    }
+    const w = word;
+    await speak(`word/${w}`);
+    slide(true, 1);
+    const sail = calm ? Promise.resolve() : ship.animate([{ translate: "0 0" }, { translate: "-3% 0", offset: 0.15 }, { translate: "140% 0" }], { duration: 1700, easing: "ease-in", fill: "forwards" }).finished;
+    clue.animate([{ scale: "1" }, { scale: "1.35" }, { scale: "1" }], { duration: 600 });
+    void speak(`about/${w}`);
+    await g.right(clue, Promise.all([sail, wait(1900)]));
+  }
+  void g.beeAt({ x: g.world.clientWidth * 0.62, y: g.world.clientHeight * 0.32 }, 0);
+</script>

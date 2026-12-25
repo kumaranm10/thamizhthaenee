@@ -1,0 +1,135 @@
+---
+import GamePage from "@thaenee/play/GamePage.astro";
+import { SUBJECT } from "../../data/subject";
+import { SCENES } from "../../data/art";
+---
+
+<GamePage subject={SUBJECT} id="fishing" scene={SCENES["fishing"]}>
+<div class="play" id="sea"></div>
+  <div class="rig" id="rig"><svg viewBox="0 0 260 150" aria-hidden="true"><path d="M150 92Q196 6 236 10" stroke="#8a4a1c" stroke-width="7" fill="none" stroke-linecap="round" /><path d="M6 100H196Q186 146 150 146H54Q18 146 6 100z" fill="#ef5b4c" /><path d="M6 100H196l-3 13H9z" fill="#fff" /></svg><div class="cord" id="cord"><svg viewBox="0 0 30 34" aria-hidden="true"><path d="M20 0v18a9 9 0 1 1-17-4" stroke="#fff3c4" stroke-width="5" fill="none" stroke-linecap="round" /></svg></div></div>
+</GamePage>
+
+<style is:global>
+#sea { position: absolute; left: 0; right: 0; top: 47%; bottom: 9%; }
+.fish { position: absolute; left: 0; top: 0; width: clamp(104px, 29cqmin, 190px); aspect-ratio: 210 / 170; z-index: 4; }
+.fish .body { transition: transform 0.3s; }
+.rig { position: absolute; z-index: 5; left: 0; bottom: 61%; width: clamp(150px, 36cqmin, 270px); transition: transform 0.45s ease-in-out; pointer-events: none; }
+.rig > svg { display: block; width: 100%; overflow: visible; }
+.cord { position: absolute; left: 90.8%; top: 7%; width: 3px; height: 62%; margin-left: -1.500px; background: #fff; transition: height 0.45s ease-in; }
+.cord svg { position: absolute; left: -18px; top: 100%; width: 30px; }
+.clue { position: absolute; z-index: 10; right: 12px; top: 76px; width: clamp(64px, 15cqmin, 108px); aspect-ratio: 1; padding: 6px; border-radius: 50%; border: 4px solid var(--honey); background: #fff; }
+.clue svg { display: block; width: 100%; }
+@container (max-width: 560px) { .world[data-game="fishing"] .say { left: 12px; translate: 0 0; } }
+</style>
+
+<script>
+import { $, calm, el, game, grab, move, pick, shuffle, speak, wait } from "@thaenee/play/stage.ts";
+  import { loop } from "@thaenee/play/fx.ts";
+  import { picture, type PictureId } from "@thaenee/ui/pictures.ts";
+  import words from "../../data/letters.json";
+
+  const KEY = words as Record<string, PictureId>;
+  // easy, clear sounds first; ones that look or sound alike come later
+  const ORDER = "smatpincdohgekrubflvwjzyqx".split("");
+  const COLORS = [["#ffb42e", "#f08a00"], ["#ff7a68", "#e2503f"], ["#b79cf0", "#8464cf"], ["#8fdc7a", "#4faf4e"], ["#ff9ec4", "#e0608f"]] as const;
+  const BODY = [
+    (c: string, d: string) => `<path d="M-62 0C-34-48 34-48 60-6L98-40Q88 0 98 40L60 6C34 48-34 48-62 0z" fill="${c}"/><path d="M-14-37Q10-62 38-52L30-28zM-4 36Q14 58 34 50L26 28z" fill="${d}"/><path d="M-34-26q14 26 0 52" stroke="${d}" stroke-width="6" fill="none"/>`,
+    (c: string, d: string) => `<ellipse rx="60" ry="56" fill="${c}"/><path d="M52-10L96-36Q86 0 96 36L52 10z" fill="${d}"/><path d="M-20-54Q0-84 30-50zM-10 54Q8 78 28 50z" fill="${d}"/>`,
+    (c: string, d: string) => `<path d="M-84 6Q-40-46 40-28L88-46Q78-4 88 34L40 20Q-40 44-84 6z" fill="${c}"/><path d="M-30-26Q0-62 40-28z" fill="${d}"/>`,
+  ];
+  interface Fish { e: HTMLElement; letter: string; x: number; y: number; v: number; ph: number; held: boolean }
+  let fish: Fish[] = [];
+  let target = "s";
+  const sea = $("sea");
+  const rig = $("rig");
+  const cord = $("cord");
+
+  const g = game({
+    id: "fishing",
+    rounds: 8,
+    round(n) {
+      const pool = ORDER.slice(0, 9 + n * 2);
+      let t = pick(pool);
+      while (t === target) t = pick(pool);
+      target = t;
+      const set = shuffle([t, ...shuffle(pool.filter((x) => x !== t)).slice(0, n < 2 ? 2 : n < 5 ? 3 : 4)]);
+      sea.replaceChildren();
+      const cs = shuffle(COLORS);
+      fish = set.map((letter, i) => {
+        const e = el("pick fish", "", "button");
+        const [c, d] = cs[i % cs.length]!;
+        const kind = i % 3;
+        e.setAttribute("aria-label", `Fish ${letter}`);
+        e.innerHTML = `<svg viewBox="-105 -85 210 170"><g class="body">${BODY[kind]!(c, d)}<circle cx="${kind === 2 ? -56 : -40}" cy="-12" r="11" fill="#fff"/><circle cx="${kind === 2 ? -58 : -42}" cy="-12" r="6" fill="#2b1a0e"/></g><circle cx="8" cy="2" r="33" fill="#fffaf0"/><text x="8" y="17" text-anchor="middle" font-size="48" font-weight="700" fill="#0b3f57">${letter}</text></svg>`;
+        sea.appendChild(e);
+        const f: Fish = { e, letter, x: 0.14 + ((i + Math.random() * 0.4) / set.length) * 0.8, y: (i + 0.5) / set.length, v: (0.035 + Math.random() * 0.035) * (Math.random() < 0.5 ? -1 : 1), ph: Math.random() * 6, held: false };
+        e.addEventListener("click", () => void hook(f));
+        return f;
+      });
+      cord.style.height = "";
+      g.letter("");
+      ask();
+    },
+    ask,
+    guide: () => {
+      const f = fish.find((x) => x.letter === target);
+      return f ? { from: f.e } : null;
+    },
+  });
+  function ask() {
+    g.say("Which fish says it?");
+    clue.innerHTML = picture(KEY[target]!, KEY[target]);
+    void speak(`sound/${target}`);
+  }
+  const clue = el("clue");
+  g.world.appendChild(clue);
+
+  loop((dt) => {
+    const [W, H] = [sea.clientWidth, sea.clientHeight];
+    const t = performance.now() / 1000;
+    for (const f of fish) {
+      if (f.held) continue;
+      f.x += f.v * dt * (calm ? 0 : 1);
+      if (f.x < 0.1 || f.x > 0.9) f.v = Math.abs(f.v) * (f.x < 0.5 ? 1 : -1);
+      const w = f.e.offsetWidth;
+      const bob = calm ? 0 : Math.sin(t * 1.4 + f.ph) * 9;
+      f.e.style.transform = `translate(${f.x * W - w / 2}px, ${f.y * (H - w * 0.8) + bob}px)`;
+      (f.e.querySelector(".body") as SVGElement).style.transform = f.v > 0 ? "scaleX(-1) translateX(-16px)" : "";
+    }
+  });
+
+  async function hook(f: Fish) {
+    if (g.busy) return;
+    g.busy = true;
+    f.held = true;
+    const w = g.world.getBoundingClientRect();
+    const r = f.e.getBoundingClientRect();
+    const tip = rig.offsetWidth * 0.908;
+    const x = Math.max(-tip * 0.55, r.left - w.left + r.width / 2 - tip);
+    rig.style.transform = `translateX(${x}px)`;
+    void g.beeAt({ x: x + rig.offsetWidth * 0.42, y: rig.offsetTop + rig.offsetHeight * 0.38 }, 450);
+    await wait(calm ? 0 : 460);
+    const drop = r.top - w.top + r.height * 0.42 - rig.offsetTop - rig.offsetHeight * 0.07;
+    cord.style.height = `${drop}px`;
+    await wait(calm ? 0 : 480);
+    if (f.letter === target) {
+      cord.style.height = "";
+      g.letter(target);
+      const lift = f.e.animate([{ translate: "0 0", rotate: "0deg" }, { translate: `0 ${-(drop - rig.offsetHeight * 0.62)}px`, rotate: "62deg" }], { duration: calm ? 1 : 700, fill: "forwards", easing: "ease-in-out" }).finished;
+      void speak(`word/${KEY[target]}`);
+      await g.right(f.e, lift);
+    } else {
+      cord.style.height = "";
+      void speak(`sound/${f.letter}`).then(() => !g.busy && ask());
+      await g.wrong(f.e, false);
+      f.held = false;
+      f.v = Math.sign(f.v || 1) * 0.12; // darts away
+    }
+  }
+  const place = () => {
+    rig.style.transform = "translateX(8cqw)";
+    void g.beeAt({ x: g.world.clientWidth * 0.08 + rig.offsetWidth * 0.42, y: rig.offsetTop + rig.offsetHeight * 0.38 }, 0);
+  };
+  place();
+  window.addEventListener("resize", place);
+</script>

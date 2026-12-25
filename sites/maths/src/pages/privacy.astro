@@ -1,0 +1,23 @@
+---
+import Site from "@thaenee/play/Site.astro";
+import { SUBJECT } from "../data/subject";
+---
+
+<Site subject={SUBJECT} title="Privacy" description="Thamizh Thaenee Maths needs no account and collects no personal data. A child's progress stays in the browser on their own device.">
+  <main class="page">
+    <h1>Privacy</h1>
+    <p><strong>No accounts, no names, no ads where children play.</strong> We do not ask for any personal data.</p>
+    <p><strong>What this browser remembers.</strong> The honey jars won in each game, the game opened last and the letters or numbers practised are kept only in this browser (local storage), so a child can carry on next time. They hold no name and are never sent anywhere.</p>
+    <p><button class="big-btn" id="forget" type="button">Clear progress</button> <span id="cleared" role="status"></span></p>
+    <p><strong>Hosting.</strong> The site is delivered by Cloudflare, which handles ordinary technical data such as the visitor's internet address to send the pages.</p>
+    <p>Last updated: 25 December 2026</p>
+  </main>
+</Site>
+
+<script>
+  import { forget } from "@thaenee/play/progress.ts";
+  document.getElementById("forget")?.addEventListener("click", () => {
+    forget();
+    document.getElementById("cleared")!.textContent = "Cleared.";
+  });
+</script>

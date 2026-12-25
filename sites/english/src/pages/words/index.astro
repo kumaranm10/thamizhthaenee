@@ -1,0 +1,23 @@
+---
+import Site from "@thaenee/play/Site.astro";
+import { crumbs } from "@thaenee/play/subject.ts";
+import { picture, type PictureId } from "@thaenee/ui/pictures.ts";
+import { SUBJECT } from "../../data/subject";
+import words from "../../data/words.json";
+---
+
+<Site subject={SUBJECT} title="Picture Words: First English Words with Meanings" description="47 first English words for children, each with a large picture, a simple meaning, its spelling and its sound." schema={[crumbs(SUBJECT, "Picture words", `${SUBJECT.url}words/`), { "@type": "DefinedTermSet", name: "Thaenee picture words", url: `${SUBJECT.url}words/`, hasDefinedTerm: words.map((w) => ({ "@type": "DefinedTerm", name: w.id, description: w.text, url: `${SUBJECT.url}words/${w.id}/` })) }]}>
+  <main class="page">
+    <h1>Picture words</h1>
+    <p class="lead">Pick a picture to see what it means.</p>
+    <div class="cards">{words.map((w) => <a href={`/words/${w.id}/`}><span set:html={picture(w.id as PictureId)} /><b>{w.id}</b></a>)}</div>
+  </main>
+</Site>
+
+<style>
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px 14px; }
+  .cards a { padding: 8px 8px 10px; border-radius: 26px; background: #fff; box-shadow: 0 7px 0 #0f7f97; border: 3px solid var(--soft); color: var(--ink); text-align: center; text-decoration: none; }
+  .cards span { display: block; border-radius: 18px; background: #e6f8f7; }
+  .cards span :global(svg) { display: block; height: 108px; margin: 0 auto; }
+  .cards b { font-size: 1.5rem; }
+</style>

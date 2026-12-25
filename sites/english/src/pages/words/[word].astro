@@ -1,0 +1,78 @@
+---
+/** One word, explained mostly by pictures: what it looks like, what it means, two things about it. */
+import Bee from "@thaenee/ui/Bee.astro";
+import Site from "@thaenee/play/Site.astro";
+import { crumbs } from "@thaenee/play/subject.ts";
+import { picture, type PictureId } from "@thaenee/ui/pictures.ts";
+import { SUBJECT } from "../../data/subject";
+import words from "../../data/words.json";
+export function getStaticPaths() {
+  return words.map((w, i) => ({ params: { word: w.id }, props: { w, prev: words[(i - 1 + words.length) % words.length]!.id, next: words[(i + 1) % words.length]!.id } }));
+}
+const { w, prev, next } = Astro.props;
+const url = `${SUBJECT.url}words/${w.id}/`;
+const BG = ["#ffe2c2", "#d5f6f0", "#e4dcff", "#fff0b8", "#ffdbe4", "#dff1c8"];
+const bg = BG[words.indexOf(w) % BG.length];
+---
+
+<Site subject={SUBJECT} title={`${w.id[0]!.toUpperCase()}${w.id.slice(1)}: Meaning for Kids with Pictures`} description={`What does “${w.id}” mean? ${w.text} A picture word for children with its spelling, its sound and simple pictures.`} schema={[crumbs(SUBJECT, w.id, url), { "@type": "DefinedTerm", name: w.id, description: w.text, url, inDefinedTermSet: `${SUBJECT.url}words/` }]}>
+  <main class="wrap">
+    <a class="go-side" href={`/words/${prev}/`} aria-label={`Word before: ${prev}`}><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M17 4L7 13l10 9" /></svg></a>
+    <article class="word">
+      <div class="big" style={`--c:${bg}`} set:html={picture(w.id as PictureId, w.id)} />
+      <div class="info">
+        <h1>{w.id}</h1>
+        {w.id.length < 9 && !w.id.includes("-") && <p class="spell">{w.id.split("").map((l) => <button type="button" data-say={`sound/${l}`} aria-label={`Sound of ${l}`}>{l}</button>)}</p>}
+        <button class="hear" type="button" data-say={`word/${w.id} about/${w.id}`} aria-label={`Hear ${w.id}`}><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 11h6l8-7v22l-8-7H4z" fill="#5b3416" /><path d="M22 10q4 5 0 10M25 6q8 9 0 18" stroke="#5b3416" stroke-width="2.600" fill="none" stroke-linecap="round" /></svg></button>
+        <p class="means">{w.text}</p>
+      </div>
+      <ul>
+        {w.see.map((s, i) => <li><button type="button" data-say={`see/${w.id}-${i}`}><span style={`--c:${BG[(words.indexOf(w) + i + 2) % BG.length]}`}><i set:html={picture(w.id as PictureId)} /><i set:html={picture(s.pic as PictureId)} /></span>{s.text}</button></li>)}
+      </ul>
+      <div class="friend"><Bee letter={w.id[0]} label="" /></div>
+    </article>
+    <a class="go-side" href={`/words/${next}/`} aria-label={`Next word: ${next}`}><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 4l10 9-10 9" /></svg></a>
+  </main>
+</Site>
+
+<style>
+  .wrap { display: grid; grid-template-columns: auto minmax(0, 860px) auto; align-items: center; justify-content: center; gap: clamp(6px, 2vw, 24px); min-height: calc(100svh - 64px); padding: 20px clamp(6px, 2vw, 24px) 36px; background: var(--soft); }
+  .go-side { display: grid; place-items: center; width: clamp(44px, 8vw, 62px); aspect-ratio: 1; border-radius: 50%; background: var(--act); box-shadow: 0 5px 0 var(--act-dark); }
+  .go-side svg { width: 45%; fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .word { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px 22px; padding: clamp(10px, 2vw, 18px); border-radius: 38px; background: #fff; box-shadow: 0 10px 0 #0f7f97; }
+  .big { display: grid; place-items: center; border-radius: 26px; background: radial-gradient(circle at 50% 40%, #fff, transparent 70%), var(--c); }
+  .big :global(svg) { width: min(100%, 40svh); }
+  .info { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+  h1 { font-family: "Andika", sans-serif; font-size: clamp(2.8rem, 10vw, 5rem); line-height: 1; }
+  .spell { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; }
+  .spell button { min-width: 46px; min-height: 48px; border: 0; border-radius: 14px; background: #ffd0c7; color: var(--ink); font-size: 1.6rem; font-weight: 700; line-height: 1; cursor: pointer; }
+  .spell button:nth-child(3n + 2) { background: #ffe07a; }
+  .spell button:nth-child(3n) { background: #bff3ef; }
+  .hear { display: grid; place-items: center; width: 70px; height: 70px; border: 0; border-radius: 50%; background: #ffd44f; box-shadow: 0 5px 0 #c98c12; cursor: pointer; }
+  .hear svg { width: 36px; }
+  .means { margin: 0; font-size: clamp(1.15rem, 3vw, 1.45rem); line-height: 1.35; }
+  ul { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  li button { width: 100%; padding: 0; border: 0; background: none; color: var(--ink); font-size: clamp(1rem, 2.6vw, 1.25rem); font-weight: 700; line-height: 1.3; cursor: pointer; }
+  li span { display: flex; justify-content: center; gap: 4%; margin-bottom: 6px; padding: 8px 4%; border-radius: 22px; background: var(--c); }
+  li i { flex: 0 1 120px; }
+  li :global(svg) { display: block; width: 100%; }
+  .friend { position: absolute; right: -34px; bottom: -26px; width: clamp(80px, 13vw, 120px); pointer-events: none; }
+  .friend :global(.bee-svg) { width: 100%; }
+  @media (max-width: 700px) {
+    .wrap { grid-template-columns: 1fr 1fr; align-content: start; }
+    .word { grid-column: 1 / -1; grid-row: 1; grid-template-columns: 1fr; }
+    .go-side { width: 60px; margin: 6px auto; }
+    .big :global(svg) { width: min(70%, 26svh); }
+    .friend { right: 0; bottom: -70px; }
+  }
+</style>
+
+<script>
+  import { speak } from "@thaenee/play/stage.ts";
+  document.querySelectorAll<HTMLElement>("[data-say]").forEach((b) =>
+    b.addEventListener("click", () => {
+      b.animate([{ scale: "1" }, { scale: "1.08" }, { scale: "1" }], { duration: 300 });
+      void speak(...b.dataset.say!.split(" "));
+    }),
+  );
+</script>

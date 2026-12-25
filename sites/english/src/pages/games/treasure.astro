@@ -1,0 +1,124 @@
+---
+import GamePage from "@thaenee/play/GamePage.astro";
+import { SUBJECT } from "../../data/subject";
+import { SCENES } from "../../data/art";
+---
+
+<GamePage subject={SUBJECT} id="treasure" scene={SCENES["treasure"]}>
+<div class="play" id="holes"></div>
+  <div class="chest" id="chest"><svg viewBox="-125 -120 250 190" aria-hidden="true"><path d="M-112-34Q-112-112-50-112H50Q112-112 112-34z" fill="#b8692c" /><path d="M-98-36Q0-78 98-36V-20H-98z" fill="#5f3614" /></svg><div class="loot" id="loot"></div><svg class="front" viewBox="-125 -120 250 190" aria-hidden="true"><path d="M-118-24H118V62H-118z" fill="#c97a36" /><path d="M-118-24H118M-80-24V62M80-24V62" stroke="#8a4a1c" stroke-width="11" /><circle r="42" cy="16" fill="#fffaf0" stroke="#ffd44f" stroke-width="7" /><text id="chest-letter" y="33" text-anchor="middle" font-size="58" font-weight="700" fill="#0b3f57">s</text></svg></div>
+</GamePage>
+
+<style is:global>
+#holes { position: absolute; left: 2%; right: 40%; top: 40%; bottom: 3%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; justify-items: center; align-items: center; }
+.hole { width: min(94%, 26cqh); aspect-ratio: 1; }
+.pick svg { height: auto; }
+.pit, .cross, .find, .spade { position: absolute; left: 0; right: 0; top: 0; margin: auto; }
+.pick .pit { width: 100%; opacity: 0; }
+.pick .cross { width: 56%; top: 16%; }
+.pick .find { width: 74%; top: 6%; opacity: 0; transform: translateY(40%) scale(0.5); transition: 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.pick .spade { width: 34%; top: -40%; opacity: 0; }
+.digging .spade { opacity: 1; animation: spade 0.21s ease-in-out 2 alternate; }
+@keyframes spade { to { transform: translateY(45%) rotate(24deg); } }
+.dug .pit { opacity: 1; }
+.dug .cross { opacity: 0; }
+.dug .find { opacity: 1; transform: none; }
+.gone .find { opacity: 0; }
+.gone { pointer-events: none; }
+.chest { position: absolute; z-index: 5; right: 14%; bottom: 5%; width: min(30cqw, 60cqh, 340px); }
+.chest svg { display: block; width: 100%; }
+.chest .front { position: absolute; inset: 0; }
+.loot { position: absolute; left: 14%; right: 14%; top: 14%; display: flex; justify-content: center; }
+.gem { width: 33%; }
+.gem svg { display: block; width: 100%; overflow: visible; }
+@container (max-aspect-ratio: 1 / 1) { #holes { right: 2%; bottom: 25%; } .chest { right: 27%; bottom: 1%; width: 46cqw; } }
+</style>
+
+<script>
+import { $, calm, el, game, grab, move, pick, shuffle, speak, wait } from "@thaenee/play/stage.ts";
+  import { squish } from "@thaenee/play/sound.ts";
+  import { PICTURES, picture, type PictureId } from "@thaenee/ui/pictures.ts";
+  const ALL = Object.keys(PICTURES) as PictureId[];
+  const SETS: Record<string, PictureId[]> = {};
+  for (const w of ALL) (SETS[w[0]!] ??= []).push(w);
+  // words with "ch", "sh" or a different first sound would confuse a beginner: none are in the list
+  const LETTERS = shuffle(Object.keys(SETS).filter((l) => SETS[l]!.length >= 3));
+  const NEED = 3;
+  const holes = $("holes");
+  const loot = $("loot");
+  let letter = "s";
+
+  const g = game({
+    id: "treasure",
+    rounds: 9,
+    round(n) {
+      if (n % NEED) return;
+      letter = LETTERS[(n / NEED) % LETTERS.length]!;
+      $("chest-letter").textContent = letter;
+      g.letter(letter);
+      loot.replaceChildren();
+      const yes = shuffle(SETS[letter]!).slice(0, NEED);
+      const no = shuffle(ALL.filter((w) => w[0] !== letter && !(letter === "c" && w[0] === "k") && !(letter === "k" && w[0] === "c"))).slice(0, 3);
+      holes.replaceChildren(
+        ...shuffle([...yes, ...no]).map((w) => {
+          const h = el("pick hole", `<svg class="pit" viewBox="-90 -95 180 180"><path d="M-82-70Q-96 76 0 80T82-70Q0-52-82-70z" fill="#5f3614"/><path d="M-66-58Q-76 58 0 62T66-58z" fill="#74441c"/></svg><svg class="cross" viewBox="-40 -40 80 80"><path d="M-24-20l48 40M24-20l-48 40" stroke="#c93a2b" stroke-width="14" stroke-linecap="round"/></svg><span class="find">${picture(w)}</span><svg class="spade" viewBox="0 0 60 110"><path d="M30 60V6M18 6h24" stroke="#8a4a1c" stroke-width="9" stroke-linecap="round"/><path d="M12 56h36l-4 34q-14 18-28 0z" fill="#a9bcc4"/></svg>`, "button");
+          h.dataset.w = w;
+          h.setAttribute("aria-label", "Dig here");
+          h.addEventListener("click", () => void dig(h));
+          return h;
+        }),
+      );
+      ask();
+    },
+    ask,
+    guide: () => {
+      const h = holes.querySelector<HTMLElement>(".hole:not(.dug)") ?? holes.querySelector<HTMLElement>(`.hole.dug:not(.gone)[data-w^="${letter}"]`);
+      return h ? { from: h } : null;
+    },
+  });
+  function ask() {
+    g.say(`Find 3 things that start with ${letter}`);
+    void speak("say-dig", `sound/${letter}`);
+  }
+  /** first tap digs and says what it is; the next tap puts it in the chest */
+  async function dig(h: HTMLElement) {
+    if (g.busy || h.classList.contains("gone")) return;
+    const w = h.dataset.w as PictureId;
+    if (!h.classList.contains("dug")) {
+      g.busy = true;
+      void g.beeAt(h, 380);
+      await wait(calm ? 0 : 300);
+      squish();
+      h.classList.add("digging");
+      await wait(calm ? 0 : 420);
+      h.classList.remove("digging");
+      h.classList.add("dug");
+      h.setAttribute("aria-label", w);
+      g.busy = false;
+      g.say(`${w}! Does it start with ${letter}?`);
+      void speak(`word/${w}`);
+      return;
+    }
+    if (w[0] === letter) {
+      h.classList.add("gone");
+      const f = h.querySelector(".find") as HTMLElement;
+      const from = f.getBoundingClientRect();
+      const slot = el("gem", picture(w));
+      loot.appendChild(slot);
+      const to = slot.getBoundingClientRect();
+      const k = from.width / to.width;
+      const w0 = g.world.getBoundingClientRect();
+      const cr = $("chest").getBoundingClientRect();
+      void g.beeAt({ x: cr.left - w0.left - 20, y: cr.top - w0.top }, 700);
+      const fly = slot.animate([{ transform: `translate(${from.left + from.width / 2 - to.left - to.width / 2}px, ${from.top + from.height / 2 - to.top - to.height / 2}px) scale(${k})` }, { transform: `translate(0, -120px) scale(${k * 0.8})`, offset: 0.7 }, { transform: "none" }], { duration: calm ? 1 : 800, easing: "ease-in-out" }).finished;
+      void speak(`sound/${letter}`, `word/${w}`);
+      await g.right($("chest"), fly);
+    } else {
+      void speak(`word/${w}`);
+      await g.wrong(h, false);
+      h.classList.add("gone");
+      g.say(`${w} starts with ${w[0]}. Crab takes it!`);
+    }
+  }
+  void g.beeAt({ x: g.world.clientWidth * 0.2, y: g.world.clientHeight * 0.3 }, 0);
+</script>

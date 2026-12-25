@@ -1,0 +1,660 @@
+[
+ {
+  "id": "ant",
+  "text": "A tiny insect. Ants work together.",
+  "see": [
+   {
+    "pic": "leaf",
+    "text": "It carries leaves"
+   },
+   {
+    "pic": "house",
+    "text": "Many ants share one home"
+   }
+  ]
+ },
+ {
+  "id": "apple",
+  "text": "A round, crunchy fruit.",
+  "see": [
+   {
+    "pic": "tree",
+    "text": "It grows on a tree"
+   },
+   {
+    "pic": "cake",
+    "text": "We can bake it in a cake"
+   }
+  ]
+ },
+ {
+  "id": "ball",
+  "text": "A round toy. Kick it or throw it!",
+  "see": [
+   {
+    "pic": "dog",
+    "text": "Dogs love to chase it"
+   },
+   {
+    "pic": "net",
+    "text": "Kick it into the net"
+   }
+  ]
+ },
+ {
+  "id": "bed",
+  "text": "You sleep in it at night.",
+  "see": [
+   {
+    "pic": "moon",
+    "text": "Bed time is at night"
+   },
+   {
+    "pic": "book",
+    "text": "Read a story in bed"
+   }
+  ]
+ },
+ {
+  "id": "bee",
+  "text": "A small insect that makes honey.",
+  "see": [
+   {
+    "pic": "flower",
+    "text": "It visits flowers"
+   },
+   {
+    "pic": "jar",
+    "text": "It makes honey for the jar"
+   }
+  ]
+ },
+ {
+  "id": "boat",
+  "text": "It carries us on the water.",
+  "see": [
+   {
+    "pic": "fish",
+    "text": "Fish swim under it"
+   },
+   {
+    "pic": "sun",
+    "text": "Sail on a sunny day"
+   }
+  ]
+ },
+ {
+  "id": "book",
+  "text": "It has pages with words and pictures.",
+  "see": [
+   {
+    "pic": "bed",
+    "text": "Read one at bed time"
+   },
+   {
+    "pic": "star",
+    "text": "Find new stories inside"
+   }
+  ]
+ },
+ {
+  "id": "box",
+  "text": "It holds things inside.",
+  "see": [
+   {
+    "pic": "ball",
+    "text": "Put your toys in it"
+   },
+   {
+    "pic": "cat",
+    "text": "Cats love to sit in one"
+   }
+  ]
+ },
+ {
+  "id": "bus",
+  "text": "A big car for lots of people.",
+  "see": [
+   {
+    "pic": "house",
+    "text": "It stops near your house"
+   },
+   {
+    "pic": "book",
+    "text": "Ride it to school"
+   }
+  ]
+ },
+ {
+  "id": "cake",
+  "text": "A sweet food for birthdays.",
+  "see": [
+   {
+    "pic": "egg",
+    "text": "We need eggs to make it"
+   },
+   {
+    "pic": "star",
+    "text": "Make a wish!"
+   }
+  ]
+ },
+ {
+  "id": "car",
+  "text": "It takes us from place to place.",
+  "see": [
+   {
+    "pic": "house",
+    "text": "Park it at home"
+   },
+   {
+    "pic": "key",
+    "text": "Start it with a key"
+   }
+  ]
+ },
+ {
+  "id": "cat",
+  "text": "A small, furry pet. It says meow.",
+  "see": [
+   {
+    "pic": "fish",
+    "text": "It likes to eat fish"
+   },
+   {
+    "pic": "bed",
+    "text": "It sleeps a lot"
+   }
+  ]
+ },
+ {
+  "id": "cup",
+  "text": "You drink from it.",
+  "see": [
+   {
+    "pic": "milk",
+    "text": "Fill it with milk"
+   },
+   {
+    "pic": "orange",
+    "text": "Or fill it with juice"
+   }
+  ]
+ },
+ {
+  "id": "dog",
+  "text": "A furry pet. It says woof.",
+  "see": [
+   {
+    "pic": "ball",
+    "text": "It loves to play ball"
+   },
+   {
+    "pic": "house",
+    "text": "It guards the house"
+   }
+  ]
+ },
+ {
+  "id": "duck",
+  "text": "A bird that swims. It says quack.",
+  "see": [
+   {
+    "pic": "egg",
+    "text": "It lays eggs"
+   },
+   {
+    "pic": "umbrella",
+    "text": "It loves the rain"
+   }
+  ]
+ },
+ {
+  "id": "egg",
+  "text": "A baby bird can grow inside it.",
+  "see": [
+   {
+    "pic": "hen",
+    "text": "A hen lays it"
+   },
+   {
+    "pic": "cake",
+    "text": "It goes into a cake"
+   }
+  ]
+ },
+ {
+  "id": "fan",
+  "text": "It blows air to keep us cool.",
+  "see": [
+   {
+    "pic": "sun",
+    "text": "Use it on a hot day"
+   },
+   {
+    "pic": "kite",
+    "text": "Moving air can fly a kite"
+   }
+  ]
+ },
+ {
+  "id": "fish",
+  "text": "It lives and swims in water.",
+  "see": [
+   {
+    "pic": "boat",
+    "text": "It swims under the boat"
+   },
+   {
+    "pic": "net",
+    "text": "We catch it in a net"
+   }
+  ]
+ },
+ {
+  "id": "flower",
+  "text": "The pretty part of a plant.",
+  "see": [
+   {
+    "pic": "bee",
+    "text": "Bees visit it"
+   },
+   {
+    "pic": "sun",
+    "text": "It needs sunlight"
+   }
+  ]
+ },
+ {
+  "id": "frog",
+  "text": "A green animal that jumps far.",
+  "see": [
+   {
+    "pic": "leaf",
+    "text": "It sits on a leaf"
+   },
+   {
+    "pic": "bee",
+    "text": "It catches insects"
+   }
+  ]
+ },
+ {
+  "id": "grapes",
+  "text": "Small, round, juicy fruits.",
+  "see": [
+   {
+    "pic": "leaf",
+    "text": "They grow on a vine"
+   },
+   {
+    "pic": "jar",
+    "text": "They can make jam"
+   }
+  ]
+ },
+ {
+  "id": "hat",
+  "text": "You wear it on your head.",
+  "see": [
+   {
+    "pic": "sun",
+    "text": "It keeps off the sun"
+   },
+   {
+    "pic": "umbrella",
+    "text": "So does an umbrella"
+   }
+  ]
+ },
+ {
+  "id": "hen",
+  "text": "A mother chicken. It says cluck.",
+  "see": [
+   {
+    "pic": "egg",
+    "text": "It lays eggs"
+   },
+   {
+    "pic": "house",
+    "text": "It lives in a hen house"
+   }
+  ]
+ },
+ {
+  "id": "house",
+  "text": "A place where people live.",
+  "see": [
+   {
+    "pic": "key",
+    "text": "Lock it with a key"
+   },
+   {
+    "pic": "bed",
+    "text": "We sleep inside"
+   }
+  ]
+ },
+ {
+  "id": "igloo",
+  "text": "A house made of snow.",
+  "see": [
+   {
+    "pic": "house",
+    "text": "People can shelter in it"
+   },
+   {
+    "pic": "fish",
+    "text": "It is near cold seas"
+   }
+  ]
+ },
+ {
+  "id": "jar",
+  "text": "A glass pot with a lid.",
+  "see": [
+   {
+    "pic": "bee",
+    "text": "Honey goes in a jar"
+   },
+   {
+    "pic": "grapes",
+    "text": "Jam goes in a jar"
+   }
+  ]
+ },
+ {
+  "id": "key",
+  "text": "It opens a lock.",
+  "see": [
+   {
+    "pic": "house",
+    "text": "It opens the door"
+   },
+   {
+    "pic": "car",
+    "text": "It starts the car"
+   }
+  ]
+ },
+ {
+  "id": "kite",
+  "text": "A toy that flies in the wind.",
+  "see": [
+   {
+    "pic": "tree",
+    "text": "Keep it away from trees"
+   },
+   {
+    "pic": "sun",
+    "text": "Fly it on a windy day"
+   }
+  ]
+ },
+ {
+  "id": "leaf",
+  "text": "The flat, green part of a plant.",
+  "see": [
+   {
+    "pic": "tree",
+    "text": "A tree has many leaves"
+   },
+   {
+    "pic": "ant",
+    "text": "Ants carry bits of leaf"
+   }
+  ]
+ },
+ {
+  "id": "milk",
+  "text": "A white drink that comes from cows.",
+  "see": [
+   {
+    "pic": "cup",
+    "text": "Drink it from a cup"
+   },
+   {
+    "pic": "cake",
+    "text": "It goes into a cake"
+   }
+  ]
+ },
+ {
+  "id": "moon",
+  "text": "The big, bright light in the night sky.",
+  "see": [
+   {
+    "pic": "star",
+    "text": "It shines with the stars"
+   },
+   {
+    "pic": "bed",
+    "text": "See it at bed time"
+   }
+  ]
+ },
+ {
+  "id": "net",
+  "text": "It has many small holes.",
+  "see": [
+   {
+    "pic": "fish",
+    "text": "It catches fish"
+   },
+   {
+    "pic": "ball",
+    "text": "The ball goes in the net"
+   }
+  ]
+ },
+ {
+  "id": "orange",
+  "text": "A juicy, orange fruit.",
+  "see": [
+   {
+    "pic": "tree",
+    "text": "It grows on a tree"
+   },
+   {
+    "pic": "cup",
+    "text": "Squeeze it into juice"
+   }
+  ]
+ },
+ {
+  "id": "pen",
+  "text": "You write with it.",
+  "see": [
+   {
+    "pic": "book",
+    "text": "Write in a book"
+   },
+   {
+    "pic": "star",
+    "text": "Draw a star with it"
+   }
+  ]
+ },
+ {
+  "id": "pig",
+  "text": "A pink farm animal. It says oink.",
+  "see": [
+   {
+    "pic": "house",
+    "text": "It lives on a farm"
+   },
+   {
+    "pic": "apple",
+    "text": "It likes to eat apples"
+   }
+  ]
+ },
+ {
+  "id": "queen",
+  "text": "A woman who rules a land.",
+  "see": [
+   {
+    "pic": "ring",
+    "text": "She wears rings"
+   },
+   {
+    "pic": "house",
+    "text": "She lives in a palace"
+   }
+  ]
+ },
+ {
+  "id": "ring",
+  "text": "You wear it on your finger.",
+  "see": [
+   {
+    "pic": "star",
+    "text": "It can sparkle"
+   },
+   {
+    "pic": "queen",
+    "text": "A queen wears rings"
+   }
+  ]
+ },
+ {
+  "id": "snake",
+  "text": "A long animal with no legs.",
+  "see": [
+   {
+    "pic": "egg",
+    "text": "Many snakes lay eggs"
+   },
+   {
+    "pic": "leaf",
+    "text": "It hides in the leaves"
+   }
+  ]
+ },
+ {
+  "id": "sock",
+  "text": "You wear it on your foot.",
+  "see": [
+   {
+    "pic": "bed",
+    "text": "Take it off at bed time"
+   },
+   {
+    "pic": "box",
+    "text": "Keep a pair in a box"
+   }
+  ]
+ },
+ {
+  "id": "star",
+  "text": "It shines in the night sky.",
+  "see": [
+   {
+    "pic": "moon",
+    "text": "See it with the moon"
+   },
+   {
+    "pic": "sun",
+    "text": "Our sun is a star too"
+   }
+  ]
+ },
+ {
+  "id": "sun",
+  "text": "It gives us light and heat.",
+  "see": [
+   {
+    "pic": "flower",
+    "text": "It helps flowers grow"
+   },
+   {
+    "pic": "hat",
+    "text": "Wear a hat in the sun"
+   }
+  ]
+ },
+ {
+  "id": "tree",
+  "text": "A tall plant with a trunk.",
+  "see": [
+   {
+    "pic": "leaf",
+    "text": "It has many leaves"
+   },
+   {
+    "pic": "apple",
+    "text": "Some trees give fruit"
+   }
+  ]
+ },
+ {
+  "id": "umbrella",
+  "text": "It keeps you dry in the rain.",
+  "see": [
+   {
+    "pic": "duck",
+    "text": "Ducks do not need one"
+   },
+   {
+    "pic": "hat",
+    "text": "So does a rain hat"
+   }
+  ]
+ },
+ {
+  "id": "van",
+  "text": "A car with lots of space inside.",
+  "see": [
+   {
+    "pic": "box",
+    "text": "It carries boxes"
+   },
+   {
+    "pic": "house",
+    "text": "It helps us move house"
+   }
+  ]
+ },
+ {
+  "id": "web",
+  "text": "A spider makes it.",
+  "see": [
+   {
+    "pic": "bee",
+    "text": "It can catch insects"
+   },
+   {
+    "pic": "leaf",
+    "text": "Find one in the leaves"
+   }
+  ]
+ },
+ {
+  "id": "yo-yo",
+  "text": "A toy that goes up and down on a string.",
+  "see": [
+   {
+    "pic": "kite",
+    "text": "A kite has a string too"
+   },
+   {
+    "pic": "ball",
+    "text": "It is round like a ball"
+   }
+  ]
+ },
+ {
+  "id": "zip",
+  "text": "It opens and closes your bag or coat.",
+  "see": [
+   {
+    "pic": "box",
+    "text": "It keeps things inside"
+   },
+   {
+    "pic": "hat",
+    "text": "Zip up your coat, then a hat"
+   }
+  ]
+ }
+]

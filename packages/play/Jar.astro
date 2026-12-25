@@ -1,0 +1,31 @@
+---
+/** The honey jar. Set --fill (0 to 1) on it. */
+const u = Math.random().toString(36).slice(2, 7);
+---
+
+<div class="honey-jar" {...Astro.props}>
+  <svg viewBox="0 0 100 110" role="img" aria-label="Honey jar">
+    <defs>
+      <clipPath id={`j${u}`}><path d="M16 26q-8 6-8 16v48q0 14 14 14h56q14 0 14-14V42q0-10-8-16z" /></clipPath>
+      <linearGradient id={`h${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc83d" /><stop offset="1" stop-color="#e88a00" /></linearGradient>
+    </defs>
+    <path d="M16 26q-8 6-8 16v48q0 14 14 14h56q14 0 14-14V42q0-10-8-16z" fill="#fff" fill-opacity=".72" />
+    <g clip-path={`url(#j${u})`}><g class="level"><path d="M-20 26q15-8 30 0t30 0 30 0 30 0 30 0V130H-20z" fill={`url(#h${u})`} /></g></g>
+    <path d="M16 26q-8 6-8 16v48q0 14 14 14h56q14 0 14-14V42q0-10-8-16z" fill="none" stroke="#b9750a" stroke-width="4" />
+    <rect x="8" y="6" width="84" height="20" rx="7" fill="#a8692a" /><rect x="8" y="6" width="84" height="7" rx="3.500" fill="#c4833f" />
+    <path d="M22 44v30" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75" />
+    <rect x="34" y="56" width="42" height="26" rx="6" fill="#fff6dc" stroke="#d99a3a" stroke-width="2" /><path d="M55 62l6 3.500v7L55 76l-6-3.500v-7z" fill="#f5a623" />
+  </svg>
+</div>
+
+<style is:global>
+  .honey-jar .level {
+    transform: translateY(calc((1 - var(--fill, 0)) * 84px));
+    transition: transform 1s cubic-bezier(0.3, 1.2, 0.5, 1);
+  }
+  .honey-jar svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+</style>
