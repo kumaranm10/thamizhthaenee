@@ -1,0 +1,96 @@
+---
+import GamePage from "@thaenee/play/GamePage.astro";
+import { SUBJECT } from "../../data/subject";
+import { SCENES } from "../../data/art";
+---
+
+<GamePage subject={SUBJECT} id="ten" scene={SCENES["ten"]}>
+<div class="hive play" id="hive"></div><p class="sum play" id="sum"></p><div class="answers play" id="answers"></div>
+</GamePage>
+
+<style is:global>
+.answers { position: absolute; z-index: 6; left: 4%; right: 4%; bottom: 4%; display: flex; justify-content: center; gap: clamp(12px, 4cqw, 40px); }
+.answers .num-card { width: clamp(78px, 21cqmin, 140px); aspect-ratio: 1; }
+@container (max-width: 560px) { .answers { left: 2%; right: 82px; gap: 10px; } .answers .num-card { width: min(31%, 92px); } } /* the honey jar keeps its corner */
+.answers .num-card:nth-child(3n + 2) { background: #fff0b8; }
+.answers .num-card:nth-child(3n) { background: #d9f7e6; }
+
+.hive { position: absolute; z-index: 3; left: 50%; top: 27%; translate: -50% 0; display: grid; grid-template-columns: repeat(5, 1fr); width: min(94cqw, 70cqh, 720px); padding: 2%; border-radius: 34px; background: #e09a1e; box-shadow: 0 10px 0 #a5690c; }
+.cell { position: relative; aspect-ratio: 92 / 100; }
+.cell svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cell .wax path { fill: #fff6dc; transition: fill 0.3s; }
+.cell.in .wax path { fill: #ffd97a; }
+.cell svg:not(.wax) { inset: 14%; width: 72%; height: 72%; }
+.sum { position: absolute; z-index: 5; left: 50%; bottom: 29%; translate: -50% 0; margin: 0; padding: 2px 24px; border-radius: 99px; background: #fff; font-weight: 700; font-size: clamp(1.500rem, 7cqmin, 2.600rem); line-height: 1.5; white-space: nowrap; }
+.sum .q { color: #c02a72; }
+@container (max-aspect-ratio: 1 / 1) { .hive { top: 30%; } }
+</style>
+
+<script>
+import { $, calm, choices, el, flyTo, game, grab, move, pick, shuffle, speak, wait } from "@thaenee/play/stage.ts";
+  import { buzz } from "@thaenee/play/sound.ts";
+  import { picture } from "@thaenee/ui/pictures.ts";
+  const hive = $("hive");
+  const answers = $("answers");
+  const sum = $("sum");
+  let home = 7;
+  const order = [9, 5, 8, 7, 6, ...shuffle([1, 2, 3, 4])];
+  const CELL = `<svg class="wax" viewBox="-46 -50 92 100"><path d="M0-44L38-22V22L0 44-38 22V-22z" stroke="#d98a12" stroke-width="6" stroke-linejoin="round"/></svg>`;
+  const g = game({
+    id: "ten",
+    rounds: 7,
+    round(n) {
+      home = order[n]!;
+      hive.replaceChildren(...Array.from({ length: 10 }, (_, i) => el(`cell${i < home ? " in" : ""}`, CELL + (i < home ? picture("bee") : ""))));
+      sum.innerHTML = `<b>${home}</b> + <b class="q">?</b> = <b>10</b>`;
+      answers.replaceChildren(
+        ...choices(10 - home, 3, 1, 9).map((v) => {
+          const b = el("pick num-card", String(v), "button");
+          b.addEventListener("click", () => void choose(b, v));
+          return b;
+        }),
+      );
+      ask();
+    },
+    ask,
+    guide: () => {
+      const b = [...answers.children].find((x) => x.textContent === String(10 - home));
+      return b ? { from: b } : null;
+    },
+  });
+  function ask() {
+    g.say("How many more make ten?");
+    void speak(`ten/${home}`);
+  }
+  async function choose(b: HTMLElement, v: number) {
+    if (g.busy) return;
+    if (v !== 10 - home) {
+      void speak(`n/${v}`);
+      await g.wrong(b, false);
+      g.say("Count the empty cells!");
+      hive.querySelectorAll(".cell:not(.in)").forEach((c, i) => void c.animate([{ scale: "1" }, { scale: "1.2" }, { scale: "1" }], { duration: 400, delay: i * 180 }));
+      return;
+    }
+    g.busy = true;
+    sum.querySelector(".q")!.textContent = String(v);
+    sum.querySelector(".q")!.classList.remove("q");
+    const from = b.getBoundingClientRect();
+    const fill = (async () => {
+      buzz();
+      const empty = [...hive.querySelectorAll<HTMLElement>(".cell:not(.in)")];
+      for (let i = 0; i < empty.length; i++) {
+        const c = empty[i]!;
+        c.insertAdjacentHTML("beforeend", picture("bee"));
+        const bee = c.lastElementChild!;
+        const r = c.getBoundingClientRect();
+        void move(bee, [{ transform: `translate(${from.left + from.width / 2 - r.left - r.width / 2}px, ${from.top - r.top}px) scale(.5)` }, { transform: `translate(${(from.left - r.left) / 2 + 30}px, ${(from.top - r.top) / 2 - 40}px) scale(1.1)`, offset: 0.5 }, { transform: "none" }], 620);
+        await Promise.all([speak(`n/${i + 1}`), wait(calm ? 60 : 420)]);
+        c.classList.add("in");
+      }
+      await speak(`n/${home}`, "say-plus", `n/${v}`, "say-equals", "n/10");
+    })();
+    await g.right(hive, fill);
+  }
+  void pick;
+  void g.beeAt({ x: g.world.clientWidth * 0.12, y: g.world.clientHeight * (g.world.clientWidth < g.world.clientHeight ? 0.21 : 0.3) }, 0);
+</script>

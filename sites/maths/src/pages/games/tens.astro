@@ -1,0 +1,126 @@
+---
+import GamePage from "@thaenee/play/GamePage.astro";
+import { SUBJECT } from "../../data/subject";
+import { SCENES } from "../../data/art";
+---
+
+<GamePage subject={SUBJECT} id="tens" scene={SCENES["tens"]}>
+<div class="target play" id="target"></div>
+  <div class="built play" id="built"><div class="rods" id="rods"></div><div class="cubes" id="cubes"></div></div>
+  <div class="tools play"><button class="tool" id="add10" type="button" aria-label="Add a ten"><svg viewBox="0 0 20 130" aria-hidden="true" id="rodart"></svg><span>+10</span></button><button class="tool" id="add1" type="button" aria-label="Add a one"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="4" fill="#ffb01f" /><path d="M4 5h8" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".7" /></svg><span>+1</span></button><button class="tool ok" id="ready" type="button" aria-label="Done"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 21l9 9 16-19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></button></div>
+</GamePage>
+
+<style is:global>
+.target { position: absolute; z-index: 5; left: 12px; top: 76px; padding: 4px 18px 6px; border-radius: 26px; background: #fff; box-shadow: 0 6px 0 rgba(30, 15, 70, 0.25); text-align: center; }
+.target b { display: block; font-size: clamp(3rem, 15cqmin, 5.500rem); line-height: 1; }
+.target i { font-style: normal; color: #d13a78; }
+.target u { text-decoration: none; color: #b36a00; }
+.target small { font-size: 1rem; white-space: nowrap; }
+.built { position: absolute; z-index: 3; left: 3%; right: 3%; top: 40%; bottom: 25%; display: flex; align-items: flex-end; justify-content: center; gap: 4%; }
+.rods { display: flex; align-items: flex-end; height: 100%; }
+.rod { height: 100%; aspect-ratio: 23 / 130; }
+.rod svg { width: 86%; margin: 0 auto; }
+.cubes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: min(26cqw, 24cqh); align-content: end; }
+.cube { aspect-ratio: 1; animation: none; }
+.tools { position: absolute; z-index: 6; left: 0; right: 0; bottom: 3%; display: flex; justify-content: center; gap: clamp(10px, 3cqw, 28px); padding-right: 40px; }
+.tool { display: flex; align-items: center; justify-content: center; gap: 8px; width: clamp(88px, 24cqmin, 150px); height: clamp(74px, 17cqh, 118px); border: 0; border-radius: 26px; background: #fff; box-shadow: 0 7px 0 rgba(30, 15, 70, 0.3); color: var(--ink); font-weight: 700; font-size: clamp(1.300rem, 6cqmin, 2rem); cursor: pointer; }
+.tool:active { transform: translateY(5px); box-shadow: 0 2px 0 rgba(30, 15, 70, 0.3); }
+.tool svg { height: 72%; }
+#add1 svg { height: 26%; }
+.tool.ok { background: #2f9e6b; box-shadow: 0 7px 0 #1c6b46; }
+.tool.ok svg { height: 56%; }
+@container (min-aspect-ratio: 5 / 4) { .built { left: 26%; right: 16%; top: 30%; } }
+@container (max-width: 560px) { .world[data-game="tens"] .say { left: auto; right: 10px; translate: 0 0; max-width: calc(100% - 165px); } .tools { left: 8px; right: 78px; padding: 0; gap: 8px; } .tool { flex: 1; width: auto; gap: 4px; padding: 0 4px; } }
+</style>
+
+<script>
+import { $, calm, choices, el, flyTo, game, grab, move, pick, shuffle, speak, wait } from "@thaenee/play/stage.ts";
+  import { squeak } from "@thaenee/play/sound.ts";
+  const ROD = Array.from({ length: 10 }, (_, i) => `<rect x="1" y="${i * 13 + 0.5}" width="18" height="12" rx="3" fill="${i % 2 ? "#e5588f" : "#f58ab3"}"/>`).join("");
+  const CUBE = `<rect x="1" y="1" width="18" height="18" rx="4" fill="#ffb01f"/><path d="M4 5h8" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".7"/>`;
+  $("rodart").innerHTML = ROD;
+  const rods = $("rods");
+  const cubes = $("cubes");
+  let goal = 23;
+  const used = new Set<number>();
+  const LEVELS = [[1, 1], [2, 2], [3, 3], [4, 6], [7, 9]];
+  const value = () => rods.children.length * 10 + cubes.children.length;
+  const g = game({
+    id: "tens",
+    rounds: 5,
+    round(n) {
+      const [lo, hi] = LEVELS[n]!;
+      do goal = (lo! + Math.floor(Math.random() * (hi! - lo! + 1))) * 10 + 1 + Math.floor(Math.random() * 9);
+      while (used.has(goal));
+      used.add(goal);
+      rods.replaceChildren();
+      cubes.replaceChildren();
+      show();
+      ask();
+    },
+    ask,
+    guide: () => {
+      const [t, o] = [Math.floor(goal / 10), goal % 10];
+      if (rods.children.length < t) return { from: $("add10") };
+      if (cubes.children.length < o) return { from: $("add1") };
+      return { from: $("ready") };
+    },
+  });
+  const show = () => ($("target").innerHTML = `<b><i>${Math.floor(goal / 10)}</i><u>${goal % 10}</u></b><small>You have <strong>${value()}</strong></small>`);
+  function ask() {
+    g.say(`Build ${goal}`);
+    void speak("say-build", `n/${goal}`);
+  }
+  function add(ten: boolean) {
+    if (g.busy) return;
+    const box = ten ? rods : cubes;
+    if (box.children.length >= (ten ? 9 : 10)) return;
+    const e = el(ten ? "pick rod" : "pick cube", `<svg viewBox="0 0 20 ${ten ? 130 : 20}">${ten ? ROD : CUBE}</svg>`, "button");
+    e.setAttribute("aria-label", ten ? "Take away a ten" : "Take away a one");
+    e.addEventListener("click", () => {
+      if (g.busy) return;
+      e.remove();
+      show();
+      void speak(`n/${value()}`);
+    });
+    box.appendChild(e);
+    void move(e, [{ transform: "translateY(-120px)", opacity: 0 }, { transform: "translateY(8px)", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 1 }], 320, "ease-in");
+    show();
+    void speak(`n/${value()}`);
+    // ten single cubes are the same as one rod: they snap together
+    if (!ten && cubes.children.length === 10 && rods.children.length < 9) {
+      g.busy = true;
+      window.setTimeout(() => {
+        squeak(2);
+        cubes.replaceChildren();
+        g.busy = false;
+        g.say("10 ones make 1 ten!");
+        add(true);
+      }, calm ? 50 : 900);
+    }
+  }
+  $("add10").addEventListener("click", () => add(true));
+  $("add1").addEventListener("click", () => add(false));
+  $("ready").addEventListener("click", async () => {
+    if (g.busy) return;
+    const v = value();
+    if (v !== goal) {
+      await g.wrong($("built"), false);
+      const [t, o] = [Math.floor(goal / 10), goal % 10];
+      const [rt, ro] = [rods.children.length, cubes.children.length];
+      g.say(rt !== t ? `${rt < t ? "More" : "Fewer"} tens! We need ${t}.` : `${ro < o ? "More" : "Fewer"} ones! We need ${o}.`);
+      return;
+    }
+    const [t, o] = [Math.floor(goal / 10), goal % 10];
+    g.say(`${t} ten${t > 1 ? "s" : ""} and ${o} one${o > 1 ? "s" : ""} make ${goal}`);
+    g.busy = true;
+    void g.beeAt($("built"), 600);
+    for (const r of rods.children) void move(r, [{ scale: "1" }, { scale: "1.12" }, { scale: "1" }], 500);
+    await speak(`tens/${t}`, `units/${o}`);
+    await g.right($("target"), speak(`n/${goal}`));
+  });
+  void pick;
+  void shuffle;
+  void wait;
+  void g.beeAt({ x: g.world.clientWidth * 0.85, y: g.world.clientHeight * (g.world.clientWidth < g.world.clientHeight ? 0.32 : 0.3) }, 0);
+</script>

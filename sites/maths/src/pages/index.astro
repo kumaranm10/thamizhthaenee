@@ -1,0 +1,28 @@
+---
+import Home from "@thaenee/play/Home.astro";
+import { HERO } from "../data/art";
+import { SUBJECT } from "../data/subject";
+---
+
+<Home subject={SUBJECT} headline="All aboard for numbers!" sub="Count cookies, fill the hive and build numbers with Thaenee the bee." pickTitle="Pick a game" hero={HERO} letter="1">
+  <section class="abc">
+    <h2>Tap a number</h2>
+    <div class="row">{Array.from({ length: 20 }, (_, i) => <a href={`/numbers/#n${i + 1}`}>{i + 1}</a>)}</div>
+    <a class="big-btn" href="/numbers/">1 to 100</a>
+  </section>
+</Home>
+
+<style is:global>
+  [data-subject="maths"] { --sky: linear-gradient(#a48cf0, #ffe6ef 70%); }
+  .chug { animation: chug 0.5s ease-in-out infinite alternate; }
+  @keyframes chug { to { transform: translateY(-3px); } }
+</style>
+<style>
+  .abc { padding: 44px 18px 50px; background: var(--sand); text-align: center; }
+  h2 { margin-bottom: 20px; font-size: clamp(1.8rem, 5vw, 2.7rem); }
+  .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 10px; max-width: 1000px; margin: 0 auto 30px; }
+  .row a { display: grid; place-items: center; min-height: 66px; border-radius: 20px; background: #ffd3e4; box-shadow: inset 0 -7px 0 rgba(59, 31, 115, 0.14); color: var(--ink); font-size: 1.7rem; font-weight: 700; text-decoration: none; }
+  .row a:nth-child(4n + 2) { background: #fff0b8; }
+  .row a:nth-child(4n + 3) { background: #bfeed4; }
+  .row a:nth-child(4n) { background: #d9caff; }
+</style>

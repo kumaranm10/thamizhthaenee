@@ -1,0 +1,104 @@
+---
+import GamePage from "@thaenee/play/GamePage.astro";
+import { SUBJECT } from "../../data/subject";
+import { SCENES } from "../../data/art";
+---
+
+<GamePage subject={SUBJECT} id="train" scene={SCENES["train"]}>
+<div class="rail"></div><div class="train play" id="train"></div><div class="answers play" id="answers"></div>
+</GamePage>
+
+<style is:global>
+.answers { position: absolute; z-index: 6; left: 4%; right: 4%; bottom: 4%; display: flex; justify-content: center; gap: clamp(12px, 4cqw, 40px); }
+.answers .num-card { width: clamp(78px, 21cqmin, 140px); aspect-ratio: 1; }
+@container (max-width: 560px) { .answers { left: 2%; right: 82px; gap: 10px; } .answers .num-card { width: min(31%, 92px); } } /* the honey jar keeps its corner */
+.answers .num-card:nth-child(3n + 2) { background: #fff0b8; }
+.answers .num-card:nth-child(3n) { background: #d9f7e6; }
+
+.train { position: absolute; z-index: 4; left: 0; right: 0; bottom: 34%; display: flex; align-items: flex-end; justify-content: center; }
+.car { position: relative; width: min(17.500cqw, 26cqh, 170px); }
+.engine { width: min(27cqw, 40cqh, 264px); }
+.car svg, .engine svg { display: block; width: 100%; overflow: visible; }
+.car b { position: absolute; left: 14%; right: 14%; top: 14%; height: 46%; display: grid; place-items: center; border-radius: 12px; background: #fff; font-size: min(7.500cqw, 11cqh, 68px); line-height: 1; }
+.car.gap b { background: #3b1f73; color: #ffd44f; animation: call 1s ease-in-out infinite; }
+.rail { position: absolute; z-index: 3; left: 0; right: 0; bottom: calc(34% - 14px); height: 22px; border-top: 8px solid #6b5a80; background: repeating-linear-gradient(90deg, #8f6a4a 0 14px, transparent 14px 46px); }
+</style>
+
+<script>
+import { $, calm, choices, el, flyTo, game, grab, move, pick, shuffle, speak, wait } from "@thaenee/play/stage.ts";
+  import { slide } from "@thaenee/play/sound.ts";
+  import { ENGINE } from "../../data/art";
+  const C = ["#f5b301", "#3fa77f", "#ff8a5c", "#4d8fe0", "#e5588f"];
+  const train = $("train");
+  const answers = $("answers");
+  let hole: HTMLElement;
+  let ans = 0;
+  let run: number[] = [];
+  /** start, step: gently harder every round */
+  const LEVELS: Array<() => [number, number]> = [
+    () => [1 + Math.floor(Math.random() * 3), 1],
+    () => [4 + Math.floor(Math.random() * 3), 1],
+    () => [9 + Math.floor(Math.random() * 8), 1],
+    () => [10 + Math.floor(Math.random() * 4), -1],
+    () => [10 * (1 + Math.floor(Math.random() * 5)), 10],
+    () => [2 * (1 + Math.floor(Math.random() * 4)), 2],
+    () => [5 * (1 + Math.floor(Math.random() * 6)), 5],
+  ];
+  const g = game({
+    id: "train",
+    rounds: 7,
+    round(n) {
+      const [a, step] = LEVELS[n]!();
+      run = Array.from({ length: 4 }, (_, i) => a + i * step);
+      const gap = n < 2 ? 3 : 1 + Math.floor(Math.random() * 3);
+      ans = run[gap]!;
+      const cs = shuffle(C);
+      const cars = run.map((v, i) => el(`car${i === gap ? " gap" : ""}`, `<svg viewBox="-36 -52 72 68"><rect x="-32" y="-48" width="64" height="46" rx="8" fill="${cs[i]}"/><path d="M-32-22H32" stroke="#fff" stroke-opacity=".35" stroke-width="4"/><g class="wheels" fill="#3b1f73"><circle cx="-18" cy="3" r="11"/><circle cx="18" cy="3" r="11"/></g><circle cx="-18" cy="3" r="4" fill="#ffd44f"/><circle cx="18" cy="3" r="4" fill="#ffd44f"/></svg><b>${i === gap ? "?" : v}</b>`));
+      hole = cars[gap]!;
+      train.getAnimations().forEach((x) => x.cancel());
+      train.replaceChildren(...cars, el("engine", `<svg viewBox="-62 -82 130 104">${ENGINE}</svg>`));
+      void move(train, [{ transform: "translateX(-110cqw)" }, { transform: "none" }], 1200, "cubic-bezier(.2,.8,.3,1)");
+      const near = step === 1 || step === -1 ? choices(ans, 3, 0, 100) : shuffle([ans, ans + step, ans - 1 > 0 ? ans - 1 : ans + 1]);
+      answers.replaceChildren(
+        ...[...new Set(near)].map((v) => {
+          const b = el("pick num-card", String(v), "button");
+          grab(b, () => [hole], () => void choose(b, v));
+          return b;
+        }),
+      );
+      ask();
+    },
+    ask,
+    guide: () => {
+      const b = [...answers.children].find((x) => x.textContent === String(ans));
+      return b ? { from: b, to: hole } : null;
+    },
+  });
+  function ask() {
+    g.say("Which number is missing?");
+    void speak("say-train", ...run.map((v) => (v === ans ? "" : `n/${v}`)).filter(Boolean).slice(0, 0));
+  }
+  async function choose(b: HTMLElement, v: number) {
+    if (g.busy) return;
+    void speak(`n/${v}`);
+    if (v !== ans) return void g.wrong(b, false);
+    g.busy = true;
+    await flyTo(b, hole, 550, 0.5);
+    b.style.visibility = "hidden";
+    hole.classList.remove("gap");
+    hole.querySelector("b")!.textContent = String(v);
+    const read = (async () => {
+      for (let i = 0; i < run.length; i++) {
+        void move(train.children[i]!, [{ translate: "0 0" }, { translate: "0 -16px" }, { translate: "0 0" }], 320);
+        await Promise.all([speak(`n/${run[i]}`), wait(380)]);
+      }
+      slide(true, 0.9);
+      await move(train, [{ transform: "none" }, { transform: "translateX(-14px)", offset: 0.15 }, { transform: "translateX(120cqw)" }], 1300, "ease-in");
+    })();
+    void g.beeAt({ x: g.world.clientWidth * 0.86, y: g.world.clientHeight * 0.42 }, 700);
+    await g.right(hole, read);
+  }
+  void pick;
+  void calm;
+  void g.beeAt({ x: g.world.clientWidth * 0.5, y: g.world.clientHeight * 0.36 }, 0);
+</script>

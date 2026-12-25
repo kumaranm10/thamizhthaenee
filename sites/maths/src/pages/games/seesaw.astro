@@ -1,0 +1,94 @@
+---
+import GamePage from "@thaenee/play/GamePage.astro";
+import { SUBJECT } from "../../data/subject";
+import { SCENES } from "../../data/art";
+---
+
+<GamePage subject={SUBJECT} id="seesaw" scene={SCENES["seesaw"]}>
+<div class="saw play" id="saw"><div class="beam-bar" id="bar"><button class="pick side" id="left" type="button"><span></span></button><button class="pick side" id="right" type="button"><span></span></button></div><svg class="foot" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0L92 100H8z" fill="#5f45b5" /><circle cx="50" cy="14" r="11" fill="#ffd44f" /></svg></div>
+  <div class="tally play" id="tally" hidden></div>
+</GamePage>
+
+<style is:global>
+.saw { position: absolute; z-index: 4; left: 2%; right: 2%; bottom: 20%; height: 48%; max-width: 1000px; margin: 0 auto; }
+.foot { position: absolute; left: 50%; bottom: 0; width: min(24cqw, 24cqh, 190px); height: 34%; translate: -50% 0; }
+.beam-bar { position: absolute; z-index: 2; left: 0; right: 0; bottom: 30%; height: 70%; display: flex; gap: 8%; align-items: flex-end; border-bottom: clamp(12px, 2.500cqh, 20px) solid #e5588f; border-radius: 12px; transform-origin: 50% 100%; transition: rotate 0.9s cubic-bezier(0.3, 1.7, 0.5, 1); }
+.beam-bar .side { flex: 1; height: 100%; display: flex; align-items: flex-end; border-radius: 26px 26px 0 0; background: rgba(255, 255, 255, 0.45); border: 4px dashed #fff; border-bottom: 0; }
+.side span { display: flex; flex-wrap: wrap-reverse; justify-content: center; align-content: flex-start; width: 100%; padding: 2%; }
+.side i { width: 32%; max-width: 13cqh; }
+.side svg { height: auto; }
+.tally { position: absolute; z-index: 5; left: 50%; bottom: 3%; translate: -50% 0; display: flex; align-items: center; gap: 12px; padding: 6px 22px; border-radius: 99px; background: #fff; font-weight: 700; white-space: nowrap; }
+.tally[hidden] { display: none; }
+.tally b { font-size: 2.4rem; line-height: 1.2; }
+.tally em { font-style: normal; }
+</style>
+
+<script>
+import { $, calm, choices, el, flyTo, game, grab, move, pick, shuffle, speak, wait } from "@thaenee/play/stage.ts";
+  import { picture, type PictureId } from "@thaenee/ui/pictures.ts";
+  const THINGS: PictureId[] = shuffle(["apple", "duck", "ball", "star", "fish", "orange", "cat", "flower", "cup", "frog"]);
+  const bar = $("bar");
+  const L = $("left");
+  const R = $("right");
+  let a = 0;
+  let b = 0;
+  let more = true;
+  const PAIRS = [[1, 4], [5, 2], [3, 5], [6, 4], [7, 5], [6, 8], [9, 7], [8, 9]];
+  const g = game({
+    id: "seesaw",
+    rounds: 7,
+    round(n) {
+      [a, b] = shuffle(PAIRS[n % PAIRS.length]!) as [number, number];
+      more = n < 3 || Math.random() < 0.5;
+      const t = [THINGS[(n * 2) % THINGS.length]!, THINGS[(n * 2 + 1) % THINGS.length]!];
+      // same things first; later different things, so size of the picture cannot mislead the count
+      const kinds = n < 3 ? [t[0]!, t[0]!] : t;
+      for (const [s, k, i] of [[L, a, 0], [R, b, 1]] as const) {
+        s.querySelector("span")!.innerHTML = Array.from({ length: k }, () => `<i>${picture(kinds[i]!)}</i>`).join("");
+        s.setAttribute("aria-label", `${k} ${kinds[i]}`);
+      }
+      bar.style.rotate = "0deg";
+      $("tally").hidden = true;
+      ask();
+    },
+    ask,
+    guide: () => ({ from: (a > b) === more ? L : R }),
+  });
+  function ask() {
+    g.say(more ? "Which side has more?" : "Which side has fewer?");
+    void speak(more ? "say-more" : "say-fewer");
+  }
+  const count = async (s: HTMLElement) => {
+    const all = [...s.querySelectorAll("i")];
+    for (let i = 0; i < all.length; i++) {
+      void move(all[i]!, [{ scale: "1" }, { scale: "1.35" }, { scale: "1" }], 300);
+      await Promise.all([speak(`n/${i + 1}`), wait(340)]);
+    }
+  };
+  const press = (s: HTMLElement, left: boolean) =>
+    s.addEventListener("click", async () => {
+      if (g.busy) return;
+      const ok = (left ? a > b : b > a) === more;
+      if (!ok) {
+        await g.wrong(s, false);
+        g.say("Let's count them!");
+        g.busy = true;
+        await count(s);
+        g.busy = false;
+        return ask();
+      }
+      g.busy = true;
+      void g.beeAt({ x: g.world.clientWidth * (left ? 0.25 : 0.75), y: g.world.clientHeight * 0.3 }, 600);
+      bar.style.rotate = `${(b - a) * (calm ? 1.5 : 2.4)}deg`;
+      const t = $("tally");
+      t.innerHTML = `<b>${a}</b><em>${a > b ? "is more than" : "is fewer than"}</em><b>${b}</b>`;
+      t.hidden = false;
+      await g.right(s, (async () => {
+        await count(s);
+        await wait(700);
+      })());
+    });
+  press(L, true);
+  press(R, false);
+  void g.beeAt({ x: g.world.clientWidth * 0.5, y: g.world.clientHeight * 0.36 }, 0);
+</script>

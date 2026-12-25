@@ -1,0 +1,114 @@
+---
+import GamePage from "@thaenee/play/GamePage.astro";
+import { SUBJECT } from "../../data/subject";
+import { SCENES } from "../../data/art";
+---
+
+<GamePage subject={SUBJECT} id="cookies" scene={SCENES["cookies"]}>
+<div class="plate" id="plate"><div class="on" id="on"></div></div>
+  <div class="tray play" id="tray"></div>
+  <button class="ready play" id="ready" type="button" aria-label="Done"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 21l9 9 16-19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+  <div class="want" id="want"></div>
+</GamePage>
+
+<style is:global>
+.plate { position: absolute; z-index: 3; left: 50%; top: 40%; width: min(78cqw, 80cqh, 560px); height: 27%; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, #eef1fc 68%, #fff 70%, #fff 92%, #d5dcf5); box-shadow: 0 14px 0 #b9c3e6, 0 26px 26px rgba(70, 30, 10, 0.3); display: grid; place-items: center; }
+.plate .on { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 3px; width: 74%; }
+.cookie { width: clamp(44px, 10.500cqmin, 74px); aspect-ratio: 1; }
+.plate .cookie { width: min(17%, 9cqh); min-width: 34px; }
+.tray { position: absolute; z-index: 4; left: 3%; right: 3%; bottom: 4%; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; padding: 8px 80px 8px 8px; }
+.cookie.gone { visibility: hidden; }
+.ready { position: absolute; z-index: 6; right: 12px; top: 48%; width: clamp(62px, 14cqmin, 92px); aspect-ratio: 1; border: 5px solid #fff; border-radius: 50%; background: #2f9e6b; box-shadow: 0 6px 0 #1c6b46; cursor: pointer; display: grid; place-items: center; }
+.ready svg { width: 60%; }
+.want { position: absolute; z-index: 3; left: 12px; top: 76px; display: grid; place-items: center; width: clamp(70px, 17cqmin, 120px); aspect-ratio: 1; border-radius: 50%; background: #ffd44f; border: 5px solid #fff; font-weight: 700; font-size: clamp(2.2rem, 11cqmin, 4.200rem); line-height: 1; }
+@container (max-width: 560px) { .plate { left: 4%; translate: 0 0; width: 76%; } }
+</style>
+
+<script>
+import { $, calm, choices, el, flyTo, game, grab, move, pick, shuffle, speak, wait } from "@thaenee/play/stage.ts";
+  const COOKIE = '<svg viewBox="-22 -22 44 44"><circle r="20" fill="#c98840"/><circle r="17.500" cy="-1.500" fill="#eab567"/><g fill="#6b3a1e"><circle cx="-8" cy="-7" r="3.200"/><circle cx="6" cy="-9" r="2.800"/><circle cx="9" cy="3" r="3.300"/><circle cx="-2" cy="1" r="2.600"/><circle cx="-9" cy="7" r="3"/><circle cx="3" cy="10" r="2.800"/></g></svg>';
+  const on = $("on");
+  const tray = $("tray");
+  const plan = [2, 3, 5, 4, 7, 6, 9, 8, 10];
+  let goal = 3;
+  const add = (n: number) => {
+    for (let i = 0; i < n; i++) {
+      const c = el("pick cookie", COOKIE, "button");
+      c.setAttribute("aria-label", "Cookie");
+      grab(c, () => [$("plate")], () => put(c));
+      tray.appendChild(c);
+    }
+  };
+  let level = 0;
+  const g = game({
+    id: "cookies",
+    rounds: 6,
+    round(n) {
+      if (n === 0) level = Math.floor(Math.random() * 2);
+      goal = plan[n + level]!;
+      on.replaceChildren();
+      tray.replaceChildren();
+      add(12);
+      $("want").textContent = String(goal);
+      ask();
+    },
+    ask,
+    guide: () => {
+      if (on.children.length >= goal) return { from: $("ready") };
+      const c = tray.querySelector<HTMLElement>(".cookie:not(.gone)");
+      return c ? { from: c, to: $("plate") } : null;
+    },
+  });
+  function ask() {
+    g.say(`Put ${goal} on the plate`);
+    void speak(`cookies/${goal}`);
+  }
+  function put(c: HTMLElement): boolean {
+    if (g.busy) return false;
+    if (c.parentElement === on) {
+      // off again
+      c.remove();
+      const free = tray.querySelector<HTMLElement>(".gone");
+      free?.classList.remove("gone");
+      if (free) delete free.dataset.off;
+      void speak(on.children.length ? `n/${on.children.length}` : "say-count");
+      return true;
+    }
+    if (on.children.length >= 12) return false;
+    const a = c.getBoundingClientRect();
+    c.classList.add("gone");
+    c.dataset.off = "1";
+    const d = el("pick cookie", COOKIE, "button");
+    d.setAttribute("aria-label", "Cookie on the plate");
+    d.addEventListener("click", () => put(d));
+    on.appendChild(d);
+    const b = d.getBoundingClientRect();
+    void move(d, [{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: `translate(${(a.left - b.left) / 2}px, ${(a.top - b.top) / 2 - 60}px)`, offset: 0.5 }, { transform: "none" }], 420);
+    void speak(`n/${on.children.length}`);
+    g.say(String(on.children.length));
+    return true;
+  }
+  $("ready").addEventListener("click", async () => {
+    if (g.busy) return;
+    const n = on.children.length;
+    if (n !== goal) {
+      if (n > goal) void speak("say-toomany");
+      await g.wrong($("plate"), n < goal);
+      g.say(n > goal ? "Too many! Tap one to take it off." : `Not yet! We need ${goal}.`);
+      return;
+    }
+    g.busy = true;
+    const w = g.world.getBoundingClientRect();
+    void g.beeAt({ x: w.width * 0.5, y: $("plate").getBoundingClientRect().top - w.top - 34 }, 500);
+    const count = (async () => {
+      for (let i = 0; i < n; i++) {
+        void move(on.children[i]!, [{ scale: "1" }, { scale: "1.4" }, { scale: "1" }], 300);
+        g.say(String(i + 1));
+        await Promise.all([speak(`n/${i + 1}`), wait(420)]);
+      }
+    })();
+    await count;
+    await g.right($("plate"));
+  });
+  void g.beeAt({ x: g.world.clientWidth * 0.5, y: g.world.clientHeight * 0.32 }, 0);
+</script>

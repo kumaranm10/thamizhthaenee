@@ -1,0 +1,108 @@
+---
+import GamePage from "@thaenee/play/GamePage.astro";
+import { SUBJECT } from "../../data/subject";
+import { SCENES } from "../../data/art";
+---
+
+<GamePage subject={SUBJECT} id="add" scene={SCENES["add"]}>
+<div class="stall play" id="stall"><div class="basket" id="ba"></div><b class="plus">+</b><div class="basket" id="bb"></div></div>
+  <p class="sum play" id="sum"></p><div class="answers play" id="answers"></div>
+</GamePage>
+
+<style is:global>
+.answers { position: absolute; z-index: 6; left: 4%; right: 4%; bottom: 4%; display: flex; justify-content: center; gap: clamp(12px, 4cqw, 40px); }
+.answers .num-card { width: clamp(78px, 21cqmin, 140px); aspect-ratio: 1; }
+@container (max-width: 560px) { .answers { left: 2%; right: 82px; gap: 10px; } .answers .num-card { width: min(31%, 92px); } } /* the honey jar keeps its corner */
+.answers .num-card:nth-child(3n + 2) { background: #fff0b8; }
+.answers .num-card:nth-child(3n) { background: #d9f7e6; }
+
+.stall { position: absolute; z-index: 3; left: 2%; right: 2%; top: 34%; height: 28%; display: flex; align-items: flex-end; justify-content: center; gap: 2%; max-width: 860px; margin: 0 auto; }
+.basket { position: relative; flex: 1; height: 100%; }
+.basket span { position: absolute; left: 6%; right: 6%; bottom: 26%; display: flex; flex-wrap: wrap-reverse; justify-content: center; }
+.basket i { width: var(--w); max-width: 11cqh; margin: -1.500% 0; }
+.basket i svg { display: block; width: 100%; overflow: visible; }
+.weave { position: absolute; left: 0; bottom: 0; width: 100%; height: 36%; }
+.basket > b { position: absolute; left: 50%; bottom: 4%; translate: -50% 0; min-width: 1.7em; padding: 0 8px; border-radius: 99px; background: #fff; font-size: clamp(1.300rem, 6cqmin, 2.200rem); line-height: 1.4; text-align: center; }
+.plus { align-self: center; font-size: clamp(2.500rem, 12cqmin, 5rem); line-height: 1; color: #c02a72; }
+.sum { position: absolute; z-index: 5; left: 50%; bottom: 26%; translate: -50% 0; margin: 0; padding: 2px 24px; border-radius: 99px; background: #fff; font-weight: 700; font-size: clamp(1.500rem, 7cqmin, 2.600rem); line-height: 1.4; white-space: nowrap; }
+.sum .q { color: #c02a72; }
+</style>
+
+<script>
+import { $, calm, choices, el, flyTo, game, grab, move, pick, shuffle, speak, wait } from "@thaenee/play/stage.ts";
+  import { picture, type PictureId } from "@thaenee/ui/pictures.ts";
+  const FRUIT: PictureId[] = shuffle(["apple", "orange", "grapes", "egg", "flower", "cake"]);
+  const answers = $("answers");
+  const sum = $("sum");
+  const [A, B] = [$("ba"), $("bb")];
+  let a = 0;
+  let b = 0;
+  const LEVELS = [[2, 1], [3, 2], [4, 3], [5, 4], [6, 3], [7, 5], [8, 6]];
+  const g = game({
+    id: "add",
+    rounds: 7,
+    round(n) {
+      const l = LEVELS[n]!;
+      a = l[0]! + Math.floor(Math.random() * 2);
+      b = l[1]! + Math.floor(Math.random() * 2);
+      const f = FRUIT[n % FRUIT.length]!;
+      for (const [e, k] of [[A, a], [B, b]] as const) {
+        e.innerHTML = `<span>${Array.from({ length: k }, () => `<i>${picture(f)}</i>`).join("")}</span><svg class="weave" viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0 0H200L182 70H18z" fill="#c98a3a"/><path d="M0 4H200M6 26H194M12 48H188" stroke="#8a5420" stroke-width="6"/></svg><b>${k}</b>`;
+        e.style.setProperty("--w", k > 6 ? "24%" : k > 4 ? "31%" : "40%");
+      }
+      sum.innerHTML = `<b>${a}</b> + <b>${b}</b> = <b class="q">?</b>`;
+      answers.replaceChildren(
+        ...choices(a + b, 3, 1, 20).map((v) => {
+          const c = el("pick num-card", String(v), "button");
+          c.addEventListener("click", () => void choose(c, v));
+          return c;
+        }),
+      );
+      ask();
+    },
+    ask,
+    guide: () => {
+      const c = [...answers.children].find((x) => x.textContent === String(a + b));
+      return c ? { from: c } : null;
+    },
+  });
+  function ask() {
+    g.say("How many altogether?");
+    void speak(`n/${a}`, "say-plus", `n/${b}`, "say-add");
+  }
+  /** count on from the bigger basket: 5 … 6, 7, 8 */
+  async function countOn() {
+    const [big, small, n] = a >= b ? [A, B, a] : [B, A, b];
+    void move(big.querySelector("span")!, [{ scale: "1" }, { scale: "1.12" }, { scale: "1" }], 400);
+    g.say(`${n} …`);
+    await Promise.all([speak(`n/${n}`), wait(500)]);
+    let k = n;
+    for (const i of small.querySelectorAll("i")) {
+      k++;
+      g.say(`${n} … ${k}`);
+      void move(i, [{ scale: "1" }, { scale: "1.4" }, { scale: "1" }], 320);
+      await Promise.all([speak(`n/${k}`), wait(420)]);
+    }
+  }
+  async function choose(c: HTMLElement, v: number) {
+    if (g.busy) return;
+    if (v !== a + b) {
+      void speak(`n/${v}`);
+      await g.wrong(c, false);
+      g.busy = true;
+      await countOn();
+      g.busy = false;
+      return;
+    }
+    g.busy = true;
+    void g.beeAt(sum, 500);
+    const q = sum.querySelector(".q")!;
+    await countOn();
+    q.textContent = String(v);
+    q.classList.remove("q");
+    await g.right(c, speak(`n/${a}`, "say-plus", `n/${b}`, "say-equals", `n/${v}`));
+  }
+  void pick;
+  void calm;
+  void g.beeAt({ x: g.world.clientWidth * 0.5, y: g.world.clientHeight * 0.3 }, 0);
+</script>
