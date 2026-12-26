@@ -4,6 +4,9 @@
  * colours from the subject's own theme (CSS variables on <html data-subject>).
  */
 import type { Subject } from "./subject";
+import Head from "./Head.astro";
+import Pause from "./Pause.astro";
+import Sound from "./Sound.astro";
 import "./play.css";
 interface Props {
   subject: Subject;
@@ -11,14 +14,17 @@ interface Props {
   description: string;
   home?: boolean;
   game?: string;
+  /** where the back link of an ordinary page goes; by default the subject's home page */
+  back?: { href: string; name: string };
   schema?: object[];
 }
-const { subject: s, title, description, home = false, game, schema = [] } = Astro.props;
+const { subject: s, title, description, home = false, game, back, schema = [] } = Astro.props;
 const org = { "@type": "Organization", "@id": "https://thamizhthaenee.com/#org", name: "Thamizh Thaenee", alternateName: ["தமிழ் தேனீ", "Tamil Thenee", "Tamizh Thaenee"], url: "https://thamizhthaenee.com/", logo: "https://thamizhthaenee.com/images/bee-192.png", sameAs: ["https://www.youtube.com/@thamizhthaenee"] };
 const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": [org, ...schema] }).replace(/</g, "\\u003c");
 const full = home ? title : `${title} | Thamizh Thaenee ${s.name}`;
 const path = Astro.url.pathname;
 const here = new URL(path, Astro.site);
+const up = back ?? { href: "/", name: `${s.name} home` };
 ---
 
 <!doctype html>
@@ -29,23 +35,14 @@ const here = new URL(path, Astro.site);
     <title>{full}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f5a623" />
-    <link rel="icon" type="image/png" href="/images/bee-192.png" />
-    <link rel="apple-touch-icon" href="/images/bee-192.png" />
     <link rel="preload" href="/fonts/Andika-Bold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/BalooThambi2-Latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Site guide for AI assistants" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="canonical" href={here} />
-    <meta property="og:title" content={full} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={here} />
-    <meta property="og:site_name" content="Thamizh Thaenee" />
-    <meta property="og:image" content={new URL("/images/og.jpg", Astro.site)} />
-    <meta name="twitter:card" content="summary_large_image" />
+    <Head title={full} description={description} url={here} alt={`Thaenee the honey bee in ${s.name} games for children`} />
     <script type="application/ld+json" is:inline set:html={ld} />
   </head>
   <body>
+    <a class="skip" href="#content">Skip to the page</a>
     <header class="site-header">
       <a href="/" class="brand" aria-label={`Thamizh Thaenee ${s.name}, home`}>
         <span class="brand-pic">
@@ -76,7 +73,11 @@ const here = new URL(path, Astro.site);
       </nav>
     </header>
 
+    <span id="content" tabindex="-1"></span>
+    <noscript><p class="no-js">The games and voices need JavaScript. Please turn it on in this browser to play.</p></noscript>
+    {!home && !game && <p class="crumb"><a href={up.href}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>{up.name}</a></p>}
     <slot />
+    {game && <Pause t={{ title: "Stop playing?", keep: "Keep playing", again: "Start again", games: "All games", on: "Sound on", off: "Sound off", isOff: "" }} />}
 
     {!home && (
       <dialog class="games-menu" id="games-menu" aria-label="Games">
@@ -95,7 +96,18 @@ const here = new URL(path, Astro.site);
 
     <footer class="site-footer">
       <p>Free learning games for young children</p>
-      <p><a href="https://thamizhthaenee.com/">All subjects</a> · {s.extra.map((x) => <><a href={x.href}>{x.name}</a> · </>)}<a href="/privacy/">Privacy</a> · <a href="https://www.youtube.com/@thamizhthaenee">YouTube</a></p>
+      <p class="foot-links">
+        <a href="https://thamizhthaenee.com/">All subjects</a>
+        {s.extra.map((x) => <a href={x.href}>{x.name}</a>)}
+        <a href="/parents/">For parents</a>
+        <a href="https://thamizhthaenee.com/about/">About</a>
+        <a href="https://thamizhthaenee.com/contact/">Contact</a>
+        <a href="https://thamizhthaenee.com/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="https://www.youtube.com/@thamizhthaenee">YouTube</a>
+      </p>
+      <p><Sound t={{ on: "Sound: on", off: "Sound: off", isOff: "Sound is off. Tap to turn on" }} /></p>
+      <p>© {new Date().getFullYear()} Thamizh Thaenee</p>
     </footer>
   </body>
 </html>

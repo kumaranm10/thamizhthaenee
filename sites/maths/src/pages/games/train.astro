@@ -100,5 +100,6 @@ import { $, calm, choices, el, flyTo, game, grab, move, pick, shuffle, speak, wa
   }
   void pick;
   void calm;
-  void g.beeAt({ x: g.world.clientWidth * 0.5, y: g.world.clientHeight * 0.36 }, 0);
+  const wide = g.world.clientWidth > g.world.clientHeight; // clear of the carriages
+  void g.beeAt({ x: g.world.clientWidth * (wide ? 0.09 : 0.5), y: g.world.clientHeight * 0.36 }, 0);
 </script>

@@ -7,6 +7,7 @@
  * Shapes and stroke order: data/strokes.json, from the tamil-letter-tracing app, where Kumaran
  * reviewed every letter. The honey, the hand and the check all follow the same points.
  */
+import Back from "@thaenee/play/Back.astro";
 import Base from "../../layouts/Base.astro";
 import Bee from "@thaenee/ui/Bee.astro";
 import Grove from "../../components/Grove.astro";
@@ -21,7 +22,8 @@ const game = GAMES.find((g) => g.id === "trace")!;
 
 <Base title={`${game.name} · ${game.en}: Tamil Letter Tracing`} description={game.seo} schema={gameSchema(game)}>
   <div class="game-head">
-    <h1>✍️ எழுதிப் பழகு</h1>
+    <Back label="பின்செல்" />
+    <h1>எழுதிப் பழகு</h1>
     <button class="listen" id="listen" type="button" aria-label="எழுத்தின் ஒலி">🔊</button>
     <span class="score" aria-live="polite">🍯 <span id="score">0</span> / <span id="total">5</span></span>
   </div>

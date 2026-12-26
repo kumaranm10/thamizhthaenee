@@ -29,6 +29,12 @@ Thamizh Thaenee is a family of free learning sites for children aged about 3 to 
 3. If the subject is not in the list yet, add it there and add its picture to `sites/home/src/components/SubjectArt.astro`.
 4. Every site must publish `llms.txt`, `sitemap.xml`, `robots.txt`, a manifest and `images/og.jpg`. `npm run check` fails if one is missing.
 
+## Every page has
+
+A way back, a skip link, a sound switch, icons, a sharing picture with a description, and footer links to About, Contact,
+Terms and Privacy (on the main site). `tools/check.mjs` fails without them. Games use `Back.astro` and `Pause.astro`
+from `packages/play`; the shared `<head>` part is `Head.astro`.
+
 ## Voices
 
 English and Maths clips are made for free with `tools/voices.py` (Kokoro, voice `bf_isabella`); it only makes missing ones, and a speech recogniser checks each. Kokoro cannot say a single letter sound ("sss"), so clips say "S is for sun"; never add bare sounds from it. Tamil clips come from ElevenLabs. A test fails if a game asks for a clip that is not there.

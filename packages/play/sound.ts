@@ -1,9 +1,11 @@
 /** Letter clips (recorded voice) plus small synthesized cues. No sound files for the cues. */
+import { muted } from "./mute.ts";
 
 const cache = new Map<string, HTMLAudioElement>();
 let ctx: AudioContext | null = null;
 
 let current: HTMLAudioElement | null = null;
+if (typeof window !== "undefined") window.addEventListener("thaenee-mute", () => muted() && current?.pause());
 
 /** Play a letter once the one being spoken has finished, so two letters never talk over each other. */
 export function playNext(src: string | null): void {
@@ -14,7 +16,7 @@ export function playNext(src: string | null): void {
 }
 
 export function playClip(src: string | null): Promise<void> {
-  if (!src) return Promise.resolve();
+  if (!src || muted()) return Promise.resolve();
   let el = cache.get(src);
   if (!el) {
     el = new Audio(src);
@@ -28,6 +30,7 @@ export function playClip(src: string | null): Promise<void> {
 }
 
 function tone(freq: number, start: number, dur: number, type: OscillatorType, gain: number): void {
+  if (muted()) return;
   if (!ctx) ctx = new AudioContext();
   const t0 = ctx.currentTime + start;
   const osc = ctx.createOscillator();
@@ -71,6 +74,7 @@ export function fanfare(): void {
 }
 
 function sweep(from: number, to: number, start: number, dur: number, type: OscillatorType, gain: number, wobble = 0): void {
+  if (muted()) return;
   if (!ctx) ctx = new AudioContext();
   const t0 = ctx.currentTime + start;
   const osc = ctx.createOscillator();
@@ -125,6 +129,7 @@ export function pour(): void {
 
 /** A burst of filtered noise: a balloon going bang. */
 export function bang(): void {
+  if (muted()) return;
   try {
     if (!ctx) ctx = new AudioContext();
     const len = Math.floor(ctx.sampleRate * 0.18);

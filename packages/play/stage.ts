@@ -2,6 +2,7 @@
  * Runs a game on the page made by GamePage.astro. A game only says what a round looks like and calls
  * right() or wrong(); the stage does the rest: voice, score, honey jar, crab, praise, the hand, the end.
  */
+import { muted } from "./mute.ts";
 import { confetti, reducedMotion } from "./fx";
 import { startGuide, type Move } from "./hint";
 import { addJar } from "./progress";
@@ -47,6 +48,7 @@ export function flyTo(e: HTMLElement, to: Element, ms = 650, scale = 1, lift = 7
 
 // ---- voice: clips one after another; a new line cuts off the old one
 const cache = new Map<string, HTMLAudioElement>();
+window.addEventListener("thaenee-mute", () => muted() && now?.pause());
 let speaking = 0;
 let now: HTMLAudioElement | null = null;
 export async function speak(...ids: string[]): Promise<void> {
@@ -54,6 +56,10 @@ export async function speak(...ids: string[]): Promise<void> {
   now?.pause();
   for (const id of ids) {
     if (me !== speaking) return;
+    if (muted()) {
+      await wait(350); // the same small pause, so counting still has its rhythm
+      continue;
+    }
     let a = cache.get(id);
     if (!a) {
       a = new Audio(`/audio/${id}.mp3`);

@@ -1,0 +1,18 @@
+---
+import { YOUTUBE } from "@thaenee/catalog";
+const here = Astro.url.pathname;
+const LINKS = [["/", "All subjects"], ["/about/", "About"], ["/contact/", "Contact"], ["/terms/", "Terms"], ["/privacy/", "Privacy"]].filter(([h]) => h !== here);
+---
+
+<footer>
+  <p>Free learning games for young children. No sign-up, nothing to install.</p>
+  <p>{LINKS.map(([h, n]) => <a href={h}>{n}</a>)}<a href={YOUTUBE}>YouTube</a></p>
+  <p>© {new Date().getFullYear()} Thamizh Thaenee</p>
+</footer>
+
+<style>
+  footer { padding: 14px 14px 22px; text-align: center; color: #14300a; font-size: 0.95rem; }
+  footer p { margin: 0 auto 6px; width: fit-content; max-width: 100%; padding: 5px 16px; border-radius: 26px; background: rgba(255, 255, 255, 0.9); }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: inherit; }
+  @media (max-height: 520px) and (orientation: landscape) { footer p:first-child { display: none; } }
+</style>

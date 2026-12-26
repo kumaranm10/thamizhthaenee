@@ -1,6 +1,9 @@
 ---
 import AdSlot from "../components/AdSlot.astro";
 import GamesMenu from "../components/GamesMenu.astro";
+import Head from "@thaenee/play/Head.astro";
+import Pause from "@thaenee/play/Pause.astro";
+import Sound from "@thaenee/play/Sound.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -23,6 +26,8 @@ const fullTitle = home ? title : `${title} | தமிழ் தேனீ`;
 const org = { "@type": "Organization", "@id": "https://thamizhthaenee.com/#org", name: "Thamizh Thaenee", alternateName: ["தமிழ் தேனீ", "Tamil Thenee", "Tamizh Thaenee"], url: "https://thamizhthaenee.com/", logo: "https://thamizhthaenee.com/images/bee-192.png", sameAs: ["https://www.youtube.com/@thamizhthaenee"] };
 const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": [org, ...schema] }).replace(/</g, "\\u003c");
 const path = Astro.url.pathname;
+const notFound = path.startsWith("/404");
+const up = path.startsWith("/parents/") && path !== "/parents/" ? { href: "/parents/", name: "பெற்றோர் பக்கம்" } : { href: "/", name: "முகப்பு" };
 const isGame = path.startsWith("/games/");
 const gameId = isGame ? path.split("/")[2] : undefined;
 if (ads && isGame) throw new Error(`${Astro.url.pathname}: game pages must not carry ads`);
@@ -38,22 +43,12 @@ const client = ads ? import.meta.env.PUBLIC_ADSENSE_CLIENT : undefined;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f5a623" />
-    <link rel="icon" type="image/png" href="/images/bee-192.png" />
-    <link rel="apple-touch-icon" href="/images/bee-192.png" />
     <link rel="preload" href="/fonts/NotoSansTamil.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/BalooThambi2.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Site guide for AI assistants" />
-    <link rel="manifest" href="/site.webmanifest" />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
-    <meta property="og:site_name" content="தமிழ் தேனீ · Thamizh Thaenee" />
+    <Head title={fullTitle} description={description} url={new URL(path, Astro.site)} alt="தேனீ தமிழ் எழுத்துத் தேனை எடுத்துச் செல்கிறது" locale={lang === "ta" ? "ta_IN" : "en_GB"} type={path.startsWith("/parents/") && path !== "/parents/" ? "article" : "website"} siteName="தமிழ் தேனீ · Thamizh Thaenee" />
     <script type="application/ld+json" is:inline set:html={ld} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta property="og:image" content={new URL("/images/og.jpg", Astro.site)} />
     {
       client && (
         <script
@@ -65,6 +60,7 @@ const client = ads ? import.meta.env.PUBLIC_ADSENSE_CLIENT : undefined;
     }
   </head>
   <body class={wide ? undefined : reading ? "reading" : "game"}>
+    <a class="skip" href="#content">பக்கத்துக்குச் செல்</a>
     <header class="site-header">
       <a href="/" class="brand" aria-label="தமிழ் தேனீ முகப்பு">
         <span class="brand-pic">
@@ -95,9 +91,14 @@ const client = ads ? import.meta.env.PUBLIC_ADSENSE_CLIENT : undefined;
 
     {ads && <AdSlot position="top" slot={import.meta.env.PUBLIC_AD_SLOT_TOP} />}
 
+    <span id="content" tabindex="-1"></span>
+    <noscript><p class="no-js">விளையாட JavaScript தேவை. இந்த உலாவியில் அதை இயக்கவும்.</p></noscript>
+    {!home && !isGame && !notFound && <p class="crumb-back"><a href={up.href}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>{up.name}</a></p>}
+
     <main class={wide ? "wide" : undefined}>
       <slot />
     </main>
+    {isGame && <Pause t={{ title: "விளையாட்டை நிறுத்தலாமா?", keep: "தொடர்ந்து விளையாடு", again: "மீண்டும் தொடங்கு", games: "எல்லா விளையாட்டுகள்", on: "ஒலி உண்டு", off: "ஒலி இல்லை", isOff: "" }} />}
 
     {ads && <AdSlot position="bottom" slot={import.meta.env.PUBLIC_AD_SLOT_BOTTOM} />}
 
@@ -116,7 +117,18 @@ const client = ads ? import.meta.env.PUBLIC_ADSENSE_CLIENT : undefined;
 
     <footer class="site-footer">
       <p>சிறு குழந்தைகளுக்கான இலவச தமிழ் விளையாட்டுகள்</p>
-      <p><a href="https://thamizhthaenee.com/">எல்லாப் பாடங்களும்</a> · <a href="/letters/">எழுத்துக்கள்</a> · <a href="/parents/">பெற்றோர் பக்கம்</a> · <a href="/privacy/">தனியுரிமை</a> · <a href="https://www.youtube.com/@thamizhthaenee">யூடியூப்</a></p>
+      <p class="foot-links">
+        <a href="https://thamizhthaenee.com/">எல்லாப் பாடங்களும்</a>
+        <a href="/letters/">எழுத்துக்கள்</a>
+        <a href="/parents/">பெற்றோர் பக்கம்</a>
+        <a href="https://thamizhthaenee.com/about/" hreflang="en">எங்களைப் பற்றி</a>
+        <a href="https://thamizhthaenee.com/contact/" hreflang="en">தொடர்பு</a>
+        <a href="https://thamizhthaenee.com/terms/" hreflang="en">விதிமுறைகள்</a>
+        <a href="/privacy/">தனியுரிமை</a>
+        <a href="https://www.youtube.com/@thamizhthaenee">யூடியூப்</a>
+      </p>
+      <p><Sound t={{ on: "ஒலி: உண்டு", off: "ஒலி: இல்லை", isOff: "ஒலி இல்லை. இயக்கத் தொடு" }} /></p>
+      <p>© {new Date().getFullYear()} தமிழ் தேனீ</p>
     </footer>
   </body>
 </html>

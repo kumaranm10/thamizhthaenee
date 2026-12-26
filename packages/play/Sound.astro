@@ -1,0 +1,40 @@
+---
+/** The sound switch in the footer of every page, and a clear reminder while the sound is off. */
+interface Props {
+  t: { on: string; off: string; isOff: string };
+}
+const { t } = Astro.props;
+---
+
+<button class="sound-switch" id="f-sound" type="button" data-on={t.on} data-off={t.off}>{t.on}</button>
+<button class="sound-off" id="sound-off" type="button" hidden>🔇 {t.isOff}</button>
+
+<style is:global>
+  .sound-switch { min-height: 44px; padding: 4px 18px; border: 2px solid currentColor; border-radius: 99px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+  .sound-off { position: fixed; z-index: 70; left: 50%; bottom: 12px; translate: -50% 0; min-height: 48px; padding: 6px 20px; border: 4px solid #fff; border-radius: 99px; background: #c93a2b; color: #fff; font: inherit; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 18px rgba(40, 20, 0, 0.35); cursor: pointer; }
+  .is-muted .back { position: relative; }
+  .is-muted .back::after { content: "🔇"; position: absolute; right: -8px; bottom: -8px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; font-size: 15px; line-height: 1; }
+  .is-muted main .listen { background: #ffb9ad; }
+  .sound-off[hidden] { display: none; }
+</style>
+
+<script>
+  import { muted, setMuted } from "./mute";
+  const sync = () => {
+    const off = muted();
+    document.documentElement.classList.toggle("is-muted", off);
+    for (const id of ["f-sound", "p-sound"]) {
+      const b = document.getElementById(id);
+      if (!b) continue;
+      (b.querySelector("span") ?? b).textContent = (off ? b.dataset.off : b.dataset.on)!;
+      b.setAttribute("aria-pressed", String(!off));
+    }
+    document.getElementById("sound-off")!.hidden = !off || !!document.getElementById("pause"); // a game has its own signs
+  };
+  for (const id of ["f-sound", "p-sound"]) document.getElementById(id)?.addEventListener("click", () => setMuted(!muted()));
+  document.getElementById("sound-off")!.addEventListener("click", () => setMuted(false));
+  // in a game, the speaker button also brings the sound back
+  document.addEventListener("click", (e) => muted() && (e.target as Element).closest("main .listen") && setMuted(false), true);
+  window.addEventListener("thaenee-mute", sync);
+  sync();
+</script>

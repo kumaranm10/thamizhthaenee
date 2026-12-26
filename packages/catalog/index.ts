@@ -15,6 +15,9 @@ export interface Subject {
 }
 
 export const HOME = "https://thamizhthaenee.com/";
+export const YOUTUBE = "https://www.youtube.com/@thamizhthaenee";
+/** Shown on the contact page once it is filled in. Must be an address that somebody reads. */
+export const CONTACT_EMAIL = "";
 export const ORG_ID = `${HOME}#org`;
 
 export const SUBJECTS: Subject[] = [

@@ -1,0 +1,55 @@
+---
+/** "For parents" of an English-language subject: what each game teaches and how to help, from the same list as the games. */
+import Site from "./Site.astro";
+import { crumbs, type Subject } from "./subject";
+interface Props {
+  subject: Subject;
+  /** ideas for this subject away from the screen: [heading, text] */
+  home: Array<[string, string]>;
+}
+const { subject: s, home } = Astro.props;
+---
+
+<Site subject={s} title={`For Parents: Helping Your Child with ${s.name}`} description={`What each free ${s.name} game teaches children aged ${s.ages}, which to play first, how to help, and easy ideas to try at home.`} schema={[crumbs(s, "For parents", `${s.url}parents/`)]}>
+  <main class="page prose">
+    <h1>For parents</h1>
+    <p class="lead">Short games for children aged {s.ages.replace("-", " to ")}. They are free, need no account, and show no ads while your child plays.</p>
+
+    <h2>What each game teaches</h2>
+    <p>The games are listed from easiest to hardest, so start at the top.</p>
+    <ol class="teach">
+      {s.games.map((g) => (
+        <li>
+          <svg viewBox="0 0 360 230" aria-hidden="true" set:html={g.art} />
+          <div><h3><a href={`/games/${g.id}/`}>{g.name}</a></h3><p>{g.teaches}</p><p><b>How to help.</b> {g.help}</p></div>
+        </li>
+      ))}
+    </ol>
+
+    <h2>A good way to play</h2>
+    <ul>
+      <li><b>Keep it short.</b> One game takes a few minutes. Stop while it is still fun.</li>
+      <li><b>Sit together at first.</b> Say the letters, words or numbers aloud with the voice.</li>
+      <li><b>Let mistakes be funny.</b> The crab snips, nothing is lost, and your child can try again.</li>
+      <li><b>Play the same game again.</b> Children learn from repeating, and the honey jar fills a little better each time.</li>
+    </ul>
+
+    <h2>Try it at home</h2>
+    <ul>{home.map(([h, t]) => <li><b>{h}</b> {t}</li>)}</ul>
+
+    <h2>Safe for children</h2>
+    <p>We ask for no names or personal details. Progress stays in this browser on your own device. There is no chat, and nothing to buy. Read the <a href="/privacy/">privacy page</a>, or <a href="https://thamizhthaenee.com/contact/">contact us</a> with a question.</p>
+  </main>
+</Site>
+
+<style is:global>
+  .prose { max-width: 820px; }
+  .prose h2 { margin: 34px 0 10px; font-size: 1.7rem; }
+  .prose h3 { font-size: 1.3rem; }
+  .prose p { margin: 6px 0; }
+  .prose li { margin-bottom: 10px; }
+  .teach { list-style: none; margin: 16px 0 0; padding: 0; }
+  .teach li { display: grid; grid-template-columns: minmax(110px, 190px) 1fr; gap: 18px; align-items: center; margin-bottom: 14px; padding: 14px 18px; border-radius: 24px; background: #fff; color: var(--ink); }
+  .teach svg { width: 100%; border-radius: 16px; background: var(--deep); }
+  @media (max-width: 520px) { .teach li { grid-template-columns: 1fr; } .teach svg { max-width: 200px; } }
+</style>

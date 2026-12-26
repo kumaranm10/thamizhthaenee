@@ -1,0 +1,16 @@
+---
+/** The way out of a game: always the first thing in its top bar. The card it opens is Pause.astro. */
+interface Props {
+  label: string;
+  href?: string;
+}
+const { label, href = "/#games" } = Astro.props;
+---
+
+<a class="back" id="back" href={href} aria-label={label}><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M26 15H6M14 6l-9 9 9 9" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+
+<style is:global>
+  .back { pointer-events: auto; flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #c0366a; box-shadow: 0 4px 0 #8a2049; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .back:active { transform: translateY(3px); box-shadow: 0 1px 0 #8a2049; }
+  .back svg { width: 28px; }
+</style>

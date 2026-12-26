@@ -1,4 +1,5 @@
 ---
+import Back from "@thaenee/play/Back.astro";
 import Base from "../../layouts/Base.astro";
 import DoneActions from "../../components/DoneActions.astro";
 import JarEarned from "../../components/JarEarned.astro";
@@ -10,7 +11,8 @@ const game = GAMES.find((g) => g.id === "make-a-letter")!;
 
 <Base title={`${game.name} · ${game.en}: Tamil Letter Game`} description={game.seo} schema={gameSchema(game)}>
   <div class="game-head">
-    <h1>✨ எழுத்து சேர்</h1>
+    <Back label="பின்செல்" />
+    <h1>எழுத்து சேர்</h1>
     <span class="score" aria-live="polite">🌸 <span id="score">0</span> / <span id="total">8</span></span>
   </div>
   <p class="hint">ஒரு மெய்யையும் ஓர் உயிரையும் சேர்த்து, இந்த எழுத்தைச் செய்!</p>

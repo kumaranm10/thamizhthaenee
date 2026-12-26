@@ -5,6 +5,7 @@
  * the bottom and he falls off the branch. Ten right mangoes fill the glass for every child; the
  * jar on the shelf counts first tries. At the end the monkey asks nicely, and she shares.
  */
+import Back from "@thaenee/play/Back.astro";
 import Base from "../../layouts/Base.astro";
 import Bee from "@thaenee/ui/Bee.astro";
 import Canopy from "../../components/Canopy.astro";
@@ -19,7 +20,8 @@ const game = GAMES.find((g) => g.id === "mango-catch")!;
 
 <Base title={`${game.name} · ${game.en}: Tamil Letter Game`} description={game.seo} schema={gameSchema(game)}>
   <div class="game-head">
-    <h1>🥭 மாம்பழம் பிடி</h1>
+    <Back label="பின்செல்" />
+    <h1>மாம்பழம் பிடி</h1>
     <span class="score" aria-live="polite">🥤 <span id="score">0</span> / <span id="total">10</span></span>
   </div>
 

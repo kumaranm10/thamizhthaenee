@@ -15,7 +15,7 @@ const BG = ["#ffe2c2", "#d5f6f0", "#e4dcff", "#fff0b8", "#ffdbe4", "#dff1c8"];
 const bg = BG[words.indexOf(w) % BG.length];
 ---
 
-<Site subject={SUBJECT} title={`${w.id[0]!.toUpperCase()}${w.id.slice(1)}: Meaning for Kids with Pictures`} description={`What does “${w.id}” mean? ${w.text} A picture word for children with its spelling, its sound and simple pictures.`} schema={[crumbs(SUBJECT, w.id, url), { "@type": "DefinedTerm", name: w.id, description: w.text, url, inDefinedTermSet: `${SUBJECT.url}words/` }]}>
+<Site subject={SUBJECT} title={`${w.id[0]!.toUpperCase()}${w.id.slice(1)}: Meaning for Kids with Pictures`} description={`What does “${w.id}” mean? ${w.text} A picture word for children with its spelling, its sound and simple pictures.`} back={{ href: "/words/", name: "Picture words" }} schema={[crumbs(SUBJECT, w.id, url), { "@type": "DefinedTerm", name: w.id, description: w.text, url, inDefinedTermSet: `${SUBJECT.url}words/` }]}>
   <main class="wrap">
     <a class="go-side" href={`/words/${prev}/`} aria-label={`Word before: ${prev}`}><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M17 4L7 13l10 9" /></svg></a>
     <article class="word">

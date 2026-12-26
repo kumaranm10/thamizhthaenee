@@ -4,13 +4,15 @@ import { SUBJECT } from "../data/subject";
 ---
 
 <Site subject={SUBJECT} title="Privacy" description="Thamizh Thaenee Maths needs no account and collects no personal data. A child's progress stays in the browser on their own device.">
-  <main class="page">
+  <main class="page policy">
     <h1>Privacy</h1>
     <p><strong>No accounts, no names, no ads where children play.</strong> We do not ask for any personal data.</p>
-    <p><strong>What this browser remembers.</strong> The honey jars won in each game, the game opened last and the letters or numbers practised are kept only in this browser (local storage), so a child can carry on next time. They hold no name and are never sent anywhere.</p>
+    <p><strong>What this browser remembers.</strong> The honey jars won in each game, the game opened last and whether the sound is on or off are kept only in this browser (local storage), so a child can carry on next time. They hold no name and are never sent anywhere.</p>
     <p><button class="big-btn" id="forget" type="button">Clear progress</button> <span id="cleared" role="status"></span></p>
     <p><strong>Hosting.</strong> The site is delivered by Cloudflare, which handles ordinary technical data such as the visitor's internet address to send the pages.</p>
-    <p>Last updated: 25 December 2026</p>
+    <p><strong>Links.</strong> YouTube is a separate website with its own privacy policy.</p>
+    <p><strong>Questions.</strong> See the <a href="https://thamizhthaenee.com/contact/">contact page</a>.</p>
+    <p>Last updated: 26 December 2026</p>
   </main>
 </Site>
 
@@ -21,3 +23,8 @@ import { SUBJECT } from "../data/subject";
     document.getElementById("cleared")!.textContent = "Cleared.";
   });
 </script>
+
+<style>
+  .policy { max-width: 820px; }
+  .policy p { margin: 14px 0; }
+</style>

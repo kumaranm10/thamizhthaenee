@@ -5,6 +5,7 @@
  * every child gets to ten balloons and sees her take off, with the bear cub hanging on the rope.
  * All right first time: straight up, and a full jar with a star. Otherwise she flops once first.
  */
+import Back from "@thaenee/play/Back.astro";
 import Base from "../../layouts/Base.astro";
 import Bee from "@thaenee/ui/Bee.astro";
 import Bear from "../../components/Bear.astro";
@@ -17,7 +18,8 @@ const game = GAMES.find((g) => g.id === "balloons")!;
 
 <Base title={`${game.name} · ${game.en}: Tamil Letter Game`} description={game.seo} schema={gameSchema(game)}>
   <div class="game-head">
-    <h1>🎈 பலூன் பயணம்</h1>
+    <Back label="பின்செல்" />
+    <h1>பலூன் பயணம்</h1>
     <span class="score" aria-live="polite">🎈 <span id="score">0</span> / <span id="total">10</span></span>
   </div>
 

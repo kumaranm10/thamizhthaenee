@@ -798,3 +798,17 @@ body.reading {
     animation: none;
   }
 }
+
+/* skip link, message without JavaScript, back link, footer links: as on the other subjects */
+.skip { position: fixed; z-index: 100; left: 10px; top: -80px; padding: 12px 20px; border-radius: 0 0 16px 16px; background: #4a2810; color: #fff; font-weight: 700; }
+.skip:focus { top: 0; }
+#content { display: block; outline: none; scroll-margin-top: 70px; }
+.no-js { margin: 0; padding: 14px 18px; background: #fff0b8; color: #4a2810; font-weight: 700; text-align: center; }
+.crumb-back { max-width: 1180px; margin: 0 auto; padding: 12px 16px 0; }
+.crumb-back a { display: inline-flex; align-items: center; gap: 6px; min-height: 46px; padding: 2px 20px 0 12px; border-radius: 99px; background: #c0366a; box-shadow: 0 4px 0 #8a2049; color: #fff; font-weight: 700; text-decoration: none; }
+.crumb-back svg { width: 24px; fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 4px; max-width: 900px; }
+.site-footer .foot-links { margin: 6px auto 12px; }
+.foot-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
+.game-head { padding-top: 10px; }
+.game-head h1 { flex: 1; min-width: 0; text-align: left; margin: 0; }

@@ -41,7 +41,7 @@ export const homeSchema = (s: Subject): object[] => [
 
 /** sitemap.xml and llms.txt, from the same list as the pages */
 export function sitemap(s: Subject, more: string[] = []): Response {
-  const paths = ["", ...s.extra.map((x) => x.href.slice(1)), ...s.games.map((g) => `games/${g.id}/`), ...more, "privacy/"];
+  const paths = ["", ...s.extra.map((x) => x.href.slice(1)), ...s.games.map((g) => `games/${g.id}/`), ...more, "parents/", "privacy/"];
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `  <url><loc>${s.url}${p}</loc></url>`).join("\n")}\n</urlset>\n`, { headers: { "Content-Type": "application/xml" } });
 }
 export function llms(s: Subject, more = ""): Response {
@@ -61,7 +61,9 @@ ${s.extra.map((x) => `- [${x.name}](${s.url}${x.href.slice(1)}): ${x.about}`).jo
 ${more}
 ## More
 
+- [For parents](${s.url}parents/): what each game teaches, how to help, ideas for home
 - [All subjects](https://thamizhthaenee.com/): the family of learning sites
+- [About](https://thamizhthaenee.com/about/), [contact](https://thamizhthaenee.com/contact/), [terms](https://thamizhthaenee.com/terms/)
 - [Privacy](${s.url}privacy/)
 `, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

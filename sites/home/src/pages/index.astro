@@ -6,6 +6,8 @@
 import Bee from "@thaenee/ui/Bee.astro";
 import Hills from "@thaenee/ui/Hills.astro";
 import { HOME, ORG_ID, SUBJECTS } from "@thaenee/catalog";
+import Head from "@thaenee/play/Head.astro";
+import Foot from "../components/Foot.astro";
 import SubjectArt from "../components/SubjectArt.astro";
 
 const title = "Thamizh Thaenee | Free Learning Games for Kids";
@@ -27,19 +29,10 @@ const ld = JSON.stringify({
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#5dbbff" />
-    <link rel="icon" type="image/png" href="/images/bee-192.png" />
-    <link rel="apple-touch-icon" href="/images/bee-192.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="canonical" href={HOME} />
+    <Head title={title} description={description} url={HOME} alt="Thaenee the honey bee and four honeycomb cells: Tamil, English, Maths and Science" />
     <link rel="alternate" type="application/json" href="/catalog.json" title="Catalogue of learning sites" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Site guide for AI assistants" />
     <link rel="preload" href="/fonts/BalooThambi2-Latin.woff2" as="font" type="font/woff2" crossorigin />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={HOME} />
-    <meta property="og:image" content={`${HOME}images/og.jpg`} />
-    <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" is:inline set:html={ld} />
     <script is:inline>
       // the sky follows the child's own clock: morning, day, evening, night
@@ -50,6 +43,7 @@ const ld = JSON.stringify({
     </script>
   </head>
   <body>
+    <a class="skip" href="#comb">Skip to the subjects</a>
     <div class="sky" aria-hidden="true">
       <div class="stars"></div>
       <div class="orb"></div>
@@ -66,7 +60,7 @@ const ld = JSON.stringify({
         <p>What shall we learn today?</p>
       </header>
 
-      <nav class="comb" id="comb" aria-label="Subjects" style={`--n:${SUBJECTS.length};--cols:${Math.min(4, SUBJECTS.length)}`}>
+      <nav class="comb" id="comb" tabindex="-1" aria-label="Subjects" style={`--n:${SUBJECTS.length};--cols:${Math.min(4, SUBJECTS.length)}`}>
         {
           SUBJECTS.map((s, i) => {
             const Tag = s.status === "open" ? "a" : "button";
@@ -87,14 +81,7 @@ const ld = JSON.stringify({
       </nav>
     </main>
 
-    <footer>
-      <p>Free learning games for young children. No sign-up, nothing to install.</p>
-      <p>
-        <a href="https://tamil.thamizhthaenee.com/parents/">Parents</a>
-        <a href="https://www.youtube.com/@thamizhthaenee">YouTube</a>
-        <a href="https://tamil.thamizhthaenee.com/privacy/">Privacy</a>
-      </p>
-    </footer>
+    <Foot />
   </body>
 </html>
 
@@ -147,6 +134,8 @@ const ld = JSON.stringify({
     --glow: rgba(255, 246, 214, 0.18);
     --ink: #fff;
   }
+  .skip { position: fixed; z-index: 100; left: 10px; top: -80px; padding: 12px 20px; border-radius: 0 0 16px 16px; background: #4a2810; color: #fff; font-weight: 700; }
+  .skip:focus { top: 0; }
   * {
     box-sizing: border-box;
   }
@@ -476,24 +465,6 @@ const ld = JSON.stringify({
   .say:empty {
     display: none;
   }
-  footer {
-    padding: 14px 14px 22px;
-    text-align: center;
-    color: #14300a;
-    font-size: 0.95rem;
-  }
-  footer p {
-    margin: 0 auto 6px;
-    width: fit-content;
-    padding: 5px 16px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.86);
-  }
-  footer a {
-    display: inline-block;
-    padding: 6px 9px;
-    color: inherit;
-  }
   @media (max-width: 620px) {
     header img {
       display: none;
@@ -526,8 +497,7 @@ const ld = JSON.stringify({
   }
   /* a phone held sideways */
   @media (max-height: 520px) and (orientation: landscape) {
-    header img,
-    footer p:first-child {
+    header img {
       display: none;
     }
     h1 {

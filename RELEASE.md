@@ -23,3 +23,10 @@
 - Ads: apply to AdSense once the site is live. Ad slots stay off until the three `PUBLIC_AD*`
   build variables are set. Home and other content pages only; game and study pages never have them.
 - To undo a bad release: Cloudflare > the Worker > Deployments > roll back.
+
+## Before AdSense
+
+- [ ] Kumaran: a contact email that somebody reads (free: Cloudflare Email Routing on thamizhthaenee.com),
+      then fill in `CONTACT_EMAIL` in `packages/catalog/index.ts`
+- [ ] Kumaran: read and approve About, Contact, Terms and Privacy (`sites/home/src/pages/`)
+- [ ] Cloudflare: "Always Use HTTPS" on for the domain

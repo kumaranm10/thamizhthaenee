@@ -15,7 +15,7 @@ const { class: cls = "", id, label = "தேனீ", letter = "ழ", basket = tr
 const uid = Math.random().toString(36).slice(2, 8);
 ---
 
-<svg class={`bee-svg ${cls}`} id={id} viewBox="0 0 200 200" role="img" aria-label={label}>
+<svg class={`bee-svg ${cls}`} id={id} viewBox="0 0 200 200" role={label ? "img" : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : "true"}>
   <defs>
     <radialGradient id={`bee-face-${uid}`} cx="45%" cy="40%" r="65%">
       <stop offset="0" stop-color="#ffe680" />

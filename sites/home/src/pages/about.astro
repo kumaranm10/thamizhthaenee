@@ -1,0 +1,23 @@
+---
+import { OPEN } from "@thaenee/catalog";
+import Page from "../components/Page.astro";
+---
+
+<Page type="AboutPage" title="About us" description="Thamizh Thaenee makes free learning games for young children in Tamil, English and maths, led by a funny honey bee. What we make and how.">
+  <p><strong>Thamizh Thaenee</strong> means “Tamil honey bee”. We make free learning games for young children. Thaenee the bee leads every game: she carries letters, fills honey jars, and sometimes gets into trouble.</p>
+  <h2>What you will find</h2>
+  <ul>{OPEN.map((s) => <li><a href={s.url}>{s.en}</a>: {s.about} For ages {s.ages.replace("-", " to ")}.</li>)}</ul>
+  <h2>How we make it</h2>
+  <ul>
+    <li><strong>Children learn by playing.</strong> They drag, tap, trace and count. They do not sit through long lessons.</li>
+    <li><strong>A mistake is funny, never scary.</strong> Your child can always try again.</li>
+    <li><strong>No ads while children play or study.</strong> Small ads may appear only on ordinary pages, such as articles for parents, to help pay for running the site.</li>
+    <li><strong>No accounts.</strong> We do not ask for names, ages or email addresses.</li>
+    <li><strong>It works on old and small phones,</strong> as well as tablets and computers.</li>
+  </ul>
+  <h2>Who we are</h2>
+  <p>Thamizh Thaenee is a small independent project. We also share Tamil videos on our <a href="https://www.youtube.com/@thamizhthaenee">YouTube channel</a>.</p>
+  <h2>With thanks</h2>
+  <p>We use the free fonts Baloo Thambi 2, Noto Sans Tamil and Andika (SIL Open Font License). The English and maths voices are made by computer with the open Kokoro voice model (Apache License 2.0).</p>
+  <p>Found a mistake? Please <a href="/contact/">tell us</a>.</p>
+</Page>

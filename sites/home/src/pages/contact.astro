@@ -1,0 +1,16 @@
+---
+import { CONTACT_EMAIL, YOUTUBE } from "@thaenee/catalog";
+import Page from "../components/Page.astro";
+---
+
+<Page type="ContactPage" title="Contact" description="How parents and teachers can reach Thamizh Thaenee to report a mistake, ask about privacy or suggest a new learning game.">
+  <p>We are happy to hear from parents and teachers.</p>
+  <ul>
+    {CONTACT_EMAIL && <li><strong>Email:</strong> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>}
+    <li><strong>YouTube:</strong> <a href={YOUTUBE}>youtube.com/@thamizhthaenee</a></li>
+  </ul>
+  <h2>Reporting a mistake</h2>
+  <p>Please tell us three things: the page or game, what went wrong, and the phone, tablet or computer you used.</p>
+  <h2>For children</h2>
+  <p>Please ask a parent or teacher to write to us. We do not need your name, your age or your school.</p>
+</Page>

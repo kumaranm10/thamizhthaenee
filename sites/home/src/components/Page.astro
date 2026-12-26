@@ -1,0 +1,77 @@
+---
+/** A reading page of the main site: about, contact, terms, privacy. */
+import Hills from "@thaenee/ui/Hills.astro";
+import Head from "@thaenee/play/Head.astro";
+import { HOME, ORG_ID, YOUTUBE } from "@thaenee/catalog";
+import Foot from "./Foot.astro";
+interface Props {
+  title: string;
+  description: string;
+  type?: "AboutPage" | "ContactPage" | "WebPage";
+}
+const { title, description, type = "WebPage" } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const full = `${title} | Thamizh Thaenee`;
+const ld = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": ORG_ID, name: "Thamizh Thaenee", url: HOME, logo: `${HOME}images/bee-192.png`, sameAs: [YOUTUBE] },
+    { "@type": type, name: title, description, url, inLanguage: "en", publisher: { "@id": ORG_ID } },
+    { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Thamizh Thaenee", item: HOME }, { "@type": "ListItem", position: 2, name: title, item: url }] },
+  ],
+}).replace(/</g, "\\u003c");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#5dbbff" />
+    <Head title={full} description={description} url={url} alt="Thaenee the honey bee and four honeycomb cells: Tamil, English, Maths and Science" />
+    <link rel="preload" href="/fonts/BalooThambi2-Latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" is:inline set:html={ld} />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to the page</a>
+    <header>
+      <a class="brand" href="/"><img src="/images/bee-160.webp" width="46" height="46" alt="" />Thamizh Thaenee</a>
+    </header>
+    <main id="content" tabindex="-1">
+      <a class="back" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>All subjects</a>
+      <article>
+        <h1>{title}</h1>
+        <slot />
+      </article>
+    </main>
+    <div class="land" aria-hidden="true"><Hills height="150px" /></div>
+    <Foot />
+  </body>
+</html>
+
+<style is:global>
+  @font-face { font-family: "Noto Sans Tamil"; src: url("/fonts/NotoSansTamil.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Baloo Thambi 2"; src: url("/fonts/BalooThambi2-Latin.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0000-00FF, U+2010-2027; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; background: linear-gradient(#b9e4ff, #fff3cf 460px); color: #4a2810; font: 500 1.08rem/1.65 "Noto Sans Tamil", system-ui, sans-serif; }
+  .skip { position: fixed; z-index: 100; left: 10px; top: -80px; padding: 12px 20px; border-radius: 0 0 16px 16px; background: #4a2810; color: #fff; font-weight: 700; }
+  .skip:focus { top: 0; }
+  :focus-visible { outline: 4px solid #1d4f91; outline-offset: 3px; }
+  article h1, article h2, .brand { font-family: "Baloo Thambi 2", system-ui, sans-serif; font-weight: 700; line-height: 1.15; }
+  article h1 { margin: 0 0 10px; font-size: clamp(2.1rem, 6vw, 3rem); }
+  article h2 { margin: 30px 0 6px; font-size: 1.5rem; }
+  article p, article ul { margin: 8px 0; }
+  article li { margin-bottom: 6px; }
+  article a { color: #1d4f91; overflow-wrap: anywhere; }
+</style>
+<style>
+  header { padding: 10px clamp(12px, 4vw, 40px); background: #fffaeb; border-bottom: 4px solid #f5a623; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; color: inherit; font-size: 1.5rem; text-decoration: none; }
+  main { flex: 1; width: min(820px, 100%); margin: 0 auto; padding: 18px 16px 30px; outline: none; }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; margin-bottom: 14px; padding: 0 20px 0 12px; border-radius: 99px; background: #c0366a; box-shadow: 0 4px 0 #8a2049; color: #fff; font-weight: 700; text-decoration: none; }
+  .back svg { width: 24px; fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+  article { padding: clamp(18px, 4vw, 38px); border-radius: 30px; background: #fff; box-shadow: 0 10px 30px rgba(90, 60, 10, 0.12); }
+  .land { position: relative; height: 150px; }
+</style>

@@ -1,4 +1,5 @@
 ---
+import Back from "@thaenee/play/Back.astro";
 import Base from "../../layouts/Base.astro";
 import Bee from "@thaenee/ui/Bee.astro";
 import DoneActions from "../../components/DoneActions.astro";
@@ -12,7 +13,8 @@ const game = GAMES.find((g) => g.id === "feed-the-bee")!;
 
 <Base title={`${game.name} · ${game.en}: Tamil Letter Game`} description={game.seo} schema={gameSchema(game)}>
   <div class="game-head">
-    <h1>🌼 தேனீயும் பூக்களும்</h1>
+    <Back label="பின்செல்" />
+    <h1>தேனீயும் பூக்களும்</h1>
     <span class="score" aria-live="polite">🍯 <span id="score">0</span> / <span id="total">10</span></span>
   </div>
   <div class="target-bar" id="target-bar" hidden>

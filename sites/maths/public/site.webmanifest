@@ -12,6 +12,24 @@
       "src": "/images/bee-192.png",
       "sizes": "192x192",
       "type": "image/png"
+    },
+    {
+      "src": "/images/bee-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/bee-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
-  ]
+  ],
+  "description": "Free maths games for children: counting, adding, tens and ones.",
+  "categories": [
+    "education",
+    "games",
+    "kids"
+  ],
+  "scope": "/"
 }

@@ -14,7 +14,7 @@ for (const site of readdirSync("sites")) {
     continue;
   }
   const has = (path) => existsSync(join(dist, path)) || existsSync(join(dist, path, "index.html"));
-  for (const f of ["index.html", "404.html", "robots.txt", "sitemap.xml", "llms.txt", "site.webmanifest", "images/og.jpg"]) if (!has(f)) fail(`${site}: missing ${f}`);
+  for (const f of ["index.html", "404.html", "robots.txt", "sitemap.xml", "llms.txt", "site.webmanifest", "favicon.ico", "privacy", "images/og.jpg", "images/bee-180.png", "images/bee-512.png", "images/bee-maskable.png"]) if (!has(f)) fail(`${site}: missing ${f}`);
   const titles = new Map();
   const ids = {};
   const pages = walk(dist).filter((f) => f.endsWith(".html"));
@@ -30,6 +30,13 @@ for (const site of readdirSync("sites")) {
       if (!/<meta name="description" content="[^"]{50,}/.test(html)) fail(`${site}${name}: description missing or short`);
       if (!/<link rel="canonical"/.test(html)) fail(`${site}${name}: no canonical address`);
     }
+    if (!/^\/404/.test(name)) {
+      for (const [what, re] of [["language", /<html[^>]* lang="/], ["description of the sharing picture", /og:image:alt/], ["skip link", /class="skip"/], ["structured data", /application\/ld\+json/], ["copyright line", /©/]]) if (!re.test(html)) fail(`${site}${name}: no ${what}`);
+      for (const p of ["about", "contact", "terms", "privacy"]) if (!html.includes(`${p}/"`) && name !== `/${p}/`) fail(`${site}${name}: no link to ${p}`);
+      if (name.startsWith("/games/")) for (const id of ["back", "pause", "p-sound"]) if (!ids[f].has(id)) fail(`${site}${name}: no ${id} button`);
+      if (site !== "home" && name !== "/" && !name.startsWith("/games/") && !/class="crumb/.test(html)) fail(`${site}${name}: no way back`);
+    }
+    for (const [, path] of html.matchAll(/href="https:\/\/thamizhthaenee\.com(\/[^"#]*)"/g)) if (!existsSync(join("sites/home/dist", path, "index.html"))) fail(`${site}${name}: main site has no ${path}`);
     if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) fail(`${site}${name}: needs exactly one h1`);
     for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
       try {

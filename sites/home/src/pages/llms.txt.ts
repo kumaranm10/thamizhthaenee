@@ -13,6 +13,10 @@ ${OPEN.map((s) => `- [${s.en} (${s.ta})](${s.url}): ${s.about} Ages ${s.ages}. G
 
 ${SUBJECTS.filter((s) => s.status === "soon").map((s) => `- ${s.en} (${s.ta}): ${s.about}`).join("\n")}
 
+## About
+
+- [About](${HOME}about/), [contact](${HOME}contact/), [terms](${HOME}terms/), [privacy](${HOME}privacy/)
+
 ## Data
 
 - [Catalogue (JSON)](${HOME}catalog.json): every subject, its status and its address
