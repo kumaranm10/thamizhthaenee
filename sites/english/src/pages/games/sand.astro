@@ -7,13 +7,27 @@ import { SCENES } from "../../data/art";
 <GamePage subject={SUBJECT} id="sand" scene={SCENES["sand"]}>
 <svg class="slate play" id="slate" viewBox="0 0 100 150" role="img" aria-label="Letter to write"><g id="groove"></g><g id="wet"></g><g id="arrows"></g><circle id="ring" r="5" fill="none" stroke="#e11d62" stroke-width="2" /></svg>
   <svg class="stick" id="stick" viewBox="0 0 60 90" aria-hidden="true"><path d="M8 84L46 14" stroke="#8a4a1c" stroke-width="9" stroke-linecap="round" /><path d="M40 26q-16-12-12-24 16 4 16 18z" fill="#3f9a4a" /></svg>
+  <nav class="row play" id="row" aria-label="Choose a letter">
+    <button class="step" id="prev" type="button" aria-label="Letter before"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M19 6l-9 9 9 9" /></svg></button>
+    <div class="abc" id="abc">{"abcdefghijklmnopqrstuvwxyz".split("").map((l) => <button type="button" data-l={l} aria-label={`Letter ${l}`}>{l}</button>)}</div>
+    <button class="step" id="next" type="button" aria-label="Next letter"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M11 6l9 9-9 9" /></svg></button>
+  </nav>
   <div class="wash" id="wash"><svg viewBox="0 0 1024 700" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40q85-60 170 0t170 0 170 0 170 0 170 0 174 0V700H0z" fill="#fff" /><path d="M0 62q85-60 170 0t170 0 170 0 170 0 170 0 174 0V700H0z" fill="#7fdde0" /><path d="M0 130q85-50 170 0t170 0 170 0 170 0 170 0 174 0V700H0z" fill="#33bccb" /></svg></div>
 </GamePage>
 
 <style is:global>
-.slate { position: absolute; z-index: 3; left: 0; right: 0; top: 21%; bottom: 15%; width: 100%; height: 64%; overflow: visible; touch-action: none; cursor: pointer; }
+.slate { position: absolute; z-index: 3; left: 0; right: 0; top: 20%; width: 100%; height: calc(79% - 84px); overflow: visible; touch-action: none; cursor: pointer; }
 #ring { transform-box: fill-box; transform-origin: center; animation: ring 1.1s ease-in-out infinite; }
 @keyframes ring { 50% { transform: scale(1.4); opacity: 0.5; } }
+.row { position: absolute; z-index: 10; left: 10px; right: calc(clamp(56px, 12cqmin, 92px) + 24px); bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.step { flex: none; display: grid; place-items: center; width: clamp(48px, 13cqmin, 66px); height: clamp(48px, 13cqmin, 66px); border: 0; border-radius: 50%; background: var(--act); box-shadow: 0 5px 0 var(--act-dark); cursor: pointer; }
+.step:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--act-dark); }
+.step svg { width: 60%; fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.abc { flex: 1; min-width: 0; display: flex; gap: 6px; padding: 8px 6px 10px; overflow-x: auto; scrollbar-width: none; border-radius: 24px; background: rgba(255, 255, 255, 0.55); }
+.abc button { position: relative; flex: 1 0 44px; height: 46px; padding: 0; border: 0; border-radius: 14px; background: #fff; color: var(--ink); font-weight: 700; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.abc .did { background: #ffe08a; }
+.abc [aria-current] { background: var(--deep); color: #fff; }
+@container (max-aspect-ratio: 1 / 1) { .slate { height: calc(79% - 142px); } .row { right: 10px; flex-wrap: wrap; } .abc { order: -1; flex: 1 0 100%; } .step { width: 58px; height: 58px; } }
 .stick { position: absolute; z-index: 7; left: 0; top: 0; width: clamp(48px, 11cqmin, 84px); pointer-events: none; }
 .wash { position: absolute; z-index: 9; left: 0; right: 0; top: 100%; height: 130%; transition: transform 0.9s ease-in-out; pointer-events: none; }
 .wash.in { transform: translateY(-88%); }
@@ -22,7 +36,7 @@ import { SCENES } from "../../data/art";
 </style>
 
 <script>
-import { $, calm, game, shuffle, speak, wait } from "@thaenee/play/stage.ts";
+import { $, calm, game, speak, wait } from "@thaenee/play/stage.ts";
   import { ABC, DOTS } from "@thaenee/play/abc.ts";
   import { loop } from "@thaenee/play/fx.ts";
   import { HAND } from "@thaenee/play/hint.ts";
@@ -32,8 +46,7 @@ import { $, calm, game, shuffle, speak, wait } from "@thaenee/play/stage.ts";
   import words from "../../data/letters.json";
 
   const KEY = words as Record<string, string>;
-  // letters with the same first movement are learned together
-  const ORDER = "cadogqlitjuyrnmhbpkvwxzsfe".split("");
+  const AZ = "abcdefghijklmnopqrstuvwxyz";
   const NS = "http://www.w3.org/2000/svg";
   const slate = $("slate") as unknown as SVGSVGElement;
   const groove = $("groove");
@@ -50,7 +63,7 @@ import { $, calm, game, shuffle, speak, wait } from "@thaenee/play/stage.ts";
   };
   const LINE = { fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" };
   let done = loadDone();
-  let letter = "a";
+  let letter = "";
   let k = 0;
   let paths: Array<Pt[] | null> = []; // null = a dot
   let tracer = new Tracer([]);
@@ -61,7 +74,8 @@ import { $, calm, game, shuffle, speak, wait } from "@thaenee/play/stage.ts";
   let strays = 0;
   let idle = -0.8;
   const asked = ABC[location.hash.slice(1)] ? location.hash.slice(1) : "";
-  let queue: string[] = [];
+  /** the letter `by` places on, round the corner from z to a */
+  const along = (by: number) => AZ[(AZ.indexOf(letter) + by + 26) % 26]!;
 
   const points = (d: string): Pt[] => {
     const p = document.createElementNS(NS, "path");
@@ -78,12 +92,13 @@ import { $, calm, game, shuffle, speak, wait } from "@thaenee/play/stage.ts";
     id: "sand",
     rounds: 5,
     round() {
-      if (!queue.length) {
-        const fresh = ORDER.filter((l) => !done.has(`write-${l}`));
-        queue = fresh.length ? fresh : shuffle(ORDER);
-        if (asked && letter !== asked) queue = [asked, ...queue.filter((l) => l !== asked)];
-      }
-      letter = queue.shift()!;
+      // a to z: start at the letter asked for, or the first one not written yet, then always the next
+      show(letter ? along(1) : asked || AZ.split("").find((l) => !done.has(`write-${l}`)) || "a");
+    },
+    ask,
+  });
+  function show(l: string) {
+      letter = l;
       const s = ABC[letter]!;
       paths = s.map((d) => (d === "." ? null : points(d)));
       groove.replaceChildren();
@@ -100,9 +115,27 @@ import { $, calm, game, shuffle, speak, wait } from "@thaenee/play/stage.ts";
       strays = 0;
       g.letter(letter);
       begin(0);
+      row();
       ask();
-    },
-    ask,
+  }
+  function row() {
+    const box = $("abc");
+    for (const b of box.children as HTMLCollectionOf<HTMLElement>) {
+      b.classList.toggle("did", done.has(`write-${b.dataset.l}`));
+      if (b.dataset.l === letter) {
+        b.setAttribute("aria-current", "true");
+        box.scrollTo({ left: b.offsetLeft - box.offsetLeft - box.clientWidth / 2 + b.offsetWidth / 2, behavior: calm ? "auto" : "smooth" });
+      } else b.removeAttribute("aria-current");
+    }
+  }
+  const go = (l: string) => {
+    if (!g.busy) show(l);
+  };
+  $("prev").addEventListener("click", () => go(along(-1)));
+  $("next").addEventListener("click", () => go(along(1)));
+  $("abc").addEventListener("click", (e) => {
+    const l = (e.target as HTMLElement).closest<HTMLElement>("[data-l]")?.dataset.l;
+    if (l) go(l);
   });
   function ask() {
     g.say(paths[k] ? "Follow me!" : "Now tap the dot!");
@@ -176,6 +209,7 @@ import { $, calm, game, shuffle, speak, wait } from "@thaenee/play/stage.ts";
     arrows.replaceChildren();
     done = new Set([...done, `write-${letter}`]);
     saveDone(done);
+    row();
     void speak(`name/${letter}`);
     const tide = (async () => {
       await wait(1500);

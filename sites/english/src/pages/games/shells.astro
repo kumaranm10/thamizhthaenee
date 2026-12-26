@@ -9,7 +9,7 @@ import { SCENES } from "../../data/art";
 </GamePage>
 
 <style is:global>
-#beach { position: absolute; left: 3%; right: 3%; top: 29%; bottom: 7%; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; justify-items: center; align-items: center; }
+#beach { z-index: 8; position: absolute; left: 3%; right: 3%; top: 29%; bottom: 7%; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; justify-items: center; align-items: center; }
 @container (max-aspect-ratio: 1 / 1) { #beach { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); bottom: 12%; } }
 .shell { width: min(100%, 26cqh, 210px); aspect-ratio: 1; }
 @container (max-aspect-ratio: 1 / 1) { .shell { width: min(100%, 19cqh); } }
@@ -85,7 +85,7 @@ import { $, calm, el, game, grab, move, pick, shuffle, speak, wait } from "@thae
       s.classList.add("twin");
       left--;
       misses = 0;
-      void g.beeAt(s, 500);
+      bee.animate([{ translate: "0 0", rotate: "0deg" }, { translate: "0 -26px", rotate: "-14deg" }, { translate: "0 0", rotate: "14deg" }, { translate: "0 -18px", rotate: "0deg" }, { translate: "0 0" }], { duration: calm ? 1 : 900 });
       g.letter(ch.toLowerCase());
       await g.right(s, speak(`name/${ch.toLowerCase()}`, "say-twins"));
       return;
@@ -102,5 +102,13 @@ import { $, calm, el, game, grab, move, pick, shuffle, speak, wait } from "@thae
     g.busy = false;
   }
   void words;
-  void g.beeAt({ x: g.world.clientWidth * 0.8, y: g.world.clientHeight * 0.25 }, 0);
+  // the bee waits in the sky, above the shells, so it never covers a letter
+  const bee = $("bee");
+  const home = () => {
+    const b = bee.offsetHeight;
+    const top = beach.offsetTop;
+    void g.beeAt({ x: Math.max(b * 0.55, g.world.clientWidth * 0.1), y: Math.max(b * 0.5, top - b * 0.42) }, 0);
+  };
+  home();
+  window.addEventListener("resize", home);
 </script>

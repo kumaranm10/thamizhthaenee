@@ -61,7 +61,7 @@ def hear(a, sr):
     EAR.decode_stream(s)
     return s.result.text.strip()
 
-SAME = {"ay": "a", "d": "dee", "g": "jee", "j": "jay", "k": "kay", "l": "ell", "m": "em", "n": "en", "p": "pee", "q": "queue", "s": "ess", "t": "tee", "v": "vee", "x": "ex", "f": "eff", "e": "ee", "w": "double you", "bs": "bees", "h": "aitch", "jaw": "jar", "b": "bee", "c": "see", "sea": "see", "to": "two", "too": "two", "for": "four", "ate": "eight", "won": "one", "son": "sun", "i": "eye", "r": "are", "ɑ": "are", "ah": "are", "u": "you", "y": "why", "qi": "key", "o": "oh", "z": "zed", "yoyo": "yo yo", "wales": "whales", "tale": "tail"}
+SAME = {"ay": "a", "d": "dee", "g": "jee", "j": "jay", "k": "kay", "l": "ell", "m": "em", "n": "en", "p": "pee", "q": "queue", "s": "ess", "t": "tee", "v": "vee", "x": "ex", "e": "ee", "w": "double you", "bs": "bees", "h": "aitch", "jaw": "jar", "b": "bee", "c": "see", "sea": "see", "to": "two", "too": "two", "for": "four", "ate": "eight", "won": "one", "son": "sun", "i": "eye", "r": "are", "ɑ": "are", "ah": "are", "u": "you", "y": "why", "qi": "key", "o": "oh", "z": "zed", "yoyo": "yo yo", "wales": "whales", "tale": "tail"}
 def plain(t):
     t = t.replace("+", " plus ").replace("110", "one ten")
     t = re.sub(r"(\d+)", lambda m: f" {num(int(m[1])) if int(m[1]) <= 100 else m[1]} ", t.lower().replace("-", " ").replace("'", ""))
@@ -77,7 +77,7 @@ def write(out, a, sr):
         sf.write(t.name, np.concatenate([np.zeros(int(sr * 0.02)), a]), sr)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", t.name, "-ar", "24000", "-ac", "1", "-b:a", "56k", out], check=True)
 
-EXACT = {"ant.": "ɐn ˈant.", "ay.": "ˈeɪ.", "are.": "ˈɑː.", "ball.": "bˈɔl.", "ay is for apple.": "ˈeɪ ɪz fɔːɹ ˈapəl."}  # spelling misleads the engine here
+EXACT = {"eff.": "ˈɛf.", "eff is for fish.": "ˈɛf ɪz fɔː fˈɪʃ.", "ant.": "ɐn ˈant.", "ay.": "ˈeɪ.", "are.": "ˈɑː.", "ball.": "bˈɔl.", "ay is for apple.": "ˈeɪ ɪz fɔːɹ ˈapəl."}  # spelling misleads the engine here
 
 def make(text, speed=0.86, heard=None):
     """returns sound, rate, what the recogniser heard, right?"""
@@ -122,14 +122,14 @@ for w in words:
     save("english", f"about/{n}", f'{w["text"]}', 0.88)
     for i, s in enumerate(w["see"]): save("english", f"see/{n}-{i}", s["text"] + ".", 0.88)
 NAMES = dict(a="ay", b="bee", c="see", d="dee", e="ee", f="eff", g="jee", h="aitch", i="eye", j="jay", k="kay", l="ell", m="em", n="en", o="oh", p="pee", q="queue", r="are", s="ess", t="tee", u="you", v="vee", w="double you", x="ex", y="why", z="zed")
-for l in NAMES: save("english", f"name/{l}", NAMES[l] + ".", 0.78)
+for l in NAMES: save("english", f"name/{l}", NAMES[l] + ".", 0.68 if l == "f" else 0.78, "f" if l == "f" else None)
 KEY = json.load(open("sites/english/src/data/letters.json"))
 for l, w in KEY.items():
     end = f"is the last letter of {w}." if l == "x" else f"is for {w}."
     save("english", f"for/{l}", f"{NAMES[l]} {end}", 0.82, f"{l} {end}")
 for w in json.load(open("sites/english/src/data/sight.json")): save("english", f"sight/{w}", w + ".", 0.78)
 for k, t in {
-    "fish": "Catch the fish!", "shells": "Find the twins. One big letter, and one small.", "sand": "Follow me!", "dig": "Dig up things that start with this letter.",
+    "fish": "Catch the fish!", "shells": "Find the twins. One big letter, and one small.", "dig": "Find three things that start with this letter.", "cross": "Tap a cross to dig!", "start": "Does it start with this letter?", "chest": "Yes! Into the chest!", "not": "That's right! It does not start with this letter.", "more": "Now dig another cross!", "new": "The chest is full! Here is a new letter.",
     "boat": "Load the letters, and build the word.", "light": "Shine the light, and find this word.", "twins": "Twins!", "wave": "Here comes the wave!",
 }.items(): save("english", f"say-{k}", t, 0.92)
 

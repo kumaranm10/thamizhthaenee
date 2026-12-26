@@ -7,6 +7,17 @@ import { SCENES } from "../../data/art";
 <GamePage subject={SUBJECT} id="treasure" scene={SCENES["treasure"]}>
 <div class="play" id="holes"></div>
   <div class="chest" id="chest"><svg viewBox="-125 -120 250 190" aria-hidden="true"><path d="M-112-34Q-112-112-50-112H50Q112-112 112-34z" fill="#b8692c" /><path d="M-98-36Q0-78 98-36V-20H-98z" fill="#5f3614" /></svg><div class="loot" id="loot"></div><svg class="front" viewBox="-125 -120 250 190" aria-hidden="true"><path d="M-118-24H118V62H-118z" fill="#c97a36" /><path d="M-118-24H118M-80-24V62M80-24V62" stroke="#8a4a1c" stroke-width="11" /><circle r="42" cy="16" fill="#fffaf0" stroke="#ffd44f" stroke-width="7" /><text id="chest-letter" y="33" text-anchor="middle" font-size="58" font-weight="700" fill="#0b3f57">s</text></svg></div>
+  <section class="found play" id="found" aria-label="What did you find?" hidden>
+    <button class="what" id="what" type="button" aria-label="Hear the word again"></button>
+    <div class="quiz">
+      <p class="word" id="word"></p>
+      <p class="q">Does it start with <b class="goal"></b>?</p>
+      <div class="yn">
+        <button id="yes" type="button"><svg viewBox="-125 -120 250 190" aria-hidden="true"><path d="M-112-34Q-112-112-50-112H50Q112-112 112-34z" fill="#b8692c" /><path d="M-118-24H118V62H-118z" fill="#c97a36" /><path d="M-118-24H118M-80-24V62M80-24V62" stroke="#8a4a1c" stroke-width="11" /><circle r="44" cy="14" fill="#fffaf0" stroke="#ffd44f" stroke-width="7" /><text class="goal" y="32" text-anchor="middle" font-size="60" font-weight="700" fill="#0b3f57">s</text></svg><span>Yes</span></button>
+        <button id="no" type="button"><svg viewBox="-125 -120 250 190" aria-hidden="true"><path d="M-104 56Q-70-24 0-30T104 56z" fill="#e6bd7c" /><path d="M-46-86L46 6M46-86L-46 6" stroke="#c93a2b" stroke-width="24" stroke-linecap="round" /></svg><span>No</span></button>
+      </div>
+    </div>
+  </section>
 </GamePage>
 
 <style is:global>
@@ -23,13 +34,32 @@ import { SCENES } from "../../data/art";
 .dug .pit { opacity: 1; }
 .dug .cross { opacity: 0; }
 .dug .find { opacity: 1; transform: none; }
-.gone .find { opacity: 0; }
 .gone { pointer-events: none; }
+.gone .find { opacity: 0; }
+/* while the game waits for a tap, the crosses call out one after another */
+.waiting .hole:not(.dug) .cross { animation: cross 1.8s ease-in-out infinite; animation-delay: calc(var(--i) * 0.3s); }
+@keyframes cross { 0%, 40%, 100% { transform: none; } 20% { transform: scale(1.35) rotate(8deg); } }
+.found { position: absolute; z-index: 13; left: 50%; top: 53%; translate: -50% -50%; display: flex; align-items: center; justify-content: center; gap: 8px 22px; width: min(94cqw, 660px); max-height: 82cqh; padding: 14px 18px 18px; border: 6px solid var(--honey); border-radius: 34px; background: #fff; box-shadow: 0 14px 40px rgba(20, 30, 50, 0.35); text-align: center; }
+.found[hidden] { display: none; }
+.what { flex: none; width: min(34cqw, 48cqh, 230px); padding: 0; border: 0; background: none; cursor: pointer; }
+.what svg { display: block; width: 100%; }
+.word { margin: 0; font-size: clamp(2.2rem, 10cqmin, 3.8rem); line-height: 1.05; font-weight: 700; }
+.word b { color: var(--act); text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 6px; }
+.q { margin: 6px 0 10px; font-size: clamp(1.05rem, 4.4cqmin, 1.4rem); font-weight: 700; }
+.q b { display: inline-grid; place-items: center; min-width: 1.6em; border-radius: 99px; background: #ffd44f; line-height: 1.6; }
+.yn { display: flex; justify-content: center; gap: 14px; }
+.yn button { width: clamp(104px, 30cqmin, 160px); padding: 8px 10px 6px; border: 0; border-radius: 24px; background: #d9f7e6; box-shadow: 0 6px 0 #7fc9a0; color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1.2; cursor: pointer; }
+.yn button:active { transform: translateY(4px); box-shadow: 0 2px 0 #7fc9a0; }
+.yn #no { background: #ffe3dc; box-shadow: 0 6px 0 #e2a596; }
+.yn svg { display: block; width: 72%; margin: 0 auto; }
+@container (max-aspect-ratio: 1 / 1) { .found { flex-direction: column; width: min(90cqw, 440px); } .what { width: min(52cqw, 24cqh); } }
 .chest { position: absolute; z-index: 5; right: 14%; bottom: 5%; width: min(30cqw, 60cqh, 340px); }
 .chest svg { display: block; width: 100%; }
 .chest .front { position: absolute; inset: 0; }
 .loot { position: absolute; left: 14%; right: 14%; top: 14%; display: flex; justify-content: center; }
 .gem { width: 33%; }
+.gem { aspect-ratio: 1; }
+.gem:empty { width: 27%; margin: 2% 3%; border: 4px dashed #ffe9bd; border-radius: 50%; }
 .gem svg { display: block; width: 100%; overflow: visible; }
 @container (max-aspect-ratio: 1 / 1) { #holes { right: 2%; bottom: 25%; } .chest { right: 27%; bottom: 1%; width: 46cqw; } }
 </style>
@@ -46,79 +76,122 @@ import { $, calm, el, game, grab, move, pick, shuffle, speak, wait } from "@thae
   const NEED = 3;
   const holes = $("holes");
   const loot = $("loot");
+  const found = $("found");
   let letter = "s";
+  let hole: HTMLElement | null = null; // what was dug up and still waits for an answer
 
   const g = game({
     id: "treasure",
     rounds: 9,
     round(n) {
-      if (n % NEED) return;
+      close();
+      if (n % NEED) {
+        g.say("Dig another ✖!");
+        void speak("say-more");
+        return;
+      }
       letter = LETTERS[(n / NEED) % LETTERS.length]!;
       $("chest-letter").textContent = letter;
+      document.querySelectorAll(".found .goal").forEach((e) => (e.textContent = letter));
       g.letter(letter);
-      loot.replaceChildren();
+      loot.replaceChildren(...Array.from({ length: NEED }, () => el("gem")));
       const yes = shuffle(SETS[letter]!).slice(0, NEED);
       const no = shuffle(ALL.filter((w) => w[0] !== letter && !(letter === "c" && w[0] === "k") && !(letter === "k" && w[0] === "c"))).slice(0, 3);
       holes.replaceChildren(
-        ...shuffle([...yes, ...no]).map((w) => {
+        ...shuffle([...yes, ...no]).map((w, i) => {
           const h = el("pick hole", `<svg class="pit" viewBox="-90 -95 180 180"><path d="M-82-70Q-96 76 0 80T82-70Q0-52-82-70z" fill="#5f3614"/><path d="M-66-58Q-76 58 0 62T66-58z" fill="#74441c"/></svg><svg class="cross" viewBox="-40 -40 80 80"><path d="M-24-20l48 40M24-20l-48 40" stroke="#c93a2b" stroke-width="14" stroke-linecap="round"/></svg><span class="find">${picture(w)}</span><svg class="spade" viewBox="0 0 60 110"><path d="M30 60V6M18 6h24" stroke="#8a4a1c" stroke-width="9" stroke-linecap="round"/><path d="M12 56h36l-4 34q-14 18-28 0z" fill="#a9bcc4"/></svg>`, "button");
           h.dataset.w = w;
+          h.style.setProperty("--i", String(i));
           h.setAttribute("aria-label", "Dig here");
           h.addEventListener("click", () => void dig(h));
           return h;
         }),
       );
-      ask();
+      g.say(`Find 3 things for “${letter}”.\nTap a ✖ to dig!`);
+      if (n) void speak("say-new", `for/${letter}`, "say-cross");
+      else void speak("say-dig", `for/${letter}`, "say-cross");
     },
     ask,
     guide: () => {
-      const h = holes.querySelector<HTMLElement>(".hole:not(.dug)") ?? holes.querySelector<HTMLElement>(`.hole.dug:not(.gone)[data-w^="${letter}"]`);
+      if (hole) return { from: $(hole.dataset.w![0] === letter ? "yes" : "no") };
+      const h = holes.querySelector<HTMLElement>(".hole:not(.dug)");
       return h ? { from: h } : null;
     },
   });
   function ask() {
-    g.say(`Find 3 things that start with ${letter}`);
-    void speak("say-dig", `for/${letter}`);
+    if (hole) return void speak(`word/${hole.dataset.w}`, "say-start", `name/${letter}`);
+    g.say(`Find 3 things for “${letter}”.\nTap a ✖ to dig!`);
+    void speak("say-dig", `for/${letter}`, "say-cross");
   }
-  /** first tap digs and says what it is; the next tap puts it in the chest */
+  function close() {
+    hole = null;
+    found.hidden = true;
+    holes.classList.add("waiting");
+  }
+  /** a tap digs; what comes up is shown big, with one question */
   async function dig(h: HTMLElement) {
-    if (g.busy || h.classList.contains("gone")) return;
+    if (g.busy || hole || h.classList.contains("dug")) return;
     const w = h.dataset.w as PictureId;
-    if (!h.classList.contains("dug")) {
-      g.busy = true;
-      void g.beeAt(h, 380);
-      await wait(calm ? 0 : 300);
-      squish();
-      h.classList.add("digging");
-      await wait(calm ? 0 : 420);
-      h.classList.remove("digging");
-      h.classList.add("dug");
-      h.setAttribute("aria-label", w);
-      g.busy = false;
-      g.say(`${w}! Does it start with ${letter}?`);
-      void speak(`word/${w}`);
+    g.busy = true;
+    holes.classList.remove("waiting");
+    void g.beeAt(h, 380);
+    await wait(calm ? 0 : 300);
+    squish();
+    h.classList.add("digging");
+    await wait(calm ? 0 : 420);
+    h.classList.remove("digging");
+    h.classList.add("dug");
+    h.setAttribute("aria-label", w);
+    await wait(calm ? 0 : 350);
+    hole = h;
+    $("what").innerHTML = picture(w, w);
+    $("word").innerHTML = `<b>${w[0]}</b>${w.slice(1)}`;
+    found.hidden = false;
+    if (!calm) found.animate([{ transform: "scale(.4)", opacity: 0 }, { transform: "scale(1.05)", opacity: 1, offset: 0.7 }, { transform: "none" }], { duration: 380 });
+    g.say("");
+    g.busy = false;
+    ask();
+  }
+  async function answer(yes: boolean) {
+    if (g.busy || !hole) return;
+    const h = hole;
+    const w = h.dataset.w as PictureId;
+    const fits = w[0] === letter;
+    if (yes !== fits) {
+      await g.wrong(found, false);
+      g.say(`“${w}” starts with “${w[0]}”.`);
+      void speak(`word/${w}`, `name/${w[0]}`);
       return;
     }
-    if (w[0] === letter) {
+    if (!fits) {
+      close();
       h.classList.add("gone");
-      const f = h.querySelector(".find") as HTMLElement;
-      const from = f.getBoundingClientRect();
-      const slot = el("gem", picture(w));
-      loot.appendChild(slot);
-      const to = slot.getBoundingClientRect();
-      const k = from.width / to.width;
-      const w0 = g.world.getBoundingClientRect();
-      const cr = $("chest").getBoundingClientRect();
-      void g.beeAt({ x: cr.left - w0.left - 20, y: cr.top - w0.top }, 700);
-      const fly = slot.animate([{ transform: `translate(${from.left + from.width / 2 - to.left - to.width / 2}px, ${from.top + from.height / 2 - to.top - to.height / 2}px) scale(${k})` }, { transform: `translate(0, -120px) scale(${k * 0.8})`, offset: 0.7 }, { transform: "none" }], { duration: calm ? 1 : 800, easing: "ease-in-out" }).finished;
-      void speak(`name/${letter}`, `word/${w}`);
-      await g.right($("chest"), fly);
-    } else {
-      void speak(`word/${w}`);
-      await g.wrong(h, false);
-      h.classList.add("gone");
-      g.say(`${w} starts with ${w[0]}. Crab takes it!`);
+      g.busy = true;
+      holes.classList.remove("waiting");
+      g.say(`Right! “${w}” is not for “${letter}”.`);
+      await speak("say-not");
+      g.busy = false;
+      close();
+      g.say("Dig another ✖!");
+      void speak("say-more");
+      return;
     }
+    const from = $("what").getBoundingClientRect();
+    close();
+    holes.classList.remove("waiting");
+    h.classList.add("gone");
+    const slot = loot.querySelector<HTMLElement>(".gem:empty")!;
+    slot.innerHTML = picture(w);
+    const to = slot.getBoundingClientRect();
+    const k = from.width / to.width;
+    const w0 = g.world.getBoundingClientRect();
+    const cr = $("chest").getBoundingClientRect();
+    void g.beeAt({ x: cr.left - w0.left - 20, y: cr.top - w0.top }, 700);
+    const fly = slot.animate([{ transform: `translate(${from.left + from.width / 2 - to.left - to.width / 2}px, ${from.top + from.height / 2 - to.top - to.height / 2}px) scale(${k})` }, { transform: `translate(0, -120px) scale(${k * 0.6})`, offset: 0.7 }, { transform: "none" }], { duration: calm ? 1 : 900, easing: "ease-in-out" }).finished;
+    await g.right($("chest"), Promise.all([fly, speak("say-chest")]));
   }
+  $("yes").addEventListener("click", () => void answer(true));
+  $("no").addEventListener("click", () => void answer(false));
+  $("what").addEventListener("click", () => hole && !g.busy && ask());
   void g.beeAt({ x: g.world.clientWidth * 0.2, y: g.world.clientHeight * 0.3 }, 0);
 </script>

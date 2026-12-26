@@ -127,7 +127,12 @@ main {
     display: none;
   }
 }
-@media (max-width: 960px) {
+@media (max-width: 460px) {
+  .brand-name { font-size: 1.05rem; }
+  .site-nav { gap: 3px; }
+  .site-nav a { min-width: 42px; height: 42px; }
+}
+@media (max-width: 1240px) {
   .site-nav span {
     position: absolute;
     width: 1px;
