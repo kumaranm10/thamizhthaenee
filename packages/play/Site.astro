@@ -67,7 +67,7 @@ const up = back ?? { href: "/", name: `${s.name} home` };
         </a>
         {s.extra.slice(0, 2).map((x) => (
           <a href={x.href} aria-current={path.startsWith(x.href) ? "page" : undefined}>
-            <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill={{ "/words/": "#22a06b", "/practice/": "#22a06b", "/p2/": "#c0366a" }[x.href] ?? "#3b82f6"} />{x.href === "/words/" ? <path d="M6 24l7-9 5 6 3-4 5 7z M20 9.500a2.500 2.500 0 1 1 0 .1z" fill="#fff" /> : x.href === "/practice/" ? <path d="M9 23l1-5L21 7l4 4L14 22z" fill="#fff" /> : <text x="16" y={x.href === "/p2/" ? 21.500 : 22.500} text-anchor="middle" font-size={x.href === "/p2/" ? 15 : 18} font-weight="700" fill="#fff">{x.href === "/numbers/" ? "1" : x.href === "/p2/" ? "P2" : "a"}</text>}</svg>
+            {x.badge ? <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill={x.badge[1]} /><text x="16" y="21.500" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">{x.badge[0]}</text></svg> : <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill={{ "/words/": "#22a06b", "/practice/": "#22a06b", "/p2/": "#c0366a" }[x.href] ?? "#3b82f6"} />{x.href === "/words/" ? <path d="M6 24l7-9 5 6 3-4 5 7z M20 9.500a2.500 2.500 0 1 1 0 .1z" fill="#fff" /> : x.href === "/practice/" ? <path d="M9 23l1-5L21 7l4 4L14 22z" fill="#fff" /> : <text x="16" y={x.href === "/p2/" ? 21.500 : 22.500} text-anchor="middle" font-size={x.href === "/p2/" ? 15 : 18} font-weight="700" fill="#fff">{x.href === "/numbers/" ? "1" : x.href === "/p2/" ? "P2" : "a"}</text>}</svg>}
             <span>{x.name}</span>
           </a>
         ))}

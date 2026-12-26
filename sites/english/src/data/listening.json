@@ -1,0 +1,202 @@
+{
+ "pick": [
+  [
+   "The boy is flying a kite.",
+   "🪁",
+   "⚽",
+   "🚲"
+  ],
+  [
+   "She is wearing gloves because it is cold.",
+   "🧤",
+   "🩳",
+   "🕶️"
+  ],
+  [
+   "I would like a slice of pizza, please.",
+   "🍕",
+   "🍔",
+   "🍜"
+  ],
+  [
+   "The doctor is looking at my ear.",
+   "👂",
+   "🦷",
+   "🦶"
+  ],
+  [
+   "We went to school by bus today.",
+   "🚌",
+   "🚗",
+   "🚲"
+  ],
+  [
+   "It is raining. Take your umbrella!",
+   "☔",
+   "☀️",
+   "⛄"
+  ],
+  [
+   "My grandmother has a parrot.",
+   "🦜",
+   "🐱",
+   "🐟"
+  ],
+  [
+   "Dad is not driving. He is cooking.",
+   "👨‍🍳",
+   "🚗",
+   "🏊"
+  ],
+  [
+   "The clock says three o'clock.",
+   "🕒",
+   "🕘",
+   "🕕"
+  ],
+  [
+   "There are two apples and a banana.",
+   "🍎🍎🍌",
+   "🍎🍌🍌",
+   "🍎🍎🍎"
+  ],
+  [
+   "He wanted a dog, but he got a rabbit.",
+   "🐰",
+   "🐶",
+   "🐱"
+  ],
+  [
+   "Turn on the light. It is dark.",
+   "💡",
+   "📺",
+   "🚪"
+  ],
+  [
+   "The mouse is sitting on the cheese.",
+   "🐭🧀",
+   "🐱🥛",
+   "🐶🦴"
+  ],
+  [
+   "She plays the piano every evening.",
+   "🎹",
+   "🎸",
+   "🥁"
+  ],
+  [
+   "I lost my key, not my phone.",
+   "🔑",
+   "📱",
+   "👛"
+  ],
+  [
+   "We crossed the sea in a big ship.",
+   "🚢",
+   "✈️",
+   "🚆"
+  ]
+ ],
+ "notes": [
+  [
+   "Hello, this is Miss Lee. Tomorrow we are going to the museum. Please bring a bottle of water and a hat. You do not need any money.",
+   "What must the children bring?",
+   "Water and a hat",
+   [
+    "Money",
+    "A book"
+   ],
+   "Listen for the word bring"
+  ],
+  [
+   "Hi Sam! The film starts at five o'clock, not at four. Meet me outside the cinema. I will buy the tickets.",
+   "When does the film start?",
+   "At five o'clock",
+   [
+    "At four o'clock",
+    "At nine o'clock"
+   ],
+   "Listen: not at four"
+  ],
+  [
+   "Welcome to the pool. Today the small pool is closed because we are cleaning it. The big pool is open until seven.",
+   "Why is the small pool closed?",
+   "They are cleaning it",
+   [
+    "It is too cold",
+    "It is raining"
+   ],
+   "Listen for the word because"
+  ],
+  [
+   "Mum, I am at Grandpa's house. We are making a kite. Can you come and get me after dinner?",
+   "Where is the child?",
+   "At Grandpa's house",
+   [
+    "At school",
+    "In the park"
+   ],
+   "Listen to the start"
+  ],
+  [
+   "Good morning, shoppers! Bananas are cheap today. Apples cost the same as yesterday. You can find the bread next to the milk.",
+   "What is cheap today?",
+   "Bananas",
+   [
+    "Apples",
+    "Milk"
+   ],
+   "Listen for the word cheap"
+  ],
+  [
+   "My favourite animal is not the lion and not the monkey. It is grey, it is very big, and it has a long trunk.",
+   "Which animal is it?",
+   "The elephant",
+   [
+    "The lion",
+    "The monkey"
+   ],
+   "It is big and grey"
+  ],
+  [
+   "This is the bus to the airport. The next stop is the hospital. Please hold on.",
+   "Where is the bus going to at the end?",
+   "The airport",
+   [
+    "The hospital",
+    "The school"
+   ],
+   "Listen to the first sentence"
+  ],
+  [
+   "On Monday I play tennis. On Wednesday I swim. On Friday I have a music lesson, and at the weekend I rest.",
+   "What happens on Friday?",
+   "A music lesson",
+   [
+    "Tennis",
+    "Swimming"
+   ],
+   "Listen for Friday"
+  ],
+  [
+   "Tara was looking for her blue shoe. It was not under the bed. It was not in the cupboard. Then she saw the dog. It was in his mouth!",
+   "Who had the shoe?",
+   "The dog",
+   [
+    "Tara",
+    "Nobody"
+   ],
+   "Listen to the end"
+  ],
+  [
+   "Boil the water first. Then put in the noodles and wait for three minutes. Add the egg at the end.",
+   "What do you put in last?",
+   "The egg",
+   [
+    "The water",
+    "The noodles"
+   ],
+   "Listen for the end"
+  ]
+ ]
+}

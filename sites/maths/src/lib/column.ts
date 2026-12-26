@@ -5,7 +5,7 @@
  */
 import { $, calm, choices, el, game, move, shuffle, speak, wait } from "@thaenee/play/stage.ts";
 import { cheer, pour, squeak } from "@thaenee/play/sound.ts";
-import { restBee } from "./place";
+import { restBee } from "@thaenee/play/board/place.ts";
 import { num, rnd } from "./say";
 
 const NAME = ["Ones", "Tens", "Hundreds"];

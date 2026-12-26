@@ -5,29 +5,11 @@
 import { calm, choices, pick, shuffle, speak, wait } from "@thaenee/play/stage.ts";
 import type { PictureId } from "@thaenee/ui/pictures.ts";
 import STORIES from "../data/stories.json";
+import type { Q } from "@thaenee/play/board/quiz.ts";
 import * as D from "./draw";
 import { pickSum } from "./column";
 import { money, num, rnd, showMoney, showTime, time } from "./say";
 
-export interface Q {
-  /** the game to practise when this goes wrong */
-  from: string;
-  text: string;
-  voice: string[];
-  /** HTML for the board */
-  art: string;
-  options: string[];
-  right: number;
-  /** shown after a wrong answer */
-  tip: string;
-  /** shown on the board after the right answer, with its voice */
-  done: string;
-  doneVoice?: string[];
-  /** a little show after the right answer (or with the help after a wrong one) */
-  show?: (board: HTMLElement) => Promise<void> | void;
-  /** word answers need wider cards */
-  words?: boolean;
-}
 const art = (...h: string[]) => `<div class="q-art">${h.join("")}</div>`;
 const two = (...h: string[]) => `<div class="q-art two">${h.join("")}</div>`;
 const big = (t: string | number) => `<span class="big">${t}</span>`;

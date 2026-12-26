@@ -39,7 +39,7 @@ export interface Subject {
   games: Game[];
   topics?: Topic[];
   /** pages besides the games: [address, words in the menu bar] */
-  extra: Array<{ href: string; name: string; about: string }>;
+  extra: Array<{ href: string; name: string; about: string; /** letters and colour of its sign in the header */ badge?: [string, string] }>;
 }
 export const nextOf = (s: Subject, id: string): Game => s.games[(s.games.findIndex((g) => g.id === id) + 1) % s.games.length]!;
 

@@ -1,0 +1,442 @@
+{
+ "signs": [
+  [
+   "🏊",
+   "Do not run. The floor is wet.",
+   "What must you do here?",
+   "Walk slowly",
+   [
+    "Run fast",
+    "Swim now"
+   ],
+   "It says: do not run"
+  ],
+  [
+   "📚",
+   "Quiet, please! People are reading.",
+   "Where can you see this?",
+   "In a library",
+   [
+    "In a playground",
+    "At a football match"
+   ],
+   "Where do people read quietly?"
+  ],
+  [
+   "🧸",
+   "Toys: half price today only!",
+   "When are the toys cheap?",
+   "Today",
+   [
+    "Every day",
+    "Next week"
+   ],
+   "Look at the last words: today only"
+  ],
+  [
+   "🦁",
+   "Please do not feed the animals.",
+   "What must you not do?",
+   "Give them food",
+   [
+    "Look at them",
+    "Take photos"
+   ],
+   "To feed means to give food"
+  ],
+  [
+   "🏪",
+   "Open 9 am to 6 pm. Closed on Sundays.",
+   "When can you not go in?",
+   "On Sunday",
+   [
+    "On Monday at 10 am",
+    "On Friday at 5 pm"
+   ],
+   "Closed means you cannot go in"
+  ],
+  [
+   "🚌",
+   "Children under 7 ride free.",
+   "Who does not pay?",
+   "A child of 5",
+   [
+    "A child of 9",
+    "A teacher"
+   ],
+   "Under 7 means younger than 7"
+  ],
+  [
+   "💬",
+   "Hi Ben! I am at the park. Bring your ball. Tina",
+   "What does Tina want?",
+   "Ben's ball",
+   [
+    "Ben's bike",
+    "A new park"
+   ],
+   "Look for the word bring"
+  ],
+  [
+   "📧",
+   "Dear Mum, I missed the bus. Can you fetch me from school? Leo",
+   "Where is Leo?",
+   "At school",
+   [
+    "On the bus",
+    "At home"
+   ],
+   "Where should Mum fetch him from?"
+  ],
+  [
+   "💊",
+   "Take one spoon after breakfast.",
+   "How often do you take it?",
+   "Once in the morning",
+   [
+    "Three times a day",
+    "Before bed"
+   ],
+   "Breakfast comes once a day"
+  ],
+  [
+   "🎂",
+   "Come to my party on Saturday at 3 pm. Bring your swimsuit! Maya",
+   "What will they do at the party?",
+   "Swim",
+   [
+    "Ski",
+    "Paint"
+   ],
+   "What do you wear a swimsuit for?"
+  ],
+  [
+   "🛗",
+   "The lift is broken. Please use the stairs.",
+   "How can you go up?",
+   "Walk up the steps",
+   [
+    "Take the lift",
+    "Wait for a bus"
+   ],
+   "Stairs are steps"
+  ],
+  [
+   "🐶",
+   "Lost: small brown dog with a red collar. Call Mr Tan.",
+   "What is Mr Tan looking for?",
+   "His dog",
+   [
+    "A red bag",
+    "A phone"
+   ],
+   "Lost means he cannot find it"
+  ]
+ ],
+ "stories": [
+  [
+   "🐢",
+   "Kai has a pet turtle. Its name is Pebble. One morning the box was empty! Kai looked under the bed and behind the door. At last he looked in his school bag. Pebble was asleep on a lunch box.",
+   [
+    [
+     "What is Pebble?",
+     "A turtle",
+     [
+      "A bag",
+      "A boy"
+     ],
+     "Read the first two sentences again"
+    ],
+    [
+     "Where did Kai find Pebble?",
+     "In his school bag",
+     [
+      "Under the bed",
+      "Behind the door"
+     ],
+     "Look for the words at last"
+    ],
+    [
+     "What was Pebble doing?",
+     "Sleeping",
+     [
+      "Eating",
+      "Swimming"
+     ],
+     "Asleep means sleeping"
+    ]
+   ]
+  ],
+  [
+   "🌧️",
+   "On Saturday, Nila wanted to go to the beach, but it was raining. She was sad. Her brother put a blue blanket on the floor. “Here is the sea!” he said. They sat in a big box and rowed all afternoon.",
+   [
+    [
+     "Why did Nila not go to the beach?",
+     "It was raining",
+     [
+      "She was ill",
+      "It was Monday"
+     ],
+     "Look for the word but"
+    ],
+    [
+     "What was the sea?",
+     "A blanket",
+     [
+      "A bath",
+      "A box"
+     ],
+     "It was blue and lay on the floor"
+    ],
+    [
+     "What was their boat?",
+     "A box",
+     [
+      "A bed",
+      "A blanket"
+     ],
+     "What did they sit in?"
+    ]
+   ]
+  ],
+  [
+   "🍜",
+   "Every Friday, Grandma makes noodle soup. Jun helps her. He washes the vegetables, and she cuts them, because the knife is sharp. Last Friday Jun put in too much salt. Everyone drank three glasses of water!",
+   [
+    [
+     "When does Grandma make soup?",
+     "Every Friday",
+     [
+      "Every day",
+      "Every Sunday"
+     ],
+     "Look at the first words"
+    ],
+    [
+     "Why does Grandma cut the vegetables?",
+     "The knife is sharp",
+     [
+      "Jun is lazy",
+      "Jun is late"
+     ],
+     "Look after the word because"
+    ],
+    [
+     "Why did everyone drink so much water?",
+     "The soup was too salty",
+     [
+      "The soup was cold",
+      "It was a hot day"
+     ],
+     "What did Jun put in?"
+    ]
+   ]
+  ],
+  [
+   "🦉",
+   "Little Owl was afraid of the dark. “Why do you like the night?” he asked his mother. “Open your eyes and look up,” she said. He saw a thousand stars. After that, Little Owl was the first to wake up every evening.",
+   [
+    [
+     "What was Little Owl afraid of?",
+     "The dark",
+     [
+      "His mother",
+      "The stars"
+     ],
+     "Read the first sentence again"
+    ],
+    [
+     "What did he see when he looked up?",
+     "Many stars",
+     [
+      "The sun",
+      "A plane"
+     ],
+     "A thousand is very many"
+    ],
+    [
+     "How did he feel about the night at the end?",
+     "He liked it",
+     [
+      "He was still afraid",
+      "He was angry"
+     ],
+     "He was the first to wake up"
+    ]
+   ]
+  ],
+  [
+   "🚲",
+   "Aida got a red bicycle for her birthday. At first she fell off again and again. Her father held the seat and ran behind her. On Sunday she looked back. Her father was far away, and he was clapping. She was riding by herself!",
+   [
+    [
+     "What did Aida get?",
+     "A bicycle",
+     [
+      "A ball",
+      "A dress"
+     ],
+     "It is in the first sentence"
+    ],
+    [
+     "What did her father hold?",
+     "The seat",
+     [
+      "Her hand",
+      "The wheel"
+     ],
+     "He ran behind her and held it"
+    ],
+    [
+     "Why was her father clapping?",
+     "She could ride alone",
+     [
+      "She fell off",
+      "She was singing"
+     ],
+     "By herself means alone"
+    ]
+   ]
+  ],
+  [
+   "🐜",
+   "A small ant fell into a river. A bird saw it and dropped a leaf. The ant climbed onto the leaf and was safe. The next day a hunter came with a net to catch the bird. The ant bit his foot. “Ouch!” he shouted, and the bird flew away.",
+   [
+    [
+     "How did the bird help the ant?",
+     "It dropped a leaf",
+     [
+      "It bit the hunter",
+      "It gave it food"
+     ],
+     "What did the bird drop?"
+    ],
+    [
+     "Who wanted to catch the bird?",
+     "A hunter",
+     [
+      "The ant",
+      "A cat"
+     ],
+     "He came with a net"
+    ],
+    [
+     "What does the story teach us?",
+     "Small friends can help too",
+     [
+      "Rivers are deep",
+      "Ants are rude"
+     ],
+     "Think of what the little ant did"
+    ]
+   ]
+  ]
+ ],
+ "cloze": [
+  [
+   "🏫",
+   "My name (0) Hana. I am seven years old and I live (1) a flat. Every morning I (2) to school with my brother. My favourite lesson is art, (3) I love painting.",
+   [
+    [
+     "is",
+     "are",
+     "am"
+    ],
+    [
+     "in",
+     "at",
+     "on"
+    ],
+    [
+     "walk",
+     "walks",
+     "walking"
+    ],
+    [
+     "because",
+     "but",
+     "or"
+    ]
+   ]
+  ],
+  [
+   "🐯",
+   "Last Sunday we (0) to the zoo. There (1) three baby tigers. They were (2) than our cat! I took (3) photos, and then we had ice cream.",
+   [
+    [
+     "went",
+     "go",
+     "goes"
+    ],
+    [
+     "were",
+     "was",
+     "is"
+    ],
+    [
+     "bigger",
+     "big",
+     "biggest"
+    ],
+    [
+     "some",
+     "any",
+     "much"
+    ]
+   ]
+  ],
+  [
+   "🎂",
+   "It is my birthday (0) Friday. I am going to (1) a party. (2) you come? Please bring (3) swimsuit, because we have a small pool.",
+   [
+    [
+     "on",
+     "in",
+     "at"
+    ],
+    [
+     "have",
+     "has",
+     "had"
+    ],
+    [
+     "Can",
+     "Did",
+     "Are"
+    ],
+    [
+     "your",
+     "you",
+     "yours"
+    ]
+   ]
+  ],
+  [
+   "🤒",
+   "Yesterday Tim (0) not go to school because he was ill. His mother gave (1) some medicine. He slept (2) the whole afternoon. Today he feels much (3).",
+   [
+    [
+     "did",
+     "does",
+     "do"
+    ],
+    [
+     "him",
+     "he",
+     "his"
+    ],
+    [
+     "for",
+     "at",
+     "on"
+    ],
+    [
+     "better",
+     "good",
+     "best"
+    ]
+   ]
+  ]
+ ]
+}

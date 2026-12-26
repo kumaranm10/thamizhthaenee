@@ -1,0 +1,258 @@
+{
+ "speak": [
+  [
+   "What is your name? How old are you?",
+   "My name is … I am … years old."
+  ],
+  [
+   "Where do you live? Who lives with you?",
+   "I live in … with …"
+  ],
+  [
+   "What do you like to eat? Why?",
+   "I like … because it is …"
+  ],
+  [
+   "What do you do after school?",
+   "After school I … and then I …"
+  ],
+  [
+   "Tell me about your best friend.",
+   "My friend's name is … He or she likes …"
+  ],
+  [
+   "Which animal would you like to have? Why?",
+   "I would like a … because …"
+  ],
+  [
+   "What did you do last weekend?",
+   "Last weekend I went … I saw …"
+  ],
+  [
+   "What will you do in the holidays?",
+   "In the holidays I will …"
+  ],
+  [
+   "Do you like sunny days or rainy days? Why?",
+   "I like … days because I can …"
+  ],
+  [
+   "Look around you. What can you see?",
+   "I can see a … It is next to …"
+  ],
+  [
+   "What is your favourite game? How do you play it?",
+   "My favourite game is … First you …"
+  ],
+  [
+   "Would you like to live by the sea or in the mountains?",
+   "I would like to live … because …"
+  ]
+ ],
+ "pictures": [
+  [
+   "🍌🐒😂",
+   "A boy, a banana and a monkey",
+   [
+    "boy",
+    "banana",
+    "monkey",
+    "took",
+    "ran",
+    "laughed"
+   ]
+  ],
+  [
+   "🌧️🚌👵",
+   "A rainy day",
+   [
+    "raining",
+    "bus",
+    "old lady",
+    "seat",
+    "gave",
+    "smiled"
+   ]
+  ],
+  [
+   "🐱🌳👩‍🚒",
+   "The cat in the tree",
+   [
+    "cat",
+    "climbed",
+    "afraid",
+    "ladder",
+    "firefighter",
+    "safe"
+   ]
+  ],
+  [
+   "🏖️🌊🏰",
+   "A day at the beach",
+   [
+    "beach",
+    "sand",
+    "castle",
+    "wave",
+    "shouted",
+    "again"
+   ]
+  ],
+  [
+   "🎈🐦😮",
+   "The lost balloon",
+   [
+    "balloon",
+    "wind",
+    "flew",
+    "bird",
+    "brought",
+    "happy"
+   ]
+  ],
+  [
+   "🍰🐕🙈",
+   "Who ate the cake?",
+   [
+    "cake",
+    "table",
+    "empty",
+    "dog",
+    "face",
+    "cream"
+   ]
+  ]
+ ],
+ "notes": [
+  [
+   "Your friend Ana is ill.",
+   "Write to Ana. Ask how she feels. Tell her what you did at school. Say when you will visit her."
+  ],
+  [
+   "Your cousin is coming to visit.",
+   "Write to your cousin. Say what you will do together. Tell him or her what to bring. Ask what he or she likes to eat."
+  ],
+  [
+   "You lost your water bottle at the library.",
+   "Write to the library. Say when you were there. Tell them what the bottle looks like. Ask them to keep it for you."
+  ],
+  [
+   "You got a present from your aunt.",
+   "Write to your aunt. Thank her. Say why you like it. Tell her what you did with it."
+  ]
+ ],
+ "opposites": [
+  [
+   "big",
+   "small"
+  ],
+  [
+   "hot",
+   "cold"
+  ],
+  [
+   "up",
+   "down"
+  ],
+  [
+   "day",
+   "night"
+  ],
+  [
+   "happy",
+   "sad"
+  ],
+  [
+   "fast",
+   "slow"
+  ],
+  [
+   "open",
+   "closed"
+  ],
+  [
+   "old",
+   "young"
+  ],
+  [
+   "full",
+   "empty"
+  ],
+  [
+   "clean",
+   "dirty"
+  ],
+  [
+   "heavy",
+   "light"
+  ],
+  [
+   "long",
+   "short"
+  ],
+  [
+   "wet",
+   "dry"
+  ],
+  [
+   "early",
+   "late"
+  ],
+  [
+   "first",
+   "last"
+  ],
+  [
+   "easy",
+   "difficult"
+  ],
+  [
+   "loud",
+   "quiet"
+  ],
+  [
+   "hard",
+   "soft"
+  ],
+  [
+   "push",
+   "pull"
+  ],
+  [
+   "buy",
+   "sell"
+  ],
+  [
+   "strong",
+   "weak"
+  ],
+  [
+   "inside",
+   "outside"
+  ],
+  [
+   "cheap",
+   "expensive"
+  ],
+  [
+   "same",
+   "different"
+  ],
+  [
+   "always",
+   "never"
+  ],
+  [
+   "laugh",
+   "cry"
+  ],
+  [
+   "remember",
+   "forget"
+  ],
+  [
+   "win",
+   "lose"
+  ]
+ ]
+}

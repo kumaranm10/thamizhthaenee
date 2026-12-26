@@ -3,7 +3,7 @@
 import GamePage from "@thaenee/play/GamePage.astro";
 import { BOARD, SUBJECT } from "../../data/subject";
 import { SCENES } from "../../data/art";
-import "../../lib/board.css";
+import "@thaenee/play/board/board.css";
 
 export const getStaticPaths = () => Object.keys(BOARD).map((id) => ({ params: { id } }));
 const { id } = Astro.params as { id: string };

@@ -1,0 +1,63 @@
+---
+/** The word list: every topic, with how many words the child already knows. */
+import Site from "@thaenee/play/Site.astro";
+import { crumbs } from "@thaenee/play/subject.ts";
+import { SUBJECT } from "../../data/subject";
+import { THEMES } from "../../lib/words";
+const total = THEMES.reduce((n, t) => n + t.words.length, 0);
+const url = `${SUBJECT.url}vocabulary/`;
+---
+
+<Site subject={SUBJECT} title="English Word List for Primary 1, Primary 2 and AEIS" description={`${total} everyday English words in ${THEMES.length} topics for children, each with a simple meaning and a voice. Useful for Primary 1 and 2, AEIS and A2 Key for Schools.`} schema={[crumbs(SUBJECT, "Word list", url), { "@type": "CollectionPage", name: "Word list", url, hasPart: THEMES.map((t) => ({ "@type": "DefinedTermSet", name: t.name, url: `${url}${t.id}/` })) }]}>
+  <main class="page">
+    <h1>Word list</h1>
+    <p class="lead">{total} everyday words in {THEMES.length} topics. Pick one. Tap a star when you know a word.</p>
+    <div class="track" role="progressbar" aria-label="Words known" aria-valuemin="0" aria-valuemax={total} aria-valuenow="0" id="track"><i></i><b id="track-text">0 of {total} words</b></div>
+    <div class="themes">
+      {THEMES.map((t) => <a href={`/vocabulary/${t.id}/`} style={`--c:${t.colour}`} data-words={t.words.map((w) => w[0]).join("|")}><span class="emo" aria-hidden="true">{t.icon}</span><b>{t.name}</b><small><em>0</em> of {t.words.length}</small></a>)}
+    </div>
+    <section class="note">
+      <h2>For parents</h2>
+      <p>We chose these words and wrote the meanings ourselves, around the topics that Primary 1, Primary 2 and the A2 Key for Schools test talk about. The full official list is longer. It is free on the <a href="https://www.cambridgeenglish.org/exams-and-tests/key-for-schools/preparation">Cambridge English website</a>.</p>
+      <p>Five words a day are enough. See the picture, say the word, spell it, and use it in a sentence.</p>
+    </section>
+  </main>
+</Site>
+
+<style>
+  .track { position: relative; height: 46px; margin-bottom: 26px; border-radius: 99px; background: #fff; border: 4px solid #9fe6e6; overflow: hidden; }
+  .track i { position: absolute; inset: 0 auto 0 0; width: 0; background: #ffd44f; transition: width 0.8s; }
+  .track b { position: absolute; inset: 0; display: grid; place-items: center; }
+  .themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px 14px; }
+  .themes a { display: flex; flex-direction: column; align-items: center; padding: 14px 8px 12px; border-radius: 26px; background: #fff; border-bottom: 9px solid var(--c); color: var(--ink); text-align: center; text-decoration: none; line-height: 1.25; }
+  .themes .emo { font-size: 3.4rem; line-height: 1.2; }
+  .themes b { font-size: 1.15rem; }
+  .themes em { font-style: normal; font-weight: 700; }
+  .themes a.full { background: #d9f7e6; }
+  .note { margin-top: 34px; }
+  .note h2 { font-size: 1.5rem; }
+  .note p { max-width: 760px; }
+</style>
+
+<script>
+  import { loadDone } from "@thaenee/play/progress.ts";
+  const show = () => {
+    const done = loadDone();
+    let all = 0;
+    let max = 0;
+    document.querySelectorAll<HTMLElement>(".themes a").forEach((a) => {
+      const w = a.dataset.words!.split("|");
+      const n = w.filter((x) => done.has(`w:${x}`)).length;
+      a.querySelector("em")!.textContent = String(n);
+      a.classList.toggle("full", n === w.length);
+      all += n;
+      max += w.length;
+    });
+    const t = document.getElementById("track")!;
+    t.setAttribute("aria-valuenow", String(all));
+    (t.firstElementChild as HTMLElement).style.width = `${(all / max) * 100}%`;
+    document.getElementById("track-text")!.textContent = `${all} of ${max} words`;
+  };
+  show();
+  window.addEventListener("pageshow", show);
+</script>

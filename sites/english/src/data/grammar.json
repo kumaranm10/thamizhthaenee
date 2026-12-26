@@ -1,0 +1,1538 @@
+{
+ "a-an": [
+  [
+   "I have ___ apple.",
+   "an",
+   [
+    "a",
+    "two"
+   ],
+   "Apple starts with an a sound: a, e, i, o, u take “an”"
+  ],
+  [
+   "She sees ___ bird.",
+   "a",
+   [
+    "an",
+    "some"
+   ],
+   "Bird does not start with a, e, i, o or u"
+  ],
+  [
+   "There is ___ egg in the nest.",
+   "an",
+   [
+    "a",
+    "two"
+   ],
+   "Egg starts with an e sound"
+  ],
+  [
+   "He has ___ umbrella.",
+   "an",
+   [
+    "a",
+    "many"
+   ],
+   "Umbrella starts with a u sound"
+  ],
+  [
+   "It is ___ big elephant.",
+   "a",
+   [
+    "an",
+    "two"
+   ],
+   "Look at the next word: big"
+  ],
+  [
+   "We ate ___ orange.",
+   "an",
+   [
+    "a",
+    "some"
+   ],
+   "Orange starts with an o sound"
+  ],
+  [
+   "Mum bought ___ new car.",
+   "a",
+   [
+    "an",
+    "two"
+   ],
+   "New starts with n"
+  ],
+  [
+   "Dad is ___ engineer.",
+   "an",
+   [
+    "a",
+    "the"
+   ],
+   "Engineer starts with an e sound"
+  ],
+  [
+   "I waited for ___ hour.",
+   "an",
+   [
+    "a",
+    "two"
+   ],
+   "The h in hour is silent. We hear “our”"
+  ],
+  [
+   "Look at ___ moon!",
+   "the",
+   [
+    "a",
+    "an"
+   ],
+   "There is only one moon, so we say “the”"
+  ],
+  [
+   "I have a cat. ___ cat is black.",
+   "The",
+   [
+    "A",
+    "An"
+   ],
+   "We know which cat now, so we say “the”"
+  ],
+  [
+   "She wears ___ uniform.",
+   "a",
+   [
+    "an",
+    "two"
+   ],
+   "Uniform starts with a “you” sound"
+  ],
+  [
+   "Close ___ door, please.",
+   "the",
+   [
+    "an",
+    "two"
+   ],
+   "Both of us know which door"
+  ],
+  [
+   "He wants ___ ice cream.",
+   "an",
+   [
+    "a",
+    "two"
+   ],
+   "Ice starts with an i sound"
+  ]
+ ],
+ "plurals": [
+  [
+   "I have two ___.",
+   "cats",
+   [
+    "cat",
+    "cates"
+   ],
+   "More than one cat: add s"
+  ],
+  [
+   "There are three ___ on the shelf.",
+   "boxes",
+   [
+    "box",
+    "boxs"
+   ],
+   "Words ending in x take es"
+  ],
+  [
+   "Two ___ are playing.",
+   "children",
+   [
+    "child",
+    "childs"
+   ],
+   "One child, two children"
+  ],
+  [
+   "The ___ stop here.",
+   "buses",
+   [
+    "bus",
+    "buss"
+   ],
+   "Words ending in s take es"
+  ],
+  [
+   "I brush my ___ every day.",
+   "teeth",
+   [
+    "tooths",
+    "toothes"
+   ],
+   "One tooth, two teeth"
+  ],
+  [
+   "We saw five ___ at the farm.",
+   "sheep",
+   [
+    "sheeps",
+    "sheepes"
+   ],
+   "One sheep, five sheep: it does not change"
+  ],
+  [
+   "My ___ are cold.",
+   "feet",
+   [
+    "foots",
+    "foot"
+   ],
+   "One foot, two feet"
+  ],
+  [
+   "The ___ are crying.",
+   "babies",
+   [
+    "babys",
+    "baby"
+   ],
+   "Change y to ies"
+  ],
+  [
+   "Three ___ are talking.",
+   "women",
+   [
+    "womans",
+    "woman"
+   ],
+   "One woman, three women"
+  ],
+  [
+   "Three ___ fell off the tree.",
+   "branches",
+   [
+    "branch",
+    "branchs"
+   ],
+   "Words ending in ch take es"
+  ],
+  [
+   "Look at those ___!",
+   "butterflies",
+   [
+    "butterfly",
+    "butterflys"
+   ],
+   "Change y to ies"
+  ],
+  [
+   "There are two ___ on the table.",
+   "knives",
+   [
+    "knife",
+    "knifes"
+   ],
+   "Change fe to ves"
+  ],
+  [
+   "The cat ran after the ___.",
+   "mice",
+   [
+    "mouses",
+    "mices"
+   ],
+   "One mouse, two mice"
+  ],
+  [
+   "We have four ___ at home.",
+   "chairs",
+   [
+    "chair",
+    "chaires"
+   ],
+   "More than one chair: add s"
+  ]
+ ],
+ "he-she": [
+  [
+   "Ravi is my brother. ___ is ten.",
+   "He",
+   [
+    "She",
+    "It"
+   ],
+   "Ravi is a boy"
+  ],
+  [
+   "Mei has a kite. ___ likes it.",
+   "She",
+   [
+    "Her",
+    "Hers"
+   ],
+   "She does the action"
+  ],
+  [
+   "Look at the dog. ___ is wet.",
+   "It",
+   [
+    "They",
+    "We"
+   ],
+   "One animal: it"
+  ],
+  [
+   "Tom and I are friends. ___ play together.",
+   "We",
+   [
+    "They",
+    "He"
+   ],
+   "Tom and I means we"
+  ],
+  [
+   "The birds are hungry. ___ want food.",
+   "They",
+   [
+    "It",
+    "She"
+   ],
+   "More than one: they"
+  ],
+  [
+   "This is my bag. It is ___.",
+   "mine",
+   [
+    "my",
+    "me"
+   ],
+   "Mine stands alone at the end"
+  ],
+  [
+   "Give the book to ___, please.",
+   "me",
+   [
+    "I",
+    "my"
+   ],
+   "After “to” we say me"
+  ],
+  [
+   "That is Anna. I know ___.",
+   "her",
+   [
+    "she",
+    "hers"
+   ],
+   "Anna is a girl, and she comes after the verb"
+  ],
+  [
+   "Where is Dad? I cannot see ___.",
+   "him",
+   [
+    "he",
+    "his"
+   ],
+   "Dad comes after the verb: him"
+  ],
+  [
+   "The children lost ___ ball.",
+   "their",
+   [
+    "they",
+    "them"
+   ],
+   "The ball belongs to them"
+  ],
+  [
+   "Sam has a cat. ___ cat is white.",
+   "His",
+   [
+    "He",
+    "Him"
+   ],
+   "The cat belongs to Sam"
+  ],
+  [
+   "Lina is washing ___ hands.",
+   "her",
+   [
+    "she",
+    "him"
+   ],
+   "The hands belong to Lina"
+  ],
+  [
+   "We are going home. Dad is waiting for ___.",
+   "us",
+   [
+    "we",
+    "our"
+   ],
+   "After “for” we say us"
+  ],
+  [
+   "I made the cake by ___.",
+   "myself",
+   [
+    "me",
+    "mine"
+   ],
+   "Nobody helped me: by myself"
+  ]
+ ],
+ "is-are": [
+  [
+   "I ___ seven years old.",
+   "am",
+   [
+    "is",
+    "are"
+   ],
+   "I am"
+  ],
+  [
+   "The sky ___ blue.",
+   "is",
+   [
+    "are",
+    "am"
+   ],
+   "One sky: is"
+  ],
+  [
+   "My shoes ___ dirty.",
+   "are",
+   [
+    "is",
+    "am"
+   ],
+   "More than one shoe: are"
+  ],
+  [
+   "You ___ my best friend.",
+   "are",
+   [
+    "is",
+    "am"
+   ],
+   "You are"
+  ],
+  [
+   "There ___ a frog in the pond.",
+   "is",
+   [
+    "are",
+    "am"
+   ],
+   "One frog: there is"
+  ],
+  [
+   "There ___ six eggs in the box.",
+   "are",
+   [
+    "is",
+    "am"
+   ],
+   "Six eggs: there are"
+  ],
+  [
+   "Tim and Jo ___ late.",
+   "are",
+   [
+    "is",
+    "am"
+   ],
+   "Two people: are"
+  ],
+  [
+   "The milk ___ in the fridge.",
+   "is",
+   [
+    "are",
+    "am"
+   ],
+   "We cannot count milk, so it takes is"
+  ],
+  [
+   "Yesterday I ___ at the zoo.",
+   "was",
+   [
+    "am",
+    "were"
+   ],
+   "Yesterday: I was"
+  ],
+  [
+   "Last night the stars ___ bright.",
+   "were",
+   [
+    "are",
+    "was"
+   ],
+   "Last night, and more than one: were"
+  ],
+  [
+   "It ___ cold last week.",
+   "was",
+   [
+    "is",
+    "were"
+   ],
+   "Last week: it was"
+  ],
+  [
+   "We ___ at school yesterday.",
+   "were",
+   [
+    "are",
+    "was"
+   ],
+   "Yesterday: we were"
+  ],
+  [
+   "My sister and I ___ not hungry now.",
+   "are",
+   [
+    "am",
+    "is"
+   ],
+   "Two people, now: are"
+  ],
+  [
+   "Everyone ___ here today.",
+   "is",
+   [
+    "are",
+    "am"
+   ],
+   "Everyone takes is"
+  ]
+ ],
+ "doing-now": [
+  [
+   "Look! The baby ___.",
+   "is sleeping",
+   [
+    "sleeps",
+    "slept"
+   ],
+   "Look! It is happening now"
+  ],
+  [
+   "She ___ to school every day.",
+   "walks",
+   [
+    "walk",
+    "walking"
+   ],
+   "Every day, and she: add s"
+  ],
+  [
+   "They ___ football on Sundays.",
+   "play",
+   [
+    "plays",
+    "playing"
+   ],
+   "They play, with no s"
+  ],
+  [
+   "Listen! Someone ___.",
+   "is singing",
+   [
+    "sings",
+    "sang"
+   ],
+   "Listen! It is happening now"
+  ],
+  [
+   "The sun ___ in the east.",
+   "rises",
+   [
+    "rise",
+    "rising"
+   ],
+   "It is always true: rises"
+  ],
+  [
+   "I ___ my teeth every morning.",
+   "brush",
+   [
+    "brushes",
+    "brushing"
+   ],
+   "I brush, with no es"
+  ],
+  [
+   "Dad ___ dinner now.",
+   "is cooking",
+   [
+    "cooks",
+    "cooked"
+   ],
+   "Now: is cooking"
+  ],
+  [
+   "We ___ our homework at the moment.",
+   "are doing",
+   [
+    "do",
+    "does"
+   ],
+   "At the moment: are doing"
+  ],
+  [
+   "He ___ like onions.",
+   "does not",
+   [
+    "do not",
+    "is not"
+   ],
+   "He does not"
+  ],
+  [
+   "Cows ___ grass.",
+   "eat",
+   [
+    "eats",
+    "eating"
+   ],
+   "Cows: more than one, so no s"
+  ],
+  [
+   "My mother ___ in a bank.",
+   "works",
+   [
+    "work",
+    "working"
+   ],
+   "My mother is one person: add s"
+  ],
+  [
+   "Be quiet! The teacher ___.",
+   "is talking",
+   [
+    "talks",
+    "talked"
+   ],
+   "It is happening now"
+  ],
+  [
+   "Ben ___ TV after dinner.",
+   "watches",
+   [
+    "watch",
+    "watchs"
+   ],
+   "Watch ends in ch: add es"
+  ],
+  [
+   "The bee ___ from flower to flower.",
+   "flies",
+   [
+    "flys",
+    "fly"
+   ],
+   "Change y to ies"
+  ]
+ ],
+ "yesterday": [
+  [
+   "Yesterday we ___ to the beach.",
+   "went",
+   [
+    "go",
+    "goed"
+   ],
+   "Go changes to went"
+  ],
+  [
+   "I ___ a big fish last week.",
+   "saw",
+   [
+    "see",
+    "seed"
+   ],
+   "See changes to saw"
+  ],
+  [
+   "She ___ her bag on the bus.",
+   "left",
+   [
+    "leaved",
+    "leave"
+   ],
+   "Leave changes to left"
+  ],
+  [
+   "He ___ the ball over the wall.",
+   "kicked",
+   [
+    "kick",
+    "kickd"
+   ],
+   "Add ed"
+  ],
+  [
+   "Mum ___ a cake last Sunday.",
+   "made",
+   [
+    "make",
+    "maked"
+   ],
+   "Make changes to made"
+  ],
+  [
+   "The baby ___ all night.",
+   "cried",
+   [
+    "cryed",
+    "cry"
+   ],
+   "Change y to ied"
+  ],
+  [
+   "We ___ pizza for dinner last night.",
+   "ate",
+   [
+    "eat",
+    "eated"
+   ],
+   "Eat changes to ate"
+  ],
+  [
+   "I ___ my new shoes yesterday.",
+   "wore",
+   [
+    "wear",
+    "weared"
+   ],
+   "Wear changes to wore"
+  ],
+  [
+   "The dog ___ after the cat.",
+   "ran",
+   [
+    "runned",
+    "run"
+   ],
+   "Run changes to ran"
+  ],
+  [
+   "Grandpa ___ us a story last night.",
+   "told",
+   [
+    "tell",
+    "telled"
+   ],
+   "Tell changes to told"
+  ],
+  [
+   "They ___ the bus this morning.",
+   "missed",
+   [
+    "miss",
+    "misses"
+   ],
+   "Add ed"
+  ],
+  [
+   "I ___ asleep when the phone rang.",
+   "was",
+   [
+    "am",
+    "were"
+   ],
+   "It happened before now: I was"
+  ],
+  [
+   "She ___ reading when I came in.",
+   "was",
+   [
+    "is",
+    "were"
+   ],
+   "She was reading, then I came in"
+  ],
+  [
+   "Did you ___ your homework?",
+   "do",
+   [
+    "did",
+    "done"
+   ],
+   "After “did” we use the first form: do"
+  ]
+ ],
+ "where-is-it": [
+  [
+   "The cat is ___ the box.",
+   "in",
+   [
+    "on",
+    "under"
+   ],
+   "It is inside"
+  ],
+  [
+   "The cat is ___ the box.",
+   "on",
+   [
+    "in",
+    "behind"
+   ],
+   "It is on top"
+  ],
+  [
+   "The cat is ___ the table.",
+   "under",
+   [
+    "on",
+    "in"
+   ],
+   "The table is over the cat"
+  ],
+  [
+   "The cat is ___ the box.",
+   "behind",
+   [
+    "in front of",
+    "on"
+   ],
+   "The box hides a part of the cat"
+  ],
+  [
+   "The cat is ___ the box.",
+   "next to",
+   [
+    "under",
+    "in"
+   ],
+   "They are side by side"
+  ],
+  [
+   "The cat is ___ the boxes.",
+   "between",
+   [
+    "behind",
+    "on"
+   ],
+   "One box on each side"
+  ],
+  [
+   "The cat is ___ the box.",
+   "in front of",
+   [
+    "behind",
+    "under"
+   ],
+   "The cat hides a part of the box"
+  ],
+  [
+   "We have lunch ___ noon.",
+   "at",
+   [
+    "on",
+    "in"
+   ],
+   "A clock time takes at"
+  ],
+  [
+   "My birthday is ___ May.",
+   "in",
+   [
+    "on",
+    "at"
+   ],
+   "A month takes in"
+  ],
+  [
+   "School starts ___ Monday.",
+   "on",
+   [
+    "in",
+    "at"
+   ],
+   "A day takes on"
+  ],
+  [
+   "We go home ___ school.",
+   "after",
+   [
+    "between",
+    "under"
+   ],
+   "First school, then home"
+  ],
+  [
+   "Wash your hands ___ you eat.",
+   "before",
+   [
+    "under",
+    "behind"
+   ],
+   "First wash, then eat"
+  ],
+  [
+   "He walked ___ the bridge.",
+   "across",
+   [
+    "between",
+    "at"
+   ],
+   "From one side to the other"
+  ],
+  [
+   "I went to the zoo ___ my dad.",
+   "with",
+   [
+    "by",
+    "at"
+   ],
+   "My dad came too"
+  ]
+ ],
+ "bigger": [
+  [
+   "An elephant is ___ than a cat.",
+   "bigger",
+   [
+    "big",
+    "biggest"
+   ],
+   "Two things: add er"
+  ],
+  [
+   "The giraffe is the ___ animal of all.",
+   "tallest",
+   [
+    "taller",
+    "tall"
+   ],
+   "Best of all: add est"
+  ],
+  [
+   "My bag is ___ than yours.",
+   "heavier",
+   [
+    "heavy",
+    "heaviest"
+   ],
+   "Change y to ier"
+  ],
+  [
+   "This is the ___ day of my life!",
+   "happiest",
+   [
+    "happier",
+    "happy"
+   ],
+   "Best of all, y changes to iest"
+  ],
+  [
+   "Ice cream is good, but cake is ___.",
+   "better",
+   [
+    "gooder",
+    "best"
+   ],
+   "Good, better, best"
+  ],
+  [
+   "This book is ___ than that one.",
+   "more interesting",
+   [
+    "interestinger",
+    "most interesting"
+   ],
+   "Long words take more"
+  ],
+  [
+   "A cheetah runs ___ than a lion.",
+   "faster",
+   [
+    "fast",
+    "fastest"
+   ],
+   "Two animals: add er"
+  ],
+  [
+   "Today is ___ than yesterday.",
+   "hotter",
+   [
+    "hot",
+    "hottest"
+   ],
+   "Double the t, add er"
+  ],
+  [
+   "That was the ___ film I have ever seen.",
+   "worst",
+   [
+    "bad",
+    "worse"
+   ],
+   "Bad, worse, worst"
+  ],
+  [
+   "Maya is as ___ as her brother.",
+   "tall",
+   [
+    "taller",
+    "tallest"
+   ],
+   "Between as and as the word does not change"
+  ],
+  [
+   "The snail is the ___ of the three.",
+   "slowest",
+   [
+    "slower",
+    "slow"
+   ],
+   "Best of three: add est"
+  ],
+  [
+   "Feathers are ___ than stones.",
+   "lighter",
+   [
+    "light",
+    "lightest"
+   ],
+   "Two things: add er"
+  ],
+  [
+   "Please drive ___.",
+   "slowly",
+   [
+    "slow",
+    "slower than"
+   ],
+   "It tells us how: slowly"
+  ],
+  [
+   "She sings ___.",
+   "beautifully",
+   [
+    "beautiful",
+    "beauty"
+   ],
+   "It tells us how: beautifully"
+  ]
+ ],
+ "some-many": [
+  [
+   "How ___ apples are there?",
+   "many",
+   [
+    "much",
+    "any"
+   ],
+   "We can count apples: many"
+  ],
+  [
+   "How ___ milk is left?",
+   "much",
+   [
+    "many",
+    "few"
+   ],
+   "We cannot count milk: much"
+  ],
+  [
+   "There is ___ juice in the glass.",
+   "some",
+   [
+    "many",
+    "any"
+   ],
+   "Yes, there is: some"
+  ],
+  [
+   "There are not ___ biscuits left.",
+   "any",
+   [
+    "some",
+    "much"
+   ],
+   "With not we use any"
+  ],
+  [
+   "Do you have ___ brothers?",
+   "any",
+   [
+    "much",
+    "a"
+   ],
+   "In this question we use any"
+  ],
+  [
+   "I have ___ friends at school.",
+   "many",
+   [
+    "much",
+    "any"
+   ],
+   "We can count friends: many"
+  ],
+  [
+   "Would you like ___ tea?",
+   "some",
+   [
+    "many",
+    "a"
+   ],
+   "When we offer, we say some"
+  ],
+  [
+   "There is not ___ time. Hurry!",
+   "much",
+   [
+    "many",
+    "few"
+   ],
+   "We cannot count time here: much"
+  ],
+  [
+   "He bought a ___ of bread.",
+   "loaf",
+   [
+    "glass",
+    "cups"
+   ],
+   "Bread comes in a loaf"
+  ],
+  [
+   "I drank a ___ of water.",
+   "glass",
+   [
+    "loaf",
+    "slices"
+   ],
+   "Water comes in a glass"
+  ],
+  [
+   "___ of the children are here. No one is away.",
+   "All",
+   [
+    "None",
+    "Any"
+   ],
+   "No one is away: all"
+  ],
+  [
+   "Only a ___ people came.",
+   "few",
+   [
+    "much",
+    "little"
+   ],
+   "We can count people: a few"
+  ],
+  [
+   "She ate two ___ of cake.",
+   "slices",
+   [
+    "slice",
+    "loafs"
+   ],
+   "Two: slices"
+  ],
+  [
+   "___ child has a book.",
+   "Every",
+   [
+    "All",
+    "Many"
+   ],
+   "One by one: every child"
+  ]
+ ],
+ "can-must": [
+  [
+   "Fish ___ swim.",
+   "can",
+   [
+    "must",
+    "may not"
+   ],
+   "They know how to"
+  ],
+  [
+   "You ___ stop at a red light.",
+   "must",
+   [
+    "can",
+    "might"
+   ],
+   "It is a rule"
+  ],
+  [
+   "A baby ___ drive a car.",
+   "cannot",
+   [
+    "must",
+    "should"
+   ],
+   "It is not able to"
+  ],
+  [
+   "You look ill. You ___ see a doctor.",
+   "should",
+   [
+    "cannot",
+    "did"
+   ],
+   "It is good advice"
+  ],
+  [
+   "___ I have some water, please?",
+   "May",
+   [
+    "Must",
+    "Will not"
+   ],
+   "You ask politely"
+  ],
+  [
+   "Tomorrow we ___ visit Grandma.",
+   "will",
+   [
+    "did",
+    "are"
+   ],
+   "Tomorrow: will"
+  ],
+  [
+   "You ___ run near the pool. It is wet.",
+   "must not",
+   [
+    "must",
+    "can"
+   ],
+   "It is dangerous"
+  ],
+  [
+   "When I was three, I ___ not swim.",
+   "could",
+   [
+    "can",
+    "will"
+   ],
+   "Then, not now: could"
+  ],
+  [
+   "___ you help me, please?",
+   "Could",
+   [
+    "Must",
+    "May"
+   ],
+   "You ask politely"
+  ],
+  [
+   "Take a coat. It ___ rain.",
+   "might",
+   [
+    "cannot",
+    "did"
+   ],
+   "Perhaps it will"
+  ],
+  [
+   "Do not worry. I ___ help you.",
+   "will",
+   [
+    "did",
+    "was"
+   ],
+   "A promise: will"
+  ],
+  [
+   "We ___ be quiet in the library.",
+   "must",
+   [
+    "cannot",
+    "did"
+   ],
+   "It is a rule"
+  ],
+  [
+   "Birds have wings, so they ___ fly.",
+   "can",
+   [
+    "should not",
+    "must not"
+   ],
+   "They are able to"
+  ],
+  [
+   "I ___ going to paint a picture.",
+   "am",
+   [
+    "will",
+    "can"
+   ],
+   "I am going to"
+  ]
+ ],
+ "joining": [
+  [
+   "I like tea ___ coffee.",
+   "and",
+   [
+    "but",
+    "because"
+   ],
+   "Both of them: and"
+  ],
+  [
+   "She is small ___ very strong.",
+   "but",
+   [
+    "or",
+    "so"
+   ],
+   "A surprise: but"
+  ],
+  [
+   "Do you want rice ___ noodles?",
+   "or",
+   [
+    "so",
+    "because"
+   ],
+   "Choose one: or"
+  ],
+  [
+   "I stayed at home ___ I was ill.",
+   "because",
+   [
+    "but",
+    "or"
+   ],
+   "It tells us why"
+  ],
+  [
+   "It was raining, ___ we took umbrellas.",
+   "so",
+   [
+    "because",
+    "or"
+   ],
+   "It tells us what happened next"
+  ],
+  [
+   "I was sleeping ___ the phone rang.",
+   "when",
+   [
+    "or",
+    "so"
+   ],
+   "At that time: when"
+  ],
+  [
+   "You will be late ___ you do not hurry.",
+   "if",
+   [
+    "but",
+    "or"
+   ],
+   "It may or may not happen: if"
+  ],
+  [
+   "Wash your hands ___ you eat.",
+   "before",
+   [
+    "because",
+    "but"
+   ],
+   "First wash, then eat"
+  ],
+  [
+   "He ran fast, ___ he missed the bus.",
+   "but",
+   [
+    "because",
+    "or"
+   ],
+   "Not what he wanted: but"
+  ],
+  [
+   "Take a hat ___ it is sunny.",
+   "because",
+   [
+    "but",
+    "or"
+   ],
+   "It tells us why"
+  ],
+  [
+   "We ate dinner, ___ then we played.",
+   "and",
+   [
+    "or",
+    "because"
+   ],
+   "One thing after the other"
+  ],
+  [
+   "I will wait ___ you come back.",
+   "until",
+   [
+    "because",
+    "but"
+   ],
+   "Up to that time"
+  ],
+  [
+   "She was tired, ___ she went to bed.",
+   "so",
+   [
+    "but",
+    "or"
+   ],
+   "It tells us what she did about it"
+  ],
+  [
+   "Hurry up, ___ we will miss the train.",
+   "or",
+   [
+    "because",
+    "but"
+   ],
+   "If not, this will happen"
+  ]
+ ],
+ "question-words": [
+  [
+   "___ is your name?",
+   "What",
+   [
+    "Who",
+    "Where"
+   ],
+   "The answer is a name"
+  ],
+  [
+   "___ is that man? He is my uncle.",
+   "Who",
+   [
+    "What",
+    "When"
+   ],
+   "The answer is a person"
+  ],
+  [
+   "___ do you live? In Singapore.",
+   "Where",
+   [
+    "When",
+    "Who"
+   ],
+   "The answer is a place"
+  ],
+  [
+   "___ is your birthday? In June.",
+   "When",
+   [
+    "Where",
+    "Who"
+   ],
+   "The answer is a time"
+  ],
+  [
+   "___ are you crying? I lost my toy.",
+   "Why",
+   [
+    "Who",
+    "Where"
+   ],
+   "The answer gives a reason"
+  ],
+  [
+   "___ old are you? I am seven.",
+   "How",
+   [
+    "What",
+    "Who"
+   ],
+   "How old"
+  ],
+  [
+   "___ bag is this? It is Mina's.",
+   "Whose",
+   [
+    "Who",
+    "Where"
+   ],
+   "It asks who it belongs to"
+  ],
+  [
+   "___ do you go to school? By bus.",
+   "How",
+   [
+    "Who",
+    "What"
+   ],
+   "The answer tells us the way"
+  ],
+  [
+   "___ one do you want, red or blue?",
+   "Which",
+   [
+    "Who",
+    "When"
+   ],
+   "You choose from a few"
+  ],
+  [
+   "___ many legs does a spider have?",
+   "How",
+   [
+    "What",
+    "Which"
+   ],
+   "How many"
+  ],
+  [
+   "___ is the library? Next to the bank.",
+   "Where",
+   [
+    "When",
+    "Why"
+   ],
+   "The answer is a place"
+  ],
+  [
+   "___ is the time? It is six o'clock.",
+   "What",
+   [
+    "When",
+    "How"
+   ],
+   "What is the time?"
+  ],
+  [
+   "___ does the film start? At seven.",
+   "When",
+   [
+    "Where",
+    "Who"
+   ],
+   "The answer is a time"
+  ],
+  [
+   "___ are you doing? I am drawing.",
+   "What",
+   [
+    "Who",
+    "Where"
+   ],
+   "The answer is an action"
+  ]
+ ]
+}

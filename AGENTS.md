@@ -6,7 +6,7 @@ Thamizh Thaenee is a family of free learning sites for children aged about 3 to 
 |---|---|---|
 | `sites/home` | Front door: one screen linking to every subject | thamizhthaenee.com |
 | `sites/tamil` | Tamil letters through games (own `AGENTS.md`) | tamil.thamizhthaenee.com |
-| `sites/english` | First letters and words: Honey Harbour | english.thamizhthaenee.com |
+| `sites/english` | First letters to the end of Primary 2, by topic: Honey Harbour | english.thamizhthaenee.com |
 | `sites/maths` | Counting to the end of Primary 2, by topic: Number Town | maths.thamizhthaenee.com |
 | `packages/ui` | Shared look: Thenee the bee, hills, balloons, the word pictures | |
 | `packages/play` | The game kit: stage, sound, dragging, tracing, honey jars, header, home page | |
@@ -49,6 +49,15 @@ site map read all of them through `sites/home/src/data/all.ts`, so a new subject
 - `src/pages/practice.astro` makes the printable sheets, `src/pages/p2.astro` the Primary 2 checklist and challenge.
 - The topics follow the public Primary 1 and 2 syllabus of the Ministry of Education, Singapore. Say plainly that the site is independent. Never copy questions from exam papers or books.
 - `tests/maths.test.ts` makes thousands of questions and checks answers, wording and voices.
+
+## English games
+
+- What the games ask is data: `sites/english/src/data/` has `vocabulary.json` (word, emoji, meaning), `grammar.json` (sentence with ___, answer, two wrong words, reason), `sentences.json`, `reading.json`, `listening.json` and `writing.json`. Add lines there, then make the voices. No code is needed. Add new lines at the end of a list: the voices are numbered.
+- Only one answer may be right. Read every sentence with each wrong word before adding it.
+- Words that are too close to stand next to each other (hat and cap) are listed in `CLOSE` in `src/lib/words.ts`.
+- `/aeis/` states official rules with the date they were checked. Check them again every year on the linked pages.
+- The word list is our own choice with our own meanings. Do not copy the Cambridge list or any exam paper.
+- The board, quiz and put-in-order engines are shared: `packages/play/board/`.
 
 ## Voices
 

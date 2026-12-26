@@ -3,7 +3,7 @@ import { $, calm, choices, el, game, move, pick, shuffle, speak, wait } from "@t
 import { cheer, squeak } from "@thaenee/play/sound.ts";
 import { picture, type PictureId } from "@thaenee/ui/pictures.ts";
 import * as D from "./draw";
-import { restBee } from "./place";
+import { restBee } from "@thaenee/play/board/place.ts";
 import { money, num, rnd, showMoney, showTime, time } from "./say";
 
 const OK = '<button class="okay" type="button" id="okay" aria-label="Done"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 21l9 9 16-19" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></button>';

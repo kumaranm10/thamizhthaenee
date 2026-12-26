@@ -1,0 +1,136 @@
+---
+/** Practice sheets: new every time, made in the browser, ready to print, with an answer page. */
+import Site from "@thaenee/play/Site.astro";
+import { crumbs } from "@thaenee/play/subject.ts";
+import { SUBJECT } from "../data/subject";
+const KINDS = [["words", "Words and meanings"], ["spelling", "Spelling"], ["opposites", "Opposites"], ["grammar", "Grammar mix"], ["past", "Yesterday"], ["marks", "Capitals and full stops"], ["order", "Sentence order"], ["reading", "Reading"], ["picture", "Picture story"], ["message", "Message"], ["speaking", "Speaking cards"]];
+---
+
+<Site subject={SUBJECT} title="Printable English Practice Sheets for Primary 1 and 2" description="Make free English sheets and print them: spelling, words and meanings, grammar, capital letters, reading, a picture story, a message and speaking cards. With answers." schema={[crumbs(SUBJECT, "Practice sheets", `${SUBJECT.url}practice/`)]}>
+  <main class="page">
+    <div class="tools">
+      <h1>Practice sheets</h1>
+      <p class="lead">Pick a topic, then print. Every sheet is new, and the answers are on their own page.</p>
+      <p class="kinds" role="group" aria-label="Topic">{KINDS.map(([k, n], i) => <button type="button" data-k={k} aria-pressed={i === 0 ? "true" : "false"}>{n}</button>)}</p>
+      <p class="do"><button class="big-btn" id="print" type="button">Print</button><button class="big-btn second" id="fresh" type="button">New sheet</button><label><input type="checkbox" id="answers" checked /> Answer page</label></p>
+    </div>
+    <div id="sheets"></div>
+  </main>
+</Site>
+
+<style is:global>
+  .kinds { display: flex; flex-wrap: wrap; gap: 10px; }
+  .kinds button { min-height: 48px; padding: 0 18px; border: 3px solid var(--deep); border-radius: 99px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+  .kinds [aria-pressed="true"] { background: var(--deep); color: #fff; }
+  .do { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 18px 0 24px; }
+  .do .big-btn { min-height: 58px; font-size: 1.3rem; }
+  .do .second { background: var(--deep); box-shadow: 0 7px 0 var(--deep2); }
+  .do label { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 700; }
+  .do input { width: 26px; height: 26px; }
+  .sheet { max-width: 820px; margin: 0 auto 24px; padding: 26px clamp(14px, 4vw, 34px); border-radius: 12px; background: #fff; color: #0b2a38; box-shadow: 0 6px 22px rgba(10, 50, 70, 0.14); font-size: 1.15rem; line-height: 1.5; }
+  .sheet header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-bottom: 8px; border-bottom: 3px solid #0b2a38; font-weight: 700; }
+  .sheet h2 { font-size: 1.4rem; }
+  .sheet .how { margin: 12px 0 4px; font-weight: 700; }
+  .sheet ol { margin: 10px 0 0; padding-left: 1.6em; }
+  .sheet ol > li { margin-bottom: 14px; padding-left: 6px; break-inside: avoid; }
+  .key ol > li { margin-bottom: 4px; }
+  .sheet .two { columns: 2; column-gap: 34px; }
+  .sheet .bank { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 10px 18px; border: 2px solid #0b2a38; border-radius: 12px; font-weight: 700; }
+  .sheet .emo { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 2.3rem; line-height: 1.1; vertical-align: middle; }
+  .sheet u { display: inline-block; min-width: 7em; border-bottom: 2px solid #0b2a38; text-decoration: none; }
+  .sheet u.s { min-width: 1.3em; margin-right: 0.35em; text-align: center; }
+  .sheet .line { display: block; height: 2.3em; border-bottom: 2px solid #8fa7b2; }
+  .sheet .pics { display: flex; gap: 14px; margin: 12px 0; }
+  .sheet .pics div { flex: 1; display: grid; place-items: center; min-height: 150px; border: 3px solid #0b2a38; border-radius: 14px; font-size: 5rem; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+  .sheet .deck { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .sheet .deck p { margin: 0; padding: 16px 18px; border: 2px dashed #51707d; border-radius: 16px; break-inside: avoid; }
+  .sheet .deck b { display: block; font-size: 1.25rem; line-height: 1.35; }
+  @media (max-width: 560px) { .sheet .two { columns: 1; } .sheet .deck { grid-template-columns: 1fr; } .sheet .pics div { min-height: 96px; font-size: 3rem; } }
+  @media print {
+    body { background: #fff !important; }
+    .site-header, .site-footer, .crumb, .tools, .skip, .sound-off, .to-top, .no-js { display: none !important; }
+    .page { padding: 0 !important; max-width: none !important; }
+    .sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; break-after: page; }
+    .sheet:last-child { break-after: auto; }
+    .sheet .two { columns: 2; }
+    .sheet .deck { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+
+<script>
+  import { shuffle } from "@thaenee/play/stage.ts";
+  import GRAMMAR from "../data/grammar.json";
+  import READING from "../data/reading.json";
+  import SENTENCES from "../data/sentences.json";
+  import WRITING from "../data/writing.json";
+  import { hasPic, others, PICTURED, THEMES } from "../lib/words";
+  interface Sheet { how: string; body: string; key?: string }
+  const G = GRAMMAR as unknown as Record<string, Array<[string, string, string[], string]>>;
+  const some = <T,>(a: readonly T[], n: number) => shuffle(a).slice(0, n);
+  const ol = (a: string[], cls = "") => `<ol class="${cls}">${a.map((x) => `<li>${x}</li>`).join("")}</ol>`;
+  const line = '<span class="line"></span>';
+  const gaps = (items: Array<[string, string, string[], string]>): Sheet => ({
+    how: "Choose the right word and write it in the gap.",
+    body: ol(items.map(([s, a, w]) => `${s.replace("___", "<u></u>")} &nbsp;(${shuffle([a, ...w]).join(" / ")})`)),
+    key: ol(items.map(([s, a]) => s.replace("___", `<b>${a}</b>`))),
+  });
+  const MAKE: Record<string, () => Sheet> = {
+    words: () => {
+      const t = shuffle(THEMES)[0]!;
+      const list: typeof t.words = [];
+      for (const w of shuffle(t.words)) if (list.length < 10 && list.every((x) => others(t, x).includes(w))) list.push(w);
+      return { how: `${t.icon} ${t.name}. Write the word from the box next to its meaning.`, body: `<p class="bank">${shuffle(list).map((w) => `<span>${w[0]}</span>`).join("")}</p>${ol(list.map((w) => `${w[2]}: <u></u>`))}`, key: ol(list.map((w) => `<b>${w[0]}</b>: ${w[2]}`)) };
+    },
+    spelling: () => {
+      const list = some(PICTURED.flatMap((t) => t.words.filter((w) => hasPic(w) && /^[a-z]{3,8}$/.test(w[0]))), 14).sort((a, b) => a[0].length - b[0].length);
+      return { how: "Write one letter on each line. The first letter is there to help you.", body: ol(list.map((w) => `<span class="emo">${w[1]}</span> &nbsp;${[...w[0]].map((l, i) => `<u class="s">${i ? "&nbsp;" : l}</u>`).join("")}`), "two"), key: ol(list.map((w) => `<b>${w[0]}</b>`), "two") };
+    },
+    opposites: () => {
+      const list = some(WRITING.opposites as Array<[string, string]>, 14).map((p) => shuffle(p) as [string, string]);
+      return { how: "Write the opposite.", body: ol(list.map(([a]) => `${a} &nbsp;↔&nbsp; <u></u>`), "two"), key: ol(list.map(([a, b]) => `${a} ↔ <b>${b}</b>`), "two") };
+    },
+    grammar: () => gaps(shuffle(["a-an", "plurals", "he-she", "is-are", "doing-now", "bigger", "some-many", "can-must", "joining", "question-words"].map((k) => some(G[k]!, 1)[0]!))),
+    past: () => gaps(some(G.yesterday!, 10)),
+    marks: () => {
+      const list = some(SENTENCES.fix as unknown as string[][], 7);
+      return { how: "Each sentence has a mistake. Write it again correctly.", body: ol(list.map((f) => `${f[1 + Math.floor(Math.random() * 2)]}${line}`)), key: ol(list.map((f) => `<b>${f[0]}</b> ${f[3]}.`)) };
+    },
+    order: () => {
+      const list = some(SENTENCES.build, 7).map((x) => x[0]!);
+      const mix = (s: string) => { let m = shuffle(s.split(" ")); for (let i = 0; i < 9 && m.join(" ") === s; i++) m = shuffle(s.split(" ")); return m.join(" &nbsp;/&nbsp; "); };
+      return { how: "Put the words in order and write the sentence.", body: ol(list.map((s) => `${mix(s)}${line}`)), key: ol(list.map((s) => `<b>${s}</b>`)) };
+    },
+    reading: () => {
+      const [e, t, asks] = some(READING.stories as unknown as Array<[string, string, Array<[string, string]>]>, 1)[0]!;
+      return { how: "Read the story. Then answer the questions in full sentences.", body: `<p><span class="emo">${e}</span> ${t}</p>${ol([...asks.map(([q]) => `${q}${line}`), `What do you think happens next? Write two sentences.${line}${line}${line}`])}`, key: ol([...asks.map(([, a]) => `<b>${a}</b>`), "Any good idea, in two whole sentences"]) };
+    },
+    picture: () => {
+      const [e, name, words] = some(WRITING.pictures as unknown as Array<[string, string, string[]]>, 1)[0]!;
+      const three = [...new Intl.Segmenter("en", { granularity: "grapheme" }).segment(e)].map((x) => x.segment);
+      return { how: `Look at the three pictures and write the story: “${name}”. Write 35 words or more.`, body: `<div class="pics">${three.map((x) => `<div>${x}</div>`).join("")}</div><p class="bank">${words.map((w) => `<span>${w}</span>`).join("")}</p>${line.repeat(10)}`, key: "<p>Every story is different. Check together: Does it have a beginning, a middle and an end? Are all three pictures in it? Does each sentence start with a capital letter and end with a full stop? Do the verbs tell us it happened before (went, saw, was)?</p>" };
+    },
+    message: () => {
+      const [who, what] = some(WRITING.notes, 1)[0]!;
+      return { how: `${who} ${what} Write 25 words or more.`, body: line.repeat(10), key: "<p>Every message is different. Check together: Does it start with Dear or Hi and end with a name? Are all three things in it? Count the words: 25 or more?</p>" };
+    },
+    speaking: () => ({ how: "Cut out the cards. Take one, answer in whole sentences, and always add a reason.", body: `<div class="deck">${some(WRITING.speak, 8).map(([q, a]) => `<p><b>${q}</b>${a}</p>`).join("")}</div>` }),
+  };
+  const box = document.getElementById("sheets")!;
+  const key = document.getElementById("answers") as HTMLInputElement;
+  const btns = [...document.querySelectorAll<HTMLElement>(".kinds button")];
+  let kind = location.hash.slice(1) in MAKE ? location.hash.slice(1) : "words";
+  function draw() {
+    btns.forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.k === kind)));
+    const name = btns.find((b) => b.dataset.k === kind)!.textContent!;
+    const s = MAKE[kind]!();
+    box.innerHTML = `<section class="sheet"><header><h2>${name}</h2><span>Name: ____________________</span></header><p class="how">${s.how}</p>${s.body}</section>${s.key ? `<section class="sheet key"${key.checked ? "" : " hidden"}><header><h2>Answers: ${name}</h2></header>${s.key}</section>` : ""}`;
+  }
+  btns.forEach((b) => b.addEventListener("click", () => {
+    kind = b.dataset.k!;
+    draw();
+  }));
+  document.getElementById("fresh")!.addEventListener("click", draw);
+  key.addEventListener("change", () => { const k = box.querySelector<HTMLElement>(".key"); if (k) k.hidden = !key.checked; });
+  document.getElementById("print")!.addEventListener("click", () => window.print());
+  draw();
+</script>

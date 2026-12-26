@@ -51,8 +51,8 @@ def inside(a, sr):
 ph = lambda t: K.tokenizer.phonemize(t, "en-gb").strip()
 FRAMES = [("Now listen to this word.", "And say it with me."), ("Listen to this word.", "Can you say it too?"), ("Here is the next one.", "That was very good.")]
 
-def in_sentence(phonemes, frame, speed):
-    a, sr = K.create(f'{ph(FRAMES[frame][0])} "{phonemes}" {ph(FRAMES[frame][1])}', voice=VOICE, speed=speed, lang="en-gb", is_phonemes=True)
+def in_sentence(phonemes, frame, speed, frames=FRAMES):
+    a, sr = K.create(f'{ph(frames[frame][0])} "{phonemes}" {ph(frames[frame][1])}', voice=VOICE, speed=speed, lang="en-gb", is_phonemes=True)
     return inside(a, sr), sr
 
 def hear(a, sr):
@@ -79,17 +79,23 @@ def write(out, a, sr):
 
 EXACT = {"eff.": "ˈɛf.", "eff is for fish.": "ˈɛf ɪz fɔː fˈɪʃ.", "ant.": "ɐn ˈant.", "ay.": "ˈeɪ.", "are.": "ˈɑː.", "ball.": "bˈɔl.", "ay is for apple.": "ˈeɪ ɪz fɔːɹ ˈapəl."}  # spelling misleads the engine here
 
-def make(text, speed=0.86, heard=None):
+sounds = lambda t: re.sub(r"[^a-zɑ-ʯθðŋæː]", "", ph(t).replace("ˈ", "").replace("ˌ", ""))
+def same(got, want, text):
+    """the same words, or words that sound the same (son and sun)"""
+    return plain(got) == want or (len(want.split()) < 3 and bool(got) and sounds(got) == sounds(text))
+
+def make(text, speed=0.86, heard=None, quick=False):
     """returns sound, rate, what the recogniser heard, right?"""
     if text[-1] not in ".!?": text = text.rstrip(",") + "."
     want, best = plain(heard or text), None
     short = text in EXACT or len(text.split()) < 5 and len(re.findall(r"[.!?,]", text)) < 2  # no pause of its own inside
     tries = [(f, speed * k) for k in (1, 0.92, 1.08, 0.85, 0.96, 0.9) for f in range(3)] if short else [(None, speed * k) for k in (1, 0.94, 1.06, 0.88)] + [(f, speed * k) for k in (1, 0.92) for f in range(3)]
+    if quick: tries = [(f, speed * k) for k in (1, 0.9) for f in range(3)] if short else tries[:4]
     for frame, sp in tries:
         a, sr = K.create(text, voice=VOICE, speed=sp, lang="en-gb") if frame is None else in_sentence(EXACT.get(text) or ph(text), frame, sp)
         if a is None: continue
         got = hear(a, sr)
-        if plain(got) == want: return a, sr, got, True
+        if same(got, want, heard or text): return a, sr, got, True
         best = best or (a, sr, got, False)
     return best
 
@@ -98,11 +104,11 @@ def check(out, name, text):
     got = hear(np.frombuffer(raw, np.float32), 16000)
     if plain(got) != plain(text): doubt.append((name, text, got)); print("DOUBT", name, "|", text, "|", got, flush=True)
 
-def save(site, name, text, speed=0.86, heard=None):
+def save(site, name, text, speed=0.86, heard=None, quick=False):
     out = f"sites/{site}/public/audio/{name}.mp3"
     if CHECK and (not ONLY or ONLY == site): return check(out, name, heard or text)
     if os.path.exists(out) or (ONLY and ONLY != site): return
-    r = make(text, speed, heard)
+    r = make(text, speed, heard, quick)
     if not r: doubt.append((name, text, "could not be cut")); print("NONE", name, flush=True); return
     write(out, r[0], r[1])
     if not r[3]: doubt.append((name, text, r[2])); print("DOUBT", name, "|", text, "|", r[2], flush=True)
@@ -132,6 +138,28 @@ for k, t in {
     "fish": "Catch the fish!", "shells": "Find the twins. One big letter, and one small.", "dig": "Find three things that start with this letter.", "cross": "Tap a cross to dig!", "start": "Does it start with this letter?", "chest": "Yes! Into the chest!", "not": "That's right! It does not start with this letter.", "more": "Now dig another cross!", "new": "The chest is full! Here is a new letter.",
     "boat": "Load the letters, and build the word.", "light": "Shine the light, and find this word.", "twins": "Twins!", "wave": "Here comes the wave!",
 }.items(): save("english", f"say-{k}", t, 0.92)
+
+# English topics: every word and meaning, every finished sentence, and the texts for listening
+D = lambda f: json.load(open(f"sites/english/src/data/{f}.json"))
+slug = lambda w: w.lower().replace(" ", "-")
+OLD = {w["id"] for w in words}
+for t in D("vocabulary"):
+    for w, _, m in t["words"]:
+        if slug(w) not in OLD: save("english", f"word/{slug(w)}", w + ".", 0.78, quick=True)
+        save("english", f"mean/{slug(w)}", m + ".", 0.88, quick=True)
+for k, items in D("grammar").items():
+    for i, (q, a, _, _) in enumerate(items): save("english", f"g/{k}-{i}", q.replace("___", a), 0.86, quick=True)
+for i, (t, _) in enumerate(D("sentences")["build"]): save("english", f"build/{i}", t, 0.86, quick=True)
+for i, x in enumerate(D("listening")["pick"]): save("english", f"pick/{i}", x[0], 0.86, quick=True)
+for i, x in enumerate(D("listening")["notes"]): save("english", f"note/{i}", x[0], 0.88, quick=True)
+for x in D("writing")["opposites"]:
+    for w in x:
+        if not os.path.exists(f"sites/english/public/audio/word/{w}.mp3"): save("english", f"word/{w}", w + ".", 0.78, quick=True)
+for k, t in {
+    "whatis": "What is this?", "spell": "Spell this word.", "opposite": "Which word means the opposite?", "riddle": "Which word is it?", "odd": "Which one does not belong?", "gap": "Which word is missing?",
+    "order": "Put the words in order.", "storyorder": "What happened first? Put the story in order.", "right": "Which sentence is written correctly?", "readit": "Read, then answer.", "listen": "Listen, then tap the picture.", "listento": "Listen carefully.",
+    "challenge": "Here comes the big challenge!", "look": "Look at the answer.",
+}.items(): save("english", f"say-{k}", t, 0.9)
 
 # ---- Maths
 for n in range(101): save("maths", f"n/{n}", num(n) + ".", 0.85)

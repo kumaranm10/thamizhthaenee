@@ -2,7 +2,7 @@
 import Page from "../components/Page.astro";
 import { OWN, SITES } from "../data/all";
 /** games, topics, words … by the first part of the address */
-const GROUPS: Array<[string, RegExp]> = [["Topics", /^\/topics\//], ["Games", /^\/games\//], ["Words with pictures", /^\/words\/./], ["More", /./]];
+const GROUPS: Array<[string, RegExp]> = [["Topics", /^\/topics\//], ["Games", /^\/games\//], ["Word list", /^\/vocabulary\//], ["Words with pictures", /^\/words\/./], ["More", /./]];
 const split = (pages: (typeof SITES)[number]["pages"]) => {
   const left = [...pages];
   return GROUPS.map(([name, re]) => [name, left.filter((p) => re.test(new URL(p.u).pathname)).map((p) => left.splice(left.indexOf(p), 1)[0]!)] as const).filter(([, l]) => l.length);
@@ -16,7 +16,7 @@ const split = (pages: (typeof SITES)[number]["pages"]) => {
       <h2><a href={s.url}>{s.en}</a></h2>
       {split(s.pages).map(([name, list]) => (
         <h3>{name}</h3>
-        <ul class={name.startsWith("Words") ? "tight" : undefined}>{list.map((p) => <li><a href={p.u}>{p.t}</a></li>)}</ul>
+        <ul class={name.startsWith("Words") ? "tight" : undefined}>{list.map((p) => <li><a href={p.u}>{p.t.replace(/^Words: /, "")}</a></li>)}</ul>
       ))}
     </section>
   ))}

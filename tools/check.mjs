@@ -53,7 +53,8 @@ for (const site of readdirSync("sites")) {
     for (const [, link] of html.matchAll(/(?:href|src)="(\/[^"/][^"]*|\/)"/g)) {
       const [path, hash] = link.split("#");
       if (!has(path.split("?")[0])) fail(`${site}${name}: broken link ${link}`);
-      else if (hash && !ids[join(dist, path, "index.html")]?.has(hash)) fail(`${site}${name}: no #${hash} on ${path}`);
+      // games and practice sheets read the part after # themselves (one topic only)
+      else if (hash && !/^\/(games|practice)\//.test(path) && !ids[join(dist, path, "index.html")]?.has(hash)) fail(`${site}${name}: no #${hash} on ${path}`);
     }
   }
 }
@@ -72,7 +73,9 @@ for (const site of readdirSync("sites")) {
   const list = JSON.parse(readFileSync(join(dist, "search.json"), "utf8"));
   for (const e of list) {
     if (!e.t || !e.d) fail(`${site}: search entry without words: ${e.u}`);
-    if (!existsSync(e.u.startsWith("/") ? join(dist, e.u, "index.html") : (local(e.u) ?? ""))) fail(`${site}: search leads nowhere: ${e.u}`);
+    const [page, hash] = e.u.split("#");
+    const file = page.startsWith("/") ? join(dist, page, "index.html") : (local(page) ?? "");
+    if (!existsSync(file) || (hash && !readFileSync(file, "utf8").includes(`id="${hash}"`))) fail(`${site}: search leads nowhere: ${e.u}`);
   }
   const listed = [...readFileSync(join(dist, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)/g)].map((m) => m[1]);
   for (const u of listed) {

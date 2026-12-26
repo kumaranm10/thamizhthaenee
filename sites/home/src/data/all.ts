@@ -5,7 +5,7 @@
 import { SUBJECTS } from "@thaenee/catalog";
 import type { Entry } from "@thaenee/play/search.ts";
 import { GAMES, ARTICLES } from "../../../tamil/src/data/games";
-import { LIST as ENGLISH } from "../../../english/src/data/search";
+import { LIST as ENGLISH, PAGES as ENGLISH_PAGES } from "../../../english/src/data/search";
 import { LIST as MATHS } from "../../../maths/src/data/search";
 
 /** the front page is in English, so the Tamil pages are listed by their English names */
@@ -16,7 +16,7 @@ const TAMIL: Entry[] = [
   ...ARTICLES.map((a) => ({ u: `/parents/${a.slug}/`, t: a.title, d: a.desc, k: `parents ${a.ta}` })),
   { u: "/privacy/", t: "Privacy", d: "What the Tamil site remembers, and how to clear it" },
 ];
-const LISTS: Record<string, Entry[]> = { tamil: TAMIL, english: ENGLISH, maths: MATHS };
+const LISTS: Record<string, Entry[]> = { tamil: TAMIL, english: ENGLISH_PAGES, maths: MATHS };
 export const SITES = SUBJECTS.filter((s) => s.status === "open").map((s) => {
   const list = LISTS[s.id];
   if (!list) throw new Error(`Add the pages of ${s.id} to sites/home/src/data/all.ts`);
@@ -31,5 +31,6 @@ export const OWN: Entry[] = [
 export const LIST: Entry[] = [
   ...SITES.map((s) => ({ u: s.url, t: s.en, d: s.about, k: `subject ${s.ta}` })),
   ...SITES.flatMap((s) => s.pages.map((p) => ({ ...p, t: `${p.t} · ${s.en}`, k: `${p.k ?? ""} ${s.en} ${s.ta}` }))),
+  ...ENGLISH.slice(ENGLISH_PAGES.length).map((e) => ({ ...e, u: new URL(e.u, SITES.find((s) => s.id === "english")!.url).href, t: `${e.t} · English` })),
   ...OWN,
 ];

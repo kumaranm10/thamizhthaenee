@@ -72,7 +72,7 @@ export async function speak(...ids: string[]): Promise<void> {
       await a.play();
       await new Promise<void>((r) => {
         a.onended = a.onpause = a.onerror = () => r();
-        window.setTimeout(r, 6000);
+        window.setTimeout(r, 25000);
       });
     } catch {
       return; // sound is off or not allowed yet

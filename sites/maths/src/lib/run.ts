@@ -2,7 +2,7 @@
 import { column } from "./column";
 import { setClock, share, shop } from "./hands";
 import { CHALLENGE, MAKERS } from "./questions";
-import { quiz } from "./quiz";
+import { quiz } from "@thaenee/play/board/quiz.ts";
 export function run(id: string): void {
   const m = MAKERS[id];
   if (m) return quiz(id, m.rounds, m.make);

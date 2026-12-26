@@ -1,0 +1,216 @@
+{
+ "build": [
+  [
+   "The cat is on the mat.",
+   "🐱"
+  ],
+  [
+   "I can see a red bus.",
+   "🚌"
+  ],
+  [
+   "She has two big dogs.",
+   "🐶"
+  ],
+  [
+   "We go to school every day.",
+   "🏫"
+  ],
+  [
+   "Do you like ice cream?",
+   "🍦"
+  ],
+  [
+   "Where is my blue pencil?",
+   "✏️"
+  ],
+  [
+   "He is reading a book.",
+   "📖"
+  ],
+  [
+   "The birds fly in the sky.",
+   "🐦"
+  ],
+  [
+   "My mother cooked rice last night.",
+   "🍚"
+  ],
+  [
+   "There are five eggs in the box.",
+   "🥚"
+  ],
+  [
+   "Can you help me, please?",
+   "🤝"
+  ],
+  [
+   "They played football in the park.",
+   "⚽"
+  ],
+  [
+   "What time does the train leave?",
+   "🚆"
+  ],
+  [
+   "I was hungry, so I ate a banana.",
+   "🍌"
+  ],
+  [
+   "An elephant is bigger than a horse.",
+   "🐘"
+  ],
+  [
+   "We stayed inside because it was raining.",
+   "🌧️"
+  ]
+ ],
+ "stories": [
+  [
+   "🥚",
+   [
+    "A hen laid an egg.",
+    "Then the egg went crack!",
+    "A little beak came out.",
+    "At last a yellow chick stood in the nest."
+   ]
+  ],
+  [
+   "🌱",
+   [
+    "First, Mei put a seed in the soil.",
+    "Next, she gave it water every day.",
+    "Soon, two small leaves came up.",
+    "In the end, a big red flower opened."
+   ]
+  ],
+  [
+   "🌧️",
+   [
+    "It was sunny, so Ben went out to play.",
+    "Suddenly it started to rain.",
+    "He ran home as fast as he could.",
+    "Mum gave him a dry towel and hot milk."
+   ]
+  ],
+  [
+   "🎂",
+   [
+    "In the morning, Dad and I mixed flour, eggs and sugar.",
+    "Then we baked the cake in the oven.",
+    "After that, we put seven candles on it.",
+    "In the evening, my sister blew them all out."
+   ]
+  ],
+  [
+   "🐶",
+   [
+    "One day, Sam's dog ran away.",
+    "Sam looked for him in the park and in the street.",
+    "Then he heard a bark behind the bakery.",
+    "The dog was there, eating a big bun!"
+   ]
+  ],
+  [
+   "🚌",
+   [
+    "Lina got up late on Monday.",
+    "She missed the school bus.",
+    "So her uncle took her on his bicycle.",
+    "She arrived just before the bell rang."
+   ]
+  ],
+  [
+   "🏖️",
+   [
+    "On Saturday we packed our bags for the beach.",
+    "When we got there, we built a big sandcastle.",
+    "A wave came and washed it away.",
+    "We laughed and built another one."
+   ]
+  ],
+  [
+   "🦷",
+   [
+    "Omar had a loose tooth.",
+    "He bit into a hard apple.",
+    "The tooth came out and stayed in the apple!",
+    "He showed it to everyone in class."
+   ]
+  ]
+ ],
+ "fix": [
+  [
+   "My name is Priya.",
+   "my name is Priya.",
+   "My name is priya.",
+   "Start with a capital letter. Names take one too"
+  ],
+  [
+   "Where is my hat?",
+   "Where is my hat.",
+   "where is my hat?",
+   "A question ends with a question mark"
+  ],
+  [
+   "I live in Singapore.",
+   "I live in singapore.",
+   "i live in Singapore.",
+   "“I” and the names of places take a capital letter"
+  ],
+  [
+   "We bought eggs, milk and bread.",
+   "We bought eggs milk and bread.",
+   "We bought, eggs milk and bread.",
+   "Put a comma between the things in a list"
+  ],
+  [
+   "What a big fish!",
+   "what a big fish!",
+   "What a big fish?",
+   "A surprise ends with an exclamation mark"
+  ],
+  [
+   "It is Monday today.",
+   "It is monday today.",
+   "It is Monday today",
+   "Days take a capital letter, and a full stop ends the sentence"
+  ],
+  [
+   "This is Tom's bag.",
+   "This is Toms bag.",
+   "this is Tom's bag.",
+   "The bag belongs to Tom: ’s"
+  ],
+  [
+   "I don't like onions.",
+   "I dont like onions.",
+   "I do'nt like onions.",
+   "Do not becomes don’t. The mark stands for the missing o"
+  ],
+  [
+   "Can you swim, Ali?",
+   "Can you swim, ali?",
+   "can you swim, Ali?",
+   "Names take a capital letter"
+  ],
+  [
+   "It's raining.",
+   "Its raining.",
+   "it's raining.",
+   "It is becomes it’s"
+  ],
+  [
+   "My birthday is in June.",
+   "My birthday is in june.",
+   "my birthday is in June.",
+   "Months take a capital letter"
+  ],
+  [
+   "Mum and I went home.",
+   "Mum and i went home.",
+   "mum and I went home.",
+   "“I” is always a capital letter"
+  ]
+ ]
+}
