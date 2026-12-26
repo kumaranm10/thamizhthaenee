@@ -81,6 +81,6 @@ function report(results: Array<{ from: string; ok: boolean }>): void {
   const box = el("report");
   box.id = "report";
   const name = (id: string) => document.querySelector(`#games-menu [data-game="${id}"] span`)?.textContent ?? id;
-  box.innerHTML = `<p><b>${good} out of ${results.length}</b></p>${again.length ? `<p>Play these next:</p><p class="again-list">${again.map((x) => `<a href="/games/${x}/">${name(x)}</a>`).join("")}</p>` : "<p>All correct! You are ready for Primary 2 maths.</p>"}`;
+  box.innerHTML = `<p><b>${good} out of ${results.length}</b></p>${again.length ? `<p>Play these next:</p><p class="again-list">${again.map((x) => `<a href="/games/${x}/">${name(x)}</a>`).join("")}</p>` : "<p>All correct! Wonderful work.</p>"}`;
   document.querySelector(".done-card h2")!.after(box);
 }
