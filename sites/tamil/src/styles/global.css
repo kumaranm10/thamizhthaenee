@@ -64,10 +64,8 @@ main {
   gap: 12px;
   height: 64px;
   padding: 0 clamp(12px, 4vw, 40px);
-  background: rgba(255, 250, 235, 0.88);
+  background: #fffaeb;
   border-bottom: 4px solid var(--honey);
-  backdrop-filter: saturate(1.6) blur(14px);
-  -webkit-backdrop-filter: saturate(1.6) blur(14px);
 }
 .brand {
   display: flex;

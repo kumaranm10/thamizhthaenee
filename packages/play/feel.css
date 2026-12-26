@@ -1,0 +1,45 @@
+/*
+ * How things answer the mouse, the finger and the keyboard, the same on every site:
+ * a name when you point at an icon, a lift, a press, and a glowing ring round the game or page that was chosen.
+ * Only transform and opacity are animated, so it stays smooth on slow phones.
+ */
+.tip-bubble { position: fixed; z-index: 90; left: 0; top: 0; max-width: 240px; padding: 5px 14px; border-radius: 12px; background: #4a2810; color: #fff; font-weight: 700; font-size: 0.95rem; line-height: 1.35; text-align: center; pointer-events: none; opacity: 0; transition: opacity 0.12s; }
+.tip-bubble.on { opacity: 1; }
+dialog .tip-bubble { position: fixed; }
+
+/* the menu: where am I? */
+.site-nav a, .site-nav .nav-search { position: relative; }
+.site-nav a[aria-current] { background: #ffd36b; box-shadow: inset 0 0 0 3px var(--honey, #f5a623); }
+.site-nav a[aria-current]::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 26px; height: 6px; margin-left: -13px; border-radius: 9px; background: #c0366a; animation: feel-grow 0.45s 0.15s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
+.site-nav a[aria-current] svg { animation: feel-hop 0.6s 0.15s; }
+@keyframes feel-grow { from { transform: scaleX(0); } }
+@keyframes feel-hop { 30% { transform: translateY(-7px) rotate(-8deg); } 60% { transform: translateY(0) rotate(6deg); } }
+@media (hover: hover) {
+  .site-nav a svg, .site-nav .nav-search svg { transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  .site-nav a:hover svg, .site-nav .nav-search:hover svg { transform: scale(1.18) rotate(-6deg); }
+}
+
+/* cards and tiles */
+.card, .menu-tile, .game-tile, .topic-chips a, .ways a, .themes a, .stop, .cell.open { -webkit-tap-highlight-color: transparent; }
+.card, .menu-tile, .topic-chips a, .ways a, .themes a, .stop { transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.card { border-radius: 26px; }
+@media (hover: hover) {
+  .menu-tile:hover, .topic-chips a:hover, .ways a:hover, .themes a:hover { transform: translateY(-5px); }
+  .stop:hover { transform: translateX(6px); }
+}
+.card:active, .menu-tile:active, .topic-chips a:active, .ways a:active, .themes a:active, .stop:active, .site-nav a:active, .site-nav .nav-search:active, .crumb a:active, .levels button:active { transform: scale(0.95); }
+.card:focus-visible, .menu-tile:focus-visible { outline-color: #ffd44f; outline-offset: 4px; }
+
+/* chosen: a ring runs out from it, and it hops until the next page is there */
+.is-going { z-index: 3; animation: feel-pick 0.75s cubic-bezier(0.3, 1.4, 0.5, 1) infinite; }
+.is-going::before { content: ""; position: absolute; inset: -5px; border: 6px solid #ffd44f; border-radius: inherit; pointer-events: none; animation: feel-ring 0.75s ease-out infinite; }
+@keyframes feel-pick { 35% { scale: 1.06; } 70% { scale: 0.99; } }
+.asleep, .asleep * { animation-play-state: paused !important; }
+@keyframes feel-ring { from { opacity: 1; transform: scale(0.96); } to { opacity: 0; transform: scale(1.14); } }
+
+/* the game that is open now, in the games menu */
+.menu-tile[aria-current], .game-tile[aria-current] { animation: feel-hop 0.6s 0.25s; }
+.menu-tile[aria-current] { border-color: #ffd44f; background: rgba(255, 255, 255, 0.16); }
+.menu-tile[aria-current]::after { content: "🐝"; position: absolute; left: 6px; top: 0; font-size: 1.6rem; }
+@media (prefers-reduced-motion: reduce) { .is-going { animation: none; outline: 6px solid #ffd44f; } .is-going::before { display: none; } }
+.cell.is-going::before { display: none; } /* a honeycomb cell only hops */

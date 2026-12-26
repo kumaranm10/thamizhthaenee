@@ -16,7 +16,7 @@ const games = s.games.filter((g) => g.topic === id);
 const url = `${s.url}topics/${id}/`;
 ---
 
-<Site subject={s} title={`${t.name}: Games and Main Ideas`} description={`${t.name} for children aged ${s.ages}: ${t.text.toLowerCase()}. The main ideas in pictures and ${games.length} free game${games.length > 1 ? "s" : ""} in the right order.`} back={{ href: "/#games", name: "All topics" }} schema={[{ "@type": "LearningResource", name: t.name, description: t.can.join("; "), url, inLanguage: "en", learningResourceType: "Topic", isAccessibleForFree: true, typicalAgeRange: s.ages, teaches: t.can, hasPart: games.map((g) => ({ "@type": "LearningResource", name: g.name, url: `${s.url}games/${g.id}/` })) }, crumbs(s, t.name, url)]}>
+<Site subject={s} arts={games.map((g) => g.id)} title={`${t.name}: Games and Main Ideas`} description={`${t.name} for children aged ${s.ages}: ${t.text.toLowerCase()}. The main ideas in pictures and ${games.length} free game${games.length > 1 ? "s" : ""} in the right order.`} back={{ href: "/#games", name: "All topics" }} schema={[{ "@type": "LearningResource", name: t.name, description: t.can.join("; "), url, inLanguage: "en", learningResourceType: "Topic", isAccessibleForFree: true, typicalAgeRange: s.ages, teaches: t.can, hasPart: games.map((g) => ({ "@type": "LearningResource", name: g.name, url: `${s.url}games/${g.id}/` })) }, crumbs(s, t.name, url)]}>
   <main>
     <div class="page">
       <h1 class="t-head"><svg viewBox="0 0 100 100" aria-hidden="true" style={`background:${t.colour}`} set:html={t.icon} />{t.name}</h1>

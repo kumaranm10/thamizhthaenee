@@ -7,6 +7,7 @@ import Share from "@thaenee/play/Share.astro";
 import Pause from "@thaenee/play/Pause.astro";
 import Sound from "@thaenee/play/Sound.astro";
 import "../styles/global.css";
+import "@thaenee/play/feel.css";
 
 interface Props {
   title: string;
@@ -64,7 +65,7 @@ const client = ads ? import.meta.env.PUBLIC_ADSENSE_CLIENT : undefined;
   <body class={wide ? undefined : reading ? "reading" : "game"}>
     <a class="skip" href="#content">பக்கத்துக்குச் செல்</a>
     <header class="site-header">
-      <a href="/" class="brand" aria-label="தமிழ் தேனீ முகப்பு">
+      <a href="/" class="brand" data-tip={home ? undefined : "முகப்பு"} aria-label="தமிழ் தேனீ முகப்பு">
         <span class="brand-pic">
           <img src="/images/bee-160.webp" width="46" height="46" alt="" />
           {!home && <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff" /><path d="M4.500 12.500 12 5.500l7.500 7M7 11.500V18h10v-6.500" fill="#e94e77" stroke="#e94e77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><rect x="10.500" y="13" width="3" height="5" fill="#fff" /></svg>}
@@ -72,19 +73,19 @@ const client = ads ? import.meta.env.PUBLIC_ADSENSE_CLIENT : undefined;
         <span class="brand-name">தமிழ் தேனீ</span>
       </a>
       <nav class="site-nav" aria-label="முதன்மை">
-        <a href="https://thamizhthaenee.com/">
+        <a href="https://thamizhthaenee.com/" data-tip="எல்லாப் பாடங்களும்">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.500l6 3.500v7l-6 3.500L10 13V6z" fill="#f5a623" /><path d="M9 14.500l6 3.500v7l-6 3.500L3 25v-7z" fill="#3b82f6" /><path d="M23 14.500l6 3.500v7l-6 3.500-6-3.500v-7z" fill="#22a06b" /></svg>
           <span>முதன்மைப் பக்கம்</span>
         </a>
-        <a href="/#games" id="open-games">
+        <a href="/#games" id="open-games" data-tip="விளையாட்டுகள்" aria-current={isGame ? "true" : undefined}>
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9h14a7 7 0 0 1 7 8l-1 6a3.600 3.600 0 0 1-6.500 1.500L20 21h-8l-2.500 3.500A3.600 3.600 0 0 1 3 23l-1-6a7 7 0 0 1 7-8z" fill="#e94e77" /><path d="M10 12v6M7 15h6" stroke="#fff" stroke-width="2.600" stroke-linecap="round" /><circle cx="21" cy="13.500" r="1.900" fill="#fff" /><circle cx="24" cy="16.800" r="1.900" fill="#fff" /></svg>
           <span>விளையாட்டுகள்</span>
         </a>
-        <a href="/letters/" aria-current={path === "/letters/" ? "page" : undefined}>
+        <a href="/letters/" data-tip="எழுத்துக்கள்" aria-current={path === "/letters/" ? "page" : undefined}>
           <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill="#3b82f6" /><path d="M13.400 9.200c3.200-.6 5.600 1.800 5.600 5.200 0 4-3.600 6.600-7.600 6.600-2.600 0-4.400-1-4.400-2.600 0-1.300 1-1.800 2.600-1.800H24M24 9v13M13.400 9.200c-2.200.3-3.400 1.500-3.400 2.900 0 1.300 1 2.200 2.200 2.200s2.200-.9 2.200-2.200-.4-2.200-1-2.900z" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" /></svg>
           <span>எழுத்துக்கள்</span>
         </a>
-        <a href="/#pantry" class="wide-only">
+        <a href="/#pantry" class="wide-only" data-tip="தேன் அலமாரி">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 10q-2 2-2 5v10q0 4 4 4h14q4 0 4-4V15q0-3-2-5z" fill="#f5a623" stroke="#b9750a" stroke-width="1.500" /><rect x="5" y="4" width="22" height="7" rx="2.500" fill="#a8692a" /><rect x="10" y="16" width="12" height="8" rx="2" fill="#fff6dc" /></svg>
           <span>தேன் அலமாரி</span>
         </a>
@@ -136,3 +137,7 @@ const client = ads ? import.meta.env.PUBLIC_ADSENSE_CLIENT : undefined;
     </footer>
   </body>
 </html>
+
+<script>
+  import "@thaenee/play/feel";
+</script>

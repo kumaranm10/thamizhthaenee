@@ -17,14 +17,14 @@ const g = subject.games.find((x) => x.id === id)!;
 const next = nextOf(subject, id);
 ---
 
-<Site subject={subject} title={g.name} description={g.seo} game={id} schema={gameSchema(subject, g)}>
+<Site subject={subject} title={g.name} description={g.seo} game={id} arts={[next.id]} schema={gameSchema(subject, g)}>
   <main class="world" id="world" data-game={id}>
     <svg class="scene" viewBox="0 0 1024 656" preserveAspectRatio="xMidYMax slice" aria-hidden="true" set:html={scene} />
     <slot />
     <div class="bar">
       <Back label="Back" />
       <h1>{g.name}</h1>
-      <button class="listen" id="listen" type="button" aria-label="Hear it again"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 11h6l8-7v22l-8-7H4z" fill="#5b3416" /><path d="M22 10q4 5 0 10M25 6q8 9 0 18" stroke="#5b3416" stroke-width="2.600" fill="none" stroke-linecap="round" /></svg></button>
+      <button class="listen" id="listen" type="button" data-tip="Hear it again" aria-label="Hear it again"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 11h6l8-7v22l-8-7H4z" fill="#5b3416" /><path d="M22 10q4 5 0 10M25 6q8 9 0 18" stroke="#5b3416" stroke-width="2.600" fill="none" stroke-linecap="round" /></svg></button>
       <p class="score" aria-live="polite"><span id="score">0</span> of <span id="total">5</span></p>
     </div>
     <p class="say" id="say" aria-live="polite" hidden></p>

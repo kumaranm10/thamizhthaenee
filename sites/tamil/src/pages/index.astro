@@ -293,7 +293,6 @@ const floaters = [
     display: inline-block;
     opacity: 0;
     transform: translateY(40px) scale(0.96);
-    filter: blur(6px);
     animation: word-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
     animation-delay: calc(var(--d) * 0.14s + 0.1s);
   }
@@ -367,7 +366,6 @@ const floaters = [
     width: clamp(150px, 23vw, 330px);
     will-change: transform;
     pointer-events: none;
-    filter: drop-shadow(0 14px 14px rgba(60, 40, 10, 0.22));
   }
   .hero-bee :global(.bee-svg) {
     width: 100%;
@@ -375,6 +373,7 @@ const floaters = [
 
   /* ---------- scroll scenes ---------- */
   .scene {
+    content-visibility: auto; /* the height is fixed, so nothing jumps */
     height: 180vh;
     position: relative;
   }
@@ -543,6 +542,8 @@ const floaters = [
 
   /* ---------- all games ---------- */
   .all-games {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 2400px;
     max-width: 1180px;
     margin: 0 auto;
     padding: 44px 20px 52px;
@@ -710,7 +711,21 @@ const floaters = [
   const flower = document.getElementById("s-flower") as HTMLElement;
   const sBee = document.getElementById("s-bee") as HTMLElement;
 
+  // only what is on the screen moves; the threads are drawn again every third frame, which looks the same and costs far less
+  const seen = new Set<Element>([hero]);
+  const eye = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))), { rootMargin: "60px" });
+  [hero, ...scenes].forEach((e) => eye.observe(e));
+  let n = 0;
+
   function frame() {
+    if (!seen.size) return;
+    const thread = !still && n++ % 3 === 0;
+    if (seen.has(hero)) fly();
+    for (const s of scenes) if (seen.has(s)) play(s, thread);
+  }
+
+  function fly() {
+    const thread = !still && n % 3 === 0;
     const t = performance.now() / 1000;
     const W = art.clientWidth;
     const H = art.clientHeight;
@@ -719,7 +734,7 @@ const floaters = [
     for (const f of floaters) {
       const dx = Math.sin(t * 0.5 + f.ph) * 10 - px * 40 * f.depth;
       const dy = Math.cos(t * 0.8 + f.ph) * 12 - py * 30 * f.depth - scrollP * 220 * f.depth;
-      if (!still) f.string?.setAttribute("d", stringPath(t, f.ph, 84, Math.cos(t * 0.5 + f.ph) * 14));
+      if (thread) f.string?.setAttribute("d", stringPath(t, f.ph, 84, Math.cos(t * 0.5 + f.ph) * 14));
       f.el.style.transform = `translate(${f.bx * W + dx}px, ${f.by * H + dy}px) rotate(${Math.sin(t * 0.4 + f.ph) * 8}deg)`;
     }
     // a lazy figure of eight among her balloons
@@ -729,8 +744,11 @@ const floaters = [
     const vx = Math.cos(t * 0.55);
     if (Math.abs(vx) > 0.08) pose(bee, vx < 0 ? "left" : "right");
     bee.style.transform = `translate(${bx}px, ${by}px) rotate(${vx * 7}deg)`;
+  }
 
-    for (const s of scenes) {
+  function play(s: HTMLElement, thread: boolean) {
+    const t = performance.now() / 1000;
+    {
       const p = 0.14 + progress(s) * 0.86; // never an empty stage, even as it slides in
       s.style.setProperty("--p", p.toFixed(4));
       const art = s.querySelector<HTMLElement>(".scene-art");
@@ -741,7 +759,7 @@ const floaters = [
           const q = clamp((p - lag * 0.5) / 0.9);
           const y = -(q * q * (3 - 2 * q)) * (AH + 160) + 60; // smoothstep: mid-screen at the middle of the scroll
           const sway = Math.sin(t * 1.5 + lag * 9) * 7;
-          if (!still) b.querySelector(".bln-string path")?.setAttribute("d", stringPath(t, lag * 9, 110, Math.cos(t * 1.5 + lag * 9) * 22));
+          if (thread) b.querySelector(".bln-string path")?.setAttribute("d", stringPath(t, lag * 9, 110, Math.cos(t * 1.5 + lag * 9) * 22));
           b.style.transform = `translate(${sway * 2}px, ${y}px) rotate(${sway}deg)`;
         }
       } else if (s.dataset.scene === "mango") {

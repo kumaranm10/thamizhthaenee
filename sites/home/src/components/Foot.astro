@@ -1,5 +1,6 @@
 ---
 import { YOUTUBE } from "@thaenee/catalog";
+import "@thaenee/play/feel.css";
 import Share from "@thaenee/play/Share.astro";
 const here = Astro.url.pathname;
 const LINKS = [["/", "All subjects"], ["/about/", "About"], ["/contact/", "Contact"], ["/terms/", "Terms"], ["/privacy/", "Privacy"], ["/sitemap/", "Site map"]].filter(([h]) => h !== here);
@@ -20,3 +21,7 @@ const LINKS = [["/", "All subjects"], ["/about/", "About"], ["/contact/", "Conta
   footer :global(.sound-switch) { min-height: 48px; padding: 0 22px; border: 2px solid #c98c12; border-radius: 99px; background: #fff; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
   @media (max-height: 520px) and (orientation: landscape) { footer p:first-child { display: none; } }
 </style>
+
+<script>
+  import "@thaenee/play/feel";
+</script>

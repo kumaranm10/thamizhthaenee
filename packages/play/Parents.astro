@@ -10,7 +10,7 @@ interface Props {
 const { subject: s, home } = Astro.props;
 ---
 
-<Site subject={s} title={`For Parents: Helping Your Child with ${s.name}`} description={`What each free ${s.name} game teaches children aged ${s.ages}, which to play first, how to help, and easy ideas to try at home.`} schema={[crumbs(s, "For parents", `${s.url}parents/`)]}>
+<Site subject={s} arts={s.games.map((g) => g.id)} title={`For Parents: Helping Your Child with ${s.name}`} description={`What each free ${s.name} game teaches children aged ${s.ages}, which to play first, how to help, and easy ideas to try at home.`} schema={[crumbs(s, "For parents", `${s.url}parents/`)]}>
   <main class="page prose">
     <h1>For parents</h1>
     <p class="lead">Short games for children aged {s.ages.replace("-", " to ")}. They are free, need no account, and show no ads while your child plays.</p>

@@ -112,6 +112,9 @@ const rest = s.games.filter((g) => !g.topic);
   .levels button { min-height: 48px; padding: 0 20px; border: 3px solid #fff; border-radius: 99px; background: none; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
   .levels button[aria-pressed="true"] { background: #ffd44f; border-color: #ffd44f; color: #3b1f73; }
   .topic { max-width: 1160px; margin: 0 auto; padding: 34px 0 6px; scroll-margin-top: 60px; }
+  /* far from the screen nothing is drawn or moved */
+  .topic { content-visibility: auto; contain-intrinsic-size: auto 760px; }
+  .shelf { content-visibility: auto; contain-intrinsic-size: auto 900px; }
   .topic[hidden] { display: none; }
   .topic h2 { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 20px; font-size: clamp(1.6rem, 5vw, 2.4rem); }
   .topic h2 svg { width: 54px; height: 54px; border-radius: 16px; border: 3px solid #fff; }

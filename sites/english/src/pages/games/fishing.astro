@@ -11,14 +11,15 @@ import { SCENES } from "../../data/art";
 
 <style is:global>
 #sea { position: absolute; left: 0; right: 0; top: 47%; bottom: 9%; }
-#sea .fish { position: absolute; left: 0; top: 0; width: clamp(104px, 29cqmin, 190px); aspect-ratio: 210 / 170; z-index: 4; }
+#sea .fish { will-change: transform; position: absolute; left: 0; top: 0; width: clamp(104px, 29cqmin, 190px); aspect-ratio: 210 / 170; z-index: 4; }
 .fish .body { transition: transform 0.3s; }
 .rig { position: absolute; z-index: 5; left: 0; bottom: 61%; width: clamp(150px, 36cqmin, 270px); transition: transform 0.45s ease-in-out; pointer-events: none; }
 .rig > svg { display: block; width: 100%; overflow: visible; }
 .cord { position: absolute; left: 90.8%; top: 7%; width: 3px; height: 62%; margin-left: -1.500px; background: #fff; transition: height 0.45s ease-in; }
 .cord svg { position: absolute; left: -18px; top: 100%; width: 30px; }
-.clue { position: absolute; z-index: 10; left: 12px; top: 76px; width: clamp(78px, 18cqmin, 130px); aspect-ratio: 1; padding: 8px; border-radius: 50%; border: 5px solid #ffb01f; background: #fff; animation: clue 1.3s ease-in-out infinite; }
-@keyframes clue { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 212, 79, 0.95); } 60% { box-shadow: 0 0 0 16px rgba(255, 212, 79, 0.25); } }
+.clue { position: absolute; z-index: 10; left: 12px; top: 76px; width: clamp(78px, 18cqmin, 130px); aspect-ratio: 1; padding: 8px; border-radius: 50%; border: 5px solid #ffb01f; background: #fff; }
+.clue::after { content: ""; position: absolute; inset: -18px; border-radius: 50%; border: 13px solid #ffd44f; animation: clue 1.3s ease-in-out infinite; }
+@keyframes clue { 0%, 100% { opacity: 0.9; transform: scale(0.8); } 60% { opacity: 0.3; transform: scale(1); } }
 .clue svg { display: block; width: 100%; }
 @container (max-width: 380px) { .rig { bottom: 56%; } }
 @container (max-width: 560px) { .world[data-game="fishing"] .say { left: 104px; top: 84px; translate: 0 0; max-width: calc(100% - 116px); } }

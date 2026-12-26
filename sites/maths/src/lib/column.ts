@@ -51,6 +51,13 @@ export function column(id: string, add: boolean, n: number): void {
 
   const cell = (row: string, col: number) => board.querySelector<HTMLElement>(`[data-r="${row}"][data-c="${col}"]`)!;
   const mat = (col: number) => cell("mat", col);
+  /** puts what was carried or borrowed on top of the column, under the little number; the other blocks glide down to make room */
+  const onTop = (col: number, ...e: HTMLElement[]) => {
+    const rest = [...mat(col).querySelectorAll<HTMLElement>(".top, .bot")].filter((x) => x.childElementCount);
+    const was = rest.map((x) => x.getBoundingClientRect().top);
+    mat(col).querySelector(".extra")!.append(...e);
+    if (!calm) rest.forEach((x, i) => x.animate([{ transform: `translateY(${was[i]! - x.getBoundingClientRect().top}px)` }, { transform: "none" }], { duration: 450, easing: "ease-out" }));
+  };
   const blocks = (kind: number, count: number) => Array.from({ length: count }, () => el(`blk k${kind}`, "", "i"));
 
   const g = game({
@@ -62,7 +69,7 @@ export function column(id: string, add: boolean, n: number): void {
       const cols = Array.from({ length: n }, (_, i) => n - 1 - i);
       const row = (name: string, cls: string, f: (i: number) => string, sign = "") => `<span class="sign ${cls === "carry" ? "carry" : ""}">${sign}</span>${cols.map((i) => `<span class="${cls} c${i}" data-r="${name}" data-c="${i}">${f(i)}</span>`).join("")}`;
       const top = b.map((d, i) => (d || b.slice(i).some(Boolean) ? String(d) : ""));
-      board.innerHTML = `<div class="sum-grid" style="--n:${n}">${row("head", "h", (i) => NAME[i]!)}${row("carry", "carry", () => "")}${row("a", "dig", (i) => String(a[i]))}${row("b", "dig", (i) => top[i]!, add ? "+" : "−")}${row("res", "dig res", () => "")}<span class="only-tall"></span>${cols.map((i) => `<div class="mat c${i}" data-r="mat" data-c="${i}"><div class="grp top"></div><div class="grp bot"></div><div class="grp extra"></div></div>`).join("")}</div>`;
+      board.innerHTML = `<div class="sum-grid" style="--n:${n}">${row("head", "h", (i) => NAME[i]!)}${row("carry", "carry", () => "")}${row("a", "dig", (i) => String(a[i]))}${row("b", "dig", (i) => top[i]!, add ? "+" : "−")}${row("res", "dig res", () => "")}<span class="only-tall"></span>${cols.map((i) => `<div class="mat c${i}" data-r="mat" data-c="${i}"><div class="grp extra"></div><div class="grp top"></div><div class="grp bot"></div></div>`).join("")}</div>`;
       for (const i of cols) {
         mat(i).querySelector(".top")!.append(...blocks(i, a[i]!));
         if (add) mat(i).querySelector(".bot")!.append(...blocks(i, b[i]!));
@@ -171,8 +178,8 @@ export function column(id: string, add: boolean, n: number): void {
     squeak(2);
     ten.forEach((x) => x.remove());
     const big = blocks(c + 1, 1)[0]!;
-    big.classList.add("up");
-    mat(c + 1).querySelector(".extra")!.appendChild(big);
+    big.classList.add("up", "carried");
+    onTop(c + 1, big);
     const to = big.getBoundingClientRect();
     const [dx, dy] = [cx - to.left - to.width / 2, cy - to.top - to.height / 2];
     await move(big, [{ transform: `translate(${dx}px, ${dy}px) scale(1.6)` }, { transform: `translate(${dx}px, ${dy}px) scale(2.1)`, offset: 0.2 }, { transform: `translate(${dx}px, ${dy}px) scale(1.9)`, offset: 0.45 }, { transform: `translate(${dx / 2}px, ${dy / 2 - 60}px) scale(1.5)`, offset: 0.78 }, { transform: "none" }], 2000);
@@ -204,7 +211,7 @@ export function column(id: string, add: boolean, n: number): void {
       const ten = blocks(t - 1, 10);
       ten.forEach((x) => x.classList.add("up"));
       one.remove();
-      mat(t - 1).querySelector(".extra")!.append(...ten);
+      onTop(t - 1, ...ten);
       const spots = ten.map((x) => x.getBoundingClientRect());
       const hub = { x: spots.reduce((s, q) => s + q.left + q.width / 2, 0) / 10, y: spots.reduce((s, q) => s + q.top + q.height / 2, 0) / 10 };
       squeak(1);

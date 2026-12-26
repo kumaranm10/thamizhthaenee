@@ -4,5 +4,6 @@ export default defineConfig({
   site: "https://tamil.thamizhthaenee.com",
   output: "static",
   trailingSlash: "ignore",
-  build: { format: "directory" },
+  // the styles travel inside the page: one request less before anything can be seen
+  build: { format: "directory", inlineStylesheets: "always" },
 });

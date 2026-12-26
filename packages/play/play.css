@@ -42,7 +42,7 @@ button { font: inherit; }
 .site-nav { display: flex; gap: 4px; }
 .site-nav .nav-search { border: 0; background: none; }
 .site-nav a, .site-nav .nav-search { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 46px; height: 46px; padding: 0 12px; border-radius: 999px; text-decoration: none; font-family: var(--display); font-weight: 700; white-space: nowrap; }
-.site-nav a:hover, .nav-search:hover, .site-nav a[aria-current] { background: var(--honey-light); }
+.site-nav a:hover, .nav-search:hover { background: var(--honey-light); }
 .site-nav svg { width: 28px; height: 28px; flex: none; }
 .site-footer { padding: 24px 16px 36px; background: #fff8e7; color: var(--brown); text-align: center; font-size: 0.95rem; }
 .site-footer p { margin: 4px 0; }

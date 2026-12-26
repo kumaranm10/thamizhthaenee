@@ -4,11 +4,13 @@ interface Props {
   t: { button: string; title: string; hint: string; none: string; close: string };
   /** words shown before anything is typed */
   ideas: string[];
+  /** shown when the mouse rests on the button */
+  tip?: string;
 }
-const { t, ideas } = Astro.props;
+const { t, ideas, tip = t.button } = Astro.props;
 ---
 
-<button class="nav-search" id="open-search" type="button" aria-label={t.button}>
+<button class="nav-search" id="open-search" type="button" data-tip={tip} aria-label={t.button}>
   <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13.500" cy="13.500" r="8.500" fill="#fff" stroke="#7a55c4" stroke-width="4" /><path d="M20 20l8 8" stroke="#7a55c4" stroke-width="5.500" stroke-linecap="round" /></svg>
   <span>{t.button}</span>
 </button>

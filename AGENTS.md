@@ -66,3 +66,11 @@ English and Maths clips are made for free with `tools/voices.py` (Kokoro, voice 
 ## Before you finish
 
 Run `npm run check` (tests, builds, links, titles, structured data, no ads on children's pages). Kumaran approves changes to words that children or parents read.
+
+## Light and quick (keep it so)
+- Thenee is a 3D model (`tools/thenee3d/model.py`, Blender) cut into pictures of her moving parts: `python3 tools/thenee3d/model.py /tmp/bee3d 96`, then `python3 tools/thenee3d/sheet.py /tmp/bee3d`. The browser only turns and slides these pictures (`packages/ui/Bee.astro`, 23 KB). No WebGL.
+- Endless animations move `transform`, `translate`, `scale` or `opacity` only. No `filter`, `backdrop-filter` or `box-shadow` on or around something that moves.
+- What is off the screen does not move or draw: `content-visibility: auto` on long sections, `.asleep` on bees (`feel.ts`), an IntersectionObserver round every frame loop outside a game.
+- The games menu is fetched when it is opened (`/menu.json`, `packages/play/menu.ts`). A page draws only the game pictures it shows (`arts` on `Site.astro`).
+- Styles are written into each page (`inlineStylesheets: "always"`), so the first view needs one request.
+- `data-tip="…"` gives an icon its hint on mouse and keyboard; `aria-current` marks the open game or menu; `.is-going` marks the link just chosen (`packages/play/feel.css`, `feel.ts`). Hints on the Tamil site are in Tamil.
