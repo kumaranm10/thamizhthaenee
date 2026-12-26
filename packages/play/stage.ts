@@ -147,6 +147,8 @@ export interface GameSpec {
   guide?: () => Move | null;
   /** once, after Play is pressed */
   start?: () => void;
+  /** once, when the last round is over, before the card with the jar */
+  end?: () => void;
 }
 export interface Stage {
   readonly world: HTMLElement;
@@ -155,6 +157,8 @@ export interface Stage {
   /** `at`: where the confetti bursts; `after`: animation to finish before the next round */
   right(at: Element, after?: Promise<unknown>): Promise<void>;
   wrong(at?: Element, talk?: boolean): Promise<void>;
+  /** on to the next round without praise or honey (a test question that went wrong) */
+  skip(): void;
   beeAt(e: Element | { x: number; y: number }, ms?: number): Promise<void>;
   letter(t: string): void;
 }
@@ -229,6 +233,12 @@ export function game(spec: GameSpec): Stage {
       await wait(650);
       stage.busy = false;
     },
+    skip() {
+      n++;
+      $("score").textContent = String(n);
+      if (n >= spec.rounds) return void finish();
+      nextRound();
+    },
     beeAt(e, ms = 600) {
       const w = world.getBoundingClientRect();
       const p = e instanceof Element ? (() => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2 - w.left, y: r.top + r.height / 2 - w.top }; })() : e;
@@ -245,6 +255,7 @@ export function game(spec: GameSpec): Stage {
   async function finish() {
     stopGuide?.();
     addJar(spec.id, good / spec.rounds);
+    spec.end?.();
     fanfare();
     void speak("finish");
     await wait(500);

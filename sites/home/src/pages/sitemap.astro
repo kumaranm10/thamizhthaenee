@@ -1,0 +1,35 @@
+---
+import Page from "../components/Page.astro";
+import { OWN, SITES } from "../data/all";
+/** games, topics, words … by the first part of the address */
+const GROUPS: Array<[string, RegExp]> = [["Topics", /^\/topics\//], ["Games", /^\/games\//], ["Words with pictures", /^\/words\/./], ["More", /./]];
+const split = (pages: (typeof SITES)[number]["pages"]) => {
+  const left = [...pages];
+  return GROUPS.map(([name, re]) => [name, left.filter((p) => re.test(new URL(p.u).pathname)).map((p) => left.splice(left.indexOf(p), 1)[0]!)] as const).filter(([, l]) => l.length);
+};
+---
+
+<Page title="Site map" description="Every game, topic, word and guide on the Thamizh Thaenee learning sites, on one page: Tamil, English and maths.">
+  <p>Every page of every subject, in one place.</p>
+  {SITES.map((s) => (
+    <section class="map" id={s.id}>
+      <h2><a href={s.url}>{s.en}</a></h2>
+      {split(s.pages).map(([name, list]) => (
+        <h3>{name}</h3>
+        <ul class={name.startsWith("Words") ? "tight" : undefined}>{list.map((p) => <li><a href={p.u}>{p.t}</a></li>)}</ul>
+      ))}
+    </section>
+  ))}
+  <section class="map">
+    <h2>This site</h2>
+    <ul><li><a href="/">All subjects</a></li>{OWN.map((p) => <li><a href={p.u}>{p.t}</a></li>)}</ul>
+  </section>
+</Page>
+
+<style>
+  .map h3 { margin: 14px 0 2px; font-size: 1.05rem; }
+  .map ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 16px; margin: 0; }
+  .map ul.tight { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .map li { margin: 0; }
+  .map li a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>

@@ -64,7 +64,7 @@ def hear(a, sr):
 SAME = {"ay": "a", "d": "dee", "g": "jee", "j": "jay", "k": "kay", "l": "ell", "m": "em", "n": "en", "p": "pee", "q": "queue", "s": "ess", "t": "tee", "v": "vee", "x": "ex", "e": "ee", "w": "double you", "bs": "bees", "h": "aitch", "jaw": "jar", "b": "bee", "c": "see", "sea": "see", "to": "two", "too": "two", "for": "four", "ate": "eight", "won": "one", "son": "sun", "i": "eye", "r": "are", "ɑ": "are", "ah": "are", "u": "you", "y": "why", "qi": "key", "o": "oh", "z": "zed", "yoyo": "yo yo", "wales": "whales", "tale": "tail"}
 def plain(t):
     t = t.replace("+", " plus ").replace("110", "one ten")
-    t = re.sub(r"(\d+)", lambda m: f" {num(int(m[1])) if int(m[1]) <= 100 else m[1]} ", t.lower().replace("-", " ").replace("'", ""))
+    t = re.sub(r"(\d+)", lambda m: f" {num(int(m[1])) if int(m[1]) <= 99 else ONES[int(m[1]) // 100] + ' hundred' if int(m[1]) % 100 == 0 and int(m[1]) < 1000 else m[1]} ", t.lower().replace("-", " ").replace("'", ""))
     return " ".join(SAME.get(w, w) for w in re.sub(r"[^a-z0-9ɑ ]", " ", t.replace("-", " ")).split())
 
 def write(out, a, sr):
@@ -143,5 +143,29 @@ for k, t in {
     "train": "Which number is missing?", "more": "Which side has more?", "fewer": "Which side has fewer?", "same": "They are the same!", "add": "How many altogether?", "plus": "plus", "equals": "makes",
     "build": "Build this number.", "count": "Let's count!", "toomany": "Too many! Take one off.",
 }.items(): save("maths", f"say-{k}", t, 0.92)
+for h in range(1, 10):
+    save("maths", f"h/{h}", f"{num(h)} hundred.", 0.85, f"{num(h)} hundred")
+    save("maths", f"ha/{h}", f"{num(h)} hundred and", 0.85, f"{num(h)} hundred and")
+for k, t in {
+    "part": "What is the missing part?", "whole": "Put the two parts together.",
+    "ones": "Add the ones.", "tens": "Add the tens.", "hundreds": "Add the hundreds.",
+    "take-ones": "Take away the ones.", "take-tens": "Take away the tens.", "take-hundreds": "Take away the hundreds.",
+    "carry10": "Ten ones make one ten. Carry one ten.", "carry100": "Ten tens make one hundred. Carry one hundred.",
+    "canwe": "Do we have enough to take away?", "borrow10": "Borrow one ten. It breaks into ten ones.", "borrow100": "Borrow one hundred. It breaks into ten tens.",
+    "minus": "take away", "answer": "The answer is", "times": "times", "column": "Start with the ones.",
+    "number": "What number is this?", "worth": "How much is this digit worth?", "tenmore": "What is ten more?", "hundredmore": "What is one hundred more?", "tenless": "What is ten less?",
+    "greatest": "Which number is the greatest?", "smallest": "Which number is the smallest?",
+    "oddeven": "Is this number odd or even?", "odd": "Odd! One is left without a partner.", "even": "Even! Everyone has a partner.",
+    "groups": "Count the groups. How many altogether?", "share": "Share them equally. Tap the cookies!", "each": "How many are on each plate?", "howmany": "How many groups can we make?",
+    "moremoney": "Which is more money?", "order": "Put them in order.",
+    "fraction": "What fraction is coloured?", "bigger": "Which fraction is bigger?", "fracadd": "Add the fractions.", "fracsub": "How much is left?",
+    "howmuch": "How much money is this?", "dollars": "dollars", "dollar": "one dollar", "cents": "cents", "pay": "Pay the exact amount.", "change": "How much change? Put it on the tray.", "convert": "How many cents is this?",
+    "time": "What time is it?", "setclock": "Set the clock to this time.", "oclock": "o'clock", "ampm": "Is it in the morning, or in the evening?", "howlong": "How long does it take?", "minutes": "minutes", "inmin": "How many minutes is this?",
+    "long": "How long is it?", "heavy": "How heavy is it?", "water": "How much water is in the jug?", "heavier": "Which one is heavier?",
+    "shape": "What shape is this?", "sides": "How many sides does it have?", "solid": "What is this solid called?", "next": "What comes next?",
+    "graphmany": "How many are there? Look at the key.", "graphmore": "How many more?", "graphall": "How many altogether?",
+    "challenge": "Here comes the Primary Two challenge!", "look": "Look at the answer.",
+}.items(): save("maths", f"say-{k}", t, 0.88)
+for st in json.load(open("sites/maths/src/data/stories.json")): save("maths", f"story/{st['id']}", st["text"], 0.9)
 print("clips:", {s: sum(len(f) for _, _, f in os.walk(f"sites/{s}/public/audio")) for s in ("english", "maths")})
 print("not sure about", len(doubt), doubt)

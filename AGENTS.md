@@ -7,7 +7,7 @@ Thamizh Thaenee is a family of free learning sites for children aged about 3 to 
 | `sites/home` | Front door: one screen linking to every subject | thamizhthaenee.com |
 | `sites/tamil` | Tamil letters through games (own `AGENTS.md`) | tamil.thamizhthaenee.com |
 | `sites/english` | First letters and words: Honey Harbour | english.thamizhthaenee.com |
-| `sites/maths` | Counting to place value: Number Town | maths.thamizhthaenee.com |
+| `sites/maths` | Counting to the end of Primary 2, by topic: Number Town | maths.thamizhthaenee.com |
 | `packages/ui` | Shared look: Thenee the bee, hills, balloons, the word pictures | |
 | `packages/play` | The game kit: stage, sound, dragging, tracing, honey jars, header, home page | |
 | `packages/catalog` | The one list of subjects | |
@@ -32,8 +32,23 @@ Thamizh Thaenee is a family of free learning sites for children aged about 3 to 
 ## Every page has
 
 A way back, a skip link, a sound switch, icons, a sharing picture with a description, and footer links to About, Contact,
-Terms and Privacy (on the main site). `tools/check.mjs` fails without them. Games use `Back.astro` and `Pause.astro`
+Terms, Privacy and the site map (on the main site), search (`Search.astro` with `/search.json`), "Share this page" and
+a button back to the top (`Share.astro`). `tools/check.mjs` fails without them. Games use `Back.astro` and `Pause.astro`
 from `packages/play`; the shared `<head>` part is `Head.astro`.
+
+## Topics, search and the site map
+
+A subject with many games gives each game a `topic` and a `level` (K2, P1, P2) in `src/data/subject.ts`. The home page, topic pages,
+menu, search, sitemap.xml and llms.txt follow from that list. Each site's search list is `src/data/search.ts`; the front page and its
+site map read all of them through `sites/home/src/data/all.ts`, so a new subject needs one import there.
+
+## Maths games
+
+- A tap-the-answer game is one maker in `sites/maths/src/lib/questions.ts` plus one line in `BOARD` (`src/data/subject.ts`). No new page is needed.
+- Written adding and taking away is `column.ts`. The blocks and the digits must always change together; that is the lesson.
+- `src/pages/practice.astro` makes the printable sheets, `src/pages/p2.astro` the Primary 2 checklist and challenge.
+- The topics follow the public Primary 1 and 2 syllabus of the Ministry of Education, Singapore. Say plainly that the site is independent. Never copy questions from exam papers or books.
+- `tests/maths.test.ts` makes thousands of questions and checks answers, wording and voices.
 
 ## Voices
 

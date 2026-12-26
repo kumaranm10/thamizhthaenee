@@ -7,6 +7,7 @@ import Bee from "@thaenee/ui/Bee.astro";
 import Hills from "@thaenee/ui/Hills.astro";
 import { HOME, ORG_ID, SUBJECTS } from "@thaenee/catalog";
 import Head from "@thaenee/play/Head.astro";
+import Search from "@thaenee/play/Search.astro";
 import Foot from "../components/Foot.astro";
 import SubjectArt from "../components/SubjectArt.astro";
 
@@ -58,6 +59,7 @@ const ld = JSON.stringify({
         <img src="/images/bee-160.webp" width="64" height="64" alt="" />
         <h1>Thamizh Thaenee</h1>
         <p>What shall we learn today?</p>
+        <Search t={{ button: "Search", title: "Search all subjects", hint: "What are you looking for?", none: "Nothing found. Try another word.", close: "Close" }} ideas={["Tamil letters", "borrow", "clock", "spelling"]} />
       </header>
 
       <nav class="comb" id="comb" tabindex="-1" aria-label="Subjects" style={`--n:${SUBJECTS.length};--cols:${Math.min(4, SUBJECTS.length)}`}>
@@ -291,6 +293,8 @@ const ld = JSON.stringify({
     font-size: clamp(1.1rem, 2.4vw, 1.5rem);
     line-height: 1.35;
   }
+  header :global(.nav-search) { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 8px; padding: 0 20px; border: 3px solid #fff; border-radius: 99px; background: rgba(255, 255, 255, 0.92); color: #4a2810; font-weight: 700; }
+  header :global(.nav-search svg) { width: 24px; }
   .comb {
     position: relative;
     display: grid;

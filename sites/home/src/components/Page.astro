@@ -4,6 +4,7 @@ import Hills from "@thaenee/ui/Hills.astro";
 import Head from "@thaenee/play/Head.astro";
 import { HOME, ORG_ID, YOUTUBE } from "@thaenee/catalog";
 import Foot from "./Foot.astro";
+import Search from "@thaenee/play/Search.astro";
 interface Props {
   title: string;
   description: string;
@@ -38,6 +39,7 @@ const ld = JSON.stringify({
     <a class="skip" href="#content">Skip to the page</a>
     <header>
       <a class="brand" href="/"><img src="/images/bee-160.webp" width="46" height="46" alt="" />Thamizh Thaenee</a>
+      <Search t={{ button: "Search", title: "Search all subjects", hint: "What are you looking for?", none: "Nothing found. Try another word.", close: "Close" }} ideas={["Tamil letters", "borrow", "clock", "spelling"]} />
     </header>
     <main id="content" tabindex="-1">
       <a class="back" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>All subjects</a>
@@ -67,9 +69,11 @@ const ld = JSON.stringify({
   article a { color: #1d4f91; overflow-wrap: anywhere; }
 </style>
 <style>
-  header { padding: 10px clamp(12px, 4vw, 40px); background: #fffaeb; border-bottom: 4px solid #f5a623; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px clamp(12px, 4vw, 40px); background: #fffaeb; border-bottom: 4px solid #f5a623; }
   .brand { display: inline-flex; align-items: center; gap: 12px; color: inherit; font-size: 1.5rem; text-decoration: none; }
-  main { flex: 1; width: min(820px, 100%); margin: 0 auto; padding: 18px 16px 30px; outline: none; }
+  main { flex: 1; width: min(820px, 100%); margin: 0 auto; padding: 18px 16px 90px; outline: none; }
+  header :global(.nav-search) { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border: 2px solid #c98c12; border-radius: 99px; background: #fff; font-weight: 700; }
+  header :global(.nav-search svg) { width: 26px; }
   .back { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; margin-bottom: 14px; padding: 0 20px 0 12px; border-radius: 99px; background: #c0366a; box-shadow: 0 4px 0 #8a2049; color: #fff; font-weight: 700; text-decoration: none; }
   .back svg { width: 24px; fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
   article { padding: clamp(18px, 4vw, 38px); border-radius: 30px; background: #fff; box-shadow: 0 10px 30px rgba(90, 60, 10, 0.12); }

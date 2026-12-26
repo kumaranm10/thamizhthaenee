@@ -20,7 +20,7 @@ const { subject: s, home } = Astro.props;
     <ol class="teach">
       {s.games.map((g) => (
         <li>
-          <svg viewBox="0 0 360 230" aria-hidden="true" set:html={g.art} />
+          <svg viewBox="0 0 360 230" aria-hidden="true"><use href={`#art-${g.id}`} /></svg>
           <div><h3><a href={`/games/${g.id}/`}>{g.name}</a></h3><p>{g.teaches}</p><p><b>How to help.</b> {g.help}</p></div>
         </li>
       ))}

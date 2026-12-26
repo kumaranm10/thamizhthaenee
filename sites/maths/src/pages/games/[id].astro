@@ -1,0 +1,20 @@
+---
+/** Every maths game that plays on the white board. Games with their own scenery have their own file next to this one. */
+import GamePage from "@thaenee/play/GamePage.astro";
+import { BOARD, SUBJECT } from "../../data/subject";
+import { SCENES } from "../../data/art";
+import "../../lib/board.css";
+
+export const getStaticPaths = () => Object.keys(BOARD).map((id) => ({ params: { id } }));
+const { id } = Astro.params as { id: string };
+---
+
+<GamePage subject={SUBJECT} id={id} scene={SCENES[BOARD[id] as keyof typeof SCENES]}>
+  <div class="board play" id="board"></div>
+  <div class="answers play" id="answers"></div>
+</GamePage>
+
+<script>
+  import { run } from "../../lib/run";
+  run(document.getElementById("world")!.dataset.game!);
+</script>

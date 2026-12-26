@@ -1,0 +1,8 @@
+---
+import TopicPage from "@thaenee/play/TopicPage.astro";
+import { SUBJECT } from "../../data/subject";
+
+export const getStaticPaths = () => SUBJECT.topics!.map((t) => ({ params: { id: t.id } }));
+---
+
+<TopicPage subject={SUBJECT} id={Astro.params.id!} />

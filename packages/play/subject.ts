@@ -10,7 +10,24 @@ export interface Game {
   /** for search engines, AI assistants and parents */
   seo: string;
   teaches: string;
+  /** id of its topic, for subjects that have topics */
+  topic?: string;
+  /** for example "K2" or "P1" */
+  level?: string;
   help: string;
+}
+export interface Topic {
+  /** its address: /topics/<id>/. Never rename. */
+  id: string;
+  name: string;
+  text: string;
+  /** SVG inside a 100 x 100 box */
+  icon: string;
+  colour: string;
+  /** what a child can do after this topic */
+  can: string[];
+  /** the main ideas in plain words: [heading, text, optional picture (SVG)] */
+  ideas: Array<[string, string, string?]>;
 }
 export interface Subject {
   id: string;
@@ -20,6 +37,7 @@ export interface Subject {
   url: string;
   ages: string;
   games: Game[];
+  topics?: Topic[];
   /** pages besides the games: [address, words in the menu bar] */
   extra: Array<{ href: string; name: string; about: string }>;
 }
@@ -41,7 +59,7 @@ export const homeSchema = (s: Subject): object[] => [
 
 /** sitemap.xml and llms.txt, from the same list as the pages */
 export function sitemap(s: Subject, more: string[] = []): Response {
-  const paths = ["", ...s.extra.map((x) => x.href.slice(1)), ...s.games.map((g) => `games/${g.id}/`), ...more, "parents/", "privacy/"];
+  const paths = ["", ...s.extra.map((x) => x.href.slice(1)), ...(s.topics ?? []).map((t) => `topics/${t.id}/`), ...s.games.map((g) => `games/${g.id}/`), ...more, "parents/", "privacy/"];
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `  <url><loc>${s.url}${p}</loc></url>`).join("\n")}\n</urlset>\n`, { headers: { "Content-Type": "application/xml" } });
 }
 export function llms(s: Subject, more = ""): Response {
@@ -51,9 +69,13 @@ export function llms(s: Subject, more = ""): Response {
 
 Suggested order for a beginner: ${s.games.map((g) => g.name).join(", ")}.
 
-## Games
+${s.topics ? `## Topics
 
-${s.games.map((g) => `- [${g.name}](${s.url}games/${g.id}/): ${g.teaches}`).join("\n")}
+${s.topics.map((t) => `- [${t.name}](${s.url}topics/${t.id}/): ${t.can.join("; ")}`).join("\n")}
+
+` : ""}## Games
+
+${s.games.map((g) => `- [${g.name}](${s.url}games/${g.id}/)${g.level ? ` (${g.level})` : ""}: ${g.teaches}`).join("\n")}
 
 ## Reference
 

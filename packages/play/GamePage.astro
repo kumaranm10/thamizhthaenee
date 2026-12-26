@@ -38,7 +38,7 @@ const next = nextOf(subject, id);
         <h2>You did it!</h2>
         <div class="done-go">
           <button class="go" id="again" type="button"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M44 18A19 19 0 1 0 49 34" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" /><path d="M48 6v16H32z" fill="#fff" /></svg><span>Again</span></button>
-          <a class="go next" href={`/games/${next.id}/`}><svg viewBox="0 0 360 230" aria-hidden="true" set:html={next.art} /><span>{next.name} ▶</span></a>
+          <a class="go next" href={`/games/${next.id}/`}><svg viewBox="0 0 360 230" aria-hidden="true"><use href={`#art-${next.id}`} /></svg><span>{next.name} ▶</span></a>
         </div>
       </div>
     </section>

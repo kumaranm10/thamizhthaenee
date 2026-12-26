@@ -1,0 +1,120 @@
+---
+/** Search: a button for the header, and the card it opens. Everything happens in the browser; nothing typed is sent anywhere. */
+interface Props {
+  t: { button: string; title: string; hint: string; none: string; close: string };
+  /** words shown before anything is typed */
+  ideas: string[];
+}
+const { t, ideas } = Astro.props;
+---
+
+<button class="nav-search" id="open-search" type="button" aria-label={t.button}>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13.500" cy="13.500" r="8.500" fill="#fff" stroke="#7a55c4" stroke-width="4" /><path d="M20 20l8 8" stroke="#7a55c4" stroke-width="5.500" stroke-linecap="round" /></svg>
+  <span>{t.button}</span>
+</button>
+<dialog class="search" id="search" aria-label={t.title} data-src="/search.json" data-none={t.none}>
+  <form id="search-form" role="search">
+    <input id="search-box" type="search" placeholder={t.hint} aria-label={t.hint} autocomplete="off" spellcheck="false" enterkeyhint="search" />
+    <button type="button" id="search-close" aria-label={t.close}>✕</button>
+  </form>
+  <p class="s-ideas">{ideas.map((x) => <button type="button">{x}</button>)}</p>
+  <ul id="search-list" aria-live="polite"></ul>
+</dialog>
+
+<style is:global>
+  .nav-search { font: inherit; color: inherit; cursor: pointer; }
+  .search { width: min(94vw, 620px); max-height: 90svh; margin-top: 6svh; padding: 16px; border: 6px solid #f5a623; border-radius: 30px; background: #fffaf0; color: #4a2810; overflow: auto; }
+  .search::backdrop { background: rgba(40, 25, 10, 0.6); }
+  .search form { display: flex; gap: 10px; }
+  .search input { flex: 1; min-width: 0; height: 56px; padding: 0 20px; border: 3px solid #c98c12; border-radius: 99px; background: #fff; color: inherit; font: inherit; font-size: 1.2rem; }
+  .search form button { flex: none; width: 56px; height: 56px; border: 0; border-radius: 50%; background: #c0366a; color: #fff; font-size: 1.4rem; font-weight: 700; cursor: pointer; }
+  .s-ideas { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+  .s-ideas button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 99px; background: #fff0c9; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+  .search ul { list-style: none; margin: 10px 0 0; padding: 0; }
+  .search li a { display: block; margin-bottom: 8px; padding: 10px 18px; border-radius: 18px; background: #fff; border: 2px solid #f0dfb8; color: inherit; text-decoration: none; }
+  .search li a:hover, .search li a:focus { border-color: #c0366a; }
+  .search li b { display: block; font-size: 1.15rem; line-height: 1.3; }
+  .search li span { font-size: 0.98rem; }
+  .search li.none { padding: 10px; }
+</style>
+
+<script>
+  import type { Entry } from "./search";
+  const box = document.getElementById("search") as HTMLDialogElement;
+  document.body.append(box); // out of the header, whose menu styles are not for it
+  const input = document.getElementById("search-box") as HTMLInputElement;
+  const list = document.getElementById("search-list")!;
+  let data: Entry[] | null = null;
+  const clean = (s: string) => s.toLowerCase().normalize("NFC").replace(/[^\p{L}\p{M}\p{N}+×÷−-]+/gu, " ").trim();
+  async function load() {
+    data ??= await fetch(box.dataset.src!).then((r) => (r.ok ? (r.json() as Promise<Entry[]>) : []), () => []);
+  }
+  /** every word must be somewhere; a hit in the title counts most */
+  function find(q: string): Entry[] {
+    const words = clean(q).split(" ").filter(Boolean);
+    if (!words.length || !data) return [];
+    return data
+      .map((e) => {
+        const [t, d, k] = [clean(e.t), clean(e.d), clean(e.k ?? "")];
+        let n = 0;
+        for (const w of words) {
+          const s = ` ${t}`.includes(` ${w}`) ? 9 : t.includes(w) ? 6 : ` ${d}`.includes(` ${w}`) ? 3 : ` ${k}`.includes(` ${w}`) ? 2 : `${d} ${k}`.includes(w) && w.length > 2 ? 1 : 0;
+          if (!s) return { e, n: 0 };
+          n += s;
+        }
+        return { e, n };
+      })
+      .filter((x) => x.n)
+      .sort((a, b) => b.n - a.n)
+      .slice(0, 12)
+      .map((x) => x.e);
+  }
+  async function show() {
+    await load();
+    const hits = find(input.value);
+    list.replaceChildren(...hits.map((e) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = e.u;
+      const [b, s] = [document.createElement("b"), document.createElement("span")];
+      b.textContent = e.t;
+      s.textContent = e.d;
+      a.append(b, s);
+      li.append(a);
+      return li;
+    }));
+    if (!hits.length && clean(input.value)) {
+      const li = document.createElement("li");
+      li.className = "none";
+      li.textContent = box.dataset.none!;
+      list.append(li);
+    }
+  }
+  document.getElementById("open-search")!.addEventListener("click", () => {
+    box.showModal();
+    input.focus();
+    void show();
+  });
+  input.addEventListener("input", () => void show());
+  document.getElementById("search-form")!.addEventListener("submit", (e) => {
+    e.preventDefault();
+    void show().then(() => list.querySelector("a")?.focus());
+  });
+  document.getElementById("search-close")!.addEventListener("click", () => box.close());
+  box.addEventListener("click", (e) => {
+    const t = e.target as HTMLElement;
+    if (t === box) return box.close();
+    if (t.closest(".s-ideas")) {
+      input.value = t.textContent!;
+      void show();
+    }
+    // a result on this same page only jumps
+    if (t.closest("li a")) box.close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && !box.open && !(e.target as Element).closest("input, textarea, select")) {
+      e.preventDefault();
+      document.getElementById("open-search")!.click();
+    }
+  });
+</script>

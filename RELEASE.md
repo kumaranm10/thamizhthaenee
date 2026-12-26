@@ -2,10 +2,11 @@
 
 ## Before
 - [ ] Kumaran: listen to the 18 மெய் voices (ந்/ண்/ன், ல்/ள்/ழ், ர்/ற் above all)
-- [ ] Kumaran: play all the games (six Tamil, six English, six Maths) on a real iPhone and a real Android phone
+- [ ] Kumaran: play all the games (6 Tamil, 6 English, 28 Maths) on a real iPhone and a real Android phone
 - [x] Kumaran: create github.com/kumaranm10/thamizhthaenee (Public, empty)
 - [ ] Kumaran: listen to the English and Maths voices; a computer voice made them
 - [ ] Kumaran: read the three `/parents/` articles; they speak in his site's name
+- [ ] Kumaran: read the new Maths words: topic pages, the 16 word problems (`sites/maths/src/data/stories.json`) and the P2 path; the Tamil words தேடு, பகிர், மேலே செல், முழுத் திரை, எல்லாப் பக்கங்களும்
 - [ ] Push `main`; CI (tests and build) is green
 - [ ] Kumaran: Cloudflare > Workers & Pages > Create > import the repo, four times (settings in README.md):
       `thaenee-tamil`, `thaenee-english`, `thaenee-maths`, and `thaenee-home` last, because it links to the others. Each connects its own domain.

@@ -32,7 +32,7 @@ export const SUBJECTS: Subject[] = [
   },
   {
     id: "maths", ta: "கணிதம்", en: "Maths",
-    about: "Free games for counting, number order, more and fewer, making ten, adding, and tens and ones, with a 1 to 100 chart.", ages: "4-8", url: "https://maths.thamizhthaenee.com/", status: "open",
+    about: "Free maths games by topic from counting to Primary 2: number bonds, adding and taking away with carrying and borrowing, times tables, fractions, money, time and measuring, with printable practice sheets.", ages: "4-8", url: "https://maths.thamizhthaenee.com/", status: "open",
   },
   {
     id: "science", ta: "அறிவியல்", en: "Science",

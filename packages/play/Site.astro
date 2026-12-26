@@ -6,6 +6,8 @@
 import type { Subject } from "./subject";
 import Head from "./Head.astro";
 import Pause from "./Pause.astro";
+import Search from "./Search.astro";
+import Share from "./Share.astro";
 import Sound from "./Sound.astro";
 import "./play.css";
 interface Props {
@@ -24,6 +26,7 @@ const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": [org, ..
 const full = home ? title : `${title} | Thamizh Thaenee ${s.name}`;
 const path = Astro.url.pathname;
 const here = new URL(path, Astro.site);
+const groups = s.topics ? [...s.topics.map((t) => ({ name: t.name, games: s.games.filter((g) => g.topic === t.id) })), { name: "Everything together", games: s.games.filter((g) => !g.topic) }].filter((x) => x.games.length) : [{ name: "", games: s.games }];
 const up = back ?? { href: "/", name: `${s.name} home` };
 ---
 
@@ -42,6 +45,8 @@ const up = back ?? { href: "/", name: `${s.name} home` };
     <script type="application/ld+json" is:inline set:html={ld} />
   </head>
   <body>
+    {/* every card picture once; the cards point to it */}
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">{s.games.map((g) => <symbol id={`art-${g.id}`} viewBox="0 0 360 230" set:html={g.art} />)}</svg>
     <a class="skip" href="#content">Skip to the page</a>
     <header class="site-header">
       <a href="/" class="brand" aria-label={`Thamizh Thaenee ${s.name}, home`}>
@@ -60,16 +65,17 @@ const up = back ?? { href: "/", name: `${s.name} home` };
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9h14a7 7 0 0 1 7 8l-1 6a3.600 3.600 0 0 1-6.500 1.500L20 21h-8l-2.500 3.500A3.600 3.600 0 0 1 3 23l-1-6a7 7 0 0 1 7-8z" fill="#e94e77" /><path d="M10 12v6M7 15h6" stroke="#fff" stroke-width="2.600" stroke-linecap="round" /><circle cx="21" cy="13.500" r="1.900" fill="#fff" /><circle cx="24" cy="16.800" r="1.900" fill="#fff" /></svg>
           <span>Games</span>
         </a>
-        {s.extra.map((x) => (
+        {s.extra.slice(0, 2).map((x) => (
           <a href={x.href} aria-current={path.startsWith(x.href) ? "page" : undefined}>
-            <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill={x.href === "/words/" ? "#22a06b" : "#3b82f6"} />{x.href === "/words/" ? <path d="M6 24l7-9 5 6 3-4 5 7z M20 9.500a2.500 2.500 0 1 1 0 .1z" fill="#fff" /> : <text x="16" y="22.500" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">{x.href === "/numbers/" ? "1" : "a"}</text>}</svg>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill={{ "/words/": "#22a06b", "/practice/": "#22a06b", "/p2/": "#c0366a" }[x.href] ?? "#3b82f6"} />{x.href === "/words/" ? <path d="M6 24l7-9 5 6 3-4 5 7z M20 9.500a2.500 2.500 0 1 1 0 .1z" fill="#fff" /> : x.href === "/practice/" ? <path d="M9 23l1-5L21 7l4 4L14 22z" fill="#fff" /> : <text x="16" y={x.href === "/p2/" ? 21.500 : 22.500} text-anchor="middle" font-size={x.href === "/p2/" ? 15 : 18} font-weight="700" fill="#fff">{x.href === "/numbers/" ? "1" : x.href === "/p2/" ? "P2" : "a"}</text>}</svg>
             <span>{x.name}</span>
           </a>
         ))}
-        <a href="/#shelf">
+        <a href="/#shelf" class="wide-only">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 10q-2 2-2 5v10q0 4 4 4h14q4 0 4-4V15q0-3-2-5z" fill="#f5a623" stroke="#b9750a" stroke-width="1.500" /><rect x="5" y="4" width="22" height="7" rx="2.500" fill="#a8692a" /><rect x="10" y="16" width="12" height="8" rx="2" fill="#fff6dc" /></svg>
           <span>Honey shelf</span>
         </a>
+        <Search t={{ button: "Search", title: "Search this site", hint: "What are you looking for?", none: "Nothing found. Try another word.", close: "Close" }} ideas={s.id === "maths" ? ["borrow", "clock", "money", "tables"] : ["write", "spelling", "sun", "sight words"]} />
       </nav>
     </header>
 
@@ -77,19 +83,25 @@ const up = back ?? { href: "/", name: `${s.name} home` };
     <noscript><p class="no-js">The games and voices need JavaScript. Please turn it on in this browser to play.</p></noscript>
     {!home && !game && <p class="crumb"><a href={up.href}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>{up.name}</a></p>}
     <slot />
-    {game && <Pause t={{ title: "Stop playing?", keep: "Keep playing", again: "Start again", games: "All games", on: "Sound on", off: "Sound off", isOff: "" }} />}
+    {game && <Pause t={{ title: "Stop playing?", keep: "Keep playing", again: "Start again", games: "All games", on: "Sound on", off: "Sound off", isOff: "", full: "Full screen" }} />}
 
     {!home && (
       <dialog class="games-menu" id="games-menu" aria-label="Games">
         <button class="menu-close" id="close-games" type="button" aria-label="Close">✕</button>
-        <div class="menu-tiles">
-          {s.games.map((g) => (
-            <a class="menu-tile" href={`/games/${g.id}/`} data-game={g.id} aria-current={g.id === game ? "page" : undefined}>
-              <svg viewBox="0 0 360 230" aria-hidden="true" set:html={g.art} />
-              <span>{g.name}</span><i hidden aria-hidden="true">⭐</i>
-            </a>
-          ))}
-        </div>
+        <p class="menu-links">{s.extra.map((x) => <a href={x.href}>{x.name}</a>)}<a href="/#shelf">Honey shelf</a><a href="/parents/">For parents</a></p>
+        {groups.map((x) => (
+          <>
+            {x.name && <h2>{x.name}</h2>}
+            <div class="menu-tiles">
+              {x.games.map((g) => (
+                <a class="menu-tile" href={`/games/${g.id}/`} data-game={g.id} aria-current={g.id === game ? "page" : undefined}>
+                  <svg viewBox="0 0 360 230" aria-hidden="true"><use href={`#art-${g.id}`} /></svg>
+                  <span>{g.name}</span><i hidden aria-hidden="true">⭐</i>
+                </a>
+              ))}
+            </div>
+          </>
+        ))}
       </dialog>
     )}
     {game && <script is:inline set:html={`try{localStorage.setItem("thaenee-last-v1",${JSON.stringify(game)})}catch{}`} />}
@@ -103,10 +115,11 @@ const up = back ?? { href: "/", name: `${s.name} home` };
         <a href="https://thamizhthaenee.com/about/">About</a>
         <a href="https://thamizhthaenee.com/contact/">Contact</a>
         <a href="https://thamizhthaenee.com/terms/">Terms</a>
+        <a href="https://thamizhthaenee.com/sitemap/">Site map</a>
         <a href="/privacy/">Privacy</a>
         <a href="https://www.youtube.com/@thamizhthaenee">YouTube</a>
       </p>
-      <p><Sound t={{ on: "Sound: on", off: "Sound: off", isOff: "Sound is off. Tap to turn on" }} /></p>
+      <p class="foot-tools"><Share top={!game} t={{ share: "Share this page", copied: "Link copied!", top: "Back to the top" }} /> <Sound t={{ on: "Sound: on", off: "Sound: off", isOff: "Sound is off. Tap to turn on" }} /></p>
       <p>© {new Date().getFullYear()} Thamizh Thaenee</p>
     </footer>
   </body>

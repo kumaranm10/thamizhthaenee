@@ -42,7 +42,9 @@ describe.each([["English", ENGLISH], ["Maths", MATHS]])("%s games", (_, s) => {
   });
   it("every fixed clip a game asks for exists", () => {
     for (const g of s.games) {
-      const src = readFileSync(new URL(`../../../sites/${s.id}/src/pages/games/${g.id}.astro`, import.meta.url), "utf8");
+      const file = new URL(`../../../sites/${s.id}/src/pages/games/${g.id}.astro`, import.meta.url);
+      if (!existsSync(file)) continue; // the board games of Maths share one page and have their own tests
+      const src = readFileSync(file, "utf8");
       for (const [, clip] of src.matchAll(/"(say-[a-z]+)"/g)) expect(has(s.id, clip!), `${g.id}: ${clip}`).toBe(true);
     }
   });

@@ -1,0 +1,49 @@
+---
+/** One topic: the main ideas in plain words and pictures, then its games in order. */
+import Cards from "./Cards.astro";
+import Site from "./Site.astro";
+import { crumbs, type Subject } from "./subject";
+interface Props {
+  subject: Subject;
+  id: string;
+}
+const { subject: s, id } = Astro.props;
+const all = s.topics!;
+const at = all.findIndex((t) => t.id === id);
+const t = all[at]!;
+const next = all[at + 1];
+const games = s.games.filter((g) => g.topic === id);
+const url = `${s.url}topics/${id}/`;
+---
+
+<Site subject={s} title={`${t.name}: Games and Main Ideas`} description={`${t.name} for children aged ${s.ages}: ${t.text.toLowerCase()}. The main ideas in pictures and ${games.length} free game${games.length > 1 ? "s" : ""} in the right order.`} back={{ href: "/#games", name: "All topics" }} schema={[{ "@type": "LearningResource", name: t.name, description: t.can.join("; "), url, inLanguage: "en", learningResourceType: "Topic", isAccessibleForFree: true, typicalAgeRange: s.ages, teaches: t.can, hasPart: games.map((g) => ({ "@type": "LearningResource", name: g.name, url: `${s.url}games/${g.id}/` })) }, crumbs(s, t.name, url)]}>
+  <main>
+    <div class="page">
+      <h1 class="t-head"><svg viewBox="0 0 100 100" aria-hidden="true" style={`background:${t.colour}`} set:html={t.icon} />{t.name}</h1>
+      <p class="lead">After this topic your child can {t.can.length > 1 ? `${t.can.slice(0, -1).join(", ")} and ${t.can.at(-1)}` : t.can[0]}.</p>
+      <div class="ideas">
+        {t.ideas.map(([h, p, pic]) => <section><h2>{h}</h2>{pic && <div class="pic" set:html={pic} />}<p>{p}</p></section>)}
+      </div>
+    </div>
+    <section class="t-games" id="play">
+      <h2>Play these in order</h2>
+      <Cards games={games} />
+      {next && <p class="t-next"><a class="big-btn" href={`/topics/${next.id}/`}>Next: {next.name}</a></p>}
+    </section>
+  </main>
+</Site>
+
+<style>
+  .t-head { display: flex; align-items: center; gap: 16px; }
+  .t-head svg { flex: none; width: clamp(56px, 12vw, 84px); border-radius: 22px; }
+  .ideas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+  .ideas section { padding: 18px 22px; border-radius: 26px; background: #fff; box-shadow: 0 6px 0 rgba(30, 20, 60, 0.1); }
+  .ideas h2 { font-size: 1.45rem; }
+  .ideas p { margin: 8px 0 0; }
+  .pic { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; }
+  .pic :global(svg) { max-height: 170px; max-width: 100%; flex: 1 1 90px; }
+  .t-games { padding: 40px 18px 56px; background: linear-gradient(var(--deep), var(--deep2)); color: #fff; }
+  .t-games > h2 { margin-bottom: 24px; text-align: center; font-size: clamp(1.8rem, 5vw, 2.6rem); }
+  .t-next { margin: 34px 0 0; text-align: center; }
+  .t-next .big-btn { font-size: 1.3rem; padding: 0 28px; }
+</style>

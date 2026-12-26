@@ -1,0 +1,194 @@
+[
+ {
+  "id": 1,
+  "level": 1,
+  "text": "There are 8 bees in the garden. 5 more bees come. How many bees are there now?",
+  "answer": 13,
+  "unit": "",
+  "model": "join",
+  "parts": [
+   8,
+   5
+  ]
+ },
+ {
+  "id": 2,
+  "level": 1,
+  "text": "Mia has 15 stickers. She gives away 6. How many stickers are left?",
+  "answer": 9,
+  "unit": "",
+  "model": "left",
+  "parts": [
+   15,
+   6
+  ]
+ },
+ {
+  "id": 3,
+  "level": 1,
+  "text": "There are 24 red flowers and 13 yellow flowers. How many flowers are there altogether?",
+  "answer": 37,
+  "unit": "",
+  "model": "join",
+  "parts": [
+   24,
+   13
+  ]
+ },
+ {
+  "id": 4,
+  "level": 1,
+  "text": "There are 4 bags. Each bag has 5 oranges. How many oranges are there?",
+  "answer": 20,
+  "unit": "",
+  "model": "groups",
+  "parts": [
+   4,
+   5
+  ]
+ },
+ {
+  "id": 5,
+  "level": 2,
+  "text": "Ravi has 32 marbles. Wei has 18 marbles. How many more marbles does Ravi have?",
+  "answer": 14,
+  "unit": "",
+  "model": "compare",
+  "parts": [
+   32,
+   18
+  ]
+ },
+ {
+  "id": 6,
+  "level": 2,
+  "text": "12 cookies are shared equally by 3 children. How many cookies does each child get?",
+  "answer": 4,
+  "unit": "",
+  "model": "share",
+  "parts": [
+   12,
+   3
+  ]
+ },
+ {
+  "id": 7,
+  "level": 2,
+  "text": "A pencil costs 40 cents. An eraser costs 35 cents. How much do they cost altogether?",
+  "answer": 75,
+  "unit": "¢",
+  "model": "join",
+  "parts": [
+   40,
+   35
+  ]
+ },
+ {
+  "id": 8,
+  "level": 2,
+  "text": "There are 6 rows of chairs. Each row has 10 chairs. How many chairs are there?",
+  "answer": 60,
+  "unit": "",
+  "model": "groups",
+  "parts": [
+   6,
+   10
+  ]
+ },
+ {
+  "id": 9,
+  "level": 3,
+  "text": "A baker makes 145 buns in the morning and 128 buns in the afternoon. How many buns does he make altogether?",
+  "answer": 273,
+  "unit": "",
+  "model": "join",
+  "parts": [
+   145,
+   128
+  ]
+ },
+ {
+  "id": 10,
+  "level": 3,
+  "text": "There are 300 seats in a hall. 175 people sit down. How many seats are empty?",
+  "answer": 125,
+  "unit": "",
+  "model": "left",
+  "parts": [
+   300,
+   175
+  ]
+ },
+ {
+  "id": 11,
+  "level": 3,
+  "text": "A book has 236 pages. Sara has read 89 pages. How many pages are left?",
+  "answer": 147,
+  "unit": "",
+  "model": "left",
+  "parts": [
+   236,
+   89
+  ]
+ },
+ {
+  "id": 12,
+  "level": 3,
+  "text": "A ribbon is 90 centimetres long. Devi cuts off 35 centimetres. How long is the ribbon now?",
+  "answer": 55,
+  "unit": " cm",
+  "model": "left",
+  "parts": [
+   90,
+   35
+  ]
+ },
+ {
+  "id": 13,
+  "level": 4,
+  "text": "There were 50 birds in a tree. 20 flew away. Then 15 came back. How many birds are in the tree now?",
+  "answer": 45,
+  "unit": "",
+  "model": "steps",
+  "parts": [
+   "50 − 20 = 30",
+   "30 + 15 = 45"
+  ]
+ },
+ {
+  "id": 14,
+  "level": 4,
+  "text": "Ali has 3 boxes with 5 pens in each box. He finds 4 more pens. How many pens does he have now?",
+  "answer": 19,
+  "unit": "",
+  "model": "steps",
+  "parts": [
+   "3 × 5 = 15",
+   "15 + 4 = 19"
+  ]
+ },
+ {
+  "id": 15,
+  "level": 4,
+  "text": "Ben had 100 dollars. He spent 35 dollars on shoes and 20 dollars on a bag. How much money is left?",
+  "answer": 45,
+  "unit": "$",
+  "model": "steps",
+  "parts": [
+   "35 + 20 = 55",
+   "100 − 55 = 45"
+  ]
+ },
+ {
+  "id": 16,
+  "level": 4,
+  "text": "A farmer has 240 hens and 150 ducks. He sells 90 hens. How many birds does he have now?",
+  "answer": 300,
+  "unit": "",
+  "model": "steps",
+  "parts": [
+   "240 + 150 = 390",
+   "390 − 90 = 300"
+  ]
+ }
+]

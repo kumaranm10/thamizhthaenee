@@ -1,6 +1,7 @@
 ---
 /** Home page of a subject: big moving picture, games, whatever the subject adds, honey shelf. */
 import Bee from "@thaenee/ui/Bee.astro";
+import Cards from "./Cards.astro";
 import Jar from "./Jar.astro";
 import Site from "./Site.astro";
 import { homeSchema, type Subject } from "./subject";
@@ -13,6 +14,8 @@ interface Props {
   letter: string;
 }
 const { subject: s, headline, sub, pickTitle, hero, letter } = Astro.props;
+const levels = [...new Set(s.games.map((g) => g.level).filter(Boolean))] as string[];
+const rest = s.games.filter((g) => !g.topic);
 ---
 
 <Site subject={s} title={s.title} description={s.description} home schema={homeSchema(s)}>
@@ -26,7 +29,7 @@ const { subject: s, headline, sub, pickTitle, hero, letter } = Astro.props;
         <a class="big-btn first" href="#games"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M3 3l18 10L3 23z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" /></svg>Play</a>
         <div class="again" id="again" hidden>
           <p>Welcome back! 👋</p>
-          <div>{s.games.map((g) => <a class="menu-tile" href={`/games/${g.id}/`} data-game={g.id} hidden><b></b><svg viewBox="0 0 360 230" aria-hidden="true" set:html={g.art} /><span>{g.name}</span></a>)}</div>
+          <div>{s.games.map((g) => <a class="menu-tile" href={`/games/${g.id}/`} data-game={g.id} hidden><b></b><svg viewBox="0 0 360 230" aria-hidden="true"><use href={`#art-${g.id}`} /></svg><span>{g.name}</span></a>)}</div>
         </div>
         <script is:inline>
           // before the first paint, so nothing jumps
@@ -49,16 +52,22 @@ const { subject: s, headline, sub, pickTitle, hero, letter } = Astro.props;
 
     <section class="games" id="games">
       <h2>{pickTitle}</h2>
-      <div class="grid">
-        {s.games.map((g, i) => (
-          <a class="card" href={`/games/${g.id}/`} data-game={g.id}>
-            <svg viewBox="0 0 360 230" aria-hidden="true" set:html={g.art} />
-            <h3><i>{i + 1}</i>{g.name}</h3>
-            <p>{g.text}</p>
-            <span class="won" hidden />
-          </a>
-        ))}
-      </div>
+      {s.topics ? (
+        <>
+          <nav class="topic-chips" aria-label="Topics">
+            {s.topics.map((t) => <a href={`#t-${t.id}`} style={`--c:${t.colour}`}><svg viewBox="0 0 100 100" aria-hidden="true" set:html={t.icon} /><span>{t.name}</span></a>)}
+          </nav>
+          {levels.length > 1 && <p class="levels" role="group" aria-label="Level"><button type="button" aria-pressed="true" data-l="">All</button>{levels.map((l) => <button type="button" aria-pressed="false" data-l={l}>{l === "K2" ? "Starter" : l === "P1" ? "Primary 1" : "Primary 2"}</button>)}</p>}
+          {s.topics.map((t) => (
+            <section class="topic" id={`t-${t.id}`}>
+              <h2><svg viewBox="0 0 100 100" aria-hidden="true" style={`background:${t.colour}`} set:html={t.icon} /><a href={`/topics/${t.id}/`}>{t.name}</a></h2>
+              <Cards games={s.games.filter((g) => g.topic === t.id)} />
+              <p class="learn"><a href={`/topics/${t.id}/`}>Learn about {t.name.toLowerCase().replace(/\bi\b/, "I")} ▸</a></p>
+            </section>
+          ))}
+          {rest.length > 0 && <section class="topic last"><h2>Everything together</h2><Cards games={rest} /></section>}
+        </>
+      ) : <Cards games={s.games} />}
     </section>
 
     <slot />
@@ -95,16 +104,20 @@ const { subject: s, headline, sub, pickTitle, hero, letter } = Astro.props;
   .again b { position: absolute; left: 50%; top: -10px; translate: -50% 0; padding: 0 14px; border-radius: 99px; background: var(--act); white-space: nowrap; font-size: 1rem; line-height: 1.7; }
   .games { padding: 46px 18px 60px; background: linear-gradient(var(--deep), var(--deep2)); color: #fff; }
   .games h2 { text-align: center; font-size: clamp(2rem, 6vw, 3rem); margin-bottom: 26px; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 24px; max-width: 1160px; margin: 0 auto; }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; gap: 24px 12px; } }
-  .card { position: relative; color: #fff; text-align: center; text-decoration: none; }
-  .card > svg { display: block; width: 100%; transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
-  .card:hover > svg { transform: translateY(-8px) scale(1.03); }
-  .card h3 { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: clamp(1.15rem, 3.4vw, 1.75rem); }
-  .card i { flex: none; display: grid; place-items: center; width: 1.45em; height: 1.45em; border-radius: 50%; background: #ffd44f; color: #5b3416; font-style: normal; font-size: 0.86em; }
-  .card p { margin: 4px 0 0; color: #f0f6ff; line-height: 1.35; }
-  .won { position: absolute; right: 4%; top: 0; padding: 2px 12px; border: 3px solid var(--honey); border-radius: 99px; background: #fff; color: #5b3416; font-weight: 700; }
-  .won[hidden] { display: none; }
+  .topic-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; max-width: 1160px; margin: 0 auto 22px; }
+  .topic-chips a { display: flex; align-items: center; gap: 10px; min-height: 68px; padding: 8px 12px; border-radius: 22px; background: var(--c); border: 3px solid #fff; color: #fff; font-family: var(--display); font-weight: 700; font-size: 1.1rem; line-height: 1.15; text-decoration: none; }
+  .topic-chips svg { flex: none; width: 46px; height: 46px; }
+  @media (max-width: 420px) { .topic-chips { grid-template-columns: 1fr 1fr; gap: 8px; } .topic-chips a { padding: 6px 8px; gap: 6px; font-size: 1rem; } .topic-chips svg { width: 36px; height: 36px; } }
+  .levels { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 10px; }
+  .levels button { min-height: 48px; padding: 0 20px; border: 3px solid #fff; border-radius: 99px; background: none; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .levels button[aria-pressed="true"] { background: #ffd44f; border-color: #ffd44f; color: #3b1f73; }
+  .topic { max-width: 1160px; margin: 0 auto; padding: 34px 0 6px; scroll-margin-top: 60px; }
+  .topic[hidden] { display: none; }
+  .topic h2 { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 20px; font-size: clamp(1.6rem, 5vw, 2.4rem); }
+  .topic h2 svg { width: 54px; height: 54px; border-radius: 16px; border: 3px solid #fff; }
+  .topic h2 a { color: #fff; }
+  .learn { margin: 18px 0 0; text-align: center; }
+  .learn a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; }
   .shelf { display: grid; grid-template-columns: auto 1fr; gap: 8px 24px; align-items: center; max-width: 1000px; margin: 0 auto; padding: 44px 18px; }
   .shelf h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); }
   .shelf p { margin: 4px 0; font-size: 1.1rem; }
@@ -121,12 +134,6 @@ const { subject: s, headline, sub, pickTitle, hero, letter } = Astro.props;
   import { loadShelf } from "./progress";
   const show = () => {
     const s = loadShelf();
-    document.querySelectorAll<HTMLElement>(".card").forEach((c) => {
-      const j = s[c.dataset.game!];
-      const w = c.querySelector(".won") as HTMLElement;
-      w.hidden = !j;
-      if (j) w.textContent = `${j.best >= 1 ? "⭐" : "🍯"} ×${j.jars}`;
-    });
     document.querySelectorAll<HTMLElement>(".jars a").forEach((a) => {
       const j = s[a.dataset.game!];
       a.classList.toggle("has", !!j);
@@ -135,4 +142,15 @@ const { subject: s, headline, sub, pickTitle, hero, letter } = Astro.props;
   };
   show();
   window.addEventListener("pageshow", show);
+
+  // level buttons show only the games of one level
+  const btns = document.querySelectorAll<HTMLElement>(".levels button");
+  btns.forEach((b) => b.addEventListener("click", () => {
+    btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll<HTMLElement>(".topic").forEach((t) => {
+      const cards = [...t.querySelectorAll<HTMLElement>(".card")];
+      cards.forEach((c) => (c.hidden = !!b.dataset.l && c.dataset.level !== b.dataset.l));
+      t.hidden = cards.every((c) => c.hidden);
+    });
+  }));
 </script>

@@ -16,8 +16,10 @@ ${SUBJECTS.filter((s) => s.status === "soon").map((s) => `- ${s.en} (${s.ta}): $
 ## About
 
 - [About](${HOME}about/), [contact](${HOME}contact/), [terms](${HOME}terms/), [privacy](${HOME}privacy/)
+- [Site map](${HOME}sitemap/): every page of every subject
 
 ## Data
 
 - [Catalogue (JSON)](${HOME}catalog.json): every subject, its status and its address
+- [Every page (JSON)](${HOME}search.json): address (u), title (t) and description (d) of every page of every subject
 `, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

@@ -1,0 +1,50 @@
+---
+/** Cards of games in their order, with the jars won so far. */
+import type { Game } from "./subject";
+interface Props {
+  games: Game[];
+}
+const { games } = Astro.props;
+---
+
+<div class="cards">
+  {games.map((g, i) => (
+    <a class="card" href={`/games/${g.id}/`} data-game={g.id} data-level={g.level}>
+      <svg viewBox="0 0 360 230" aria-hidden="true"><use href={`#art-${g.id}`} /></svg>
+      <h3><i>{i + 1}</i>{g.name}</h3>
+      <p>{g.text}</p>
+      {g.level && <b class="level">{g.level}</b>}
+      <span class="won" hidden />
+    </a>
+  ))}
+</div>
+
+<style is:global>
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 24px; max-width: 1160px; margin: 0 auto; }
+  @media (max-width: 900px) { .cards { grid-template-columns: 1fr 1fr; gap: 24px 12px; } }
+  .card { position: relative; color: #fff; text-align: center; text-decoration: none; }
+  .card[hidden] { display: none; }
+  .card > svg { display: block; width: 100%; transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  .card:hover > svg { transform: translateY(-8px) scale(1.03); }
+  .card h3 { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: clamp(1.1rem, 3.2vw, 1.6rem); }
+  .card i { flex: none; display: grid; place-items: center; width: 1.45em; height: 1.45em; border-radius: 50%; background: #ffd44f; color: #5b3416; font-style: normal; font-size: 0.86em; }
+  .card p { margin: 4px 0 0; color: #f0f6ff; line-height: 1.35; }
+  .level { position: absolute; left: 4%; top: 0; padding: 1px 12px; border-radius: 99px; background: #fff; color: #3b1f73; font-size: 0.95rem; }
+  .won { position: absolute; right: 4%; top: 0; padding: 2px 12px; border: 3px solid var(--honey); border-radius: 99px; background: #fff; color: #5b3416; font-weight: 700; }
+  .won[hidden] { display: none; }
+</style>
+
+<script>
+  import { loadShelf } from "./progress";
+  const show = () => {
+    const s = loadShelf();
+    document.querySelectorAll<HTMLElement>(".card").forEach((c) => {
+      const j = s[c.dataset.game!];
+      const w = c.querySelector(".won") as HTMLElement;
+      w.hidden = !j;
+      if (j) w.textContent = `${j.best >= 1 ? "⭐" : "🍯"} ×${j.jars}`;
+    });
+  };
+  show();
+  window.addEventListener("pageshow", show);
+</script>

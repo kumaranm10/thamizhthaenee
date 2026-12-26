@@ -4,11 +4,16 @@ import { HERO } from "../data/art";
 import { SUBJECT } from "../data/subject";
 ---
 
-<Home subject={SUBJECT} headline="All aboard for numbers!" sub="Count cookies, fill the hive and build numbers with Thaenee the bee." pickTitle="Pick a game" hero={HERO} letter="1">
+<Home subject={SUBJECT} headline="All aboard for numbers!" sub="From first counting to Primary 2: numbers, carrying and borrowing, money, time and more." pickTitle="Pick a topic" hero={HERO} letter="1">
   <section class="abc">
     <h2>Tap a number</h2>
     <div class="row">{Array.from({ length: 20 }, (_, i) => <a href={`/numbers/#n${i + 1}`}>{i + 1}</a>)}</div>
     <a class="big-btn" href="/numbers/">1 to 100</a>
+  </section>
+  <section class="ways">
+    <a href="/p2/"><b>P2 path</b>Every Primary 1 and 2 topic as a checklist, with a mixed test at the end</a>
+    <a href="/practice/"><b>Practice sheets</b>Make new sums and print them, with answers</a>
+    <a href="/parents/"><b>For parents</b>What each game teaches and how to help</a>
   </section>
 </Home>
 
@@ -20,6 +25,9 @@ import { SUBJECT } from "../data/subject";
 <style>
   .abc { padding: 44px 18px 50px; background: var(--sand); text-align: center; }
   h2 { margin-bottom: 20px; font-size: clamp(1.8rem, 5vw, 2.7rem); }
+  .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; max-width: 1160px; margin: 0 auto; padding: 36px 18px 0; }
+  .ways a { padding: 18px 24px; border-radius: 26px; background: #fff; border: 4px solid var(--soft); color: inherit; text-decoration: none; }
+  .ways b { display: block; font-family: var(--display); font-size: 1.5rem; line-height: 1.3; }
   .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 10px; max-width: 1000px; margin: 0 auto 30px; }
   .row a { display: grid; place-items: center; min-height: 66px; border-radius: 20px; background: #ffd3e4; box-shadow: inset 0 -7px 0 rgba(59, 31, 115, 0.14); color: var(--ink); font-size: 1.7rem; font-weight: 700; text-decoration: none; }
   .row a:nth-child(4n + 2) { background: #fff0b8; }

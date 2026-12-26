@@ -33,7 +33,10 @@ for (const site of readdirSync("sites")) {
     if (!/^\/404/.test(name)) {
       for (const [what, re] of [["language", /<html[^>]* lang="/], ["description of the sharing picture", /og:image:alt/], ["skip link", /class="skip"/], ["structured data", /application\/ld\+json/], ["copyright line", /©/]]) if (!re.test(html)) fail(`${site}${name}: no ${what}`);
       for (const p of ["about", "contact", "terms", "privacy"]) if (!html.includes(`${p}/"`) && name !== `/${p}/`) fail(`${site}${name}: no link to ${p}`);
-      if (name.startsWith("/games/")) for (const id of ["back", "pause", "p-sound"]) if (!ids[f].has(id)) fail(`${site}${name}: no ${id} button`);
+      if (name.startsWith("/games/")) for (const id of ["back", "pause", "p-sound", "p-full"]) if (!ids[f].has(id)) fail(`${site}${name}: no ${id} button`);
+      for (const id of ["open-search", "search", "share"]) if (!ids[f].has(id)) fail(`${site}${name}: no ${id}`);
+      if (!name.startsWith("/games/") && !ids[f].has("to-top")) fail(`${site}${name}: no way back to the top`);
+      if (!html.includes("sitemap/\"") && name !== "/sitemap/") fail(`${site}${name}: no link to the site map`);
       if (site !== "home" && name !== "/" && !name.startsWith("/games/") && !/class="crumb/.test(html)) fail(`${site}${name}: no way back`);
     }
     for (const [, path] of html.matchAll(/href="https:\/\/thamizhthaenee\.com(\/[^"#]*)"/g)) if (!existsSync(join("sites/home/dist", path, "index.html"))) fail(`${site}${name}: main site has no ${path}`);
@@ -53,6 +56,32 @@ for (const site of readdirSync("sites")) {
       else if (hash && !ids[join(dist, path, "index.html")]?.has(hash)) fail(`${site}${name}: no #${hash} on ${path}`);
     }
   }
+}
+// search lists and the site map must lead to real pages, and miss none
+const local = (u) => {
+  const m = u.match(/^https:\/\/(?:(\w+)\.)?thamizhthaenee\.com(\/.*)$/);
+  return m ? join("sites", m[1] ?? "home", "dist", m[2], "index.html") : null;
+};
+const map = existsSync("sites/home/dist/sitemap/index.html") ? readFileSync("sites/home/dist/sitemap/index.html", "utf8") : "";
+for (const site of readdirSync("sites")) {
+  const dist = join("sites", site, "dist");
+  if (!existsSync(join(dist, "search.json"))) {
+    fail(`${site}: no search.json`);
+    continue;
+  }
+  const list = JSON.parse(readFileSync(join(dist, "search.json"), "utf8"));
+  for (const e of list) {
+    if (!e.t || !e.d) fail(`${site}: search entry without words: ${e.u}`);
+    if (!existsSync(e.u.startsWith("/") ? join(dist, e.u, "index.html") : (local(e.u) ?? ""))) fail(`${site}: search leads nowhere: ${e.u}`);
+  }
+  const listed = [...readFileSync(join(dist, "sitemap.xml"), "utf8").matchAll(/<loc>([^<]+)/g)].map((m) => m[1]);
+  for (const u of listed) {
+    if (!existsSync(local(u) ?? "")) fail(`${site}: sitemap.xml leads nowhere: ${u}`);
+    const path = new URL(u).pathname;
+    if (!map.includes(`href="${site === "home" ? path : u}"`) && path !== "/sitemap/") fail(`site map misses ${u}`);
+  }
+  const pages = walk(dist).filter((f) => f.endsWith("index.html")).map((f) => f.slice(dist.length).replace("index.html", ""));
+  for (const p of pages) if (!listed.some((u) => new URL(u).pathname === p)) fail(`${site}: sitemap.xml misses ${p}`);
 }
 const letters = JSON.parse(readFileSync("sites/tamil/dist/data/letters.json", "utf8"));
 if (letters.count !== 247 || new Set(letters.letters.map((l) => l.char)).size !== 247) fail("letters.json: expected 247 different letters");
