@@ -1,0 +1,8 @@
+{
+  "name": "@thaenee/sheets",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Workbooks: one drawing, shown on the page as SVG and saved as a PDF. No outside library.",
+  "exports": { "./*": "./*" }
+}

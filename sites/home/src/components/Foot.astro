@@ -3,7 +3,7 @@ import { YOUTUBE } from "@thaenee/catalog";
 import "@thaenee/play/feel.css";
 import Share from "@thaenee/play/Share.astro";
 const here = Astro.url.pathname;
-const LINKS = [["/", "All subjects"], ["/about/", "About"], ["/contact/", "Contact"], ["/terms/", "Terms"], ["/privacy/", "Privacy"], ["/sitemap/", "Site map"]].filter(([h]) => h !== here);
+const LINKS = [["/", "All subjects"], ["/workbooks/", "Workbooks"], ["/about/", "About"], ["/contact/", "Contact"], ["/terms/", "Terms"], ["/privacy/", "Privacy"], ["/sitemap/", "Site map"]].filter(([h]) => h !== here);
 ---
 
 <footer>
@@ -18,6 +18,10 @@ const LINKS = [["/", "All subjects"], ["/about/", "About"], ["/contact/", "Conta
   footer p { margin: 0 auto 6px; width: fit-content; max-width: 100%; padding: 5px 16px; border-radius: 26px; background: rgba(255, 255, 255, 0.9); }
   footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; color: inherit; }
   .tools { padding: 0; background: none; }
+  footer a { border-radius: 99px; transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.15s, color 0.15s; }
+  footer a:hover, footer a:focus-visible, footer :global(.sound-switch:hover) { background: #a3145a; color: #fff; transform: translateY(-3px); }
+  footer a:active { transform: scale(0.95); }
+  footer :global(.sound-switch) { transition: transform 0.2s, background 0.15s, color 0.15s; }
   footer :global(.sound-switch) { min-height: 48px; padding: 0 22px; border: 2px solid #c98c12; border-radius: 99px; background: #fff; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
   @media (max-height: 520px) and (orientation: landscape) { footer p:first-child { display: none; } }
 </style>

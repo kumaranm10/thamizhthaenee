@@ -1,5 +1,6 @@
 ---
 /** A reading page of the main site: about, contact, terms, privacy. */
+import Bee from "@thaenee/ui/Bee.astro";
 import Hills from "@thaenee/ui/Hills.astro";
 import Head from "@thaenee/play/Head.astro";
 import { HOME, ORG_ID, YOUTUBE } from "@thaenee/catalog";
@@ -38,7 +39,7 @@ const ld = JSON.stringify({
   <body>
     <a class="skip" href="#content">Skip to the page</a>
     <header>
-      <a class="brand" href="/"><img src="/images/bee-160.webp" width="46" height="46" alt="" />Thamizh Thaenee</a>
+      <a class="brand" href="/"><span class="coin"><Bee letter="" /></span>Thamizh Thaenee</a>
       <Search t={{ button: "Search", title: "Search all subjects", hint: "What are you looking for?", none: "Nothing found. Try another word.", close: "Close" }} ideas={["Tamil letters", "borrow", "clock", "spelling"]} />
     </header>
     <main id="content" tabindex="-1">
@@ -54,7 +55,7 @@ const ld = JSON.stringify({
 </html>
 
 <style is:global>
-  @font-face { font-family: "Noto Sans Tamil"; src: url("/fonts/NotoSansTamil.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Noto Sans Tamil"; src: url("/fonts/NotoSansTamil.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
   @font-face { font-family: "Baloo Thambi 2"; src: url("/fonts/BalooThambi2-Latin.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0000-00FF, U+2010-2027; }
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; background: linear-gradient(#b9e4ff, #fff3cf 460px); color: #4a2810; font: 500 1.08rem/1.65 "Noto Sans Tamil", system-ui, sans-serif; }
@@ -70,6 +71,13 @@ const ld = JSON.stringify({
 </style>
 <style>
   header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px clamp(12px, 4vw, 40px); background: #fffaeb; border-bottom: 4px solid #f5a623; }
+  .coin { display: grid; place-items: center; width: 52px; aspect-ratio: 1; border: 3px solid #f5a623; border-radius: 50%; background: radial-gradient(circle at 36% 28%, #ffe9a3, #ffc534 60%, #ef9410); transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  .coin :global(.bee-svg) { width: 100%; margin-top: -10%; }
+  .brand:hover .coin { transform: rotate(-10deg) scale(1.12); }
+  header :global(.nav-search), .back { transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.2s, color 0.2s; }
+  header :global(.nav-search:hover) { background: #7a35b8 !important; color: #fff; transform: translateY(-3px); }
+  .back:hover { background: #1d4f91 !important; transform: translateX(-4px); }
+  header :global(.nav-search svg) { padding: 2px; border-radius: 50%; background: #fff; }
   .brand { display: inline-flex; align-items: center; gap: 12px; color: inherit; font-size: 1.5rem; text-decoration: none; }
   main { flex: 1; width: min(820px, 100%); margin: 0 auto; padding: 18px 16px 90px; outline: none; }
   header :global(.nav-search) { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border: 2px solid #c98c12; border-radius: 99px; background: #fff; font-weight: 700; }

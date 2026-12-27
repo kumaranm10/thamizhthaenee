@@ -9,14 +9,22 @@ dialog .tip-bubble { position: fixed; }
 
 /* the menu: where am I? */
 .site-nav a, .site-nav .nav-search { position: relative; }
-.site-nav a[aria-current] { background: #ffd36b; box-shadow: inset 0 0 0 3px var(--honey, #f5a623); }
-.site-nav a[aria-current]::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 26px; height: 6px; margin-left: -13px; border-radius: 9px; background: #c0366a; animation: feel-grow 0.45s 0.15s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
+.site-nav a, .site-nav .nav-search { overflow: visible; isolation: isolate; transition: color 0.2s, transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1); }
+/* a colour fills the button from its middle */
+.site-nav a::before, .site-nav .nav-search::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--fill, #1d5fae); transform: scale(0.3); opacity: 0; transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.15s; }
+.site-nav a:nth-child(2n) { --fill: #15803d; } .site-nav a:nth-child(3n) { --fill: #7a35b8; } .site-nav .nav-search { --fill: #b3470f; }
+.site-nav a[aria-current] { --fill: #a3145a; color: #fff; }
+.site-nav a[aria-current]::before { transform: none; opacity: 1; }
+.site-nav svg { padding: 2px; border-radius: 50%; background: #fff; }
+.site-nav a[aria-current]::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 26px; height: 6px; margin-left: -13px; border-radius: 9px; background: #f5a623; animation: feel-grow 0.45s 0.15s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
 .site-nav a[aria-current] svg { animation: feel-hop 0.6s 0.15s; }
 @keyframes feel-grow { from { transform: scaleX(0); } }
 @keyframes feel-hop { 30% { transform: translateY(-7px) rotate(-8deg); } 60% { transform: translateY(0) rotate(6deg); } }
 @media (hover: hover) {
   .site-nav a svg, .site-nav .nav-search svg { transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1); }
-  .site-nav a:hover svg, .site-nav .nav-search:hover svg { transform: scale(1.18) rotate(-6deg); }
+  .site-nav a:hover, .site-nav .nav-search:hover { color: #fff; background: none; transform: translateY(-3px); }
+  .site-nav a:hover::before, .site-nav .nav-search:hover::before { transform: none; opacity: 1; }
+  .site-nav a:hover svg, .site-nav .nav-search:hover svg { transform: scale(1.18); animation: feel-hop 0.6s; }
 }
 
 /* cards and tiles */
@@ -43,3 +51,10 @@ dialog .tip-bubble { position: fixed; }
 .menu-tile[aria-current]::after { content: "🐝"; position: absolute; left: 6px; top: 0; font-size: 1.6rem; }
 @media (prefers-reduced-motion: reduce) { .is-going { animation: none; outline: 6px solid #ffd44f; } .is-going::before { display: none; } }
 .cell.is-going::before { display: none; } /* a honeycomb cell only hops */
+.site-nav a:focus-visible, .site-nav .nav-search:focus-visible { color: #fff; }
+.site-nav a:focus-visible::before, .site-nav .nav-search:focus-visible::before { transform: none; opacity: 1; }
+@media (hover: hover) {
+  .menu-tile:hover { background: rgba(255, 212, 79, 0.28); }
+  .menu-tile:hover svg { animation: feel-hop 0.6s; }
+  .card:hover > svg { animation: feel-hop 0.7s; }
+}

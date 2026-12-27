@@ -86,6 +86,17 @@ for (const site of readdirSync("sites")) {
   const pages = walk(dist).filter((f) => f.endsWith("index.html")).map((f) => f.slice(dist.length).replace("index.html", ""));
   for (const p of pages) if (!listed.some((u) => new URL(u).pathname === p)) fail(`${site}: sitemap.xml misses ${p}`);
 }
+// safety: the browser may load nothing from other servers, and the PDFs hold nothing that runs or links
+for (const site of readdirSync("sites")) {
+  const headers = readFileSync(join("sites", site, "dist", "_headers"), "utf8");
+  for (const rule of ["default-src 'self'", "object-src 'none'", "frame-ancestors 'self'", "nosniff"]) if (!headers.includes(rule)) fail(`${site}: _headers has no ${rule}`);
+  for (const f of walk(join("sites", site, "dist")).filter((x) => x.endsWith(".pdf"))) {
+    const s = readFileSync(f, "latin1");
+    if (!s.startsWith("%PDF-") || !s.trimEnd().endsWith("%%EOF")) fail(`${f}: not a whole PDF`);
+    if (/JavaScript|OpenAction|\/Launch|\/URI|EmbeddedFile|\/Encrypt/.test(s.replace(/stream\n[\s\S]*?\nendstream/g, ""))) fail(`${f}: a workbook must hold only drawings and words`);
+    if (s.length > 1_500_000) fail(`${f}: too heavy for a phone`);
+  }
+}
 const letters = JSON.parse(readFileSync("sites/tamil/dist/data/letters.json", "utf8"));
 if (letters.count !== 247 || new Set(letters.letters.map((l) => l.char)).size !== 247) fail("letters.json: expected 247 different letters");
 const catalog = JSON.parse(readFileSync("sites/home/dist/catalog.json", "utf8"));

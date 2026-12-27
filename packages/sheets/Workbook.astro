@@ -1,0 +1,78 @@
+---
+/** The workbook page of a site: buttons, a preview of every page, and ready-made files. The site calls workbook() from ui.ts. */
+interface Props {
+  title: string;
+  lead: string;
+  kinds: Array<{ id: string; name: string; group?: string }>;
+  first?: string;
+  pages?: number;
+  tables?: boolean;
+  own?: { label: string; value: string };
+  answers?: boolean;
+  fresh?: string;
+  ready?: Array<{ file: string; name: string }>;
+  t?: Record<"pdf" | "print" | "pages" | "answers" | "table" | "mix" | "ready" | "pen", string>;
+}
+const { title, lead, kinds, first = kinds[0]!.id, pages = 1, tables, own, answers, fresh, ready = [], t = { pdf: "Save as PDF", print: "Print", pages: "Pages", answers: "Answer page", table: "Table of", mix: "mixed", ready: "Ready-made workbooks", pen: "Draw on it with a pen or a finger: open the PDF in Apple Books or Files, Samsung Notes, Adobe Acrobat Reader or Microsoft Edge, and choose the pen. Or print it." } } = Astro.props;
+const groups = [...new Set(kinds.map((k) => k.group ?? ""))];
+---
+<main class="page books">
+  <div class="tools">
+    <h1>{title}</h1>
+    <p class="lead">{lead}</p>
+    {groups.map((g) => <div class="pick-row">{g && <b>{g}</b>}<p role="group" aria-label={g || title}>{kinds.filter((k) => (k.group ?? "") === g).map((k) => <button type="button" data-kind={k.id} aria-pressed={String(k.id === first)}>{k.name}</button>)}</p></div>)}
+    <div class="set">
+      {pages > 0 && <label>{t.pages} <select id="pages">{Array.from({ length: 10 }, (_, i) => <option value={i + 1} selected={i + 1 === pages}>{i + 1}</option>)}</select></label>}
+      {tables && <label>{t.table} <select id="table"><option value="0">{t.mix}</option>{Array.from({ length: 9 }, (_, i) => <option value={i + 2}>{i + 2}</option>)}</select></label>}
+      {own && <label>{own.label} <input id="own" type="text" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" value={own.value} /></label>}
+      {answers && <label><input id="answers" type="checkbox" checked /> {t.answers}</label>}
+    </div>
+    <div class="do">
+      <button class="big-btn" id="pdf" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16" /></svg>{t.pdf}</button>
+      {fresh && <button class="big-btn second" id="fresh" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7" /></svg>{fresh}</button>}
+      <button class="big-btn second" id="print" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M6 18H3V9h18v9h-3M7 14h10v7H7z" /></svg>{t.print}</button>
+    </div>
+    <p class="pen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" /></svg>{t.pen}</p>
+    {ready.length > 0 && <section class="ready"><h2>{t.ready}</h2><ul>{ready.map((r) => <li><a href={`/pdf/${r.file}.pdf`} download={`thaenee-${r.file}.pdf`}>{r.name} <small>PDF</small></a></li>)}</ul></section>}
+  </div>
+  <p class="how-many" aria-live="polite"><b id="many"></b> A4</p>
+  <div id="paper"></div>
+</main>
+<style is:global>
+  .books .pick-row { display: flex; gap: 12px; align-items: baseline; margin: 10px 0; }
+  .books .pick-row > b { flex: none; min-width: 2em; }
+  @media (max-width: 520px) { .books .pick-row { display: block; } .books .pick-row > b { display: block; margin-bottom: 4px; } }
+  .books .pick-row p { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; }
+  .books [data-kind] { min-height: 46px; padding: 2px 17px; border: 3px solid var(--deep); border-radius: 99px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.15s, color 0.15s; }
+  .books [aria-pressed="true"] { background: var(--deep); color: #fff; transform: scale(1.05); }
+  @media (hover: hover) { .books [data-kind]:not([aria-pressed="true"]):hover { background: #ffd36b; transform: translateY(-3px); } }
+  .books .set { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 16px 0; font-weight: 700; }
+  .books .set label { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; }
+  .books .set label[hidden] { display: none; }
+  .books select, .books #own { min-height: 46px; padding: 0 12px; border: 3px solid var(--deep); border-radius: 14px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; }
+  .books #own { width: 9em; }
+  .books #answers { width: 26px; height: 26px; }
+  .books .do { display: flex; flex-wrap: wrap; gap: 14px 16px; margin: 8px 0 18px; }
+  .books .do .big-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 24px; font-size: 1.2rem; }
+  .books .do .big-btn[hidden] { display: none; }
+  .books .do .second { background: var(--deep); box-shadow: 0 7px 0 var(--deep2); }
+  .books svg:not(.a4 svg) { width: 26px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .books .pen { display: flex; gap: 12px; padding: 12px 18px; border-radius: 20px; background: var(--sand); }
+  .books .ready { margin: 18px 0; }
+  .books .ready ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 0; padding: 0; list-style: none; }
+  .books .ready a { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 2px 16px; border-radius: 16px; background: #fff; border: 2px solid var(--soft); color: inherit; font-weight: 700; }
+  .books .ready small { padding: 0 8px; border-radius: 8px; background: #b3261e; color: #fff; }
+  .books .how-many { text-align: center; }
+  #paper { display: grid; gap: 22px; justify-content: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 460px)); }
+  .a4 { background: #fff; border-radius: 6px; box-shadow: 0 6px 22px rgba(30, 20, 60, 0.18); content-visibility: auto; contain-intrinsic-size: auto 600px; }
+  .a4 svg { display: block; width: 100%; height: auto; }
+  @media print {
+    @page { size: A4; margin: 0; }
+    html, body { margin: 0; background: #fff !important; }
+    body > :not(main):not(.wrap), .site-header, .site-footer, .crumb, .tools, .how-many, .skip, .to-top, .sound-off, .no-js, .tip-bubble { display: none !important; }
+    main, .page { max-width: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; }
+    #paper { display: block; }
+    .a4 { width: 210mm; height: 296.5mm; overflow: hidden; border-radius: 0; box-shadow: none; content-visibility: visible; break-after: page; }
+    .a4:last-child { break-after: auto; }
+  }
+</style>

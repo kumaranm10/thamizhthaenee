@@ -21,6 +21,7 @@ export const SUBJECT: Subject = {
   topics: TOPICS,
   extra: [
     { href: "/aeis/", name: "AEIS path", badge: ["A2", "#c0366a"], about: "what the AEIS asks for in English, and every topic as a checklist, with a mixed challenge at the end" },
+    { href: "/workbook/", name: "Workbooks", badge: ["✎", "#15803d"], about: "free PDF workbooks to trace on a tablet or print: small letters, capital letters, your own name, first words, missing words and sentences" },
     { href: "/vocabulary/", name: "Word list", badge: ["ab", "#a21caf"], about: "490 everyday words in 22 topics, each with a simple meaning and a voice" },
     { href: "/practice/", name: "Practice sheets", badge: ["✎", "#15803d"], about: "make and print new sheets: spelling, grammar, punctuation, a picture story, a message, and cards for speaking" },
     { href: "/letters/", name: "Letters", about: "all 26 letters with their name, a word and a picture" },

@@ -51,15 +51,17 @@ const ld = JSON.stringify({
       <div class="cloud a"></div>
       <div class="cloud b"></div>
       <div class="cloud c"></div>
+      {[0, 1, 2, 3, 4, 5].map((i) => <i class="fly" style={`--f:${i}`}><b></b></i>)}
       <Hills height="clamp(150px, 30vh, 330px)" />
     </div>
 
     <main>
       <header>
-        <img src="/images/bee-160.webp" width="64" height="64" alt="" />
-        <h1>Thamizh Thaenee</h1>
+        <a class="badge" href="/about/" aria-label="About Thamizh Thaenee"><span class="disc"></span><Bee letter="" /></a>
+        <h1 aria-label="Thamizh Thaenee">{"Thamizh Thaenee".split(" ").map((w, k) => <span class="w" aria-hidden="true">{[...w].map((c, i) => <b style={`--k:${k * 8 + i}`}>{c}</b>)}</span>)}</h1>
         <p>What shall we learn today?</p>
         <Search t={{ button: "Search", title: "Search all subjects", hint: "What are you looking for?", none: "Nothing found. Try another word.", close: "Close" }} ideas={["Tamil letters", "borrow", "clock", "spelling"]} />
+        <a class="books" href="/workbooks/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="19" height="26" rx="3" fill="#fff" stroke="#15803d" stroke-width="2.500" /><path d="M9 10h11M9 15h11M9 20h6" stroke="#15803d" stroke-width="2.200" stroke-linecap="round" /><path class="pen" d="M17 27l1.500-5L27 13.500l3.500 3.500L22 25.500z" fill="#f5a623" stroke="#8a4a00" stroke-width="1.500" stroke-linejoin="round" /></svg>Workbooks</a>
       </header>
 
       <nav class="comb" id="comb" tabindex="-1" aria-label="Subjects" style={`--n:${SUBJECTS.length};--cols:${Math.min(4, SUBJECTS.length)}`}>
@@ -91,7 +93,7 @@ const ld = JSON.stringify({
   @font-face {
     font-family: "Noto Sans Tamil";
     src: url("/fonts/NotoSansTamil.woff2") format("woff2");
-    font-weight: 100 900;
+    font-weight: 400 700;
     font-display: swap;
   }
   @font-face {
@@ -160,6 +162,19 @@ const ld = JSON.stringify({
   .art .bob {
     animation: bob 2.6s ease-in-out infinite;
   }
+  .art .twist, .art .hop, .art .sway, .art .turn { transform-box: fill-box; transform-origin: center; }
+  .art .twist { animation: twist 4s ease-in-out infinite; }
+  .art .hop { transform-origin: bottom; animation: hop 3.2s ease-in-out infinite; }
+  .art .sway { transform-origin: bottom center; animation: sway 3s ease-in-out infinite; }
+  .art .turn { animation: turn 6s ease-in-out infinite alternate; }
+  .art .moon { animation: moon 7s ease-in-out infinite; }
+  @keyframes twist { 50% { transform: rotate(72deg) scale(1.2); } }
+  @keyframes hop { 0%, 24%, 100% { transform: none; } 6% { transform: scaleY(0.88); } 14% { transform: translateY(-12px); } }
+  @keyframes sway { 50% { transform: rotate(7deg); } }
+  @keyframes turn { from { transform: translateX(-7px); } to { transform: translateX(9px); } }
+  @keyframes moon { 50% { transform: translate(-184px, 72px) scale(0.7); } }
+  .cell:hover .art { animation: dance 0.7s ease-in-out infinite; }
+  @keyframes dance { 25% { transform: rotate(-5deg) scale(1.08); } 75% { transform: rotate(5deg) scale(1.08); } }
   @keyframes bob {
     50% {
       transform: translateY(-7px);
@@ -199,6 +214,8 @@ const ld = JSON.stringify({
       opacity: 0.55;
     }
   }
+  .orb::before { content: ""; position: absolute; inset: -34px; border-radius: 50%; background: repeating-conic-gradient(var(--glow) 0 12deg, transparent 12deg 30deg); animation: spin 60s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
   .orb {
     position: absolute;
     right: 6%;
@@ -215,7 +232,6 @@ const ld = JSON.stringify({
     height: 48px;
     border-radius: 48px;
     background: linear-gradient(#fff, #e3f1ff);
-    filter: drop-shadow(0 10px 8px rgba(60, 110, 170, 0.2));
     opacity: 0.92;
     animation: drift 40s ease-in-out infinite alternate;
   }
@@ -271,10 +287,28 @@ const ld = JSON.stringify({
   header {
     text-align: center;
   }
-  header img {
-    border-radius: 50%;
-    box-shadow: 0 6px 16px rgba(60, 40, 10, 0.25);
-  }
+  /* the sign over the door: Thenee herself, waving, on a golden coin */
+  .badge { position: relative; display: inline-grid; place-items: center; width: clamp(92px, 13svh, 132px); aspect-ratio: 1; margin-bottom: 2px; border-radius: 50%; animation: drop 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  .disc { position: absolute; inset: 0; border: 5px solid #fff; border-radius: 50%; background: radial-gradient(circle at 36% 28%, #ffe9a3, #ffc534 55%, #ef9410); box-shadow: 0 6px 0 #b86f07; }
+  .badge :global(.bee-svg) { position: relative; width: 88%; margin-top: -8%; }
+  .badge:hover, .badge:focus-visible { transform: scale(1.1) rotate(-5deg); outline: none; }
+  .badge:focus-visible .disc { outline: 4px solid #1d4f91; outline-offset: 3px; }
+  h1 .w { display: inline-block; white-space: nowrap; }
+  h1 .w + .w { margin-left: 0.28em; }
+  h1 b { display: inline-block; font-weight: inherit; animation: letter 0.6s calc(0.25s + var(--k) * 0.045s) cubic-bezier(0.3, 1.7, 0.5, 1) backwards, wave 7s calc(3s + var(--k) * 0.09s) ease-in-out infinite; }
+  @keyframes letter { from { transform: translateY(-46px) rotate(-20deg); opacity: 0; } }
+  @keyframes wave { 0%, 8%, 100% { translate: 0 0; } 4% { translate: 0 -9px; } }
+  @keyframes drop { from { transform: translateY(-140px) rotate(-40deg); } }
+  header p { animation: rise 0.6s 0.9s backwards; }
+  @keyframes rise { from { transform: translateY(16px); opacity: 0; } }
+  /* small lights at night, butterflies by day */
+  .fly { position: absolute; left: calc(8% + var(--f) * 16%); top: calc(46% + var(--f) * 5%); animation: roam calc(13s + var(--f) * 2.3s) calc(var(--f) * -4s) ease-in-out infinite; }
+  .fly b { display: block; width: 18px; height: 14px; background: radial-gradient(ellipse 5px 6px at 5px 7px, #ff8fab 95%, transparent), radial-gradient(ellipse 5px 6px at 13px 7px, #ff8fab 95%, transparent), linear-gradient(#5a2a10, #5a2a10) 8px 1px / 2px 12px no-repeat; animation: flap 0.35s ease-in-out infinite alternate; }
+  .fly:nth-of-type(2n) b { filter: hue-rotate(200deg); }
+  :global([data-sky="night"]) .fly b { width: 9px; height: 9px; border-radius: 50%; background: #fff3a0; filter: none; box-shadow: 0 0 0 5px rgba(255, 243, 160, 0.25); animation: glow 1.8s calc(var(--f) * -0.4s) ease-in-out infinite; }
+  @keyframes roam { 25% { transform: translate(70px, -60px); } 50% { transform: translate(140px, 10px); } 75% { transform: translate(40px, 50px); } }
+  @keyframes flap { to { transform: scaleX(0.45); } }
+  @keyframes glow { 50% { opacity: 0.2; } }
   h1,
   .name,
   .tag,
@@ -293,8 +327,15 @@ const ld = JSON.stringify({
     font-size: clamp(1.1rem, 2.4vw, 1.5rem);
     line-height: 1.35;
   }
-  header :global(.nav-search) { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 8px; padding: 0 20px; border: 3px solid #fff; border-radius: 99px; background: rgba(255, 255, 255, 0.92); color: #4a2810; font-weight: 700; }
-  header :global(.nav-search svg) { width: 24px; }
+  header :global(.nav-search), .books { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin: 8px 5px 0; padding: 0 20px; border: 3px solid #fff; border-radius: 99px; background: #fff; color: #4a2810; font: 700 1rem/1.2 "Noto Sans Tamil", system-ui, sans-serif; text-decoration: none; vertical-align: top; animation: rise 0.6s 1.05s backwards; transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.2s, color 0.2s; }
+  header :global(.nav-search svg), .books svg { width: 26px; height: 26px; transition: transform 0.25s; }
+  header :global(.nav-search:hover), header :global(.nav-search:focus-visible) { background: #7a35b8; color: #fff; transform: translateY(-4px) scale(1.05); }
+  .books:hover, .books:focus-visible, .books:active { background: #15803d; color: #fff; transform: translateY(-4px) scale(1.05); }
+  header :global(.nav-search svg) { padding: 2px; border-radius: 50%; background: #fff; }
+  header :global(.nav-search:hover svg) { animation: look 0.8s ease-in-out infinite; }
+  .books:hover .pen { animation: write 0.7s ease-in-out infinite; }
+  @keyframes look { 25% { transform: translate(4px, -3px); } 75% { transform: translate(-3px, 3px); } }
+  @keyframes write { 50% { transform: translate(-7px, -2px); } }
   .comb {
     position: relative;
     display: grid;
@@ -346,7 +387,16 @@ const ld = JSON.stringify({
     clip-path: var(--hex);
     background: linear-gradient(#ffd05a, #e08f0c);
     transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+    animation: float 5s calc(1.2s + var(--i) * -1.1s) ease-in-out infinite;
   }
+  @keyframes float { 50% { translate: 0 -8px; } }
+  /* the strong colour comes up from below when a cell is pointed at or chosen */
+  .hex::after { content: ""; position: absolute; z-index: 0; inset: 4.5%; clip-path: var(--hex); background: radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.35), transparent 60%), var(--d, #a35a00); transform: translateY(104%); transition: transform 0.45s cubic-bezier(0.3, 1.1, 0.5, 1); }
+  .cell:hover .hex::after, .cell:focus-visible .hex::after, .cell:global(.is-going) .hex::after { transform: none; }
+  .cell:hover .name, .cell:focus-visible .name, .cell:global(.is-going) .name { color: #fff; }
+  .name { transition: color 0.25s; }
+  .cell:hover .go, .cell:focus-visible .go, .cell:global(.is-going) .go { background: #fff; color: var(--d); transform: translateX(-50%) scale(1.14); }
+  .go { transition: transform 0.3s cubic-bezier(0.3, 1.7, 0.5, 1), background 0.2s, color 0.2s; }
   .hex::before {
     content: "";
     position: absolute;
@@ -356,18 +406,23 @@ const ld = JSON.stringify({
   }
   .s-tamil {
     --c: #ffd36a;
+    --d: #b3470f;
   }
   .s-english {
     --c: #9fd0ff;
+    --d: #1d5fae;
   }
   .s-maths {
     --c: #ffb9c9;
+    --d: #a3145a;
   }
   .s-science {
     --c: #a9e39a;
+    --d: #1f7a4d;
   }
   .hex > :global(*) {
     position: relative;
+    z-index: 1;
   }
   .hex > :global(.art) {
     width: 70%;
@@ -469,9 +524,7 @@ const ld = JSON.stringify({
     display: none;
   }
   @media (max-width: 620px) {
-    header img {
-      display: none;
-    }
+    .badge { width: 84px; }
     .cell:nth-child(even) {
       top: 22px;
     }
@@ -500,9 +553,8 @@ const ld = JSON.stringify({
   }
   /* a phone held sideways */
   @media (max-height: 520px) and (orientation: landscape) {
-    header img {
-      display: none;
-    }
+    .badge { display: none; }
+    .fly { display: none; }
     h1 {
       font-size: 1.7rem;
     }
@@ -589,6 +641,10 @@ const ld = JSON.stringify({
         speak(c, SOON[knocks++ % SOON.length] ?? "Coming soon!");
       });
   }
+  // the bee on the sign waves now and then
+  const sign = document.querySelector(".badge .bee-svg")!;
+  const wave = () => { sign.classList.add("waving"); window.setTimeout(() => sign.classList.remove("waving"), 2200); };
+  if (!still) { window.setTimeout(wave, 1500); window.setInterval(() => document.hidden || wave(), 7000); sign.parentElement!.addEventListener("pointerenter", wave); }
   const open = cells.find((c) => c.classList.contains("open"));
   const home = () => open && flyTo(open);
   window.setTimeout(home, still ? 0 : 900);

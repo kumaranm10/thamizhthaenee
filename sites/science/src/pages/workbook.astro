@@ -1,0 +1,16 @@
+---
+import Site from "@thaenee/play/Site.astro";
+import { crumbs } from "@thaenee/play/subject.ts";
+import Workbook from "@thaenee/sheets/Workbook.astro";
+import { SUBJECT } from "../data/subject";
+import { FILES, KINDS } from "../lib/workbook";
+---
+<Site subject={SUBJECT} title="Free Science Workbooks: PDF Worksheets for Kids" description="Free science PDF workbooks for ages 4 to 8: a bean diary, life cycles to put in order, a tick quiz, words to trace and things to draw. Use a pen or print." schema={[crumbs(SUBJECT, "Workbooks", `${SUBJECT.url}workbook/`)]}>
+  <Workbook title="Science workbooks" lead="Tick, draw and write. Save it as a PDF and draw on it, or print it." kinds={KINDS} pages={2} answers fresh="New sheet" ready={Object.entries(FILES).map(([file, x]) => ({ file, name: x.name }))} />
+</Site>
+<script>
+  import { build } from "@thaenee/sheets/book.ts";
+  import { workbook } from "@thaenee/sheets/ui.ts";
+  import { KINDS, WITH_ANSWERS } from "../lib/workbook";
+  workbook("science", KINDS.map((k) => ({ ...k, answers: WITH_ANSWERS.includes(k.id) })), (id, c) => build(KINDS.find((k) => k.id === id)!, c, "Science"));
+</script>

@@ -13,6 +13,7 @@
     "@thaenee/catalog": "*",
     "@thaenee/play": "*",
     "@thaenee/ui": "*",
-    "astro": "^7.5.3"
+    "astro": "^7.5.3",
+    "@thaenee/sheets": "*"
   }
 }

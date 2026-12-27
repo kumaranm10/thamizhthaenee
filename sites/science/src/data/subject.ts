@@ -12,7 +12,7 @@ export const SUBJECT: Subject = {
   url: "https://science.thamizhthaenee.com/",
   ages: "4-8",
   topics: TOPICS,
-  extra: [{ href: "/watch/", name: "Watch", about: "animated science stories with a voice, step by step: a growing seed, a butterfly, rain, day and night, magnets and more", badge: ["▶", "#c2410c"] }],
+  extra: [{ href: "/watch/", name: "Watch", about: "animated science stories with a voice, step by step: a growing seed, a butterfly, rain, day and night, magnets and more", badge: ["▶", "#c2410c"] }, { href: "/workbook/", name: "Workbooks", badge: ["✎", "#15803d"], about: "free PDF workbooks to draw on or print: a bean diary, life in order, a science quiz, draw and tell, and science words" }],
   games: [
     { id: "alive", topic: "living", level: "K2", name: "Alive or Not?", text: "A cat, a car, a tree ...", art: CARDS.alive, seo: "Free living and non-living things game for kids. Look at the picture and decide: is it alive? Every answer says why.", teaches: "Telling living things from things that are not alive, with a reason.", help: "On a walk, ask, “Is it alive? How do you know?” Let your child look for eating, growing and breathing." },
     { id: "plant-parts", topic: "plants", level: "P1", name: "Plant Detective", text: "Which part does the job?", art: CARDS["plant-parts"], seo: "Free parts of a plant game for kids. Name the roots, stem, leaves and flower, and find out what each part does.", teaches: "The parts of a plant and the job of each part.", help: "Pull up a weed together and find its roots, stem and leaves." },

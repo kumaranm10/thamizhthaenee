@@ -73,6 +73,20 @@ site map read all of them through `sites/home/src/data/all.ts`, so a new subject
 - Before Play she stands in front, over the button. After a right answer she flies to the jar and pours (a full spoon at the first try, half a spoon at the second). After a wrong one Snip the crab reaches for the honey and she stings him. A game only calls `right()` or `wrong()`.
 - In adding and taking away a child gets 20 quiet seconds, then a hint that does not give the answer (`hint` of the game), and after 20 more seconds the hand that points at it.
 
+## Workbooks (`packages/sheets`)
+
+- One drawing (`paper.ts`) is shown as SVG and saved as PDF. We write the PDF ourselves: no PDF library, now or later. A workbook holds no script, link, form or password, so it is safe and every reader can draw on it.
+- Maths kinds are in `maths.ts`, English and Science kinds in `src/lib/workbook.ts` of the site, Tamil in `tamil.ts`. Chance comes from `random.ts`: the same sheet number always gives the same sheet and the same answers.
+- Text from a visitor (a name) goes only through `clean()` and `nameOf()`. It never leaves the device and is never put in an address.
+- Ready-made files are listed in `FILES`. Their names are web addresses.
+- Words with new Tamil text must be added to `tools/sheets/glyphs.py`, which shapes them.
+
+## Libraries and safety
+
+- Ask first: can we do it in a few lines ourselves? Children's pages use no outside library in the browser.
+- CI stops when `npm audit` knows a hole in any library, also in build tools. Fix it with an update or with `overrides` in `package.json`; never switch the check off.
+- `_headers` tells browsers to load nothing from other servers. Ads on the reading pages will need their own, wider rule for those pages only.
+
 ## Voices
 
 English, Maths and Science clips are made for free with `tools/voices.py` (Kokoro, voice `bf_isabella`); it only makes missing ones, and a speech recogniser checks each. Kokoro cannot say a single letter sound ("sss"), so clips say "S is for sun"; never add bare sounds from it. Tamil clips come from ElevenLabs. A test fails if a game asks for a clip that is not there.

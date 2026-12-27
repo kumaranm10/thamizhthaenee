@@ -32,4 +32,6 @@
       then fill in `CONTACT_EMAIL` in `packages/catalog/index.ts`
 - [ ] Kumaran: read and approve About, Contact, Terms and Privacy (`sites/home/src/pages/`)
 - [ ] Kumaran: read and approve the Science words (`sites/science/src/data/shows.json`, `quiz.json`, `topics.ts`)
+- [ ] Kumaran: approve the workbook texts and the licence CC BY 4.0 for the PDF workbooks (Terms page)
+- [ ] Before ads: a wider Content-Security-Policy for the reading pages only (`_headers`)
 - [ ] Cloudflare: "Always Use HTTPS" on for the domain

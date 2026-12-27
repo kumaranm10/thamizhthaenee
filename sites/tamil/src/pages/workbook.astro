@@ -1,0 +1,20 @@
+---
+/** Tamil letters to trace on paper or on a tablet. A study page: no ads, ever. */
+import Workbook from "@thaenee/sheets/Workbook.astro";
+import { TAMIL } from "@thaenee/sheets/tamil.ts";
+import Base from "../layouts/Base.astro";
+import { FILES } from "../data/books";
+const name = (id: string) => TAMIL.find((k) => k.id === id)!.name;
+---
+<Base title="எழுத்துப் பயிற்சி · Tamil Letter Tracing PDF" description="Free Tamil letter tracing PDF for children: 12 uyir, 18 mei and aytham with stroke order. Trace on a tablet or print. தமிழ் எழுத்துப் பயிற்சி ஏடு." wide>
+  <Workbook title="எழுத்துப் பயிற்சி" lead="பச்சைப் புள்ளியில் தொடங்கு. புள்ளிகள் மேல் எழுது!" kinds={TAMIL} pages={0} ready={Object.entries(FILES).map(([file, k]) => ({ file, name: name(k) }))} t={{ pdf: "PDF பதிவிறக்கு", print: "அச்சிடு", pages: "", answers: "", table: "", mix: "", ready: "பயிற்சி ஏடுகள்", pen: "கோப்பைத் திறந்து, பேனாவால் அல்லது விரலால் எழுதலாம். அச்சிட்டும் எழுதலாம்." }} />
+</Base>
+<style is:global>
+  .books { --deep: #a3145a; --deep2: #6d0c3c; --ink: #4a2810; --sand: #fff3d6; --soft: #f0c674; }
+</style>
+<script>
+  import { type Stroke, TAMIL, tamilBook } from "@thaenee/sheets/tamil.ts";
+  import { workbook } from "@thaenee/sheets/ui.ts";
+  import STROKES from "../data/strokes.json";
+  workbook("tamil", TAMIL.map((k) => ({ id: k.id, fixed: true })), (id, c) => tamilBook(TAMIL.find((k) => k.id === id)!, STROKES as unknown as Record<string, Stroke>, c));
+</script>

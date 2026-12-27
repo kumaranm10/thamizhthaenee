@@ -1,0 +1,39 @@
+---
+/** Every workbook of every subject. The lists come from the sites themselves. */
+import { SUBJECTS } from "@thaenee/catalog";
+import Page from "../components/Page.astro";
+import { FILES as ENGLISH } from "../../../english/src/lib/workbook";
+import { FILES as SCIENCE } from "../../../science/src/lib/workbook";
+import { FILES as MATHS } from "../../../maths/src/data/books";
+const url = (id: string) => SUBJECTS.find((s) => s.id === id)!.url;
+const named = (o: Record<string, { name: string }>) => Object.entries(o).map(([f, x]) => [f, x.name] as [string, string]);
+const LIST: Array<[string, string, string, string, Array<[string, string]>]> = [
+  ["tamil", "Tamil", "workbook/", "Trace every letter, with the order of the strokes.", [["tamil-uyir-letters", "12 vowels (uyir)"], ["tamil-mei-letters", "18 consonants (mei)"], ["tamil-all-letters", "All 31 letters"]]],
+  ["english", "English", "workbook/", "Trace letters, words and your own name. Finish sentences.", named(ENGLISH)],
+  ["maths", "Maths", "practice/", "New sums every time, with an answer page.", named(MATHS)],
+  ["science", "Science", "workbook/", "Tick, draw and write.", named(SCIENCE)],
+];
+---
+<Page title="Free PDF Workbooks" description="Free PDF workbooks for children aged 4 to 8: letter tracing in Tamil and English, maths with new sums every time, and science. Draw on a tablet or print.">
+  <p>Save a workbook and draw on it with a pen or a finger, or print it. No sign-up. You may copy and share them (<a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>).</p>
+  {LIST.map(([id, name, page, text, files]) => (
+    <section class={`set s-${id}`}>
+      <h2>{name}</h2>
+      <p>{text}</p>
+      <p><a class="make" href={`${url(id)}${page}`}>Make your own ▶</a></p>
+      <ul>{files.map(([f, n]) => <li><a href={`${url(id)}pdf/${f}.pdf`}>{n} <small>PDF</small></a></li>)}</ul>
+    </section>
+  ))}
+</Page>
+<style>
+  .set { margin: 20px 0; padding: 18px 22px; border-radius: 26px; background: var(--c); }
+  .s-tamil { --c: #ffe9b3; } .s-english { --c: #d8ecff; } .s-maths { --c: #ffe0e8; } .s-science { --c: #dcf5d6; }
+  h2 { margin: 0 !important; }
+  ul { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; }
+  a { transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.15s, color 0.15s; }
+  li a { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 2px 16px; border-radius: 16px; background: #fff; color: #4a2810; font-weight: 700; text-decoration: none; }
+  li a:hover, li a:focus-visible { background: #4a2810; color: #fff; transform: translateY(-3px); }
+  small { padding: 0 8px; border-radius: 8px; background: #b3261e; color: #fff; }
+  .make { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 99px; background: #a3145a; color: #fff; font-weight: 700; text-decoration: none; }
+  .make:hover, .make:focus-visible { background: #1d4f91; transform: scale(1.04); }
+</style>

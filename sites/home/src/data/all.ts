@@ -14,6 +14,7 @@ import { LIST as SCIENCE } from "../../../science/src/data/search";
 const TAMIL: Entry[] = [
   ...GAMES.map((g) => ({ u: `/games/${g.id}/`, t: g.en, d: g.teaches, k: `game ${g.name} ${g.seo}` })),
   { u: "/letters/", t: "Tamil letter chart", d: "All 247 Tamil letters with sound", k: "alphabet uyir mei uyirmei எழுத்து எழுத்துக்கள்" },
+  { u: "/workbook/", t: "Tamil letter tracing workbook", d: "PDF with all 31 letters to trace on a tablet or print", k: "worksheet print writing எழுது" },
   { u: "/parents/", t: "For parents", d: "What each Tamil game teaches and how to help", k: "help guide" },
   ...ARTICLES.map((a) => ({ u: `/parents/${a.slug}/`, t: a.title, d: a.desc, k: `parents ${a.ta}` })),
   { u: "/privacy/", t: "Privacy", d: "What the Tamil site remembers, and how to clear it" },
@@ -25,6 +26,7 @@ export const SITES = SUBJECTS.filter((s) => s.status === "open").map((s) => {
   return { ...s, pages: list.map((e) => ({ ...e, u: new URL(e.u, s.url).href })) };
 });
 export const OWN: Entry[] = [
+  { u: "/workbooks/", t: "Workbooks", d: "Free PDF workbooks for every subject", k: "worksheet print pdf tracing sums" },
   { u: "/about/", t: "About us", d: "Who makes these games and how" },
   { u: "/contact/", t: "Contact", d: "Tell us what to fix or add", k: "email help mistake" },
   { u: "/terms/", t: "Terms", d: "How you may use these sites", k: "school copy print" },
