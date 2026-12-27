@@ -49,7 +49,7 @@ for (const site of readdirSync("sites")) {
       }
     }
     // children's pages must never load ads
-    if (/^\/(games|letters)\//.test(name) && /googlesyndication|adsbygoogle/.test(html)) fail(`${site}${name}: ads on a page for children`);
+    if (/^\/(games|letters|watch)\//.test(name) && /googlesyndication|adsbygoogle/.test(html)) fail(`${site}${name}: ads on a page for children`);
     for (const [, link] of html.matchAll(/(?:href|src)="(\/[^"/][^"]*|\/)"/g)) {
       const [path, hash] = link.split("#");
       if (!has(path.split("?")[0])) fail(`${site}${name}: broken link ${link}`);

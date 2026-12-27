@@ -1,0 +1,99 @@
+{
+ "alive": [
+  ["cat","🐱",1,"The cat is alive. It eats, breathes and grows."],
+  ["car","🚗",0,"The car is not alive. It moves, but it does not grow."],
+  ["tree","🌳",1,"The tree is alive. It needs water and it grows."],
+  ["ball","⚽",0,"The ball is not alive. It only moves when you kick it."],
+  ["fish","🐟",1,"The fish is alive. It breathes under water."],
+  ["teddy","🧸",0,"The teddy is not alive. It never gets hungry."],
+  ["sunflower","🌻",1,"The sunflower is alive. It grows and makes seeds."],
+  ["cloud","☁️",0,"The cloud is not alive. The wind moves it."],
+  ["snail","🐌",1,"The snail is alive. It is slow, but it eats and grows."],
+  ["book","📕",0,"The book is not alive. But it came from a tree!"],
+  ["bird","🐦",1,"The bird is alive. It lays eggs and has babies."],
+  ["clock","⏰",0,"The clock is not alive. It runs on a battery."]
+ ],
+ "cover": [
+  ["bear","🐻","Fur","A bear has thick fur to keep it warm."],
+  ["parrot","🦜","Feathers","A parrot has feathers. They help it fly."],
+  ["fish","🐟","Scales","A fish has smooth scales."],
+  ["rabbit","🐰","Fur","A rabbit has soft fur."],
+  ["owl","🦉","Feathers","An owl has soft feathers, so it flies quietly."],
+  ["snake","🐍","Scales","A snake has dry scales."],
+  ["snail","🐌","A shell","A snail hides in its shell."],
+  ["turtle","🐢","A shell","A turtle has a hard shell."],
+  ["duck","🦆","Feathers","Water runs off a duck's feathers."],
+  ["tiger","🐯","Fur","A tiger has fur with stripes."]
+ ],
+ "senses": [
+  ["rose","🌹","How do we know that a rose smells sweet?","nose","We smell with our nose."],
+  ["bell","🔔","How do we know that a bell is ringing?","ears","We hear with our ears."],
+  ["rainbow","🌈","How do we see a rainbow?","eyes","We see with our eyes."],
+  ["ice-cream","🍦","How do we know that ice cream is sweet?","tongue","We taste with our tongue."],
+  ["teddy","🧸","How do we know that a teddy is soft?","skin","We feel with our skin."],
+  ["drum","🥁","How do we know that a drum is loud?","ears","We hear with our ears."],
+  ["lemon","🍋","How do we know that a lemon is sour?","tongue","We taste with our tongue."],
+  ["popcorn","🍿","How do we know there is popcorn in the next room?","nose","We smell with our nose, even from far away."],
+  ["ice","🧊","How do we know that ice is cold?","skin","We feel hot and cold with our skin."],
+  ["bird","🐦","How do we know that a bird is blue?","eyes","We see colours with our eyes."]
+ ],
+ "float": [
+  ["apple","🍎",1,"The apple floats! It has a lot of air inside."],
+  ["stone","🪨",0,"The stone sinks. It is heavy for its size."],
+  ["leaf","🍃",1,"The leaf floats. It is very light."],
+  ["coin","🪙",0,"The coin sinks. It is small, but it is made of metal."],
+  ["duck","🦆",1,"The duck floats. Its feathers hold a lot of air."],
+  ["scissors","✂️",0,"The scissors sink. They are made of metal."],
+  ["beach-ball","🏐",1,"The ball floats. It is full of air."],
+  ["brick","🧱",0,"The brick sinks. It is heavy for its size."],
+  ["wood","🪵",1,"The wood floats, even when it is big!"],
+  ["ice","🧊",1,"The ice floats. Ice is a little lighter than water."]
+ ],
+ "magnet": [
+  ["clip","📎","paper clip",1,"The paper clip sticks! It is made of steel, and steel has iron in it."],
+  ["pencil","✏️","pencil",0,"The pencil does not stick. It is made of wood."],
+  ["nail","🔩","iron bolt",1,"The bolt sticks! It is made of iron."],
+  ["sock","🧦","sock",0,"The sock does not stick. It is made of cloth."],
+  ["pan","🍳","iron pan",1,"The pan sticks! It is made of iron."],
+  ["ring","💍","gold ring",0,"The ring does not stick. Gold is a metal, but a magnet does not pull it."],
+  ["leaf","🍃","leaf",0,"The leaf does not stick. It is not made of iron."],
+  ["pin","📌","steel pin",1,"The pin sticks! Its point is made of steel."],
+  ["book","📕","book",0,"The book does not stick. It is made of paper."],
+  ["duck","🦆","rubber duck",0,"The rubber duck does not stick. It is made of rubber."]
+ ],
+ "sky": [
+  ["stars","🌃","When can we see many stars?",["At night","At noon","In the rain"],"At night the sky is dark, so we can see the stars."],
+  ["light","🏞️","What gives us light in the day?",["The sun","The moon","The clouds"],"The sun gives us light. Never look straight at it!"],
+  ["cloud","☁️","What is a cloud made of?",["Tiny water drops","Cotton","Smoke"],"A cloud is made of tiny drops of water."],
+  ["night","🌍","Why do we have day and night?",["The Earth turns","The sun goes to sleep","The moon hides it"],"The Earth turns. Our side faces the sun, and then turns away."],
+  ["puddle","💧","Where does a puddle go on a sunny day?",["Up into the air","Into the sun","Nowhere"],"The sun warms the water. It turns into vapour and goes into the air."],
+  ["heavy","🌧️","What happens when a cloud gets very heavy?",["It rains","It goes to sleep","It turns green"],"The drops get too heavy to float, so they fall as rain."],
+  ["wind","🪁","What makes a kite fly?",["The wind","The moon","The rain"],"Wind is moving air. It pushes the kite up."],
+  ["rainbow","🌈","When can we see a rainbow?",["Sun and rain together","At midnight","When it is dark"],"Sunlight shines into raindrops and makes a rainbow."],
+  ["sea","🌊","Where do rivers go?",["To the sea","To the moon","Up the hill"],"Rivers run down to the sea."],
+  ["shadow","🌳","Why is it cool under a tree?",["The tree blocks the sun","The tree is asleep","The moon is there"],"The tree blocks the light and makes a shadow."]
+ ],
+ "water": [
+  ["ice","🧊","Is ice a solid, a liquid or a gas?",["A solid","A liquid","A gas"],"Ice is a solid. It keeps its shape."],
+  ["juice","🧃","Is juice a solid, a liquid or a gas?",["A liquid","A solid","A gas"],"Juice is a liquid. It flows, and takes the shape of the cup."],
+  ["balloon","🎈","What is inside a balloon?",["A gas","A liquid","A solid"],"The air inside is a gas. It fills the whole balloon."],
+  ["warm","☀️","What happens when ice gets warm?",["It melts","It grows","It flies"],"It melts. Now it is water."],
+  ["freezer","❄️","What happens to water in the freezer?",["It turns into ice","It boils","Nothing"],"It gets very cold and freezes. Now it is ice."],
+  ["boil","🍲","What comes up when water boils?",["Water vapour","Ice","Sand"],"Hot water turns into water vapour. Stay away from hot pots!"],
+  ["stone","🪨","Is a stone a solid, a liquid or a gas?",["A solid","A liquid","A gas"],"A stone is a solid. It keeps its shape."],
+  ["shirt","👕","Why does a wet shirt get dry?",["The water goes into the air","The shirt drinks it","The water hides"],"The water turns into vapour and goes into the air."]
+ ],
+ "plant": [
+  ["root","Roots","Which part drinks water from the soil?","The roots drink water, and hold the plant in the soil."],
+  ["stem","Stem","Which part holds the plant up, like a drinking straw?","The stem holds the plant up, and carries water to the leaves."],
+  ["leaf","Leaves","Which part makes food with sunlight?","The leaves make food with sunlight, air and water."],
+  ["flower","Flower","Which part brings bees, and makes seeds?","The flower brings bees, and later it makes seeds."]
+ ],
+ "names": {"root":"What is this part called?","stem":"What is this part called?","leaf":"What is this part called?","flower":"What is this part called?"},
+ "cycles": [
+  ["butterfly",["tiny egg","caterpillar","chrysalis","butterfly"],["The egg opens, and a caterpillar comes out.","The caterpillar makes a case, called a chrysalis.","A butterfly comes out of the chrysalis."]],
+  ["frog",["frog eggs","tadpole","young frog","frog"],["A tadpole comes out of the egg. It lives in water.","The tadpole grows legs, and its tail gets shorter.","Now it is a frog. It can hop on land!"]],
+  ["hen",["egg","chick","hen"],["A chick comes out of the egg.","The chick grows up into a hen."]],
+  ["bean",["seed","shoot","plant with flowers"],["The seed grows a root and a shoot.","The shoot grows into a plant with flowers."]]
+ ]
+}

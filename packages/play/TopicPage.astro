@@ -21,6 +21,7 @@ const url = `${s.url}topics/${id}/`;
     <div class="page">
       <h1 class="t-head"><svg viewBox="0 0 100 100" aria-hidden="true" style={`background:${t.colour}`} set:html={t.icon} />{t.name}</h1>
       <p class="lead">After this topic your child can {t.can.length > 1 ? `${t.can.slice(0, -1).join(", ")} and ${t.can.at(-1)}` : t.can[0]}.</p>
+      <slot />
       <div class="ideas">
         {t.ideas.map(([h, p, pic]) => <section><h2>{h}</h2>{pic && <div class="pic" set:html={pic} />}<p>{p}</p></section>)}
       </div>

@@ -10,7 +10,7 @@
 - [ ] Kumaran: read the new Maths words: topic pages, the 16 word problems (`sites/maths/src/data/stories.json`) and the P2 path; the Tamil words தேடு, பகிர், மேலே செல், முழுத் திரை, எல்லாப் பக்கங்களும்
 - [ ] Push `main`; CI (tests and build) is green
 - [ ] Kumaran: Cloudflare > Workers & Pages > Create > import the repo, four times (settings in README.md):
-      `thaenee-tamil`, `thaenee-english`, `thaenee-maths`, and `thaenee-home` last, because it links to the others. Each connects its own domain.
+      `thaenee-tamil`, `thaenee-english`, `thaenee-maths`, `thaenee-science`, and `thaenee-home` last, because it links to the others. Each connects its own domain.
 - [ ] Cloudflare > the domain > check that "Block AI bots" is off, or AI assistants can't read the sites
 
 ## On the live site
@@ -31,4 +31,5 @@
 - [ ] Kumaran: a contact email that somebody reads (free: Cloudflare Email Routing on thamizhthaenee.com),
       then fill in `CONTACT_EMAIL` in `packages/catalog/index.ts`
 - [ ] Kumaran: read and approve About, Contact, Terms and Privacy (`sites/home/src/pages/`)
+- [ ] Kumaran: read and approve the Science words (`sites/science/src/data/shows.json`, `quiz.json`, `topics.ts`)
 - [ ] Cloudflare: "Always Use HTTPS" on for the domain

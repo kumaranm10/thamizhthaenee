@@ -22,6 +22,9 @@
     "deploy:english": "npm run build:english && wrangler deploy -c sites/english/wrangler.jsonc",
     "dev:maths": "npm run dev -w sites/maths",
     "build:maths": "npm run build -w sites/maths",
+    "dev:science": "npm run dev -w sites/science",
+    "build:science": "npm run build -w sites/science",
+    "deploy:science": "npm run build:science && wrangler deploy -c sites/science/wrangler.jsonc",
     "deploy:maths": "npm run build:maths && wrangler deploy -c sites/maths/wrangler.jsonc"
   },
   "devDependencies": {

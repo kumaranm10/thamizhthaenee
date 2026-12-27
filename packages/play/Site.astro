@@ -30,7 +30,7 @@ const full = home ? title : `${title} | Thamizh Thaenee ${s.name}`;
 const path = Astro.url.pathname;
 const here = new URL(path, Astro.site);
 const drawn = s.games.filter((g) => home || arts.includes(g.id));
-const NOTE: Record<string, string> = { "/aeis/": "What AEIS asks for", "/vocabulary/": "490 words with pictures", "/p2/": "Primary 2 checklist", "/practice/": "Sheets to print", "/numbers/": "Numbers 1 to 100" };
+const NOTE: Record<string, string> = { "/aeis/": "What AEIS asks for", "/vocabulary/": "490 words with pictures", "/p2/": "Primary 2 checklist", "/practice/": "Sheets to print", "/numbers/": "Numbers 1 to 100", "/watch/": "Animated stories" };
 const up = back ?? { href: "/", name: `${s.name} home` };
 ---
 
@@ -61,7 +61,7 @@ const up = back ?? { href: "/", name: `${s.name} home` };
         <span class="brand-name">Thaenee <b>{s.name}</b></span>
       </a>
       <nav class="site-nav" aria-label="Main">
-        <a href="https://thamizhthaenee.com/" data-tip="Tamil, English, Maths">
+        <a href="https://thamizhthaenee.com/" data-tip="Tamil, English, Maths, Science">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.500l6 3.500v7l-6 3.500L10 13V6z" fill="#f5a623" /><path d="M9 14.500l6 3.500v7l-6 3.500L3 25v-7z" fill="#3b82f6" /><path d="M23 14.500l6 3.500v7l-6 3.500-6-3.500v-7z" fill="#22a06b" /></svg>
           <span>All subjects</span>
         </a>
@@ -79,7 +79,7 @@ const up = back ?? { href: "/", name: `${s.name} home` };
           <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 10q-2 2-2 5v10q0 4 4 4h14q4 0 4-4V15q0-3-2-5z" fill="#f5a623" stroke="#b9750a" stroke-width="1.500" /><rect x="5" y="4" width="22" height="7" rx="2.500" fill="#a8692a" /><rect x="10" y="16" width="12" height="8" rx="2" fill="#fff6dc" /></svg>
           <span>Honey shelf</span>
         </a>
-        <Search tip="Find a game or a word" t={{ button: "Search", title: "Search this site", hint: "What are you looking for?", none: "Nothing found. Try another word.", close: "Close" }} ideas={s.id === "maths" ? ["borrow", "clock", "money", "tables"] : ["write", "spelling", "sun", "sight words"]} />
+        <Search tip="Find a game or a word" t={{ button: "Search", title: "Search this site", hint: "What are you looking for?", none: "Nothing found. Try another word.", close: "Close" }} ideas={s.id === "maths" ? ["borrow", "clock", "money", "tables"] : s.id === "science" ? ["rain", "butterfly", "magnet", "seed"] : ["write", "spelling", "sun", "sight words"]} />
       </nav>
     </header>
 

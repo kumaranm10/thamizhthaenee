@@ -1,0 +1,16 @@
+{
+  "name": "@thaenee/science",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "science.thamizhthaenee.com: Science seen and learned through play.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build"
+  },
+  "dependencies": {
+    "@thaenee/play": "*",
+    "@thaenee/ui": "*",
+    "astro": "^7.5.3"
+  }
+}

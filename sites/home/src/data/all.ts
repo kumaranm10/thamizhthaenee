@@ -8,6 +8,8 @@ import { GAMES, ARTICLES } from "../../../tamil/src/data/games";
 import { LIST as ENGLISH, PAGES as ENGLISH_PAGES } from "../../../english/src/data/search";
 import { LIST as MATHS } from "../../../maths/src/data/search";
 
+import { LIST as SCIENCE } from "../../../science/src/data/search";
+
 /** the front page is in English, so the Tamil pages are listed by their English names */
 const TAMIL: Entry[] = [
   ...GAMES.map((g) => ({ u: `/games/${g.id}/`, t: g.en, d: g.teaches, k: `game ${g.name} ${g.seo}` })),
@@ -16,7 +18,7 @@ const TAMIL: Entry[] = [
   ...ARTICLES.map((a) => ({ u: `/parents/${a.slug}/`, t: a.title, d: a.desc, k: `parents ${a.ta}` })),
   { u: "/privacy/", t: "Privacy", d: "What the Tamil site remembers, and how to clear it" },
 ];
-const LISTS: Record<string, Entry[]> = { tamil: TAMIL, english: ENGLISH_PAGES, maths: MATHS };
+const LISTS: Record<string, Entry[]> = { tamil: TAMIL, english: ENGLISH_PAGES, maths: MATHS, science: SCIENCE };
 export const SITES = SUBJECTS.filter((s) => s.status === "open").map((s) => {
   const list = LISTS[s.id];
   if (!list) throw new Error(`Add the pages of ${s.id} to sites/home/src/data/all.ts`);

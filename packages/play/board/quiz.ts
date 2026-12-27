@@ -110,7 +110,8 @@ function report(results: Array<{ from: string; ok: boolean }>): void {
   document.getElementById("report")?.remove();
   const box = el("report");
   box.id = "report";
-  const name = (id: string) => document.querySelector(`#games-menu [data-game="${id}"] span`)?.textContent ?? id;
+  const names = JSON.parse($("world").dataset.names ?? "{}") as Record<string, string>;
+  const name = (id: string) => names[id] ?? id;
   box.innerHTML = `<p><b>${good} out of ${results.length}</b></p>${again.length ? `<p>Play these next:</p><p class="again-list">${again.slice(0, 5).map((x) => `<a href="/games/${x}/">${name(x)}</a>`).join("")}</p>` : "<p>All correct! Wonderful work.</p>"}`;
   document.querySelector(".done-card h2")!.after(box);
 }

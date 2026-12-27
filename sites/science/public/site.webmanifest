@@ -1,0 +1,35 @@
+{
+  "name": "Thamizh Thaenee Science",
+  "short_name": "Thaenee Science",
+  "lang": "en",
+  "id": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff8e7",
+  "theme_color": "#f5a623",
+  "icons": [
+    {
+      "src": "/images/bee-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/bee-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/bee-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "description": "Free science for children: animated stories and games about plants, animals, the body, the sky and materials.",
+  "categories": [
+    "education",
+    "games",
+    "kids"
+  ],
+  "scope": "/"
+}

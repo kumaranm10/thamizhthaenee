@@ -1,4 +1,4 @@
-"""Makes the English and Maths voice clips with Kokoro (open model, Apache-2.0), so new words cost nothing.
+"""Makes the English, Maths and Science voice clips with Kokoro (open model, Apache-2.0), so new words cost nothing.
 
 The engine adds a stray noise ("uh cat") to very short text. So a short word is always spoken inside a full
 sentence and cut out at the pauses, and a speech recogniser then listens to every clip. A clip that is
@@ -9,7 +9,7 @@ pip install kokoro-onnx soundfile sherpa-onnx ; needs ffmpeg and
   https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
 - the folder sherpa-onnx-whisper-small.en from
   https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models
-Run: python3 tools/voices.py <folder with all of them> [english|maths]      only missing clips are made
+Run: python3 tools/voices.py <folder with all of them> [english|maths|science]      only missing clips are made
 Add --check to listen to every finished clip again and list the ones that are misheard.
 """
 import json, os, re, subprocess, sys, tempfile
@@ -115,7 +115,7 @@ def save(site, name, text, speed=0.86, heard=None, quick=False):
 
 PRAISE = ["Well done!", "Yes, that's it!", "Great job!", "Wonderful!", "Super!"]
 OOPS = ["Oops! Try again.", "Nearly! Have another go.", "Not that one. Try again!"]
-for site in ("english", "maths"):
+for site in ("english", "maths", "science"):
     for i, t in enumerate(PRAISE): save(site, f"praise-{i}", t, 0.86)
     for i, t in enumerate(OOPS): save(site, f"oops-{i}", t, 0.92)
     save(site, "finish", "Hooray! You filled the honey jar!", 0.95)
@@ -195,5 +195,19 @@ for k, t in {
     "challenge": "Here comes the Primary Two challenge!", "look": "Look at the answer.",
 }.items(): save("maths", f"say-{k}", t, 0.88)
 for st in json.load(open("sites/maths/src/data/stories.json")): save("maths", f"story/{st['id']}", st["text"], 0.9)
-print("clips:", {s: sum(len(f) for _, _, f in os.walk(f"sites/{s}/public/audio")) for s in ("english", "maths")})
+
+# ---- Science: every line of the animated stories, every question and the sentence after the right answer
+for sh in json.load(open("sites/science/src/data/shows.json")):
+    for i, t in enumerate(sh["steps"]): save("science", f"show/{sh['id']}-{i}", t, 0.86)
+Z = json.load(open("sites/science/src/data/quiz.json"))
+for k in ("alive", "float", "magnet", "cover"):
+    for x in Z[k]: save("science", f"{k}/{x[0]}", x[-1], 0.88)
+for k in ("senses", "sky", "water", "plant"):
+    for x in Z[k]:
+        save("science", f"{k}/{x[0]}-q", x[2], 0.88)
+        save("science", f"{k}/{x[0]}", x[-1], 0.88)
+for k, _, lines in Z["cycles"]:
+    for i, t in enumerate(lines): save("science", f"cycle/{k}-{i}", t, 0.88)
+for k, t in {"alive": "Is it alive?", "cover": "What covers its body?", "float": "Will it float, or will it sink?", "magnet": "Will it stick to the magnet?", "next": "What comes next?", "part": "What is this part called?", "challenge": "Here comes the science challenge!", "look": "Look at the answer."}.items(): save("science", f"say-{k}", t, 0.9)
+print("clips:", {s: sum(len(f) for _, _, f in os.walk(f"sites/{s}/public/audio")) for s in ("english", "maths", "science")})
 print("not sure about", len(doubt), doubt)

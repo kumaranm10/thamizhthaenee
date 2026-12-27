@@ -26,6 +26,15 @@
   --act: #c02a72;
   --act-dark: #7d1547;
 }
+[data-subject="science"] {
+  --ink: #123f2a;
+  --deep: #1f7a4d;
+  --deep2: #145c3a;
+  --soft: #a9dc95;
+  --sand: #eaf7d3;
+  --act: #c2410c;
+  --act-dark: #7c2a08;
+}
 * { box-sizing: border-box; }
 html, body { margin: 0; background: #fff8e7; color: var(--ink); font-family: "Andika", system-ui, sans-serif; font-size: 18px; line-height: 1.5; -webkit-tap-highlight-color: transparent; }
 h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.12; margin: 0; text-wrap: balance; }

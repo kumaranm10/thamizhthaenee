@@ -50,6 +50,8 @@ const rest = s.games.filter((g) => !g.topic);
       </div>
     </section>
 
+    <slot name="first" />
+
     <section class="games" id="games">
       <h2>{pickTitle}</h2>
       {s.topics ? (

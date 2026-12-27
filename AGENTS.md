@@ -8,6 +8,7 @@ Thamizh Thaenee is a family of free learning sites for children aged about 3 to 
 | `sites/tamil` | Tamil letters through games (own `AGENTS.md`) | tamil.thamizhthaenee.com |
 | `sites/english` | First letters to the end of Primary 2, by topic: Honey Harbour | english.thamizhthaenee.com |
 | `sites/maths` | Counting to the end of Primary 2, by topic: Number Town | maths.thamizhthaenee.com |
+| `sites/science` | Animated stories and first science games, K2 to P2 | science.thamizhthaenee.com |
 | `packages/ui` | Shared look: Thenee the bee, hills, balloons, the word pictures | |
 | `packages/play` | The game kit: stage, sound, dragging, tracing, honey jars, header, home page | |
 | `packages/catalog` | The one list of subjects | |
@@ -59,9 +60,17 @@ site map read all of them through `sites/home/src/data/all.ts`, so a new subject
 - The word list is our own choice with our own meanings. Do not copy the Cambridge list or any exam paper.
 - The board, quiz and put-in-order engines are shared: `packages/play/board/`.
 
+## Science
+
+- An animated story is three things with the same id: its lines in `sites/science/src/data/shows.json` (one voice clip each), its drawing in `shows.ts`, and its movements in `shows.css`. The drawing gets the classes `s0 ... sN` (from step N on) and `isN` (only at step N). One idea per step, at most 125 letters.
+- Never put a `transform` in the drawing on an element that also has a class: the class moves it, a group around it places it.
+- Questions are data in `quiz.json`. Facts must be true as said, not only nearly: iron, not "metal", sticks to a magnet; vapour cannot be seen.
+- Anything a child may copy at home (hot pots, magnets, looking at the sun, water) carries its warning in the story or in the note for parents.
+- Science is not yet a subject in Primary 1 and 2 in Singapore. K2, P1 and P2 here mean how hard a game is, and nothing more is claimed.
+
 ## Voices
 
-English and Maths clips are made for free with `tools/voices.py` (Kokoro, voice `bf_isabella`); it only makes missing ones, and a speech recogniser checks each. Kokoro cannot say a single letter sound ("sss"), so clips say "S is for sun"; never add bare sounds from it. Tamil clips come from ElevenLabs. A test fails if a game asks for a clip that is not there.
+English, Maths and Science clips are made for free with `tools/voices.py` (Kokoro, voice `bf_isabella`); it only makes missing ones, and a speech recogniser checks each. Kokoro cannot say a single letter sound ("sss"), so clips say "S is for sun"; never add bare sounds from it. Tamil clips come from ElevenLabs. A test fails if a game asks for a clip that is not there.
 
 ## Before you finish
 

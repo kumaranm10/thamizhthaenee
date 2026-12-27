@@ -36,7 +36,7 @@ export const SUBJECTS: Subject[] = [
   },
   {
     id: "science", ta: "அறிவியல்", en: "Science",
-    about: "Living and non-living things, plants, animals and how the world works.", ages: "4-8", url: "https://science.thamizhthaenee.com/", status: "soon",
+    about: "Free science for young children: eight animated stories with a voice and ten games about living things, plants, animals, the body, the sky, water and magnets.", ages: "4-8", url: "https://science.thamizhthaenee.com/", status: "open",
   },
 ];
 

@@ -1,0 +1,61 @@
+[
+ {"id":"living","topic":"living","name":"Is It Alive?","text":"A puppy and a toy robot","game":"alive","steps":[
+  "This puppy is alive. This toy robot is not. How can we tell?",
+  "Living things need food and water.",
+  "Living things grow. The puppy grows into a big dog.",
+  "Living things breathe. In and out, in and out.",
+  "Living things can have babies.",
+  "The robot can move, but it needs a battery. It does not eat, breathe or grow. It is not alive.",
+  "Plants are alive too! They need water, they grow, and they make new plants."]},
+ {"id":"seed","topic":"plants","name":"How a Bean Grows","text":"From a sleeping seed to new beans","game":"plant-parts","steps":[
+  "A bean seed is sleeping in the soil.",
+  "Rain falls. The seed drinks the water and gets bigger.",
+  "First, a root grows down. It drinks water and holds the plant in the soil.",
+  "Next, a green shoot pushes up to find the light.",
+  "The leaves open. They use sunlight, air and water to make food for the plant.",
+  "A flower opens, and a bee comes to visit.",
+  "The flower turns into pods with new beans inside. Now it can all start again!"]},
+ {"id":"butterfly","topic":"animals","name":"The Butterfly's Secret","text":"Egg, caterpillar, chrysalis, butterfly","game":"grow-up","steps":[
+  "A butterfly lays a tiny egg on a leaf.",
+  "Out comes a hungry little caterpillar!",
+  "It eats, and eats, and eats. It grows, and grows, and grows.",
+  "Then it hangs from a twig and makes a hard case, called a chrysalis.",
+  "Shh! Inside the case, its body is changing.",
+  "Look! A butterfly comes out, and opens its new wings.",
+  "It flies from flower to flower. One day, it will lay eggs too."]},
+ {"id":"food","topic":"body","name":"Where Does My Food Go?","text":"The journey of an apple","game":"senses","steps":[
+  "You take a bite of an apple. Where does it go?",
+  "Your teeth cut it into little bits. Your spit makes it soft.",
+  "You swallow! The food slides down a long tube.",
+  "Your stomach mixes and squeezes it, until it is like thick soup.",
+  "In the small intestine, the good parts go into your blood. They help you run, play and grow.",
+  "What your body does not need goes through the large intestine. Then it is time for the toilet!"]},
+ {"id":"rain","topic":"sky","name":"Where Does Rain Come From?","text":"The trip of a water drop","game":"sky","steps":[
+  "The sun shines on the sea and warms the water.",
+  "Some of the water turns into a gas and floats up. We cannot see it. It is called water vapour.",
+  "High in the sky it is cold. The vapour turns back into tiny drops, and the drops make a cloud.",
+  "More and more drops join. The cloud gets dark and heavy.",
+  "Down come the drops. It is raining!",
+  "The rain runs into the river, and back to the sea. Then the trip starts again."]},
+ {"id":"day","topic":"sky","name":"Why Is There Night?","text":"Our Earth is always turning","game":"sky","steps":[
+  "This is our Earth, seen from above. The little house is our home.",
+  "The sun shines on one side. On that side it is day.",
+  "The other side is dark. There it is night.",
+  "The Earth turns, and our house turns with it. Now we are on the dark side. Good night!",
+  "The Earth keeps turning. We see the sun again. Good morning!",
+  "One full turn takes one day and one night. The sun seems to move, but it is the Earth that turns."]},
+ {"id":"melt","topic":"things","name":"Ice, Water, Vapour","text":"One thing in three forms","game":"water","steps":[
+  "Ice is frozen water. It is hard and cold, and it keeps its shape. It is a solid.",
+  "When ice gets warm, it melts. Now it is water.",
+  "Water flows. It takes the shape of the glass. It is a liquid.",
+  "When water gets very hot, it boils. It turns into water vapour, and goes up into the air. Never touch a hot pot!",
+  "When water gets very cold, it freezes. It is ice again!",
+  "Ice is a solid, water is a liquid, and vapour is a gas. But all of them are water!"]},
+ {"id":"magnets","topic":"things","name":"Magic Magnets","text":"Pull, push and snap","game":"magnet","steps":[
+  "A magnet has two ends. One is the north pole, and one is the south pole.",
+  "A magnet pulls things made of iron, like these paper clips. They jump to it!",
+  "It does not pull wood, rubber or paper.",
+  "North and south pull each other. Snap!",
+  "North and north push each other away. You can feel it in your hands!",
+  "Magnets help us every day. They hold notes on the fridge, and keep its door shut."]}
+]
