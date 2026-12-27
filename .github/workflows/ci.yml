@@ -20,7 +20,7 @@ jobs:
       - run: npm ci
       # stops the build when a library with a known hole is used, and checks that every library is the signed original
       - run: npm audit --audit-level=moderate
-      - run: npm audit signatures
+      - run: npx --yes npm@latest audit signatures
       - run: npm test
       - run: npm run build
       - run: node tools/check.mjs
