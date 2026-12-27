@@ -61,6 +61,11 @@ import { $, calm, choices, el, flyTo, game, grab, move, pick, shuffle, speak, wa
       ask();
     },
     ask,
+    hint: () => {
+      const small = a >= b ? B : A;
+      g.say(`Start with ${Math.max(a, b)} and count on!`);
+      small.querySelectorAll("i").forEach((i, k) => void i.animate([{ scale: "1" }, { scale: "1.4" }, { scale: "1" }], { duration: 400, delay: k * 300 }));
+    },
     guide: () => {
       const c = [...answers.children].find((x) => x.textContent === String(a + b));
       return c ? { from: c } : null;

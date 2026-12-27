@@ -16,7 +16,8 @@ export interface Move {
   to?: Element;
 }
 
-export function startGuide(path: () => Move | null): () => void {
+/** `ready`: false while it is too early to help (a sum needs time to think). */
+export function startGuide(path: () => Move | null, ready: () => boolean = () => false, patient = false): () => void {
   const hand = document.createElement("div");
   hand.className = "guide-hand";
   hand.innerHTML = HAND;
@@ -42,7 +43,8 @@ export function startGuide(path: () => Move | null): () => void {
   async function loop() {
     await new Promise((r) => window.setTimeout(r, 900));
     while (on) {
-      const move = !document.hidden && (!touched || performance.now() - last > IDLE) ? path() : null;
+      const now = patient ? ready() : !touched || performance.now() - last > IDLE;
+      const move = !document.hidden && now ? path() : null;
       if (move) {
         const a = at(move.from);
         const b = move.to ? at(move.to) : a;

@@ -68,6 +68,11 @@ site map read all of them through `sites/home/src/data/all.ts`, so a new subject
 - Anything a child may copy at home (hot pots, magnets, looking at the sun, water) carries its warning in the story or in the note for parents.
 - Science is not yet a subject in Primary 1 and 2 in Singapore. K2, P1 and P2 here mean how hard a game is, and nothing more is claimed.
 
+## What Thenee does in every game (`packages/play/stage.ts`)
+
+- Before Play she stands in front, over the button. After a right answer she flies to the jar and pours (a full spoon at the first try, half a spoon at the second). After a wrong one Snip the crab reaches for the honey and she stings him. A game only calls `right()` or `wrong()`.
+- In adding and taking away a child gets 20 quiet seconds, then a hint that does not give the answer (`hint` of the game), and after 20 more seconds the hand that points at it.
+
 ## Voices
 
 English, Maths and Science clips are made for free with `tools/voices.py` (Kokoro, voice `bf_isabella`); it only makes missing ones, and a speech recogniser checks each. Kokoro cannot say a single letter sound ("sss"), so clips say "S is for sun"; never add bare sounds from it. Tamil clips come from ElevenLabs. A test fails if a game asks for a clip that is not there.

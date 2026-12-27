@@ -57,6 +57,11 @@ export function quiz(id: string, rounds: number, make: (n: number) => Q, test = 
       ask(test && n === 0);
     },
     ask,
+    hint: () => {
+      tip(q.tip);
+      if (id === "stories") void q.show?.(board);
+      board.querySelector(".tip")!.animate([{ scale: "0.7" }, { scale: "1.08" }, { scale: "1" }], { duration: calm ? 1 : 400 });
+    },
     guide: () => {
       const e = answers.querySelector("[data-ok]");
       return e && !test ? { from: e } : null;

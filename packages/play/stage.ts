@@ -6,7 +6,7 @@ import { muted } from "./mute.ts";
 import { confetti, reducedMotion } from "./fx";
 import { startGuide, type Move } from "./hint";
 import { addJar } from "./progress";
-import { boing, cheer, fanfare, oops, pour, squeak } from "./sound";
+import { boing, buzz, cheer, fanfare, oops, pour, squeak } from "./sound";
 
 export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 export const calm = reducedMotion();
@@ -145,6 +145,8 @@ export interface GameSpec {
   ask: () => void;
   /** where the little hand points, null while busy */
   guide?: () => Move | null;
+  /** a hint that does not give the answer away: in adding and taking away, after 20 quiet seconds */
+  hint?: () => void;
   /** once, after Play is pressed */
   start?: () => void;
   /** once, when the last round is over, before the card with the jar */
@@ -176,6 +178,28 @@ export function game(spec: GameSpec): Stage {
   let stopGuide: (() => void) | null = null;
   let crabTimer = 0;
 
+  let busy = true;
+  let since = performance.now(); // when the child could start to think, or last touched something
+  let hinted = false;
+  let act = 0; // a newer flight of the bee ends an older one
+  let home = { x: bee.offsetWidth / 2, y: bee.offsetHeight / 2 };
+  const patient = "patient" in world.dataset;
+  const HINT = 20000;
+  const quiet = () => { since = performance.now(); };
+  for (const k of ["pointerdown", "keydown"]) document.addEventListener(k, quiet, true);
+  document.addEventListener("visibilitychange", quiet);
+  /** first a hint, and only after 20 more seconds the hand that points at the answer */
+  const mayPoint = () => {
+    if (busy || performance.now() - since < HINT) return false;
+    if (!hinted) {
+      hinted = true;
+      quiet();
+      spec.hint?.();
+      return !spec.hint;
+    }
+    return true;
+  };
+
   const level = () => jar.style.setProperty("--fill", String(good / spec.rounds));
   const nextRound = () => {
     clean = true;
@@ -185,7 +209,14 @@ export function game(spec: GameSpec): Stage {
 
   const stage: Stage = {
     world,
-    busy: true,
+    get busy() { return busy; },
+    set busy(v) {
+      if (busy && !v) {
+        quiet();
+        hinted = false;
+      }
+      busy = v;
+    },
     say(t) {
       sayEl.textContent = t;
       sayEl.hidden = !t;
@@ -194,7 +225,7 @@ export function game(spec: GameSpec): Stage {
     async right(at, after) {
       stage.busy = true;
       n++;
-      if (clean) good++;
+      good += clean ? 1 : 0.5; // found at the second try: half a spoon of honey
       $("score").textContent = String(n);
       cheer();
       const w = world.getBoundingClientRect();
@@ -205,13 +236,8 @@ export function game(spec: GameSpec): Stage {
       last = word;
       stage.say(word);
       await Promise.all([after, wait(calm ? 500 : 900)]);
-      if (clean) {
-        pour();
-        level();
-        if (!calm) jar.animate([{ transform: "none" }, { transform: "scale(1.16) rotate(-4deg)" }, { transform: "none" }], { duration: 500 });
-      }
       if (n % 3 === 0 && n < spec.rounds) void speak(`praise-${Math.floor(Math.random() * 5)}`);
-      await wait(calm ? 200 : 750);
+      await honey();
       if (n >= spec.rounds) return void finish();
       nextRound();
     },
@@ -223,12 +249,11 @@ export function game(spec: GameSpec): Stage {
       stage.say(pick(CRAB));
       crab.classList.add("up");
       if (!calm) {
-        boing();
-        squeak(1);
+        void sting();
         crab.querySelectorAll(".claw").forEach((q) => q.animate([{ transform: "rotate(0)" }, { transform: "rotate(-24deg)" }, { transform: "rotate(12deg)" }, { transform: "rotate(0)" }], { duration: 300, iterations: 4 }));
       }
       window.clearTimeout(crabTimer);
-      crabTimer = window.setTimeout(() => crab.classList.remove("up"), 1900);
+      crabTimer = window.setTimeout(() => crab.classList.remove("up"), calm ? 1900 : 2100);
       if (talk) void speak(`oops-${Math.floor(Math.random() * 3)}`).then(() => !stage.busy && spec.ask());
       await wait(650);
       stage.busy = false;
@@ -242,6 +267,7 @@ export function game(spec: GameSpec): Stage {
     beeAt(e, ms = 600) {
       const w = world.getBoundingClientRect();
       const p = e instanceof Element ? (() => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2 - w.left, y: r.top + r.height / 2 - w.top }; })() : e;
+      home = p;
       bee.style.transitionDuration = calm ? "0s" : `${ms}ms`;
       bee.style.transform = `translate(${p.x - bee.offsetWidth / 2}px, ${p.y - bee.offsetHeight / 2}px)`;
       return wait(calm ? 0 : ms);
@@ -251,6 +277,88 @@ export function game(spec: GameSpec): Stage {
       if (b) b.textContent = t;
     },
   };
+
+  // ---- Thenee's two tricks. They play over the place where she rests, so a game may move her at any time.
+  const spot = (e: Element, dx = 0.5, dy = 0.5) => {
+    const [w, r] = [world.getBoundingClientRect(), e.getBoundingClientRect()];
+    return { x: r.left - w.left + r.width * dx, y: r.top - w.top + r.height * dy };
+  };
+  const body = bee.querySelector(".bee-svg")!;
+  const face = (from: number | null, to = 0) => {
+    body.classList.toggle("flying", from !== null);
+    body.classList.toggle("facing-left", from !== null && to < from);
+  };
+  const go = (x: number, y: number, turn = 0) => `translate(${x - bee.offsetWidth / 2}px, ${y - bee.offsetHeight / 2}px) rotate(${turn}deg)`;
+  const fly = (frames: Keyframe[], ms: number, easing = "ease-in-out") => bee.animate(frames, { duration: ms, easing, fill: "forwards" }).finished.then(() => true, () => false);
+  /** back to where she rests, or where the game has put her meanwhile */
+  async function rest(me: number, x: number, y: number) {
+    if (me !== act) return;
+    face(x, home.x);
+    const ok = await fly([{ transform: go(x, y) }, { transform: go(home.x, home.y) }], 420);
+    if (ok && me === act) land();
+  }
+  const land = () => {
+    bee.getAnimations().forEach((a) => a.cancel());
+    face(null);
+    bee.classList.remove("front");
+  };
+  /** right: over to the jar, tip the basket, and the honey runs in */
+  async function honey() {
+    const me = ++act;
+    if (calm) {
+      pour();
+      level();
+      return wait(200);
+    }
+    crab.classList.remove("up", "hurt");
+    const s = bee.offsetWidth;
+    const a = spot(bee);
+    const j = spot(jar, 0.5, 0);
+    // the basket hangs at the right foot of the bee, or at the left one when she would leave the screen
+    const x = Math.min(j.x - s * 0.25, world.clientWidth - s * 0.5);
+    const y = j.y - s * 0.52;
+    bee.getAnimations().forEach((q) => q.cancel());
+    bee.classList.add("front");
+    face(a.x, x);
+    await fly([{ transform: go(a.x, a.y) }, { transform: go((a.x + x) / 2, Math.min(a.y, y) - 30, 6), offset: 0.5 }, { transform: go(x, y) }], 520);
+    if (me !== act) return;
+    face(null);
+    const run = $("stream");
+    run.style.left = `${x + s * 0.25}px`;
+    run.style.top = `${y + s * 0.36}px`;
+    run.style.height = `${s * 0.34}px`;
+    pour();
+    level();
+    void run.animate([{ transform: "scaleY(0)", opacity: 1 }, { transform: "scaleY(1)", opacity: 1, offset: 0.25 }, { transform: "scaleY(1)", opacity: 1, offset: 0.75 }, { transform: "translateY(100%) scaleY(0)", opacity: 1 }], { duration: 620 });
+    jar.animate([{ transform: "none" }, { transform: "scale(1.16, .92)" }, { transform: "scale(.95, 1.1)" }, { transform: "none" }], { duration: 520, delay: 180 });
+    await fly([{ transform: go(x, y) }, { transform: go(x - 4, y + 3, 15), offset: 0.25 }, { transform: go(x - 4, y + 4, 15), offset: 0.75 }, { transform: go(x, y) }], 620);
+    void rest(me, x, y);
+  }
+  /** wrong: Snip the crab reaches for the honey, she stings him, he jumps with stars round his head */
+  async function sting() {
+    const me = ++act;
+    buzz();
+    crab.classList.remove("hurt");
+    const s = bee.offsetWidth;
+    const a = spot(bee);
+    const x = crab.offsetLeft + crab.offsetWidth * 0.86;
+    const y = world.clientHeight - crab.offsetHeight * 0.95;
+    bee.getAnimations().forEach((q) => q.cancel());
+    bee.classList.add("front");
+    face(a.x, x);
+    await fly([{ transform: go(a.x, a.y) }, { transform: go(x + s * 0.5, y - s * 0.7), offset: 0.75 }, { transform: go(x + s * 0.55, y - s * 0.75, 14) }], 480);
+    if (me !== act) return;
+    face(null);
+    await fly([{ transform: go(x + s * 0.55, y - s * 0.75, 14) }, { transform: go(x, y, -14) }], 110, "ease-in");
+    if (me !== act) return;
+    boing();
+    squeak(1);
+    crab.classList.add("hurt");
+    void crab.firstElementChild!.animate([{ transform: "none" }, { transform: "translateY(-46%) rotate(-14deg) scale(1.05, .92)" }, { transform: "translateY(-30%) rotate(12deg)" }, { transform: "translateY(-38%) rotate(-7deg)" }, { transform: "none" }], { duration: 950, easing: "ease-in-out" });
+    window.setTimeout(() => crab.classList.remove("hurt"), 1250);
+    await fly([{ transform: go(x, y, -14) }, { transform: go(x + s * 0.5, y - s * 0.6, 170), offset: 0.5 }, { transform: go(x + s * 0.5, y - s * 0.6, 360) }], 620);
+    void rest(me, x + s * 0.5, y - s * 0.6);
+  }
 
   async function finish() {
     stopGuide?.();
@@ -274,11 +382,14 @@ export function game(spec: GameSpec): Stage {
     $("done").hidden = true;
     world.classList.remove("over");
     window.scrollTo(0, 0);
-    if (spec.guide) stopGuide = startGuide(() => (stage.busy ? null : spec.guide!()));
+    if (spec.guide) stopGuide = startGuide(() => (stage.busy ? null : spec.guide!()), mayPoint, patient);
     nextRound();
   }
   $("total").textContent = String(spec.rounds);
+  body.classList.add("waving");
   $("start").addEventListener("click", () => {
+    body.classList.remove("waving");
+    if (!calm) bee.style.transitionDuration = "800ms"; // from the front she flies to her place
     $("start-wrap").remove();
     world.classList.add("on");
     spec.start?.();

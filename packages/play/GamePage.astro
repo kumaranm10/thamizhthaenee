@@ -18,7 +18,7 @@ const next = nextOf(subject, id);
 ---
 
 <Site subject={subject} title={g.name} description={g.seo} game={id} arts={[next.id]} schema={gameSchema(subject, g)}>
-  <main class="world" id="world" data-game={id} data-names={id === "challenge" ? JSON.stringify(Object.fromEntries(subject.games.map((x) => [x.id, x.name]))) : undefined}>
+  <main class="world" id="world" data-game={id} data-patient={g.topic === "add-subtract" ? "" : undefined} data-names={id === "challenge" ? JSON.stringify(Object.fromEntries(subject.games.map((x) => [x.id, x.name]))) : undefined}>
     <svg class="scene" viewBox="0 0 1024 656" preserveAspectRatio="xMidYMax slice" aria-hidden="true" set:html={scene} />
     <slot />
     <div class="bar">
@@ -29,7 +29,8 @@ const next = nextOf(subject, id);
     </div>
     <p class="say" id="say" aria-live="polite" hidden></p>
     <div class="bee" id="bee" aria-hidden="true"><Bee letter="" label="" /></div>
-    <div class="crab" id="crab"><Crab /></div>
+    <div class="crab" id="crab"><Crab /><b class="ouch" aria-hidden="true">Ouch!</b><i class="dizzy" aria-hidden="true"><s>⭐</s><s>💫</s><s>⭐</s></i></div>
+    <div class="stream" id="stream" aria-hidden="true"></div>
     <Jar id="jar" />
     <div class="start-wrap" id="start-wrap"><button class="big-btn" id="start" type="button"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M3 3l18 10L3 23z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" /></svg>Play</button></div>
     <section class="done" id="done" hidden>

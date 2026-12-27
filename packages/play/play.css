@@ -114,11 +114,23 @@ section[id] { scroll-margin-top: 60px; }
 @container (max-height: 440px) and (min-width: 600px) { .say { top: 12px; max-width: calc(100% - 420px); padding: 5px 16px; font-size: 1.05rem; } }
 .bee { --b: clamp(84px, 16cqmin, 140px); position: absolute; z-index: 7; left: 0; top: 0; width: var(--b); height: var(--b); transition: transform 0.6s ease-in-out; pointer-events: none; }
 .bee .bee-svg { width: 100%; }
+.bee.front { z-index: 14; transition: none; }
+/* before Play she waits in front, big, over the button; then she flies to her place */
+.world:not(.on) .bee { z-index: 21; transform: translate(calc(50cqw - 50%), calc(50cqh - 100% - 58px)) scale(1.75) !important; transform-origin: bottom center; }
+@container (max-height: 440px) { .world:not(.on) .bee { transform: translate(calc(50cqw - 50%), calc(50cqh - 100% - 46px)) scale(1.1) !important; } }
+.stream { position: absolute; z-index: 13; left: 0; top: 0; width: 9px; margin-left: -4px; border-radius: 6px; background: linear-gradient(90deg, #ffd44f, #f0980f); transform: scaleY(0); transform-origin: top; pointer-events: none; }
 #jar { position: absolute; z-index: 6; right: 12px; bottom: 10px; width: clamp(56px, 12cqmin, 92px); pointer-events: none; }
 .crab { position: absolute; z-index: 8; left: 10px; bottom: -4px; width: clamp(110px, 24cqmin, 180px); transform: translateY(115%); transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); pointer-events: none; }
 .crab.up { transform: none; }
+.crab .ouch { position: absolute; left: 50%; bottom: 128%; padding: 2px 14px; border: 3px solid var(--honey); border-radius: 18px; background: #fff; color: #a3180b; font: 700 1.2rem/1.4 var(--display); translate: -50% 0; opacity: 0; }
+.crab .dizzy { position: absolute; left: 50%; bottom: 100%; opacity: 0; font-style: normal; }
+.crab .dizzy s { position: absolute; left: -12px; bottom: 0; text-decoration: none; font-size: 1.3rem; }
+.crab.hurt .ouch, .crab.hurt .dizzy { opacity: 1; }
+.crab.hurt .dizzy s { animation: dizzy 0.8s linear infinite; }
+.crab .dizzy s:nth-child(2) { animation-delay: -0.27s; } .crab .dizzy s:nth-child(3) { animation-delay: -0.54s; }
+@keyframes dizzy { 0%, 100% { transform: translate(38px, 0); } 25% { transform: translate(0, 9px); } 50% { transform: translate(-38px, 0); } 75% { transform: translate(0, -9px); } }
 .crab svg { display: block; width: 100%; }
-.start-wrap, .done { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; background: rgba(255, 255, 255, 0.25); }
+.start-wrap, .done { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; }
 .done[hidden] { display: none; }
 .done { background: rgba(10, 25, 50, 0.45); padding: 14px; }
 .done-card { position: relative; width: min(100%, 520px); max-height: 100%; overflow: auto; padding: 20px 18px 22px; border: 6px solid var(--honey); border-radius: 36px; background: #fff; text-align: center; animation: pop-in 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }

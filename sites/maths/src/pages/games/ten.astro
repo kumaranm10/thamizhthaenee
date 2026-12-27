@@ -53,6 +53,7 @@ import { $, calm, choices, el, flyTo, game, grab, move, pick, shuffle, speak, wa
       ask();
     },
     ask,
+    hint: count,
     guide: () => {
       const b = [...answers.children].find((x) => x.textContent === String(10 - home));
       return b ? { from: b } : null;
@@ -62,13 +63,16 @@ import { $, calm, choices, el, flyTo, game, grab, move, pick, shuffle, speak, wa
     g.say("How many more make ten?");
     void speak(`ten/${home}`);
   }
+  function count() {
+    g.say("Count the empty cells!");
+    hive.querySelectorAll(".cell:not(.in)").forEach((c, i) => void c.animate([{ scale: "1" }, { scale: "1.2" }, { scale: "1" }], { duration: 400, delay: i * 240 }));
+  }
   async function choose(b: HTMLElement, v: number) {
     if (g.busy) return;
     if (v !== 10 - home) {
       void speak(`n/${v}`);
       await g.wrong(b, false);
-      g.say("Count the empty cells!");
-      hive.querySelectorAll(".cell:not(.in)").forEach((c, i) => void c.animate([{ scale: "1" }, { scale: "1.2" }, { scale: "1" }], { duration: 400, delay: i * 180 }));
+      count();
       return;
     }
     g.busy = true;

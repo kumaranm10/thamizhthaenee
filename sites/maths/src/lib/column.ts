@@ -78,6 +78,11 @@ export function column(id: string, add: boolean, n: number): void {
       void open(true);
     },
     ask,
+    hint: () => {
+      if (mode === "sum") return count();
+      g.say(`Count the ${NAME[c]!.toLowerCase()}. Are there ${b[c]}?`);
+      hop([...mat(c).querySelectorAll(".blk")]);
+    },
     guide: () => {
       const e = answers.querySelector<HTMLElement>("[data-ok]");
       return e ? { from: e } : null;
@@ -126,16 +131,23 @@ export function column(id: string, add: boolean, n: number): void {
     void speak(...start, `say-${add ? "" : "take-"}${NAME[c]!.toLowerCase()}`, ...num(a[c]!), add ? "say-plus" : "say-minus", ...num(b[c]!), ...(k[c] ? ["say-plus", "n/1"] : []));
   }
 
+  /** the blocks of this column hop one by one; in taking away, the ones that will go are shown apart */
+  function count() {
+    const all = [...mat(c).querySelectorAll(".blk")];
+    const stay = add ? all : all.slice(0, all.length - b[c]!);
+    g.say(add ? "Count the blocks!" : `Take away ${b[c]}. Count the blocks that stay!`);
+    if (!add) all.slice(stay.length).forEach((x) => void x.animate([{ opacity: 1 }, { opacity: 0.25, offset: 0.1 }, { opacity: 0.25, offset: 0.9 }, { opacity: 1 }], { duration: 1200 + stay.length * 260 }));
+    hop(stay);
+  }
+  const hop = (e: Element[]) => e.forEach((x, i) => void x.animate([{ scale: "1" }, { scale: "1.5" }, { scale: "1" }], { duration: 320, delay: 400 + i * 260 }));
+
   async function answer(e: HTMLElement, ok: boolean) {
     if (g.busy) return;
     if (!ok) {
       const enough = a[c]! >= b[c]!;
       await g.wrong(e, false);
       if (mode === "borrow") g.say(enough ? `${a[c]} is enough to take away ${b[c]}.` : `${a[c]} is smaller than ${b[c]}. We need more ${NAME[c]!.toLowerCase()}.`);
-      else {
-        g.say("Count the blocks!");
-        [...mat(c).querySelectorAll(".blk")].forEach((x, i) => void x.animate([{ scale: "1" }, { scale: "1.5" }, { scale: "1" }], { duration: 320, delay: i * 130 }));
-      }
+      else count();
       return;
     }
     g.busy = true;
