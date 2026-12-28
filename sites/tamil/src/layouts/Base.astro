@@ -84,7 +84,7 @@ const gameId = isGame ? path.split("/")[2] : undefined;
 
     <span id="content" tabindex="-1"></span>
     <noscript><p class="no-js">விளையாட JavaScript தேவை. இந்த உலாவியில் அதை இயக்கவும்.</p></noscript>
-    {!home && !isGame && !notFound && <p class="crumb-back"><a href={up.href}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>{up.name}</a></p>}
+    {!home && !isGame && !notFound && <nav class="crumb-back" aria-label="Back"><a href={up.href}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>{up.name}</a></nav>}
 
     <main class={wide ? "wide" : undefined}>
       <slot />

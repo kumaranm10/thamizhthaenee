@@ -11,8 +11,8 @@ import "../lib/scene.css";
 
 <Site subject={SUBJECT} title="Word Test with Moving Pictures" description={`Free English word test for children: ten questions from ${TOTAL.toLocaleString("en")} words in ${SHELVES.length} topics, for Primary 1 and 2, AEIS and A2 Key for Schools. After every answer you see the right word as a moving picture.`} back={{ href: "/vocabulary/", name: "Word list" }} schema={[crumbs(SUBJECT, "Word test", `${SUBJECT.url}word-test/`), { "@type": "Quiz", name: "English word test", url: `${SUBJECT.url}word-test/`, educationalLevel: "A2", about: "English vocabulary", isAccessibleForFree: true }]}>
   <main class="page wt" id="wt">
+    <h1 id="title">Word test</h1>
     <section id="choose">
-      <h1>Word test</h1>
       <p class="lead">Ten questions. After each one you see the word as a moving picture. Which words shall we take?</p>
       <p class="big"><button class="big-btn" type="button" data-topic="all">All words</button><button class="big-btn again" type="button" data-topic="practise" id="practise" hidden>My missed words</button></p>
       {GROUPS.map(([name, shelves]) => (
@@ -74,7 +74,9 @@ import "../lib/scene.css";
   .wt .opts button { min-width: 0; min-height: 66px; padding: 8px 10px; border: 4px solid #9fd9e2; border-radius: 22px; background: #f3fcfd; color: var(--ink); font: inherit; font-weight: 700; font-size: clamp(1.1rem, 4.6vw, 1.5rem); line-height: 1.2; overflow-wrap: anywhere; cursor: pointer; }
   .wt .opts button:hover { border-color: #ffb01f; background: #fff8e2; }
   .wt .opts.pic button { height: clamp(130px, 25svh, 210px); padding: 0; overflow: hidden; }
+  .wt h1.quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .wt .verdict { margin: 0 0 12px; font-family: var(--display); font-weight: 700; font-size: 1.6rem; text-align: center; }
+  .wt .verdict h2 { margin: 0; font-size: inherit; }
   .wt .verdict.yes { color: #146c37; } .wt .verdict.no { color: #a83226; }
   .wt .word { margin: 12px 0 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 8vw, 2.7rem); line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
   .wt .about { margin: 4px 0 0; font-size: 1.15rem; text-align: center; }
@@ -144,7 +146,11 @@ import "../lib/scene.css";
   let marks: Array<{ w: W; ok: boolean }> = [];
   let q: Question;
 
-  const only = (id: "choose" | "ask" | "result") => (["choose", "ask", "result"] as const).forEach((x) => ($(x).hidden = x !== id));
+  const only = (id: "choose" | "ask" | "result") => {
+    (["choose", "ask", "result"] as const).forEach((x) => ($(x).hidden = x !== id));
+    $("title").classList.toggle("quiet", id !== "choose"); // during the test only a screen reader needs it
+    $("sorry").hidden = true;
+  };
   /** so that a look at the word list does not end the test */
   const keep = () => {
     try {
@@ -172,7 +178,10 @@ import "../lib/scene.css";
     if (!(await load())) return;
     topic = t;
     const pool = list ?? (t === "all" ? all : t === "practise" ? missed() : all.filter((w) => w.topic === t));
-    if (!pool.length) return home();
+    if (!pool.length) {
+      if (t === "practise") saveAgain([]); // words that are no longer in the list
+      return home();
+    }
     words = round(pool, LEN);
     at = 0;
     marks = [];
@@ -194,6 +203,7 @@ import "../lib/scene.css";
     fill();
     const w = words[at]!;
     q = question(w, all, at + Math.floor(Math.random() * 2));
+    $("q").hidden = false;
     const card = $("card");
     const picture = `<span class="shot">${drawScene(w.scene, w.slug, "A picture")}</span>`;
     const names = `<div class="opts">${q.options.map((o, i) => `<button type="button" data-i="${i}">${safe(o.word)}</button>`).join("")}</div>`;
@@ -205,7 +215,7 @@ import "../lib/scene.css";
       card.innerHTML = picture + names;
     } else if (q.kind === "gap") {
       $("q").textContent = "Which word is missing?";
-      card.innerHTML = `${written(w) ? "" : picture.replace("shot", "shot tiny")}<p class="clue">${safe(q.gap![0])}<span class="gap" aria-label="missing word">&nbsp;</span>${safe(q.gap![1])}<small>${safe(w.mean)}.</small></p>${names}`;
+      card.innerHTML = `${written(w) ? "" : picture.replace("shot", "shot tiny")}<p class="clue">${safe(q.gap![0])}<span class="gap" role="img" aria-label="missing word">&nbsp;</span>${safe(q.gap![1])}<small>${safe(w.mean)}.</small></p>${names}`;
     } else {
       $("q").textContent = "Which word is it?";
       card.innerHTML = `<p class="clue">${hear}${safe(w.mean)}.</p>${names}`;
@@ -245,10 +255,10 @@ import "../lib/scene.css";
     keep();
     at--;
     const last = at + 1 >= words.length;
-    $("q").textContent = "";
+    $("q").hidden = true; // the verdict takes its place
     const card = $("card");
     card.className = "card told";
-    card.innerHTML = `<p class="verdict ${ok ? "yes" : "no"}" role="status">${ok ? "Yes, that is right!" : "Not this one. Look:"}</p>
+    card.innerHTML = `<div class="verdict ${ok ? "yes" : "no"}" role="status"><h2>${ok ? "Yes, that is right!" : "Not this one. Look:"}</h2></div>
       <span class="shot small">${drawScene(w.scene, w.slug, w.word)}</span>
       <div class="tell"><p class="word">${safe(w.word)}${hear}</p>
       <p class="about">${safe(w.mean)}.<i>${safe(w.example)}</i></p>
@@ -288,6 +298,7 @@ import "../lib/scene.css";
     } catch {
       /* nothing kept */
     }
+    words = words.slice(0, marks.length);
     if (marks.length) finish();
     else home();
   });

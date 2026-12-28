@@ -7,16 +7,19 @@ interface Props {
   first?: string;
   pages?: number;
   tables?: boolean;
+  /** the page around it has a <main> already */
+  inside?: boolean;
   own?: { label: string; value: string };
   answers?: boolean;
   fresh?: string;
   ready?: Array<{ file: string; name: string }>;
   t?: Record<"pdf" | "print" | "pages" | "answers" | "table" | "mix" | "ready" | "pen", string>;
 }
-const { title, lead, kinds, first = kinds[0]!.id, pages = 1, tables, own, answers, fresh, ready = [], t = { pdf: "Save as PDF", print: "Print", pages: "Pages", answers: "Answer page", table: "Table of", mix: "mixed", ready: "Ready-made workbooks", pen: "Draw on it with a pen or a finger: open the PDF in Apple Books or Files, Samsung Notes, Adobe Acrobat Reader or Microsoft Edge, and choose the pen. Or print it." } } = Astro.props;
+const { title, lead, kinds, first = kinds[0]!.id, pages = 1, tables, inside = false, own, answers, fresh, ready = [], t = { pdf: "Save as PDF", print: "Print", pages: "Pages", answers: "Answer page", table: "Table of", mix: "mixed", ready: "Ready-made workbooks", pen: "Draw on it with a pen or a finger: open the PDF in Apple Books or Files, Samsung Notes, Adobe Acrobat Reader or Microsoft Edge, and choose the pen. Or print it." } } = Astro.props;
+const Tag = inside ? "div" : "main";
 const groups = [...new Set(kinds.map((k) => k.group ?? ""))];
 ---
-<main class="page books">
+<Tag class="page books">
   <div class="tools">
     <h1>{title}</h1>
     <p class="lead">{lead}</p>
@@ -37,7 +40,7 @@ const groups = [...new Set(kinds.map((k) => k.group ?? ""))];
   </div>
   <p class="how-many" aria-live="polite"><b id="many"></b> A4</p>
   <div id="paper"></div>
-</main>
+</Tag>
 <style is:global>
   .books .pick-row { display: flex; gap: 12px; align-items: baseline; margin: 10px 0; }
   .books .pick-row > b { flex: none; min-width: 2em; }

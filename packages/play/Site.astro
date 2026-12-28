@@ -85,7 +85,7 @@ const up = back ?? { href: "/", name: `${s.name} home` };
 
     <span id="content" tabindex="-1"></span>
     <noscript><p class="no-js">The games and voices need JavaScript. Please turn it on in this browser to play.</p></noscript>
-    {!home && !game && <p class="crumb"><a href={up.href}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>{up.name}</a></p>}
+    {!home && !game && <nav class="crumb" aria-label="Back"><a href={up.href}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>{up.name}</a></nav>}
     <slot />
     {game && <Pause t={{ title: "Stop playing?", keep: "Keep playing", again: "Start again", games: "All games", on: "Sound on", off: "Sound off", isOff: "", full: "Full screen" }} />}
 
