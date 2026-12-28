@@ -18,4 +18,4 @@ Each site is plain static files, hosted on Cloudflare Workers (`wrangler.jsonc` 
 
 ## Under construction page
 
-`soon/` is one small Cloudflare Worker (`thaenee-soon`) that shows "under construction" on all five addresses and `www`. Change the texts in `soon/build.mjs`, then run `node soon/build.mjs`. When a real site is published, its address moves from this Worker to the site's own Worker. Remove that address from `soon/wrangler.jsonc` in the same change, or the next push takes it back.
+`soon/` is one plain page on Cloudflare Workers (`thaenee-soon`) that shows "under construction" on all five addresses and `www`. Change the texts in `soon/build.mjs`, then run `node soon/build.mjs`. When a real site is published, its address moves from this Worker to the site's own Worker. It was uploaded by hand in the Cloudflare dashboard on 28 December 2026 (Workers & Pages, `thaenee-soon`), so a push does not change it. Never run `wrangler deploy` for `soon/` after a real site is published without first removing that address from `soon/wrangler.jsonc`: it would take the address back.

@@ -1,5 +1,5 @@
-/** Makes soon/worker.js: one small file that shows "under construction" on every address of the family. Run: node soon/build.mjs */
-import { readFileSync, writeFileSync } from "node:fs";
+/** Makes soon/site/index.html: one file that shows "under construction" on every address of the family, in the words of that address. Run: node soon/build.mjs */
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 const b64 = (p) => readFileSync(new URL(`../sites/home/public/${p}`, import.meta.url)).toString("base64");
 const css = `@font-face{font-family:B;font-weight:400 800;src:url(data:font/woff2;base64,${b64("fonts/BalooThambi2-Latin.woff2")})format("woff2")}
 @font-face{font-family:B;font-weight:400 800;src:url(data:font/woff2;base64,${b64("fonts/BalooThambi2.woff2")})format("woff2");unicode-range:U+B80-BFF,U+200C-200D,U+25CC}
@@ -36,22 +36,21 @@ const page = (id) => {
   // on the Tamil site every word is Tamil, on the others the Tamil button stays in Tamil
   const T = { "": "முகப்பு", english: "ஆங்கிலம்", maths: "கணிதம்", science: "அறிவியல்" };
   const links = Object.entries(SITES).map(([k, x]) => `<a href="${url(k)}" style="--c:${x.c}"${k === id ? ' aria-current="page"' : ""}${k === "tamil" && s.lang !== "ta" ? ' lang="ta"' : ""}>${s.lang === "ta" ? T[k] ?? x.label : x.label}</a>`).join("");
-  return `<!doctype html><html lang="${s.lang ?? "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${s.name}: ${s.h}</title><meta name="robots" content="noindex"><meta name="theme-color" content="#ffb01f"><link rel="icon" href="data:image/webp;base64,${b64("images/bee-160.webp")}"><style>:root{--sky:${s.sky}}%CSS%</style></head><body><main><img class="bee" src="data:image/webp;base64,%BEE%" width="340" height="420" alt=""><div class="card"><p class="name">${s.name}</p><h1>${s.h}</h1><p>${s.p}</p><nav aria-label="${s.lang === "ta" ? "தளங்கள்" : "Our sites"}">${links}</nav></div></main><div class="grass"></div></body></html>`;
+  return `<div class="card" id="s-${id}"${s.lang ? ` lang="${s.lang}"` : ""}><p class="name">${s.name}</p><h1>${s.h}</h1><p>${s.p}</p><nav aria-label="${s.lang === "ta" ? "தளங்கள்" : "Our sites"}">${links}</nav></div>`;
 };
-const pages = Object.fromEntries(Object.keys(SITES).map((k) => [url(k).slice(8, -1), page(k)]));
-writeFileSync(new URL("worker.js", import.meta.url), `// Made by soon/build.mjs. Shows "under construction" on all addresses until the real sites are published.
-const CSS = ${JSON.stringify(css)};
-const BEE = ${JSON.stringify(b64("../../../soon/bee.webp"))};
-const PAGES = ${JSON.stringify(pages, null, 1)};
-const HEADERS = { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "content-security-policy": "default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" };
-export default {
-  fetch(request) {
-    const url = new URL(request.url);
-    const host = url.hostname.replace(/^www\\./, "");
-    if (PAGES[host] && (url.protocol === "http:" || host !== url.hostname)) return new Response(null, { status: 302, headers: { location: "https://" + host + url.pathname + url.search, "cache-control": "no-store" } });
-    if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: { allow: "GET, HEAD" } });
-    const html = (PAGES[host] ?? PAGES["${D}"]).replace("%CSS%", () => CSS).replace("%BEE%", () => BEE);
-    return new Response(request.method === "HEAD" ? null : html, { status: url.pathname === "/" ? 200 : 404, headers: HEADERS });
-  },
-};
+const ids = Object.keys(SITES);
+const show = ids.map((k) => `html[data-s="${k}"]{--sky:${SITES[k].sky}}html[data-s="${k}"] #s-${k}{display:block}`).join("");
+// the address decides which text is shown; without script it is the front page's
+const pick = `const s=location.hostname.split(".")[0],n=${JSON.stringify(Object.fromEntries(ids.map((k) => [k, `${SITES[k].name}: ${SITES[k].h}`])))};if(s&&n[s]){document.documentElement.dataset.s=s;document.title=n[s];if(s==="tamil")document.documentElement.lang="ta"}`;
+const html = `<!doctype html><html lang="en" data-s=""><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${SITES[""].name}: ${SITES[""].h}</title><script>${pick}</script><meta name="robots" content="noindex"><meta name="theme-color" content="#ffb01f"><link rel="icon" href="data:image/webp;base64,${b64("images/bee-160.webp")}"><style>${css}.card{display:none}${show}</style></head><body><main><img class="bee" src="data:image/webp;base64,${b64("../../../soon/bee.webp")}" width="340" height="420" alt="">${ids.map(page).join("")}</main><div class="grass"></div></body></html>`;
+const out = new URL("site/", import.meta.url);
+mkdirSync(out, { recursive: true });
+writeFileSync(new URL("index.html", out), html);
+copyFileSync(new URL("index.html", out), new URL("404.html", out));
+writeFileSync(new URL("_headers", out), `/*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 `);
