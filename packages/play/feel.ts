@@ -19,6 +19,9 @@ function show(e: HTMLElement) {
   bubble.style.transform = `translate(${x}px, ${below ? r.bottom + 10 : r.top - bubble.offsetHeight - 10}px)`;
   bubble.classList.add("on");
 }
+let keys = false; // only somebody who uses the keyboard needs the name on focus
+document.addEventListener("keydown", () => { keys = true; }, true);
+document.addEventListener("pointerdown", () => { keys = false; }, true);
 const tip = (t: EventTarget | null) => (t instanceof Element ? t.closest<HTMLElement>("[data-tip]") : null);
 document.addEventListener("pointerover", (e) => {
   const t = tip(e.target);
@@ -29,7 +32,7 @@ document.addEventListener("pointerover", (e) => {
 document.addEventListener("focusin", (e) => {
   const t = tip(e.target);
   hide();
-  if (t?.matches(":focus-visible")) show(t);
+  if (keys && t?.matches(":focus-visible")) show(t);
 });
 for (const k of ["focusout", "pointerdown", "keydown"]) document.addEventListener(k, hide);
 document.addEventListener("scroll", hide, { passive: true, capture: true });

@@ -15,6 +15,14 @@ const { subject: s, home } = Astro.props;
     <h1>For parents</h1>
     <p class="lead">Short games for children aged {s.ages.replace("-", " to ")}. They are free, need no account, and have no ads.</p>
 
+    <h2>How is it going?</h2>
+    <div class="how" id="how" data-games={JSON.stringify(s.games.map((g) => [g.id, g.name]))}>
+      <p id="how-text">Play a game first. Then this page shows what your child has practised in this browser.</p>
+      {s.topics && <ul class="bars" id="bars" hidden>{s.topics.map((t) => <li data-ids={s.games.filter((g) => g.topic === t.id).map((g) => g.id).join(" ")}><a href={`/topics/${t.id}/`}>{t.name}</a><i aria-hidden="true"><b style={`background:${t.colour}`}></b></i><span></span></li>)}</ul>}
+      <div id="next" hidden><p><b>Good to practise next</b></p><p class="next-list"></p></div>
+      <p class="small">Only this device knows. Nothing is sent to us.</p>
+    </div>
+
     <h2>What each game teaches</h2>
     <p>The games are listed from easiest to hardest, so start at the top.</p>
     <ol class="teach">
@@ -42,7 +50,46 @@ const { subject: s, home } = Astro.props;
   </main>
 </Site>
 
+<script>
+  import { loadShelf } from "./progress";
+  const how = document.getElementById("how")!;
+  const show = () => {
+    const shelf = loadShelf();
+    const games = JSON.parse(how.dataset.games!) as Array<[string, string]>;
+    const done = games.filter(([id]) => shelf[id]);
+    if (!done.length) return;
+    const full = done.filter(([id]) => shelf[id]!.best >= 0.8).length;
+    document.getElementById("how-text")!.textContent = `${done.length} of ${games.length} games played. In ${full} of them the jar is at least four fifths full.`;
+    const bars = document.getElementById("bars");
+    if (bars) bars.hidden = false;
+    bars?.querySelectorAll("li").forEach((li) => {
+      const ids = li.dataset.ids!.split(" ");
+      const sum = ids.reduce((n, id) => n + (shelf[id]?.best ?? 0), 0);
+      li.querySelector("b")!.style.width = `${(100 * sum) / ids.length}%`;
+      li.querySelector("span")!.textContent = `${ids.filter((id) => shelf[id]).length} of ${ids.length} played`;
+    });
+    // first the games that went least well, then the first ones not played yet
+    const weak = done.filter(([id]) => shelf[id]!.best < 0.8).sort((a, b) => shelf[a[0]]!.best - shelf[b[0]]!.best);
+    const next = [...weak, ...games.filter(([id]) => !shelf[id])].slice(0, 3);
+    document.getElementById("next")!.hidden = !next.length;
+    document.querySelector(".next-list")!.replaceChildren(...next.map(([id, name]) => Object.assign(document.createElement("a"), { href: `/games/${id}/`, textContent: name })));
+  };
+  show();
+  window.addEventListener("pageshow", show);
+</script>
+
 <style is:global>
+  .how { padding: 16px 20px; border-radius: 24px; background: #fff; color: var(--ink); }
+  .how .bars { list-style: none; margin: 12px 0; padding: 0; }
+  .how .bars[hidden] { display: none; }
+  .how .bars li { display: grid; grid-template-columns: minmax(120px, 210px) 1fr 110px; gap: 12px; align-items: center; margin: 0; min-height: 44px; }
+  .how .bars i { height: 16px; border-radius: 9px; background: #e7e4ee; overflow: hidden; }
+  .how .bars b { display: block; width: 0; height: 100%; border-radius: 9px; }
+  .how .bars span { font-size: 0.95rem; }
+  .next-list { display: flex; flex-wrap: wrap; gap: 10px; }
+  .next-list a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 99px; background: var(--deep); color: #fff; font-weight: 700; text-decoration: none; }
+  .how .small { font-size: 0.95rem; }
+  @media (max-width: 520px) { .how .bars li { grid-template-columns: 1fr auto; gap: 2px 10px; padding: 6px 0; } .how .bars i { grid-column: 1 / -1; grid-row: 2; } }
   .prose { max-width: 820px; }
   .prose h2 { margin: 34px 0 10px; font-size: 1.7rem; }
   .prose h3 { font-size: 1.3rem; }

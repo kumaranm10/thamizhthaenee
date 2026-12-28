@@ -135,11 +135,16 @@ function story(n: number, from = "stories"): Q {
   } };
 }
 // ------------------------------------------------------------------ times tables
+/** 0: all the tables mixed; or only one of them, every line at most once in a game */
+let only = 0;
+let lines: number[] = [];
+export const chooseTable = (t: number) => { only = t; };
 function groups(n: number): Q {
-  const table = [2, 5, 10, 3, 4, pick([3, 4]), pick([2, 5, 10]), pick([3, 4])][n]!;
-  const g = n < 2 ? rnd(2, 4) : n < 5 ? rnd(3, 6) : rnd(6, 9);
+  if (n === 0) lines = [...shuffle([2, 3, 4]).slice(0, 2), ...shuffle([5, 6, 7, 8, 9, 10])];
+  const table = only || [2, 5, 10, 3, 4, pick([3, 4]), pick([2, 5, 10]), pick([3, 4])][n]!;
+  const g = only ? lines[n]! : n < 2 ? rnd(2, 4) : n < 5 ? rnd(3, 6) : rnd(6, 9);
   const v = g * table;
-  const bare = n >= 6;
+  const bare = only ? n >= 2 : n >= 6;
   return { from: "groups", text: bare ? `${g} × ${table} = ?` : `${g} groups of ${table}. How many?`, voice: bare ? [...num(g), "say-times", ...num(table)] : ["say-groups"], art: art(bare ? big(`${g} × ${table}`) : "", bare ? "" : D.plates(g, table)), ...opts(v, shuffle([v + table, v - table, g + table, v + 1])), tip: `Count in ${table}s: ${Array.from({ length: Math.min(g, 4) }, (_, i) => (i + 1) * table).join(", ")} …`, done: `${g} × ${table} = ${v}`, doneVoice: [...num(g), "say-times", ...num(table), "say-equals", ...num(v)], show: async (e) => {
     if (bare) e.querySelector(".q-art")!.insertAdjacentHTML("beforeend", D.plates(g, table));
     await nodes(e.querySelectorAll(".plate"), async (p, i) => {

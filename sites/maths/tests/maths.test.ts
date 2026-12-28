@@ -80,3 +80,23 @@ describe("topics", () => {
     for (const f of readdirSync(here("src/lib")).filter((x) => x.endsWith(".ts"))) for (const [, clip] of readFileSync(here(`src/lib/${f}`), "utf8").matchAll(/"((?:say-[a-z0-9-]*[a-z0-9])|(?:(?:h|ha|n|story)\/\d+))"/g)) expect(has(clip!), `${f}: ${clip}`).toBe(true);
   });
 });
+
+it("one chosen times table: eight different lines, only of that table, all right", async () => {
+  const { chooseTable, MAKERS } = Q;
+  for (const t of [2, 3, 4, 5, 10]) {
+    chooseTable(t);
+    for (let k = 0; k < 40; k++) {
+      const seen = new Set<string>();
+      for (let n = 0; n < 8; n++) {
+        const q = MAKERS.groups!.make(n);
+        const [a, b] = q.text.match(/\d+/g)!.map(Number);
+        expect(b).toBe(t);
+        expect(Number(q.options[q.right])).toBe(a! * t);
+        expect(new Set(q.options).size).toBe(q.options.length);
+        seen.add(q.text.match(/\d+/)![0]);
+      }
+      expect(seen.size).toBe(8);
+    }
+  }
+  chooseTable(0);
+});

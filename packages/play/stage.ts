@@ -136,6 +136,21 @@ export function grab(e: HTMLElement, zones: () => Element[], go: (how: "tap" | "
 const CRAB = ["Snip snap! 🦀", "Hee hee! Not that one!", "Oopsie! My honey?", "Nope! Snip!"];
 const YES = ["Yes!", "Super!", "Great!", "You did it!", "Buzz-tastic!"];
 
+/** After about 20 minutes of games the bee yawns: once, then the clock starts again. Kept for this tab only. */
+const REST = 20 * 60000;
+const PAUSE = 10 * 60000;
+export function restTime(atEnd = true, now = Date.now()): boolean {
+  try {
+    const [from, last] = (sessionStorage.getItem("thaenee-rest-v1") ?? "").split(",").map(Number);
+    const fresh = !from || !last || now - last > PAUSE; // came back after a break
+    const tired = atEnd && !fresh && now - from! >= REST;
+    sessionStorage.setItem("thaenee-rest-v1", `${fresh || tired ? now : from},${now}`);
+    return tired;
+  } catch {
+    return false;
+  }
+}
+
 export interface GameSpec {
   id: string;
   rounds: number;
@@ -147,6 +162,8 @@ export interface GameSpec {
   guide?: () => Move | null;
   /** a hint that does not give the answer away: in adding and taking away, after 20 quiet seconds */
   hint?: () => void;
+  /** a question to think about: no hand at the start, first the hint, then the hand */
+  patient?: boolean;
   /** once, after Play is pressed */
   start?: () => void;
   /** once, when the last round is over, before the card with the jar */
@@ -183,7 +200,7 @@ export function game(spec: GameSpec): Stage {
   let hinted = false;
   let act = 0; // a newer flight of the bee ends an older one
   let home = { x: bee.offsetWidth / 2, y: bee.offsetHeight / 2 };
-  const patient = "patient" in world.dataset;
+  const patient = spec.patient || "patient" in world.dataset;
   const HINT = 20000;
   const quiet = () => { since = performance.now(); };
   for (const k of ["pointerdown", "keydown"]) document.addEventListener(k, quiet, true);
@@ -363,9 +380,11 @@ export function game(spec: GameSpec): Stage {
   async function finish() {
     stopGuide?.();
     addJar(spec.id, good / spec.rounds);
+    const tired = restTime();
     spec.end?.();
     fanfare();
-    void speak("finish");
+    void speak("finish", ...(tired ? ["rest"] : []));
+    $("rest").hidden = !tired;
     await wait(500);
     world.classList.add("over");
     const big = $("big-jar");
@@ -376,6 +395,7 @@ export function game(spec: GameSpec): Stage {
     $("again").focus({ preventScroll: true });
   }
   function begin() {
+    if (!$("rest").hidden) $("rest").hidden = true;
     n = good = 0;
     level();
     $("score").textContent = "0";
@@ -392,6 +412,7 @@ export function game(spec: GameSpec): Stage {
     if (!calm) bee.style.transitionDuration = "800ms"; // from the front she flies to her place
     $("start-wrap").remove();
     world.classList.add("on");
+    restTime(false);
     spec.start?.();
     begin();
   });

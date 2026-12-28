@@ -32,11 +32,12 @@ const next = nextOf(subject, id);
     <div class="crab" id="crab"><Crab /><b class="ouch" aria-hidden="true">Ouch!</b><i class="dizzy" aria-hidden="true"><s>⭐</s><s>💫</s><s>⭐</s></i></div>
     <div class="stream" id="stream" aria-hidden="true"></div>
     <Jar id="jar" />
-    <div class="start-wrap" id="start-wrap"><button class="big-btn" id="start" type="button"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M3 3l18 10L3 23z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" /></svg>Play</button></div>
+    <div class="start-wrap" id="start-wrap"><button class="big-btn" id="start" type="button"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M3 3l18 10L3 23z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" /></svg>Play</button><slot name="choose" /></div>
     <section class="done" id="done" hidden>
       <div class="done-card">
         <Jar id="big-jar" /><span class="star" id="star" hidden aria-label="Gold star">⭐</span>
         <h2>You did it!</h2>
+        <p class="rest" id="rest" hidden><span aria-hidden="true">😴</span> Thaenee is sleepy. Let your eyes rest and go and play outside!</p>
         <div class="done-go">
           <button class="go" id="again" type="button"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M44 18A19 19 0 1 0 49 34" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" /><path d="M48 6v16H32z" fill="#fff" /></svg><span>Again</span></button>
           <a class="go next" href={`/games/${next.id}/`}><svg viewBox="0 0 360 230" aria-hidden="true"><use href={`#art-${next.id}`} /></svg><span>{next.name} ▶</span></a>

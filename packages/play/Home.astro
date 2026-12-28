@@ -94,8 +94,16 @@ const rest = s.games.filter((g) => !g.topic);
   @media (max-width: 760px) {
     .hero-in { text-align: center; }
     .hero h1, .hero-in > p { margin-inline: auto; }
-    .hero > svg { left: -348px; width: calc(100% + 348px); } /* the boat, not the open sea, in the middle */
-    .hero-bee { left: 50%; margin-left: -70px; bottom: 25%; width: 140px; }
+    /* the picture stands under the words, not behind them; the boat, not the open sea, in the middle */
+    .hero > svg { top: auto; left: -202px; width: calc(100% + 202px); height: 58%; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
+    .hero-in { padding-top: clamp(14px, 4vh, 40px); }
+    .hero h1 { font-size: clamp(2.3rem, 10.5vw, 3.4rem); }
+    .hero-in > p { margin: 8px auto 14px; }
+    .hero-bee { left: 50%; margin-left: -60px; bottom: 14%; width: 120px; }
+  }
+  @media (max-width: 760px) and (max-height: 640px) {
+    .hero-in > p { display: none; }
+    .hero h1 { margin-bottom: 14px; }
   }
   .returning .first { display: none; }
   .again p { margin: 12px 0; font-family: var(--display); font-weight: 700; font-size: 1.5rem; }

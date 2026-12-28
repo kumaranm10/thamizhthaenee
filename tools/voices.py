@@ -119,6 +119,7 @@ for site in ("english", "maths", "science"):
     for i, t in enumerate(PRAISE): save(site, f"praise-{i}", t, 0.86)
     for i, t in enumerate(OOPS): save(site, f"oops-{i}", t, 0.92)
     save(site, "finish", "Hooray! You filled the honey jar!", 0.95)
+    save(site, "rest", "Thaenee is sleepy. Let your eyes rest, and go and play outside!", 0.9)
 
 # ---- English
 words = json.load(open("sites/english/src/data/words.json"))

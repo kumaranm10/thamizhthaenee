@@ -136,6 +136,9 @@ section[id] { scroll-margin-top: 60px; }
 .done-card { position: relative; width: min(100%, 520px); max-height: 100%; overflow: auto; padding: 20px 18px 22px; border: 6px solid var(--honey); border-radius: 36px; background: #fff; text-align: center; animation: pop-in 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
 .done-card .honey-jar { width: min(120px, 24cqh); margin: 0 auto 4px; }
 .done-card h2 { font-size: 2rem; }
+.rest { margin: 8px auto 0; padding: 10px 16px; border-radius: 20px; background: #e6f0ff; font-weight: 700; }
+.rest[hidden] { display: none; }
+.done-card:has(.rest:not([hidden])) .honey-jar { width: 64px; }
 .star { position: absolute; left: calc(50% + 40px); top: 6px; font-size: 3rem; animation: pop-in 0.9s 0.8s backwards; }
 .star[hidden] { display: none; }
 .done-go { display: flex; justify-content: center; gap: 14px; margin-top: 14px; }

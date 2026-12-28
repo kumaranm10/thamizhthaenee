@@ -46,6 +46,7 @@ site map read all of them through `sites/home/src/data/all.ts`, so a new subject
 ## Maths games
 
 - A tap-the-answer game is one maker in `sites/maths/src/lib/questions.ts` plus one line in `BOARD` (`src/data/subject.ts`). No new page is needed.
+- Times Tables lets a child choose one table before Play (`chooseTable`). Primary 1 and 2 need 2, 3, 4, 5 and 10.
 - Written adding and taking away is `column.ts`. The blocks and the digits must always change together; that is the lesson.
 - `src/pages/practice.astro` makes the printable sheets, `src/pages/p2.astro` the Primary 2 checklist and challenge.
 - The topics follow the public Primary 1 and 2 syllabus of the Ministry of Education, Singapore. Say plainly that the site is independent. Never copy questions from exam papers or books.
@@ -71,7 +72,10 @@ site map read all of them through `sites/home/src/data/all.ts`, so a new subject
 ## What Thenee does in every game (`packages/play/stage.ts`)
 
 - Before Play she stands in front, over the button. After a right answer she flies to the jar and pours (a full spoon at the first try, half a spoon at the second). After a wrong one Snip the crab reaches for the honey and she stings him. A game only calls `right()` or `wrong()`.
-- In adding and taking away a child gets 20 quiet seconds, then a hint that does not give the answer (`hint` of the game), and after 20 more seconds the hand that points at it.
+- A child thinks first. In every question game, and in adding and taking away, there are 20 quiet seconds, then a hint that does not give the answer (`hint` of the game), and after 20 more seconds the hand that points at it.
+
+- After about 20 minutes of games the bee is sleepy at the end of a round and asks for a break (`restTime` in `stage.ts`). Kept for the open tab only.
+- "How is it going?" on `/parents/` reads the honey jars of this browser and names three games to practise.
 
 ## Workbooks (`packages/sheets`)
 

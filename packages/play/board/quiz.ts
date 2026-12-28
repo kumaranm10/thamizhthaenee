@@ -35,6 +35,7 @@ export function quiz(id: string, rounds: number, make: (n: number) => Q, test = 
   const g = game({
     id,
     rounds,
+    patient: true,
     start: () => undefined,
     round(n) {
       if (n === 0) results = [];
@@ -54,6 +55,8 @@ export function quiz(id: string, rounds: number, make: (n: number) => Q, test = 
         return b;
       }));
       fit();
+      // the first time the cards hop one after the other: "choose one of us", without saying which
+      if (n === 0 && !calm) [...answers.children].forEach((b, i) => b.animate([{ translate: "0 0" }, { translate: "0 -16px" }, { translate: "0 0" }], { duration: 420, delay: 1500 + i * 220, easing: "ease-in-out" }));
       ask(test && n === 0);
     },
     ask,

@@ -12,9 +12,29 @@ const { id } = Astro.params as { id: string };
 <GamePage subject={SUBJECT} id={id} scene={SCENES[BOARD[id] as keyof typeof SCENES]}>
   <div class="board play" id="board"></div>
   <div class="answers play" id="answers"></div>
+  {id === "groups" && (
+    <fieldset class="tables" id="tables" slot="choose">
+      <legend>Which table?</legend>
+      <button type="button" data-t="0" aria-pressed="true">Mix</button>
+      {[2, 3, 4, 5, 10].map((t) => <button type="button" data-t={t} aria-pressed="false">{`× ${t}`}</button>)}
+    </fieldset>
+  )}
 </GamePage>
 
+<style>
+  .tables { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: fit-content; max-width: min(440px, 100% - 20px); margin: 0 auto; padding: 10px 14px 14px; border: 0; border-radius: 26px; background: #fff; }
+  @media (max-height: 460px) { .tables { max-width: none; padding: 4px 10px 8px; } .tables button { min-height: 44px !important; } }
+  .tables legend { float: left; width: 100%; text-align: center; font-weight: 700; }
+  .tables button { min-width: 62px; min-height: 52px; border: 3px solid var(--deep); border-radius: 18px; background: #fff; color: var(--ink); font: 700 1.2rem var(--display); cursor: pointer; }
+  .tables button[aria-pressed="true"] { background: #ffd44f; border-color: #b9750a; color: #3b1f73; }
+</style>
 <script>
   import { run } from "../../lib/run";
+  import { chooseTable } from "../../lib/questions";
+  const chips = document.querySelectorAll<HTMLElement>("#tables button");
+  chips.forEach((b) => b.addEventListener("click", () => {
+    chips.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    chooseTable(Number(b.dataset.t));
+  }));
   run(document.getElementById("world")!.dataset.game!);
 </script>
