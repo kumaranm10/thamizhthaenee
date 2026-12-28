@@ -1,0 +1,15 @@
+{
+  // The "under construction" page on all addresses. Each real site takes its own address over when it is published.
+  "name": "thaenee-soon",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "thamizhthaenee.com", "custom_domain": true },
+    { "pattern": "www.thamizhthaenee.com", "custom_domain": true },
+    { "pattern": "tamil.thamizhthaenee.com", "custom_domain": true },
+    { "pattern": "english.thamizhthaenee.com", "custom_domain": true },
+    { "pattern": "maths.thamizhthaenee.com", "custom_domain": true },
+    { "pattern": "science.thamizhthaenee.com", "custom_domain": true }
+  ]
+}
