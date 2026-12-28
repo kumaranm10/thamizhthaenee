@@ -45,6 +45,13 @@ export const GAMES = [
     ta: "மெய்யும் உயிரும் சேர்ந்து உயிர்மெய் ஆவதை அறிதல்.",
     help: "Say the two parts slowly, then faster, until they join: இக்… ஆ… கா!",
   },
+  {
+    id: "first-letter", icon: "🐘", color: "#cfe6ff", name: "விடுபட்ட எழுத்து", en: "Missing Letter", text: "படத்தைப் பார், முதல் எழுத்தைச் சேர்!",
+    seo: "Free Tamil word game for kids. Look at the picture, hear the word and put the missing first letter in its place: 29 first Tamil words with sound.",
+    teaches: "First Tamil words, and hearing which letter a word starts with.",
+    ta: "முதல் சொற்களை அறிதல்; சொல்லின் முதல் எழுத்தைக் கேட்டுக் கண்டுபிடித்தல்.",
+    help: "Say the word together and stretch its beginning: யா…னை. Then look for that letter. Look at the first words page together before you play.",
+  },
 ] as const;
 export type GameId = (typeof GAMES)[number]["id"];
 

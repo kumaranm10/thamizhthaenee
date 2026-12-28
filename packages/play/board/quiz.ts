@@ -3,6 +3,7 @@ import { $, calm, el, game, speak, wait } from "../stage";
 import { cheer } from "../sound";
 import { restBee } from "./place";
 import { fitBoard } from "./fit";
+import { fitText } from "../fx";
 
 export interface Q {
   /** the game to practise when this goes wrong */
@@ -55,6 +56,8 @@ export function quiz(id: string, rounds: number, make: (n: number) => Q, test = 
         return b;
       }));
       fit();
+      // a long word on a narrow card becomes a little smaller instead of touching its edge
+      if (!rows) ([...answers.children] as HTMLElement[]).forEach((b) => b.scrollWidth > b.clientWidth + 1 && fitText(b));
       // the first time the cards hop one after the other: "choose one of us", without saying which
       if (n === 0 && !calm) [...answers.children].forEach((b, i) => b.animate([{ translate: "0 0" }, { translate: "0 -16px" }, { translate: "0 0" }], { duration: 420, delay: 1500 + i * 220, easing: "ease-in-out" }));
       ask(test && n === 0);

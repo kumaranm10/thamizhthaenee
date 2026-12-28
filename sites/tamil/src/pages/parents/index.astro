@@ -8,10 +8,19 @@ import { ARTICLES, GAMES } from "../../data/games";
     <h1><span lang="ta">பெற்றோர் பக்கம்</span> · For parents</h1>
     <p lang="ta">உங்கள் குழந்தை விளையாடிக் கொண்டே தமிழ் எழுத்துக்களைக் கற்க, நீங்கள் எப்படி உதவலாம் என்பதற்கான சிறு குறிப்புகள் இங்கே.</p>
     <p>Thamizh Thaenee (தமிழ் தேனீ, “Tamil bee”) is a free set of games that teach Tamil letters to children aged about 3 to 8. No sign-up, nothing to install, and no ads.</p>
+    <h2>How is it going?</h2>
+    <div class="how" id="how">
+      <p id="how-text">Play a game first. Then this page shows what your child has practised in this browser.</p>
+      <ul id="how-bars" hidden>{GAMES.map((g) => <li data-id={g.id}><a href={`/games/${g.id}/`}><span lang="ta">{g.name}</span> ({g.en})</a><i aria-hidden="true"><b></b></i><span></span></li>)}</ul>
+      <p id="how-next" hidden><strong>Good to practise next:</strong> <a href="/"></a></p>
+      <p>Only this device knows. Nothing is sent to us.</p>
+    </div>
     <h2>Guides</h2>
     <ul class="cards-list">
       {ARTICLES.map((a) => <li><a href={`/parents/${a.slug}/`}><strong>{a.title}</strong><span lang="ta">{a.ta}</span></a><p>{a.desc}</p></li>)}
     </ul>
+    <h2>First words</h2>
+    <p><a href="/words/">First Tamil words</a>: 30 words with pictures and sound.</p>
     <h2>Letter chart</h2>
     <p><a href="/letters/">Tamil letter chart with sound</a>: all 247 letters on one page. Tap a vowel or a consonant to hear it.</p>
     <h2>The games, and what each one teaches</h2>
@@ -27,3 +36,36 @@ import { ARTICLES, GAMES } from "../../data/games";
     <p>Phones, tablets and computers with an up-to-date browser. On a phone, hold it upright.</p>
   </article>
 </Base>
+
+<style>
+  .how { padding: 14px 20px; border: 3px solid var(--honey); border-radius: 24px; background: #fff; }
+  .how ul { list-style: none; margin: 10px 0; padding: 0; }
+  .how ul[hidden] { display: none; }
+  .how li { display: grid; grid-template-columns: minmax(150px, 280px) 1fr 104px; gap: 12px; align-items: center; min-height: 46px; margin: 0; }
+  .how i { height: 16px; border-radius: 9px; background: #f1e6cc; overflow: hidden; }
+  .how b { display: block; width: 0; height: 100%; border-radius: 9px; background: #e08a00; }
+  @media (max-width: 560px) { .how li { grid-template-columns: 1fr auto; gap: 2px 10px; padding: 6px 0; } .how i { grid-column: 1 / -1; grid-row: 2; } }
+</style>
+
+<script>
+  import { loadPantry, type GameId } from "../../lib/pantry";
+  const show = () => {
+    const p = loadPantry();
+    const rows = [...document.querySelectorAll<HTMLElement>("#how-bars li")];
+    const best = (li: HTMLElement) => p[li.dataset.id as GameId]?.best;
+    const done = rows.filter((li) => best(li) !== undefined);
+    if (!done.length) return;
+    document.getElementById("how-text")!.textContent = `${done.length} of ${rows.length} games played. The bar shows the fullest honey jar in each game: full means every answer was right the first time.`;
+    document.getElementById("how-bars")!.hidden = false;
+    rows.forEach((li) => {
+      const b = best(li);
+      li.querySelector("b")!.style.width = `${100 * (b ?? 0)}%`;
+      li.lastElementChild!.textContent = b === undefined ? "not yet" : `${Math.round(b * 100)}% full`;
+    });
+    const next = done.filter((li) => best(li)! < 0.8).sort((a, b) => best(a)! - best(b)!)[0] ?? rows.find((li) => best(li) === undefined);
+    const box = document.getElementById("how-next")!;
+    box.hidden = !next;
+    if (next) box.querySelector("a")!.replaceWith(next.querySelector("a")!.cloneNode(true));
+  };
+  show();
+</script>

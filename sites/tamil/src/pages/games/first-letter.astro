@@ -1,0 +1,175 @@
+---
+import Back from "@thaenee/play/Back.astro";
+import Base from "../../layouts/Base.astro";
+import DoneActions from "../../components/DoneActions.astro";
+import JarEarned from "../../components/JarEarned.astro";
+import TheneeCoach from "../../components/TheneeCoach.astro";
+import ForParents from "../../components/ForParents.astro";
+import { GAMES, gameSchema } from "../../data/games";
+const game = GAMES.find((g) => g.id === "first-letter")!;
+---
+
+<Base title={`${game.name} · ${game.en}: Tamil Word Game`} description={game.seo} schema={gameSchema(game)}>
+  <div class="game-head">
+    <Back label="பின்செல்" />
+    <h1>{game.name}</h1>
+    <span class="score" aria-live="polite">🍯 <span id="score">0</span> / <span id="total">8</span></span>
+  </div>
+  <p class="hint">எந்த எழுத்து விடுபட்டிருக்கிறது?</p>
+
+  <section id="play">
+    <div class="board" id="board">
+      <button class="pic" id="pic" type="button" aria-label="சொல்லைக் கேள்"><span id="pic-in"></span><i aria-hidden="true">🔊</i></button>
+      <div class="line"><div class="zone gap" id="gap"></div><span id="left"></span></div>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <p class="feedback" id="feedback" aria-live="polite"></p>
+  </section>
+
+  <TheneeCoach />
+
+  <section class="done-panel" id="done" hidden>
+    <div style="font-size:3rem" aria-hidden="true">🐝📖</div>
+    <h2>அருமை! எல்லாச் சொற்களையும் முடித்துவிட்டாய்!</h2>
+    <DoneActions game="first-letter" />
+    <JarEarned />
+  </section>
+  <ForParents game="first-letter" />
+</Base>
+
+<style>
+  #feedback { min-height: 1.6em; margin: 4px 0 0; font-size: 1.3rem; }
+  .board { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 30px; max-width: 700px; margin: 0 auto; padding: 14px; border: 5px solid var(--honey); border-radius: 34px; background: #fffdf6; box-shadow: var(--panel-shadow); }
+  .pic { position: relative; width: clamp(110px, 24svh, 190px); aspect-ratio: 1; padding: 0; border: 0; border-radius: 28px; background: #ffeec2; cursor: pointer; font: inherit; }
+  #pic-in { display: grid; place-items: center; width: 100%; height: 100%; }
+  #pic-in :global(svg) { width: 84%; height: 84%; }
+  #pic-in :global(.emo) { font-size: calc(clamp(110px, 24svh, 190px) * 0.66); line-height: 1; }
+  .pic i { position: absolute; right: -8px; bottom: -8px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #ffd44f; font-style: normal; font-size: 1.3rem; }
+  .line { display: flex; align-items: center; justify-content: center; gap: 6px; max-width: 100%; font-size: clamp(1.9rem, 8.4vw, 3.4rem); font-weight: 700; line-height: 1.3; white-space: nowrap; }
+  .gap { flex: none; width: 1.75em; height: 1.75em; min-width: 64px; min-height: 64px; border-radius: 20px; }
+  .gap.ok { border-style: solid; border-color: #3f8f2a; background: #e6f5db; color: #c0264f; animation: land 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  .line.long { font-size: clamp(1.4rem, 6.2vw, 3rem); }
+  @keyframes land { from { transform: scale(1.35); } }
+  .tiles { margin: 16px 0 6px; }
+  /* tablets and computers: everything grows with the screen */
+  @media (min-width: 760px) and (min-height: 700px) {
+    #play { --tile: clamp(96px, 13svh, 140px); }
+    .board { max-width: 900px; gap: 14px 46px; padding: 22px; }
+    .pic, #pic-in :global(.emo) { --p: clamp(190px, 30svh, 330px); }
+    .pic { width: var(--p); }
+    #pic-in :global(.emo) { font-size: calc(var(--p) * 0.66); }
+    .line { font-size: clamp(3.4rem, 8svh, 5.6rem); }
+    .line.long { font-size: clamp(2.6rem, 6svh, 4.2rem); }
+  }
+</style>
+
+<script>
+  import { clip } from "../../data/words";
+  import { rounds, type Round } from "../../lib/words";
+  import { cheer, fanfare, oops, playClip } from "../../lib/sound";
+  import { honeyReward, funnySting, resetHoney, honeySettled, isJarFull } from "../../lib/thenee";
+  import { showEarnedJar } from "../../lib/pantry";
+  import { fitText } from "../../lib/fx";
+  import { startGuide } from "../../lib/hint";
+  import { enableDragDrop, wobble } from "../../lib/dragdrop";
+
+  const COUNT = 8;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const [tilesEl, gap, rest, feedback, scoreEl] = ["tiles", "gap", "left", "feedback", "score"].map((x) => $(x)) as [HTMLElement, HTMLElement, HTMLElement, HTMLElement, HTMLElement];
+  let list: Round[] = [];
+  let n = 0;
+  let honey = 0;
+  let clean = true;
+  let busy = false;
+  let disable: (() => void) | null = null;
+  $("total").textContent = String(COUNT);
+  const hear = () => playClip(clip(list[n]!.word));
+
+  function newGame() {
+    list = rounds(COUNT);
+    n = honey = 0;
+    resetHoney(COUNT);
+    scoreEl.textContent = "0";
+    $("done").hidden = true;
+    $("play").hidden = false;
+    draw();
+  }
+  function draw() {
+    disable?.();
+    clean = true;
+    busy = false;
+    const { word, tiles } = list[n]!;
+    $("pic-in").innerHTML = word.pic;
+    gap.textContent = "";
+    gap.className = "zone gap";
+    const left = word.word.slice(word.first.length);
+    rest.textContent = left;
+    rest.parentElement!.classList.toggle("long", [...left].length > 5);
+    feedback.textContent = "";
+    tilesEl.replaceChildren(...tiles.map((t) => {
+      const e = document.createElement("div");
+      e.className = "tile";
+      e.textContent = t;
+      e.setAttribute("role", "button");
+      e.setAttribute("aria-label", t);
+      return e;
+    }));
+    const els = [...tilesEl.children] as HTMLElement[];
+    els.forEach((e) => fitText(e));
+    // a tap on a letter is enough: there is only one gap
+    els.forEach((e) => {
+      let at = { x: 0, y: 0 };
+      e.tabIndex = 0;
+      e.addEventListener("pointerdown", (d) => { at = { x: d.clientX, y: d.clientY }; });
+      e.addEventListener("click", (c) => {
+        if (Math.hypot(c.clientX - at.x, c.clientY - at.y) < 8 && !put(e)) wobble(e);
+        e.classList.remove("is-selected");
+      });
+      e.addEventListener("keydown", (k) => { if (k.key === "Enter" || k.key === " ") { k.preventDefault(); if (!put(e)) wobble(e); } });
+    });
+    disable = enableDragDrop({ tiles: els, zones: [gap], onDrop: (tile) => put(tile) });
+    void hear();
+  }
+  function put(tile: HTMLElement): boolean {
+    if (busy) return false;
+    const { word } = list[n]!;
+    if (tile.textContent !== word.first) {
+      clean = false;
+      oops();
+      void funnySting();
+      feedback.textContent = "மீண்டும் கேள், வேறு எழுத்தைப் பார்!";
+      feedback.className = "feedback";
+      window.setTimeout(() => !busy && void hear(), 900);
+      return false;
+    }
+    busy = true;
+    if (clean) honey++;
+    n++;
+    gap.textContent = word.first;
+    gap.classList.add("ok");
+    tile.remove();
+    cheer();
+    void honeyReward(n);
+    scoreEl.textContent = String(n);
+    feedback.textContent = `அருமை! ${word.word}`;
+    feedback.className = "feedback good";
+    window.setTimeout(() => void playClip(clip(word)), 350);
+    window.setTimeout(() => (n < COUNT ? draw() : void finish()), 2300);
+    return true;
+  }
+  async function finish() {
+    await honeySettled();
+    showEarnedJar("first-letter", honey, COUNT);
+    if (!isJarFull()) fanfare();
+    $("play").hidden = true;
+    $("done").hidden = false;
+  }
+  $("pic").addEventListener("click", () => !busy && void hear());
+  $("again").addEventListener("click", newGame);
+  newGame();
+  startGuide(() => {
+    if (busy || $("play").hidden) return null;
+    const t = ([...tilesEl.children] as HTMLElement[]).find((e) => e.textContent === list[n]!.word.first);
+    return t ? { from: t, to: gap } : null;
+  });
+</script>

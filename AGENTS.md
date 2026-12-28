@@ -85,6 +85,11 @@ site map read all of them through `sites/home/src/data/all.ts`, so a new subject
 - Ready-made files are listed in `FILES`. Their names are web addresses.
 - Words with new Tamil text must be added to `tools/sheets/glyphs.py`, which shapes them.
 
+## Without internet (`packages/play/sw.js`)
+
+- Pages and sounds that were opened once work without internet. The internet always comes first; the copy is only for no answer (or none for 6 seconds), so nobody stays on an old version. Only `/_astro/` and `/fonts/` come from the copy at once: never change a file there without a new name.
+- It runs on thamizhthaenee.com and localhost only. How to switch it off for everybody is written at the top of the file.
+
 ## Libraries and safety
 
 - Ask first: can we do it in a few lines ourselves? Children's pages use no outside library in the browser.
@@ -94,6 +99,10 @@ site map read all of them through `sites/home/src/data/all.ts`, so a new subject
 ## Voices
 
 English, Maths and Science clips are made for free with `tools/voices.py` (Kokoro, voice `bf_isabella`); it only makes missing ones, and a speech recogniser checks each. Kokoro cannot say a single letter sound ("sss"), so clips say "S is for sun"; never add bare sounds from it. Tamil clips come from ElevenLabs. A test fails if a game asks for a clip that is not there.
+
+## Screens
+
+Look at every new page at 320, 360, 412, 600, 768, 1024, 1366 and 1920 pixels, and a phone on its side.
 
 ## Before you finish
 

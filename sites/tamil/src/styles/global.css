@@ -118,7 +118,7 @@ main {
   height: 24px;
   filter: drop-shadow(0 1px 2px rgba(60, 40, 10, 0.4));
 }
-@media (max-width: 370px) {
+@media (max-width: 440px) {
   .brand-name {
     display: none;
   }
@@ -128,7 +128,7 @@ main {
   .site-nav { gap: 3px; }
   .site-nav a, .site-nav .nav-search { min-width: 42px; height: 42px; }
 }
-@media (max-width: 1360px) {
+@media (max-width: 1430px) {
   .site-nav span {
     position: absolute;
     width: 1px;

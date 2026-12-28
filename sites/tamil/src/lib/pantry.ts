@@ -5,7 +5,9 @@
  * best one was; the game opened last; and which letters have been traced. No name, no age, no dates, nothing sent anywhere. The privacy page has a button to
  * empty it. Every read is defensive: storage can be off, empty or edited.
  */
-export const GAME_IDS = ["balloons", "feed-the-bee", "trace", "mango-catch", "two-hives", "make-a-letter"] as const;
+import { playClip } from "@thaenee/play/sound.ts";
+import { restTime } from "@thaenee/play/rest.ts";
+export const GAME_IDS = ["balloons", "feed-the-bee", "trace", "mango-catch", "two-hives", "make-a-letter", "first-letter"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 
 export interface Shelf {
@@ -95,6 +97,10 @@ export function showEarnedJar(id: GameId, right: number, total: number): void {
   } catch {
     /* storage is off: the game still works, the jar just isn't kept */
   }
+  const tired = restTime();
+  const rest = document.getElementById("rest");
+  if (rest) rest.hidden = !tired;
+  if (tired) window.setTimeout(() => void playClip("/audio/rest.mp3"), 2600); // after the fanfare
   const box = document.getElementById("jar-earned");
   if (!box) return;
   const share = total > 0 ? right / total : 0;

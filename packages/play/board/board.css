@@ -149,6 +149,7 @@
 .built.lines span { counter-increment: l; min-height: 1.6em; font-size: clamp(1rem, min(4.6cqw, 7cqh), 1.35rem); line-height: 1.35; text-align: left; border-bottom-width: 2px; }
 .built.lines span::before { content: counter(l) ". "; color: #c02a72; }
 @media (max-width: 560px) { .answers.rows { left: 2%; right: 84px; } .answers.rows .num-card, .answers.bank .num-card { max-width: none; flex: none; } .answers.rows .num-card { padding: 6px 14px; } }
+@media (min-width: 561px) and (max-width: 1060px) and (min-height: 481px) { .answers.rows { left: 24px; right: 136px; } }
 @media (max-height: 480px) and (min-width: 600px) {
   .answers.rows { display: grid; grid-template-columns: 1fr 1fr; right: 100px; left: 100px; max-width: none; margin: 0; }
   .answers.rows .num-card { height: auto; min-height: 44px; font-size: 1rem; padding: 4px 14px; }

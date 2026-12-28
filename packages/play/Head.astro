@@ -32,3 +32,7 @@ const { title, description, url, alt, locale = "en_GB", type = "website", siteNa
 <meta name="twitter:card" content="summary_large_image" />
 {/* the next page is fetched while the finger is still going down (browsers that know this rule; others ignore it) */}
 <script type="speculationrules" is:inline set:html={JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: "/*" }, { not: { href_matches: "/*.*" } }] }, eagerness: "moderate" }] })} />
+
+<script>
+  import "./offline";
+</script>

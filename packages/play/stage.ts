@@ -6,6 +6,7 @@ import { muted } from "./mute.ts";
 import { confetti, reducedMotion } from "./fx";
 import { startGuide, type Move } from "./hint";
 import { addJar } from "./progress";
+import { restTime } from "./rest";
 import { boing, buzz, cheer, fanfare, oops, pour, squeak } from "./sound";
 
 export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -135,21 +136,6 @@ export function grab(e: HTMLElement, zones: () => Element[], go: (how: "tap" | "
 
 const CRAB = ["Snip snap! 🦀", "Hee hee! Not that one!", "Oopsie! My honey?", "Nope! Snip!"];
 const YES = ["Yes!", "Super!", "Great!", "You did it!", "Buzz-tastic!"];
-
-/** After about 20 minutes of games the bee yawns: once, then the clock starts again. Kept for this tab only. */
-const REST = 20 * 60000;
-const PAUSE = 10 * 60000;
-export function restTime(atEnd = true, now = Date.now()): boolean {
-  try {
-    const [from, last] = (sessionStorage.getItem("thaenee-rest-v1") ?? "").split(",").map(Number);
-    const fresh = !from || !last || now - last > PAUSE; // came back after a break
-    const tired = atEnd && !fresh && now - from! >= REST;
-    sessionStorage.setItem("thaenee-rest-v1", `${fresh || tired ? now : from},${now}`);
-    return tired;
-  } catch {
-    return false;
-  }
-}
 
 export interface GameSpec {
   id: string;

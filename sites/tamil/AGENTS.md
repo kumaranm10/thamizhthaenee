@@ -24,9 +24,12 @@ Free Tamil letter games for young children (about 3 to 8), built on play: things
 
 ## Ideas queue (next games)
 1. எழுத்தும் படமும் (Letter to picture): drag a letter onto the picture of a word that starts with it. Needs real-life pictures.
-2. விடுபட்ட எழுத்து (Finish the word): drag the missing letter into a word.
 3. நினைவு அட்டைகள் (Memory pairs): match a letter with its picture.
 4. தேன் வரைதல் (Trace for honey): letter tracing, ported from the Flutter app.
+
+## First words
+
+`src/data/words.ts` holds the words with pictures (`/words/` and the game `first-letter`). Kumaran approves every new word. Voices: ElevenLabs "Harini", `public/audio/word_<id>.mp3`.
 
 ## Being found by search engines
 

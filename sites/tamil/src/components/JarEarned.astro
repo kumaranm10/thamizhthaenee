@@ -3,12 +3,20 @@
 import MiniJar from "./MiniJar.astro";
 ---
 
+<p class="rest" id="rest" hidden><span aria-hidden="true">😴</span> தேனீக்குத் தூக்கம் வருகிறது! கண்களுக்கு ஓய்வு கொடு, வெளியே போய் விளையாடு!</p>
 <a class="jar-earned" id="jar-earned" href="/#pantry">
   <MiniJar />
   <span>இந்தத் தேன் குடுவை உனக்கே!<br /><u>தேன் அலமாரியைப் பார் →</u></span>
 </a>
 
+<script>
+  import { restTime } from "@thaenee/play/rest.ts";
+  restTime(false);
+</script>
+
 <style>
+  .rest { max-width: 440px; margin: 10px auto 0; padding: 10px 16px; border-radius: 20px; background: #e6f0ff; font-weight: 700; line-height: 1.45; }
+  .rest[hidden] { display: none; }
   .jar-earned {
     display: inline-flex;
     align-items: center;
