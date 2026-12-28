@@ -22,6 +22,14 @@ export const ORG_ID = `${HOME}#org`;
 
 export const SUBJECTS: Subject[] = [
   {
+    id: "maths", ta: "கணிதம்", en: "Maths",
+    about: "Free maths games by topic from counting to Primary 2: number bonds, adding and taking away with carrying and borrowing, times tables, fractions, money, time and measuring, with printable practice sheets.", ages: "4-8", url: "https://maths.thamizhthaenee.com/", status: "open",
+  },
+  {
+    id: "science", ta: "அறிவியல்", en: "Science",
+    about: "Free science for young children: eight animated stories with a voice and ten games about living things, plants, animals, the body, the sky, water and magnets.", ages: "4-8", url: "https://science.thamizhthaenee.com/", status: "open",
+  },
+  {
     id: "tamil", ta: "தமிழ்", en: "Tamil",
     about: "Free games that teach Tamil letters (uyir, mei and uyirmei), letter tracing, a letter chart with sound, and guides for parents.",
     ages: "3-8", url: "https://tamil.thamizhthaenee.com/", status: "open",
@@ -29,14 +37,6 @@ export const SUBJECTS: Subject[] = [
   {
     id: "english", ta: "ஆங்கிலம்", en: "English",
     about: "Free English games by topic from first letters to Primary 2: 1,755 words with moving pictures and a word test, grammar, sentences, reading and listening, with printable practice sheets and a path for AEIS and A2 Key for Schools.", ages: "4-8", url: "https://english.thamizhthaenee.com/", status: "open",
-  },
-  {
-    id: "maths", ta: "கணிதம்", en: "Maths",
-    about: "Free maths games by topic from counting to Primary 2: number bonds, adding and taking away with carrying and borrowing, times tables, fractions, money, time and measuring, with printable practice sheets.", ages: "4-8", url: "https://maths.thamizhthaenee.com/", status: "open",
-  },
-  {
-    id: "science", ta: "அறிவியல்", en: "Science",
-    about: "Free science for young children: eight animated stories with a voice and ten games about living things, plants, animals, the body, the sky, water and magnets.", ages: "4-8", url: "https://science.thamizhthaenee.com/", status: "open",
   },
 ];
 

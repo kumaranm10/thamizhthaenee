@@ -28,6 +28,7 @@ Thamizh Thaenee is a family of free learning sites for children aged about 3 to 
 1. Create `sites/<id>` (copy the shape of `sites/maths`, the smallest one, which gets nearly everything from `packages/play`: `astro.config.mjs`, `wrangler.jsonc`, `package.json`, `src/`).
 2. In `packages/catalog/index.ts` set the subject to `status: "open"`. The front page, search data, `catalog.json` and `llms.txt` update themselves.
 3. If the subject is not in the list yet, add it there and add its picture to `sites/home/src/components/SubjectArt.astro`.
+   On the Tamil site every new Tamil text also needs its English in `sites/tamil/src/data/english.json` (the "En" button shows it small under the Tamil; `english.test.ts` finds the missing ones).
 4. Every site must publish `llms.txt`, `sitemap.xml`, `robots.txt`, a manifest and `images/og.jpg`. `npm run check` fails if one is missing.
 
 ## Every page has

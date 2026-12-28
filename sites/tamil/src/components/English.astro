@@ -1,0 +1,40 @@
+---
+/**
+ * The "English" button: shows a small English line under every Tamil text, and how each letter sounds.
+ * The words and the code that places them load only when it is on. Kept on this device.
+ */
+---
+
+<button class="nav-en" id="english" type="button" lang="en" aria-pressed="false" data-tip="English help" aria-label="Show English under the Tamil"><b>En</b></button>
+<script is:inline>
+  try {
+    if (localStorage.getItem("thaenee-english-v1") === "1") {
+      document.documentElement.classList.add("en-on");
+      document.getElementById("english").setAttribute("aria-pressed", "true");
+    }
+  } catch {}
+</script>
+<script>
+  const KEY = "thaenee-english-v1";
+  const root = document.documentElement;
+  const buttons = () => document.querySelectorAll<HTMLElement>("#english, [data-english]");
+  const apply = async (on: boolean) => {
+    root.classList.toggle("en-on", on);
+    buttons().forEach((b) => b.setAttribute("aria-pressed", String(on)));
+    const m = await import("../lib/translate");
+    if (root.classList.contains("en-on")) m.show();
+    else m.hide();
+  };
+  buttons().forEach((b) =>
+    b.addEventListener("click", () => {
+      const on = !root.classList.contains("en-on");
+      try {
+        localStorage.setItem(KEY, on ? "1" : "0");
+      } catch {
+        /* storage is off: it stays on for this page */
+      }
+      void apply(on);
+    }),
+  );
+  if (root.classList.contains("en-on")) void apply(true);
+</script>

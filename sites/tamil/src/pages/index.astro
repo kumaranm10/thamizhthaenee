@@ -38,12 +38,14 @@ const floaters = [
     <div class="cloud k3" aria-hidden="true"></div>
     <Grove height="clamp(170px, 36vh, 350px)" kolam />
     <div class="hero-copy">
-      <h1>
+      <h1 data-en="Let us learn Tamil through play!">
         <span class="w" style="--d:0">விளையாடிக்</span>{" "}<span class="w" style="--d:1">கொண்டே</span><br />
         <span class="w hl" style="--d:2">தமிழ்</span>{" "}<span class="w" style="--d:3">கற்போம்!</span>
       </h1>
       <p class="sub">சிறு குழந்தைகளுக்கான இலவச எழுத்து விளையாட்டுகள்</p>
       <a class="big-btn cta" href="#games">▶ விளையாடு</a>
+      <!-- for a visitor who cannot read Tamil: the same switch as "En" at the top, in words -->
+      <p class="en-no"><button class="en-pill" type="button" lang="en" data-english aria-pressed="false"><b>En</b> <span class="on">Show English</span><span class="off">Hide English</span></button></p>
       <!-- a child who has played before: the last game, and one to try next -->
       <div class="back" id="back" hidden>
         <p>மீண்டும் வருக! 👋</p>

@@ -16,6 +16,7 @@ nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:4px 24px;border-radius:99px;background:var(--c);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.25);transition:transform .15s}
 a:hover{transform:translateY(-3px)}a:active{transform:translateY(3px)}a:focus-visible{outline:4px solid #1d5fae;outline-offset:3px}
 a[aria-current]{background:#fff;color:#4a2810;box-shadow:inset 0 0 0 3px var(--c)}
+.en{display:none;font-size:.72em;font-weight:600;line-height:1.2;opacity:.85}.eng .en{display:block}.eng a{flex-direction:column}button{min-height:48px;margin:14px 0 0;padding:4px 22px;border:3px solid #1d5fae;border-radius:99px;background:#fff;color:#1d5fae;font:700 1rem B,system-ui,sans-serif;cursor:pointer}.eng button{background:#1d5fae;color:#fff}
 .grass{position:fixed;inset:auto 0 0;height:44px;background:#5fae4c;border-radius:50% 50% 0 0/100% 100% 0 0;scale:1.1 1;z-index:-1}
 @keyframes fly{from{transform:translate(-10px,6px) rotate(-3deg)}to{transform:translate(10px,-10px) rotate(4deg)}}
 @keyframes tape{to{background-position:51px 0}}
@@ -24,10 +25,10 @@ a[aria-current]{background:#fff;color:#4a2810;box-shadow:inset 0 0 0 3px var(--c
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}`;
 const SITES = {
   "": { name: "Thamizh Thaenee", label: "Home", c: "#8a4a1c", sky: "linear-gradient(#ffd9a0,#ffb98a 60%,#bfe3a0)", h: "Under construction", p: "Our honey bee is building free learning games for children. Please come back soon!" },
-  tamil: { name: "தமிழ் தேனீ", label: "தமிழ்", c: "#a3145a", sky: "linear-gradient(#ffd08a,#ffe9c4 65%,#cfe39a)", h: "விரைவில் வருகிறோம்!", p: "தேனீ இந்தத் தளத்தைக் கட்டிக்கொண்டிருக்கிறது. மீண்டும் வாருங்கள்!", lang: "ta" },
-  english: { name: "Thaenee English", label: "English", c: "#0b6b86", sky: "linear-gradient(#8fdcec,#dff6fb 65%,#cfe9b8)", h: "Under construction", p: "Letter, word and reading games are on their way. Please come back soon!" },
   maths: { name: "Thaenee Maths", label: "Maths", c: "#5b3fb0", sky: "linear-gradient(#b9a2f2,#ece4ff 65%,#c8e6bd)", h: "Under construction", p: "Number games are on their way. Please come back soon!" },
   science: { name: "Thaenee Science", label: "Science", c: "#187042", sky: "linear-gradient(#a6dcf5,#e6f7ff 65%,#bfe3a0)", h: "Under construction", p: "Science stories and games are on their way. Please come back soon!" },
+  tamil: { name: "தமிழ் தேனீ", label: "தமிழ்", c: "#a3145a", sky: "linear-gradient(#ffd08a,#ffe9c4 65%,#cfe39a)", h: "விரைவில் வருகிறோம்!", p: "தேனீ இந்தத் தளத்தைக் கட்டிக்கொண்டிருக்கிறது. மீண்டும் வாருங்கள்!", lang: "ta", en: ["Thamizh Thaenee", "We are coming soon!", "The honey bee is building this site. Please come back!"] },
+  english: { name: "Thaenee English", label: "English", c: "#0b6b86", sky: "linear-gradient(#8fdcec,#dff6fb 65%,#cfe9b8)", h: "Under construction", p: "Letter, word and reading games are on their way. Please come back soon!" },
 };
 const D = "thamizhthaenee.com";
 const url = (id) => `https://${id ? `${id}.` : ""}${D}/`;
@@ -35,8 +36,9 @@ const page = (id) => {
   const s = SITES[id];
   // on the Tamil site every word is Tamil, on the others the Tamil button stays in Tamil
   const T = { "": "முகப்பு", english: "ஆங்கிலம்", maths: "கணிதம்", science: "அறிவியல்" };
-  const links = Object.entries(SITES).map(([k, x]) => `<a href="${url(k)}" style="--c:${x.c}"${k === id ? ' aria-current="page"' : ""}${k === "tamil" && s.lang !== "ta" ? ' lang="ta"' : ""}>${s.lang === "ta" ? T[k] ?? x.label : x.label}</a>`).join("");
-  return `<div class="card" id="s-${id}"${s.lang ? ` lang="${s.lang}"` : ""}><p class="name">${s.name}</p><h1>${s.h}</h1><p>${s.p}</p><nav aria-label="${s.lang === "ta" ? "தளங்கள்" : "Our sites"}">${links}</nav></div>`;
+  const links = Object.entries(SITES).map(([k, x]) => `<a href="${url(k)}" style="--c:${x.c}"${k === id ? ' aria-current="page"' : ""}${k === "tamil" && s.lang !== "ta" ? ' lang="ta"' : ""}>${s.lang === "ta" ? T[k] ?? x.label : x.label}${s.en ? `<span class="en" lang="en">${k === "tamil" ? "Tamil" : x.label}</span>` : ""}</a>`).join("");
+  const en = (i) => (s.en ? `<span class="en" lang="en">${s.en[i]}</span>` : "");
+  return `<div class="card" id="s-${id}"${s.lang ? ` lang="${s.lang}"` : ""}><p class="name">${s.name}${en(0)}</p><h1>${s.h}${en(1)}</h1><p>${s.p}${en(2)}</p><nav aria-label="${s.lang === "ta" ? "தளங்கள்" : "Our sites"}">${links}</nav>${s.en ? `<button type="button" lang="en" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.parentElement.classList.toggle('eng'));this.textContent=this.parentElement.classList.contains('eng')?'Hide English':'Show English'">Show English</button>` : ""}</div>`;
 };
 const ids = Object.keys(SITES);
 const show = ids.map((k) => `html[data-s="${k}"]{--sky:${SITES[k].sky}}html[data-s="${k}"] #s-${k}{display:block}`).join("");

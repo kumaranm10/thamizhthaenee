@@ -1,0 +1,31 @@
+/* the English button, and the small English lines it brings */
+.nav-en { display: grid; place-items: center; min-width: 48px; height: 48px; padding: 0; border: 2px solid var(--honey-light); border-radius: 999px; background: #fff; color: #1d5fae; font: 700 1.1rem/1 system-ui, sans-serif; cursor: pointer; }
+.nav-en[aria-pressed="true"] { background: #1d5fae; border-color: #1d5fae; color: #fff; }
+@media (hover: hover) { .nav-en[aria-pressed="false"]:hover { border-color: #1d5fae; background: #e6f0fd; color: #1d5fae; } }
+.en-t { display: block; font-family: system-ui, sans-serif; font-size: max(0.68em, 12px); font-weight: 600; line-height: 1.25; opacity: 0.86; letter-spacing: 0; text-shadow: none; white-space: normal; }
+h1 .en-t, h2 .en-t { font-size: max(0.5em, 13px); }
+h3 .en-t { font-size: max(0.66em, 12px); }
+.en-on .en-under { flex-wrap: wrap; }
+.en-on .en-under > .en-t { flex: 0 0 100%; }
+.foot-links a:has(> .en-t) { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; }
+.foot-links .en-t, .foot-tools .en-t { font-size: 0.8em; }
+[data-r]::after { content: attr(data-r); font: 600 0.8rem/1.1 system-ui, sans-serif; color: #1d5fae; }
+.en-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin: 14px 0 0; padding: 4px 20px; border: 3px solid #1d5fae; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: #1d4f91; font: 700 1rem/1.2 system-ui, sans-serif; cursor: pointer; }
+.en-pill[aria-pressed="true"] { background: #1d5fae; color: #fff; }
+.returning .en-no { display: none; }
+.en-pill .off, .en-pill[aria-pressed="true"] .on { display: none; }
+.en-pill[aria-pressed="true"] .off { display: inline; }
+/* letters: the sound stands under the letter */
+.en-on .grid .tile[data-r] { margin-bottom: 20px; }
+.grid .tile[data-r]::after { position: absolute; left: 50%; top: calc(100% + 11px); translate: -50% 0; white-space: nowrap; }
+.scroll [data-r]::after { display: block; }
+.target-letter[data-r]::after, .target-char[data-r]::after { display: block; }
+.word .ta[data-r]::after { display: block; text-align: center; font-size: 1rem; line-height: 1.2; }
+@media (max-width: 460px) { .nav-en { min-width: 42px; height: 42px; } }
+@media (max-width: 380px) { .site-header { gap: 4px; padding: 0 8px; } .site-nav { gap: 2px; } .site-nav a, .site-nav .nav-search, .nav-en { min-width: 38px; } }
+/* a phone on its side: the story scenes keep title, text and button on one screen */
+@media (max-height: 480px) {
+  .scene .scene-copy h2 { margin: 0 !important; font-size: 1.3rem !important; line-height: 1.2 !important; }
+  .scene .scene-copy p { max-width: 44ch !important; margin: 4px 0 8px !important; font-size: 0.86rem !important; line-height: 1.35 !important; }
+  .scene .scene-copy .big-btn { min-height: 46px; padding: 4px 24px; font-size: 1.05rem; line-height: 1.2; }
+}
