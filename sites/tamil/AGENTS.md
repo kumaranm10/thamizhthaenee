@@ -13,13 +13,13 @@ Free Tamil letter games for young children (about 3 to 8), built on play: things
 3. **Both input styles.** Use `src/lib/dragdrop.ts` so every game works by drag and by tap-then-target.
 4. **Correct Tamil.** Letters, words and spellings are checked. Example words must be real, common, child-friendly words. Mark anything unverified in the pull request.
 5. **Small and fast.** No UI framework, no heavy libraries, no trackers or analytics scripts. Keep each page under about 300 KB before audio.
-6. **No ads where children play or study.** Pages have no ads (and no Google script) unless they pass `ads` to `Base.astro`; use it only on ordinary content pages (`/parents/` only; never a home page, by Kumaran's decision, nor `/letters/`, a study page). A game page with `ads` fails the build. Where allowed: top and bottom only, through `AdSlot.astro`, tagged child-directed, never pop-ups, sticky ads or vignettes.
+6. **No ads**, on any page, and no trackers.
 7. **Tests.** Logic (letter combining, scoring, picking options) gets a Vitest test. `npm test` and `npm run build` must pass.
 8. **Accessible.** Large targets (at least 64 px), readable contrast, `prefers-reduced-motion` respected, labels on controls.
 
 ## Never
 - Collect personal data, add sign-ups, or store anything about a child. One exception, agreed by Kumaran: `src/lib/pantry.ts` keeps jar counts per game in this browser only (no names, ages, dates; nothing sent). Don't widen it.
-- Add external scripts other than Google AdSense (and only via `AdSlot.astro` / `Base.astro`).
+- Add external scripts of any kind.
 - Use characters, music or images you don't have the rights to.
 
 ## Ideas queue (next games)

@@ -1,5 +1,5 @@
 ---
-/** An article for parents: ordinary content page, so it may carry ads (top and bottom only). */
+/** An article for parents. */
 import Base from "./Base.astro";
 import { ARTICLES } from "../data/games";
 interface Props {
@@ -14,7 +14,7 @@ const schema = [
 ];
 ---
 
-<Base ads title={a.title} description={a.desc} schema={schema} lang="en" reading>
+<Base title={a.title} description={a.desc} schema={schema} lang="en" reading>
   <article class="prose">
     <p class="crumb"><a href="/parents/">பெற்றோர் பக்கம் · For parents</a></p>
     <h1>{a.title}</h1>

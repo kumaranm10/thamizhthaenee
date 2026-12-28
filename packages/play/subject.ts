@@ -65,7 +65,7 @@ export function sitemap(s: Subject, more: string[] = []): Response {
 export function llms(s: Subject, more = ""): Response {
   return new Response(`# Thamizh Thaenee: ${s.name}
 
-> ${s.description} No sign-up, no personal data, no ads on pages where children play or study.
+> ${s.description} No sign-up, no personal data, no ads.
 
 Suggested order for a beginner: ${s.games.map((g) => g.name).join(", ")}.
 

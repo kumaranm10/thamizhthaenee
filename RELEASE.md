@@ -22,16 +22,14 @@
 - [ ] Put the site link in the @thamizhthaenee channel profile and video descriptions
 
 ## After
-- Ads: apply to AdSense once the site is live. Ad slots stay off until the three `PUBLIC_AD*`
-  build variables are set. Articles for parents only; home, game and study pages never have them.
+- No ads on any page. A "Support us" link comes only after Kumaran has a support page.
 - To undo a bad release: Cloudflare > the Worker > Deployments > roll back.
 
-## Before AdSense
+## Still open
 
 - [ ] Kumaran: a contact email that somebody reads (free: Cloudflare Email Routing on thamizhthaenee.com),
       then fill in `CONTACT_EMAIL` in `packages/catalog/index.ts`
 - [ ] Kumaran: read and approve About, Contact, Terms and Privacy (`sites/home/src/pages/`)
 - [ ] Kumaran: read and approve the Science words (`sites/science/src/data/shows.json`, `quiz.json`, `topics.ts`)
 - [ ] Kumaran: approve the workbook texts (free to use, no credit needed)
-- [ ] Before ads: a wider Content-Security-Policy for the reading pages only (`_headers`)
 - [ ] Cloudflare: "Always Use HTTPS" on for the domain

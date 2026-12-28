@@ -1,5 +1,4 @@
 ---
-import AdSlot from "../components/AdSlot.astro";
 import GamesMenu from "../components/GamesMenu.astro";
 import Head from "@thaenee/play/Head.astro";
 import Search from "@thaenee/play/Search.astro";
@@ -14,8 +13,6 @@ interface Props {
   description: string;
   home?: boolean;
   wide?: boolean;
-  /** Allow ads. Only for ordinary content pages; never where a child plays or studies. */
-  ads?: boolean;
   /** schema.org items for search engines */
   schema?: object[];
   /** main language of the page */
@@ -24,7 +21,7 @@ interface Props {
   reading?: boolean;
   noindex?: boolean;
 }
-const { title, description, home = false, wide = false, ads = false, schema = [], lang = "ta", reading = false, noindex = false } = Astro.props;
+const { title, description, home = false, wide = false, schema = [], lang = "ta", reading = false, noindex = false } = Astro.props;
 const fullTitle = home ? title : `${title} | தமிழ் தேனீ`;
 const org = { "@type": "Organization", "@id": "https://thamizhthaenee.com/#org", name: "Thamizh Thaenee", alternateName: ["தமிழ் தேனீ", "Tamil Thenee", "Tamizh Thaenee"], url: "https://thamizhthaenee.com/", logo: "https://thamizhthaenee.com/images/bee-192.png", sameAs: ["https://www.youtube.com/@thamizhthaenee"] };
 const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": [org, ...schema] }).replace(/</g, "\\u003c");
@@ -33,9 +30,6 @@ const notFound = path.startsWith("/404");
 const up = path.startsWith("/parents/") && path !== "/parents/" ? { href: "/parents/", name: "பெற்றோர் பக்கம்" } : { href: "/", name: "முகப்பு" };
 const isGame = path.startsWith("/games/");
 const gameId = isGame ? path.split("/")[2] : undefined;
-if (ads && isGame) throw new Error(`${Astro.url.pathname}: game pages must not carry ads`);
-// without `ads`, not even Google's script is loaded
-const client = ads ? import.meta.env.PUBLIC_ADSENSE_CLIENT : undefined;
 ---
 
 <!doctype html>
@@ -52,15 +46,6 @@ const client = ads ? import.meta.env.PUBLIC_ADSENSE_CLIENT : undefined;
     {noindex && <meta name="robots" content="noindex" />}
     <Head title={fullTitle} description={description} url={new URL(path, Astro.site)} alt="தேனீ தமிழ் எழுத்துத் தேனை எடுத்துச் செல்கிறது" locale={lang === "ta" ? "ta_IN" : "en_GB"} type={path.startsWith("/parents/") && path !== "/parents/" ? "article" : "website"} siteName="தமிழ் தேனீ · Thamizh Thaenee" />
     <script type="application/ld+json" is:inline set:html={ld} />
-    {
-      client && (
-        <script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`}
-          crossorigin="anonymous"
-        />
-      )
-    }
   </head>
   <body class={wide ? undefined : reading ? "reading" : "game"}>
     <a class="skip" href="#content">பக்கத்துக்குச் செல்</a>
@@ -93,8 +78,6 @@ const client = ads ? import.meta.env.PUBLIC_ADSENSE_CLIENT : undefined;
       </nav>
     </header>
 
-    {ads && <AdSlot position="top" slot={import.meta.env.PUBLIC_AD_SLOT_TOP} />}
-
     <span id="content" tabindex="-1"></span>
     <noscript><p class="no-js">விளையாட JavaScript தேவை. இந்த உலாவியில் அதை இயக்கவும்.</p></noscript>
     {!home && !isGame && !notFound && <p class="crumb-back"><a href={up.href}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>{up.name}</a></p>}
@@ -103,8 +86,6 @@ const client = ads ? import.meta.env.PUBLIC_ADSENSE_CLIENT : undefined;
       <slot />
     </main>
     {isGame && <Pause t={{ title: "விளையாட்டை நிறுத்தலாமா?", keep: "தொடர்ந்து விளையாடு", again: "மீண்டும் தொடங்கு", games: "எல்லா விளையாட்டுகள்", on: "ஒலி உண்டு", off: "ஒலி இல்லை", isOff: "", full: "முழுத் திரை" }} />}
-
-    {ads && <AdSlot position="bottom" slot={import.meta.env.PUBLIC_AD_SLOT_BOTTOM} />}
 
     {!wide && isGame && (
       <aside class="turn" id="turn">

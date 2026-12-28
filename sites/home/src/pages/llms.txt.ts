@@ -3,7 +3,7 @@ import { HOME, OPEN, SUBJECTS } from "@thaenee/catalog";
 export const GET = () =>
   new Response(`# Thamizh Thaenee (தமிழ் தேனீ)
 
-> Free learning games for young children, one site per subject. No sign-up, no personal data, no ads on pages where children play or study.
+> Free learning games for young children, one site per subject. No sign-up, no personal data, no ads.
 
 ## Learning sites
 

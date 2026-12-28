@@ -16,7 +16,7 @@ Thamizh Thaenee is a family of free learning sites for children aged about 3 to 
 
 ## Never break these
 
-1. **Children first.** No personal data, no accounts, no ads or outside scripts where a child plays or studies. A wrong answer is funny, never a scolding.
+1. **Children first.** No personal data, no accounts, no ads, no outside scripts on any page (Kumaran, 28 Dec 2026). A wrong answer is funny, never a scolding.
 2. **Web addresses are forever.** Never rename or remove a published page. If one must move, add a redirect in `public/_redirects`.
 3. **Data only grows.** In `catalog.json` and `data/*.json`, add fields; never rename or remove them. A breaking change needs a new file name and `schemaVersion`.
 4. **Plain web standards.** Pages are static HTML that can be read with scripts off. No frameworks in the browser, nothing loaded from other companies' servers. Fonts, sounds and pictures live in the repository.
@@ -85,7 +85,7 @@ site map read all of them through `sites/home/src/data/all.ts`, so a new subject
 
 - Ask first: can we do it in a few lines ourselves? Children's pages use no outside library in the browser.
 - CI stops when `npm audit` knows a hole in any library, also in build tools. Fix it with an update or with `overrides` in `package.json`; never switch the check off.
-- `_headers` tells browsers to load nothing from other servers. Ads on the reading pages will need their own, wider rule for those pages only.
+- `_headers` tells browsers to load nothing from other servers.
 
 ## Voices
 
@@ -93,7 +93,7 @@ English, Maths and Science clips are made for free with `tools/voices.py` (Kokor
 
 ## Before you finish
 
-Run `npm run check` (tests, builds, links, titles, structured data, no ads on children's pages). Kumaran approves changes to words that children or parents read.
+Run `npm run check` (tests, builds, links, titles, structured data, no ads). Kumaran approves changes to words that children or parents read.
 
 ## Light and quick (keep it so)
 - Thenee is a 3D model (`tools/thenee3d/model.py`, Blender) cut into pictures of her moving parts: `python3 tools/thenee3d/model.py /tmp/bee3d 96`, then `python3 tools/thenee3d/sheet.py /tmp/bee3d`. The browser only turns and slides these pictures (`packages/ui/Bee.astro`, 23 KB). No WebGL.

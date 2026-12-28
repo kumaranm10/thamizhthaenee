@@ -4,7 +4,7 @@ export function GET({ site }: { site: URL }) {
   const u = (p: string) => new URL(p, site).href;
   return new Response(`# Thamizh Thaenee: Tamil (தமிழ் தேனீ)
 
-> Free games that teach Tamil letters to children aged about 3 to 8. No sign-up, no personal data, no ads on pages where children play or study. The interface is in Tamil; pages for parents are in English.
+> Free games that teach Tamil letters to children aged about 3 to 8. No sign-up, no personal data, no ads. The interface is in Tamil; pages for parents are in English.
 
 Suggested order for a beginner: ${GAMES.map((g) => g.en).join(", ")}.
 
