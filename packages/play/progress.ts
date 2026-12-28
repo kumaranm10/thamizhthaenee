@@ -56,9 +56,20 @@ export function loadDone(): Set<string> {
   }
 }
 export const saveDone = (d: Set<string>) => write(DONE, [...d]);
+const AGAIN = "thaenee-again-v1";
+/** words missed in the word test, to practise another day: "topic/word" */
+export function loadAgain(): string[] {
+  try {
+    const d: unknown = JSON.parse(read(AGAIN) ?? "[]");
+    return Array.isArray(d) ? d.filter((x): x is string => typeof x === "string").slice(0, 300) : [];
+  } catch {
+    return [];
+  }
+}
+export const saveAgain = (d: string[]) => write(AGAIN, d.slice(-300));
 export function forget(): void {
   try {
-    for (const k of [KEY, LAST_KEY, DONE]) localStorage.removeItem(k);
+    for (const k of [KEY, LAST_KEY, DONE, AGAIN]) localStorage.removeItem(k);
   } catch {
     /* nothing was kept */
   }

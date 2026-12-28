@@ -3,23 +3,27 @@
 import Site from "@thaenee/play/Site.astro";
 import { crumbs } from "@thaenee/play/subject.ts";
 import { SUBJECT } from "../../data/subject";
-import { THEMES } from "../../lib/words";
-const total = THEMES.reduce((n, t) => n + t.words.length, 0);
+import { GROUPS, SHELVES, TOTAL } from "../../lib/a2";
+const total = TOTAL.toLocaleString("en");
 const url = `${SUBJECT.url}vocabulary/`;
 ---
 
-<Site subject={SUBJECT} title="English Word List for Primary 1, Primary 2 and AEIS" description={`${total} everyday English words in ${THEMES.length} topics for children, each with a simple meaning and a voice. Useful for Primary 1 and 2, AEIS and A2 Key for Schools.`} schema={[crumbs(SUBJECT, "Word list", url), { "@type": "CollectionPage", name: "Word list", url, hasPart: THEMES.map((t) => ({ "@type": "DefinedTermSet", name: t.name, url: `${url}${t.id}/` })) }]}>
+<Site subject={SUBJECT} title="English Word List with Moving Pictures: Primary, AEIS and A2 Key for Schools" description={`${total} English words in ${SHELVES.length} topics for children, each with a moving picture, a simple meaning, an example and a voice. Covers the A2 Key for Schools vocabulary, with a word test.`} schema={[crumbs(SUBJECT, "Word list", url), { "@type": "CollectionPage", name: "Word list", url, hasPart: SHELVES.map((t) => ({ "@type": "DefinedTermSet", name: t.name, url: `${url}${t.id}/` })) }]}>
   <main class="page">
     <h1>Word list</h1>
-    <p class="lead">{total} everyday words in {THEMES.length} topics. Pick one. Tap a star when you know a word.</p>
-    <div class="track" role="progressbar" aria-label="Words known" aria-valuemin="0" aria-valuemax={total} aria-valuenow="0" id="track"><i></i><b id="track-text">0 of {total} words</b></div>
-    <div class="themes">
-      {THEMES.map((t) => <a href={`/vocabulary/${t.id}/`} style={`--c:${t.colour}`} data-words={t.words.map((w) => w[0]).join("|")}><span class="emo" aria-hidden="true">{t.icon}</span><b>{t.name}</b><small><em>0</em> of {t.words.length}</small></a>)}
-    </div>
+    <p class="lead">{total} words in {SHELVES.length} topics, each with a moving picture. Pick a topic. Tap a star when you know a word.</p>
+    <p class="tests"><a class="big-btn" href="/word-test/">Word test</a><a class="again" id="again" href="/word-test/#practise" hidden><b></b> to practise again</a></p>
+    <div class="track" role="progressbar" aria-label="Words known" aria-valuemin="0" aria-valuemax={TOTAL} aria-valuenow="0" id="track"><i></i><b id="track-text">0 of {total} words</b></div>
+    {GROUPS.map(([name, shelves]) => (
+      <h2>{name}</h2>
+      <div class="themes">
+        {shelves.map((t) => <a href={`/vocabulary/${t.id}/`} style={`--c:${t.colour}`} data-words={t.words.map((w) => w.word).join("|")}><span class="emo" aria-hidden="true">{t.icon}</span><b>{t.name}</b><small><em>0</em> of {t.words.length}</small></a>)}
+      </div>
+    ))}
     <section class="note">
       <h2>For parents</h2>
-      <p>We chose these words and wrote the meanings ourselves, around the topics that Primary 1, Primary 2 and the A2 Key for Schools test talk about. The full official list is longer. It is free on the <a href="https://www.cambridgeenglish.org/exams-and-tests/key-for-schools/preparation">Cambridge English website</a>.</p>
-      <p>Five words a day are enough. See the picture, say the word, spell it, and use it in a sentence.</p>
+      <p>These topics hold every word of the vocabulary list for the A2 Key for Schools test (edition of August 2025), and some more words for younger children. The topics, meanings, examples and pictures are our own. We are not part of Cambridge English. The official list and sample papers are free on the <a href="https://www.cambridgeenglish.org/exams-and-tests/key-for-schools/preparation">Cambridge English website</a>.</p>
+      <p>Five words a day are enough. See the picture, say the word, spell it, and use it in a sentence. The word test shows the right picture after every answer and keeps the missed words for another day.</p>
     </section>
   </main>
 </Site>
@@ -28,6 +32,10 @@ const url = `${SUBJECT.url}vocabulary/`;
   .track { position: relative; height: 46px; margin-bottom: 26px; border-radius: 99px; background: #fff; border: 4px solid #9fe6e6; overflow: hidden; }
   .track i { position: absolute; inset: 0 auto 0 0; width: 0; background: #ffd44f; transition: width 0.8s; }
   .track b { position: absolute; inset: 0; display: grid; place-items: center; }
+  .page h2 { margin: 28px 0 12px; font-size: 1.5rem; }
+  .tests { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .again { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 99px; border: 3px solid #c0366a; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; white-space: pre; }
+  .again[hidden] { display: none; }
   .themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px 14px; }
   .themes a { display: flex; flex-direction: column; align-items: center; padding: 14px 8px 12px; border-radius: 26px; background: #fff; border-bottom: 9px solid var(--c); color: var(--ink); text-align: center; text-decoration: none; line-height: 1.25; }
   .themes .emo { font-size: 3.4rem; line-height: 1.2; }
@@ -35,12 +43,12 @@ const url = `${SUBJECT.url}vocabulary/`;
   .themes em { font-style: normal; font-weight: 700; }
   .themes a.full { background: #d9f7e6; }
   .note { margin-top: 34px; }
-  .note h2 { font-size: 1.5rem; }
+  .themes a:hover { background: #fff6da; }
   .note p { max-width: 760px; }
 </style>
 
 <script>
-  import { loadDone } from "@thaenee/play/progress.ts";
+  import { loadDone, loadAgain } from "@thaenee/play/progress.ts";
   const show = () => {
     const done = loadDone();
     let all = 0;
@@ -56,7 +64,11 @@ const url = `${SUBJECT.url}vocabulary/`;
     const t = document.getElementById("track")!;
     t.setAttribute("aria-valuenow", String(all));
     (t.firstElementChild as HTMLElement).style.width = `${(all / max) * 100}%`;
-    document.getElementById("track-text")!.textContent = `${all} of ${max} words`;
+    document.getElementById("track-text")!.textContent = `${all} of ${max.toLocaleString("en")} words`;
+    const again = document.getElementById("again")!;
+    const left = loadAgain().length;
+    again.hidden = !left;
+    again.firstElementChild!.textContent = `${left} word${left > 1 ? "s" : ""}`;
   };
   show();
   window.addEventListener("pageshow", show);

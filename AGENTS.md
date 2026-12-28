@@ -58,7 +58,11 @@ site map read all of them through `sites/home/src/data/all.ts`, so a new subject
 - Only one answer may be right. Read every sentence with each wrong word before adding it.
 - Words that are too close to stand next to each other (hat and cap) are listed in `CLOSE` in `src/lib/words.ts`.
 - `/aeis/` states official rules with the date they were checked. Check them again every year on the linked pages.
-- The word list is our own choice with our own meanings. Do not copy the Cambridge list or any exam paper.
+- The word list (`/vocabulary/`, 1,755 words) is `vocabulary.json` (490 words, used by the games) plus `ket.json` (the rest, and an example and a picture for every word); `src/lib/a2.ts` puts them together. It holds every word of the A2 Key for Schools list of August 2025, in our own topics, with our own meanings, examples and pictures.
+- Never put the official list, its layout, examples or any exam paper into this public project, and always say that we are not part of Cambridge English. To check a new edition, run `python3 tools/a2-check.py <your copy of the list as JSON>`.
+- A picture is one short line, for example `🏠 🐶*`: see `src/lib/scene.ts` for the letters that make things move. `P1` or `P2` means painted pictures in `public/images/words/`.
+- The word test (`/word-test/`) makes its questions in `src/lib/wordtest.ts`. Wrong answers come from other topics and must not fit too; `tests/a2.test.ts` checks every word. After every answer the right word is shown with a link to its card.
+- After a change to a word or meaning: delete its clip in `public/audio/word` or `mean`, then make the voices again.
 - The board, quiz and put-in-order engines are shared: `packages/play/board/`.
 
 ## Science

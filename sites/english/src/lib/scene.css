@@ -1,0 +1,70 @@
+/* the moving word pictures; see scene.ts */
+.scn { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; container-type: size; overflow: hidden; overflow: clip; border-radius: inherit; background: linear-gradient(#e2f6fb 0 68%, #d5f0cf 68%); }
+.scn.night { background: linear-gradient(#22336b, #4a4a93); }
+.scn .em, .scn .tx { --s: min(58cqh, calc(88cqw / var(--n))); display: block; flex: none; font-size: var(--s); line-height: 1.15; white-space: nowrap; margin-inline: 0.05em; }
+.scn.rows { flex-wrap: wrap; align-content: center; }
+.scn.rows .em, .scn.rows .tx { --s: min(38cqh, calc(88cqw / var(--n))); }
+.scn .row { display: flex; align-items: center; justify-content: center; width: 100%; }
+.scn.rows > .em { flex: 0 1 auto; white-space: normal; text-align: center; max-width: calc(var(--s) * var(--n)); }
+.scn .tx { padding: 0.25em 0.45em; border-radius: 0.5em; background: #fff; color: var(--ink); font-size: calc(var(--s) * 0.62); font-weight: 700; line-height: 1; box-shadow: 0 0.08em 0 rgba(11, 63, 87, 0.25); }
+.scn.pics { background: #fff; }
+.scn.pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.scn.pics.two img + img { animation: s-swap 6s infinite; }
+.scn.pics.two img:first-child { animation: s-swap 6s infinite -3s; }
+@keyframes s-swap { 0%, 44% { opacity: 1; } 50%, 94% { opacity: 0; } 100% { opacity: 1; } }
+.scn .em, .scn .tx, .scn.pics { animation: 1.5s ease-in-out infinite alternate; animation-delay: calc(var(--i, 0) * 0.2s); }
+.scn.pics.m-breathe, .scn.pics { animation-duration: 3.4s; }
+.m-run { animation-name: s-run !important; animation-duration: 2.6s !important; animation-direction: normal !important; }
+.m-back { animation-name: s-back !important; animation-duration: 2.6s !important; animation-direction: normal !important; }
+.m-inr { animation-name: s-inr !important; animation-duration: 3s !important; animation-direction: normal !important; }
+.m-inl { animation-name: s-inl !important; animation-duration: 3s !important; animation-direction: normal !important; }
+.m-up { animation-name: s-up !important; animation-duration: 2.6s !important; animation-direction: normal !important; }
+.m-down { animation-name: s-down !important; animation-duration: 2.6s !important; animation-direction: normal !important; }
+.m-hop { animation-name: s-hop !important; animation-duration: 0.5s !important; animation-timing-function: ease-out !important; }
+.m-sway { animation-name: s-sway !important; transform-origin: 50% 90%; }
+.m-shake { animation-name: s-shake !important; animation-duration: 0.18s !important; }
+.m-beat { animation-name: s-beat !important; animation-duration: 0.8s !important; }
+.m-spin { animation-name: s-spin !important; animation-duration: 4s !important; animation-timing-function: linear !important; animation-direction: normal !important; }
+.m-grow { animation-name: s-grow !important; animation-duration: 2.8s !important; animation-direction: normal !important; }
+.m-shrink { animation-name: s-shrink !important; animation-duration: 2.8s !important; animation-direction: normal !important; }
+.m-twinkle { animation-name: s-twinkle !important; animation-duration: 0.9s !important; }
+.m-blink { animation-name: s-blink !important; animation-duration: 3s !important; animation-direction: normal !important; }
+.m-fade { animation-name: s-fade !important; animation-duration: 3s !important; animation-direction: normal !important; }
+.m-circle { animation-name: s-circle !important; animation-duration: 3.4s !important; animation-timing-function: linear !important; animation-direction: normal !important; }
+.m-breathe { animation-name: s-breathe !important; }
+@keyframes s-run { 0% { transform: translateX(-0.7em); opacity: 0; } 15% { opacity: 1; } 25% { transform: translate(-0.35em, -0.05em); } 50% { transform: translate(0, 0.03em); } 80% { transform: translate(0.15em, 0); opacity: 1; } 100% { transform: translateX(0.7em); opacity: 0; } }
+@keyframes s-back { 0% { transform: translateX(0.7em); opacity: 0; } 15% { opacity: 1; } 50% { transform: translate(0, 0.03em); } 80% { opacity: 1; } 100% { transform: translateX(-0.7em); opacity: 0; } }
+@keyframes s-inr { 0% { transform: translateX(120%); opacity: 0; } 35%, 90% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+@keyframes s-inl { 0% { transform: translateX(-120%); opacity: 0; } 35%, 90% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+@keyframes s-up { 0% { transform: translateY(0.35em); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(-0.45em); opacity: 0; } }
+@keyframes s-down { 0% { transform: translateY(-0.6em); opacity: 0; } 20% { opacity: 1; } 60% { transform: translateY(0.15em); } 70% { transform: translateY(0.05em); } 80%, 92% { transform: translateY(0.15em); opacity: 1; } 100% { transform: translateY(0.15em); opacity: 0; } }
+@keyframes s-hop { from { transform: translateY(0.08em); } to { transform: translateY(-0.2em); } }
+@keyframes s-sway { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes s-shake { from { transform: translateX(-0.04em) rotate(-3deg); } to { transform: translateX(0.04em) rotate(3deg); } }
+@keyframes s-beat { from { transform: scale(0.92); } to { transform: scale(1.14); } }
+@keyframes s-spin { to { transform: rotate(1turn); } }
+@keyframes s-grow { 0% { transform: scale(0.35); } 70%, 100% { transform: scale(1.1); } }
+@keyframes s-shrink { 0% { transform: scale(1.1); } 70%, 100% { transform: scale(0.35); } }
+@keyframes s-twinkle { from { opacity: 0.35; transform: scale(0.9); } to { opacity: 1; transform: scale(1.08); } }
+@keyframes s-blink { 0%, 30% { opacity: 0; transform: scale(0.8); } 42%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes s-fade { 0%, 35% { opacity: 1; } 75%, 92% { opacity: 0.12; } 100% { opacity: 1; } }
+@keyframes s-circle { 0% { transform: translate(0.16em, 0); } 25% { transform: translate(0, 0.14em); } 50% { transform: translate(-0.16em, 0); } 75% { transform: translate(0, -0.14em); } 100% { transform: translate(0.16em, 0); } }
+@keyframes s-breathe { from { transform: scale(1); } to { transform: scale(1.05); } }
+/* painted pictures move as a whole, gently */
+.scn.pics.m-run, .scn.pics.m-back, .scn.pics.m-up, .scn.pics.m-down, .scn.pics.m-hop { animation-duration: 1.6s !important; animation-direction: alternate !important; animation-timing-function: ease-in-out !important; }
+.scn.pics.m-run { animation-name: p-run !important; } .scn.pics.m-back { animation-name: p-back !important; }
+.scn.pics.m-up { animation-name: p-up !important; } .scn.pics.m-down { animation-name: p-down !important; } .scn.pics.m-hop { animation-name: p-up !important; animation-duration: 0.6s !important; }
+.scn.pics.m-sway { animation-name: p-sway !important; animation-duration: 2s !important; }
+.scn.pics.m-shake { animation-name: p-shake !important; animation-duration: 0.22s !important; }
+.scn.pics.m-beat { animation-name: s-breathe !important; animation-duration: 0.9s !important; }
+.scn.pics.m-grow { animation-name: p-grow !important; } .scn.pics.m-shrink { animation-name: p-grow !important; animation-direction: reverse !important; }
+.scn.pics.m-spin { animation-name: p-sway !important; animation-duration: 2s !important; animation-direction: alternate !important; }
+@keyframes p-run { from { transform: translateX(-5%); } to { transform: translateX(5%); } }
+@keyframes p-back { from { transform: translateX(5%); } to { transform: translateX(-5%); } }
+@keyframes p-up { from { transform: translateY(3%); } to { transform: translateY(-5%); } }
+@keyframes p-down { from { transform: translateY(-5%); } to { transform: translateY(3%); } }
+@keyframes p-sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes p-shake { from { transform: translateX(-1%); } to { transform: translateX(1%); } }
+@keyframes p-grow { from { transform: scale(0.8); } to { transform: scale(1.04); } }
+.still .scn, .still .scn * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .scn, .scn * { animation: none !important; } .scn.pics.two img + img { display: none; } }

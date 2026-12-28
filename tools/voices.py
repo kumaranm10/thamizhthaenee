@@ -77,7 +77,7 @@ def write(out, a, sr):
         sf.write(t.name, np.concatenate([np.zeros(int(sr * 0.02)), a]), sr)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", t.name, "-ar", "24000", "-ac", "1", "-b:a", "56k", out], check=True)
 
-EXACT = {"eff.": "ˈɛf.", "eff is for fish.": "ˈɛf ɪz fɔː fˈɪʃ.", "ant.": "ɐn ˈant.", "ay.": "ˈeɪ.", "are.": "ˈɑː.", "ball.": "bˈɔl.", "ay is for apple.": "ˈeɪ ɪz fɔːɹ ˈapəl."}  # spelling misleads the engine here
+EXACT = {"per.": "pˈɜː.", "her.": "hˈɜː.", "earn.": "ˈɜːn.", "or.": "ˈɔː.", "ay em.": "ˌeɪ ˈɛm.", "eff.": "ˈɛf.", "eff is for fish.": "ˈɛf ɪz fɔː fˈɪʃ.", "ant.": "ɐn ˈant.", "ay.": "ˈeɪ.", "are.": "ˈɑː.", "ball.": "bˈɔl.", "ay is for apple.": "ˈeɪ ɪz fɔːɹ ˈapəl."}  # spelling misleads the engine here
 
 sounds = lambda t: re.sub(r"[^a-zɑ-ʯθðŋæː]", "", ph(t).replace("ˈ", "").replace("ˌ", ""))
 def same(got, want, text):
@@ -148,6 +148,13 @@ for t in D("vocabulary"):
     for w, _, m in t["words"]:
         if slug(w) not in OLD: save("english", f"word/{slug(w)}", w + ".", 0.78, quick=True)
         save("english", f"mean/{slug(w)}", m + ".", 0.88, quick=True)
+# the A2 word list: PART=0/2 and PART=1/2 share the work between two runs
+KET = [r for v in D("ket")["words"].values() for r in v]
+i0, n0 = map(int, os.environ.get("PART", "0/1").split("/"))
+for w, m, x, _ in KET[i0::n0]:
+    s = re.sub(r"[^a-z0-9]+", "-", w.lower().replace("'", "")).strip("-")
+    save("english", f"word/{s}", {"a.m.": "ay em", "p.m.": "pee em"}.get(w, w) + ".", 0.78, quick=True)
+    save("english", f"mean/{s}", m + ".", 0.88, quick=True)
 for k, items in D("grammar").items():
     for i, (q, a, _, _) in enumerate(items): save("english", f"g/{k}-{i}", q.replace("___", a), 0.86, quick=True)
 for i, (t, _) in enumerate(D("sentences")["build"]): save("english", f"build/{i}", t, 0.86, quick=True)

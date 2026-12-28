@@ -1,0 +1,327 @@
+---
+/** The word test: ten questions, and after every answer the moving picture of the right word. Missed words are kept on this device to practise. */
+import Bee from "@thaenee/ui/Bee.astro";
+import Jar from "@thaenee/play/Jar.astro";
+import Site from "@thaenee/play/Site.astro";
+import { crumbs } from "@thaenee/play/subject.ts";
+import { SUBJECT } from "../data/subject";
+import { GROUPS, SHELVES, TOTAL } from "../lib/a2";
+import "../lib/scene.css";
+---
+
+<Site subject={SUBJECT} title="Word Test with Moving Pictures" description={`Free English word test for children: ten questions from ${TOTAL.toLocaleString("en")} words in ${SHELVES.length} topics, for Primary 1 and 2, AEIS and A2 Key for Schools. After every answer you see the right word as a moving picture.`} back={{ href: "/vocabulary/", name: "Word list" }} schema={[crumbs(SUBJECT, "Word test", `${SUBJECT.url}word-test/`), { "@type": "Quiz", name: "English word test", url: `${SUBJECT.url}word-test/`, educationalLevel: "A2", about: "English vocabulary", isAccessibleForFree: true }]}>
+  <main class="page wt" id="wt">
+    <section id="choose">
+      <h1>Word test</h1>
+      <p class="lead">Ten questions. After each one you see the word as a moving picture. Which words shall we take?</p>
+      <p class="big"><button class="big-btn" type="button" data-topic="all">All words</button><button class="big-btn again" type="button" data-topic="practise" id="practise" hidden>My missed words</button></p>
+      {GROUPS.map(([name, shelves]) => (
+        <h2>{name}</h2>
+        <div class="tiles">{shelves.map((t) => <button type="button" data-topic={t.id} style={`--c:${t.colour}`}><span aria-hidden="true">{t.icon}</span>{t.name}</button>)}</div>
+      ))}
+    </section>
+
+    <section id="ask" hidden>
+      <div class="top">
+        <button type="button" class="stop" id="stop">Stop</button>
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="friends" aria-hidden="true"><div class="wbee" id="wbee"><Bee letter="" label="" /></div><Jar id="wjar" /></div>
+      </div>
+      <h2 class="q" id="q" tabindex="-1"></h2>
+      <div class="card" id="card"></div>
+    </section>
+
+    <section id="result" hidden>
+      <h2 class="q" id="score" tabindex="-1"></h2>
+      <p class="lead" id="praise"></p>
+      <p class="big"><button class="big-btn again" type="button" id="redo" hidden>Practise the missed ones</button><button class="big-btn" type="button" id="more">Ten new words</button><button class="plain" type="button" id="other">Choose other words</button></p>
+      <ul class="seen" id="seen"></ul>
+    </section>
+    <p class="lead" id="sorry" hidden>The words could not be loaded. Please check the internet and try again.</p>
+  </main>
+</Site>
+
+<style is:global>
+  .wt [hidden] { display: none !important; }
+  .wt h2 { margin: 26px 0 12px; font-size: 1.4rem; }
+  .wt .big { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 16px; margin: 0 0 10px; }
+  .wt .big-btn { min-height: 60px; font-size: 1.35rem; padding: 0 28px; }
+  .wt .big-btn.again { background: var(--deep); box-shadow: 0 7px 0 var(--deep2); }
+  .wt .plain, .wt .stop, .wt .see { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 20px; border: 3px solid var(--deep); border-radius: 99px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; line-height: 1.2; text-decoration: none; text-align: center; cursor: pointer; }
+  .wt .plain:hover, .wt .stop:hover, .wt .see:hover { background: #ffe9a8; }
+  .wt .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 12px; }
+  .wt .tiles button { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 6px 16px; border: 0; border-left: 10px solid var(--c); border-radius: 18px; background: #fff; box-shadow: 0 4px 0 rgba(11, 63, 87, 0.16); color: var(--ink); font: inherit; font-weight: 700; line-height: 1.2; text-align: left; cursor: pointer; }
+  .wt .tiles button:hover { background: #fff3cf; }
+  .wt .tiles span { font-size: 1.9rem; line-height: 1; }
+  #ask, #result { max-width: 900px; margin: 0 auto; }
+  .wt .top { display: flex; align-items: center; gap: 14px; }
+  .wt .count { margin: 0; white-space: nowrap; font-family: var(--display); font-weight: 700; font-size: 1.3rem; }
+  .wt .friends { position: relative; margin-left: auto; width: 138px; flex: none; height: 84px; }
+  .wt .friends .honey-jar { position: absolute; right: 0; bottom: 0; width: 72px; }
+  .wt .wbee { position: absolute; z-index: 1; left: 0; top: 6px; width: 78px; height: 78px; }
+  .wt .wbee .bee-svg { width: 100%; }
+  .wt .q { margin: 8px 0 14px; font-size: clamp(1.4rem, 5vw, 2rem); text-align: center; outline: none; }
+  .wt .card { padding: 14px; border-radius: 30px; background: #fff; box-shadow: 0 7px 0 rgba(11, 63, 87, 0.16); }
+  .wt .shot { display: block; width: 100%; height: clamp(170px, 34svh, 290px); border-radius: 22px; overflow: hidden; }
+  .wt .shot.small { height: clamp(150px, 27svh, 290px); }
+  .wt .shot.tiny { height: clamp(104px, 19svh, 220px); }
+  .wt .clue { margin: 14px 6px; font-size: clamp(1.25rem, 4.6vw, 1.7rem); font-weight: 700; line-height: 1.4; text-align: center; }
+  .wt .clue small { display: block; margin-top: 6px; font-size: 1.1rem; font-weight: 400; }
+  .wt .clue .gap { display: inline-block; min-width: 4em; border-bottom: 5px solid #c0366a; }
+  .wt .hear { display: inline-grid; place-items: center; width: 54px; height: 54px; margin: 0 6px; border: 0; border-radius: 50%; background: #ffd44f; box-shadow: 0 4px 0 #c98c12; cursor: pointer; vertical-align: middle; }
+  .wt .hear svg { width: 30px; }
+  .wt .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .wt .opts button { min-width: 0; min-height: 66px; padding: 8px 10px; border: 4px solid #9fd9e2; border-radius: 22px; background: #f3fcfd; color: var(--ink); font: inherit; font-weight: 700; font-size: clamp(1.1rem, 4.6vw, 1.5rem); line-height: 1.2; overflow-wrap: anywhere; cursor: pointer; }
+  .wt .opts button:hover { border-color: #ffb01f; background: #fff8e2; }
+  .wt .opts.pic button { height: clamp(130px, 25svh, 210px); padding: 0; overflow: hidden; }
+  .wt .verdict { margin: 0 0 12px; font-family: var(--display); font-weight: 700; font-size: 1.6rem; text-align: center; }
+  .wt .verdict.yes { color: #146c37; } .wt .verdict.no { color: #a83226; }
+  .wt .word { margin: 12px 0 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 8vw, 2.7rem); line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+  .wt .about { margin: 4px 0 0; font-size: 1.15rem; text-align: center; }
+  .wt .about i { display: block; font-style: normal; color: #3a5563; }
+  .wt .yours { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 14px auto 0; padding: 8px 14px 8px 8px; max-width: 460px; border-radius: 20px; background: #fdeeea; font-size: 1.05rem; line-height: 1.3; }
+  .wt .yours > span:first-child { flex: none; width: 104px; height: 78px; border-radius: 14px; overflow: hidden; }
+  .wt .onw { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; margin: 18px 0 4px; }
+  .wt .seen { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .wt .seen a { display: flex; align-items: center; gap: 12px; min-height: 96px; padding: 8px 14px 8px 8px; border-radius: 22px; border: 4px solid #8ed3a6; background: #fff; color: var(--ink); text-decoration: none; line-height: 1.3; }
+  .wt .seen a.miss { border-color: #f0a08f; }
+  .wt .seen a:hover { background: #fff8e2; }
+  .wt .seen .pic { flex: none; width: 112px; height: 84px; border-radius: 14px; overflow: hidden; }
+  .wt .seen b { display: block; font-size: 1.25rem; overflow-wrap: anywhere; }
+  .wt .seen .mark { margin-left: auto; font-size: 1.6rem; }
+  @media (max-height: 800px) and (min-width: 700px) { .wt .opts.pic { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-height: 760px) {
+    .wt .friends { width: 116px; height: 60px; } .wt .friends .honey-jar { width: 52px; } .wt .wbee { width: 58px; height: 58px; }
+    .wt .q { margin: 2px 0 8px; }
+    .wt .card { padding: 10px; }
+    .wt .clue { margin: 8px 4px; font-size: 1.25rem; }
+    .wt .opts { gap: 10px; margin-top: 10px; }
+    .wt .opts button { min-height: 58px; }
+    .wt .opts.pic button { height: clamp(110px, 22svh, 160px); }
+    .wt .verdict { margin-bottom: 6px; font-size: 1.35rem; }
+    .wt .shot { height: 26svh; } .wt .shot.small { height: 22svh; } .wt .shot.tiny { height: 15svh; }
+    .wt .word { margin-top: 6px; font-size: 1.7rem; }
+    .wt .onw { margin-top: 12px; }
+  }
+  @media (max-width: 350px) { .wt .top { gap: 8px; } .wt .top .stop { padding: 6px 14px; } .wt .friends { width: 104px; } }
+  @media (max-height: 620px) { .wt .shot.small { height: 18svh; } .wt .told .see { min-height: 44px; padding: 4px 14px; font-size: 0.95rem; } }
+  /* the way on is always in sight, even when the text is long */
+  .wt .told .onw { position: sticky; bottom: 0; z-index: 2; padding: 6px 0; border-radius: 20px; background: rgba(255, 255, 255, 0.94); }
+  .wt .told { display: flow-root; }
+  /* a phone on its side, and wide low screens: the picture on the left, the answers on the right */
+  @media (max-height: 620px) and (min-width: 600px) {
+    .wt .card.ask-side { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: center; }
+    .wt .ask-side .opts { margin-top: 0; }
+    .wt .ask-side .shot.tiny { grid-column: 1; height: 26svh; } .wt .ask-side .clue { grid-column: 1; } .wt .ask-side .opts { grid-column: 2; grid-row: 1 / span 2; }
+    .wt .told { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; align-items: center; } .wt .told .verdict, .wt .told .yours { grid-column: 1 / -1; } .wt .told .shot { height: 40svh; }
+    .wt .opts.pic { grid-template-columns: repeat(4, 1fr); }
+    .wt .friends { width: 116px; height: 60px; } .wt .friends .honey-jar { width: 52px; } .wt .wbee { width: 58px; height: 58px; }
+    .wt .q { margin: 0 0 8px; font-size: 1.3rem; }
+  }
+</style>
+
+<script>
+  import { speak, wait, calm } from "@thaenee/play/stage.ts";
+  import { cheer, fanfare, oops, pour } from "@thaenee/play/sound.ts";
+  import { muted } from "@thaenee/play/mute.ts";
+  import { loadAgain, saveAgain } from "@thaenee/play/progress.ts";
+  import { drawScene } from "../lib/scene";
+  import { slug } from "../lib/words";
+  import { question, round, written, type Question, type W } from "../lib/wordtest";
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const safe = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const LEN = 10;
+  const SAVE = "thaenee-word-test";
+  const EAR = '<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 11h6l8-7v22l-8-7H4z" fill="#5b3416"/><path d="M22 10q4 5 0 10M25 6q8 9 0 18" stroke="#5b3416" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
+  const hear = '<button type="button" class="hear" data-hear aria-label="Hear it">' + EAR + "</button>";
+  const link = (w: W) => `/vocabulary/${w.topic}/#w-${w.slug}`;
+  const key = (w: W) => `${w.topic}/${w.slug}`;
+  let all: W[] = [];
+  let topic = "all";
+  let words: W[] = [];
+  let at = 0;
+  let marks: Array<{ w: W; ok: boolean }> = [];
+  let q: Question;
+
+  const only = (id: "choose" | "ask" | "result") => (["choose", "ask", "result"] as const).forEach((x) => ($(x).hidden = x !== id));
+  /** so that a look at the word list does not end the test */
+  const keep = () => {
+    try {
+      sessionStorage.setItem(SAVE, JSON.stringify({ topic, at, words: words.map(key), marks: marks.map((m) => m.ok) }));
+    } catch {
+      /* storage is off: the test starts again */
+    }
+  };
+  async function load(): Promise<boolean> {
+    if (all.length) return true;
+    try {
+      const d = (await (await fetch("/data/a2.json")).json()) as { topics: Array<{ id: string; words: Array<[string, string, string, string]> }> };
+      all = d.topics.flatMap((t) => t.words.map(([word, mean, example, scene]) => ({ word, mean, example, scene, topic: t.id, slug: slug(word) })));
+      return true;
+    } catch {
+      $("sorry").hidden = false;
+      return false;
+    }
+  }
+  const missed = () => {
+    const ids = new Set(loadAgain());
+    return all.filter((w) => ids.has(key(w)));
+  };
+  async function start(t: string, list?: W[]) {
+    if (!(await load())) return;
+    topic = t;
+    const pool = list ?? (t === "all" ? all : t === "practise" ? missed() : all.filter((w) => w.topic === t));
+    if (!pool.length) return home();
+    words = round(pool, LEN);
+    at = 0;
+    marks = [];
+    ask();
+  }
+  function home() {
+    only("choose");
+    const n = loadAgain().length;
+    $("practise").hidden = !n;
+    $("practise").textContent = `My missed words (${n})`;
+  }
+  const fill = () => $("wjar").style.setProperty("--fill", String(marks.filter((m) => m.ok).length / Math.max(1, words.length)));
+  const count = () => ($("count").textContent = `${Math.min(at + 1, words.length)} of ${words.length}`);
+
+  function ask() {
+    only("ask");
+    keep();
+    count();
+    fill();
+    const w = words[at]!;
+    q = question(w, all, at + Math.floor(Math.random() * 2));
+    const card = $("card");
+    const picture = `<span class="shot">${drawScene(w.scene, w.slug, "A picture")}</span>`;
+    const names = `<div class="opts">${q.options.map((o, i) => `<button type="button" data-i="${i}">${safe(o.word)}</button>`).join("")}</div>`;
+    if (q.kind === "find") {
+      $("q").textContent = "Find the picture";
+      card.innerHTML = `<p class="clue">${hear}${safe(w.word)}</p><div class="opts pic">${q.options.map((o, i) => `<button type="button" data-i="${i}" aria-label="Picture ${i + 1}">${drawScene(o.scene, o.slug)}</button>`).join("")}</div>`;
+    } else if (q.kind === "picture") {
+      $("q").textContent = "Which word fits the picture?";
+      card.innerHTML = picture + names;
+    } else if (q.kind === "gap") {
+      $("q").textContent = "Which word is missing?";
+      card.innerHTML = `${written(w) ? "" : picture.replace("shot", "shot tiny")}<p class="clue">${safe(q.gap![0])}<span class="gap" aria-label="missing word">&nbsp;</span>${safe(q.gap![1])}<small>${safe(w.mean)}.</small></p>${names}`;
+    } else {
+      $("q").textContent = "Which word is it?";
+      card.innerHTML = `<p class="clue">${hear}${safe(w.mean)}.</p>${names}`;
+    }
+    card.className = `card${q.kind === "find" ? "" : " ask-side"}`;
+    card.querySelectorAll<HTMLElement>("[data-i]").forEach((b) => b.addEventListener("click", () => void answer(Number(b.dataset.i))));
+    const say = q.kind === "find" ? [`word/${w.slug}`] : q.kind === "meaning" ? [`mean/${w.slug}`] : [q.kind === "gap" ? "say-gap" : "say-whatis"];
+    card.querySelector("[data-hear]")?.addEventListener("click", () => void speak(...say));
+    void speak(...say);
+    if (at) $("q").focus({ preventScroll: true });
+    const top = $("ask").getBoundingClientRect().top;
+    if (top < 60 || top > 90) window.scrollTo({ top: window.scrollY + top - 76, behavior: "instant" });
+  }
+
+  const bee = $("wbee");
+  /** right: honey into the jar. wrong: she tumbles and is dizzy. */
+  const act = (ok: boolean) => {
+    if (calm) return;
+    if (ok) bee.animate([{ transform: "none" }, { transform: "translate(34px, -26px) rotate(-14deg)" }, { transform: "translate(52px, -30px) rotate(26deg)", offset: 0.4 }, { transform: "translate(52px, -26px) rotate(26deg)", offset: 0.75 }, { transform: "none" }], { duration: 1700, easing: "ease-in-out" });
+    else bee.animate([{ transform: "none" }, { transform: "translateY(-14px) rotate(200deg) scale(1.15)" }, { transform: "translateY(8px) rotate(520deg) scale(0.9)" }, { transform: "rotate(720deg)" }], { duration: 1200, easing: "ease-in-out" });
+  };
+
+  async function answer(i: number) {
+    const ok = i === q.right;
+    const { w } = q;
+    const chosen = q.options[i]!;
+    marks.push({ w, ok });
+    const left = loadAgain().filter((x) => x !== key(w));
+    saveAgain(ok ? left : [...left, key(w)]);
+    if (ok) {
+      cheer();
+      window.setTimeout(pour, 600);
+    } else oops();
+    act(ok);
+    fill();
+    at++;
+    keep();
+    at--;
+    const last = at + 1 >= words.length;
+    $("q").textContent = "";
+    const card = $("card");
+    card.className = "card told";
+    card.innerHTML = `<p class="verdict ${ok ? "yes" : "no"}" role="status">${ok ? "Yes, that is right!" : "Not this one. Look:"}</p>
+      <span class="shot small">${drawScene(w.scene, w.slug, w.word)}</span>
+      <div class="tell"><p class="word">${safe(w.word)}${hear}</p>
+      <p class="about">${safe(w.mean)}.<i>${safe(w.example)}</i></p>
+      <p class="onw"><button type="button" class="big-btn" id="next">${last ? "See my result" : "Next"}</button><a class="see" href="${link(w)}">See ${safe(w.word)} in the word list</a></p></div>
+      ${ok ? "" : `<p class="yours"><span>${drawScene(chosen.scene, chosen.slug, chosen.word)}</span><span>You chose <b>${safe(chosen.word)}</b>: ${safe(chosen.mean)}. <a href="${link(chosen)}">See ${safe(chosen.word)}</a></span></p>`}`;
+    const say = () => void speak(`word/${w.slug}`, `mean/${w.slug}`);
+    card.querySelector("[data-hear]")!.addEventListener("click", say);
+    $("next").addEventListener("click", () => {
+      at++;
+      if (at < words.length) ask();
+      else finish();
+    });
+    $("next").focus({ preventScroll: true });
+    await wait(ok ? 900 : 700);
+    if (!muted() && document.getElementById("next")) say();
+  }
+
+  function finish() {
+    only("result");
+    keep();
+    const good = marks.filter((m) => m.ok).length;
+    $("score").textContent = `${good} out of ${marks.length}`;
+    $("praise").textContent = good === marks.length ? "All correct! Wonderful work." : good * 2 >= marks.length ? "Well done! Tap a word to see its moving picture again." : "A good start. Look at the pictures below, then practise the missed ones.";
+    $("redo").hidden = good === marks.length;
+    $("more").textContent = topic === "practise" ? "All words" : "Ten new words";
+    $("seen").innerHTML = marks.map(({ w, ok }) => `<li><a href="${link(w)}" class="${ok ? "" : "miss"}"><span class="pic">${drawScene(w.scene, w.slug)}</span><span><b>${safe(w.word)}</b>${safe(w.mean)}.</span><span class="mark" role="img" aria-label="${ok ? "right" : "missed"}">${ok ? "✅" : "❌"}</span></a></li>`).join("");
+    if (good * 2 >= marks.length) fanfare();
+    window.scrollTo({ top: 0, behavior: "instant" });
+    $("score").focus({ preventScroll: true });
+  }
+
+  document.querySelectorAll<HTMLElement>("#choose [data-topic]").forEach((b) => b.addEventListener("click", () => void start(b.dataset.topic!)));
+  $("stop").addEventListener("click", () => {
+    void speak();
+    try {
+      sessionStorage.removeItem(SAVE);
+    } catch {
+      /* nothing kept */
+    }
+    if (marks.length) finish();
+    else home();
+  });
+  $("redo").addEventListener("click", () => void start(topic, marks.filter((m) => !m.ok).map((m) => m.w)));
+  $("more").addEventListener("click", () => void start(topic === "practise" ? "all" : topic));
+  $("other").addEventListener("click", () => {
+    home();
+    window.scrollTo({ top: 0 });
+  });
+
+  async function open() {
+    const want = decodeURIComponent(location.hash.slice(1));
+    let old: { topic: string; at: number; words: string[]; marks: boolean[] } | null = null;
+    try {
+      old = JSON.parse(sessionStorage.getItem(SAVE) ?? "null");
+    } catch {
+      /* broken: start again */
+    }
+    const back = (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type;
+    const over = old && old.marks.length >= old.words.length;
+    if (old && (back === "back_forward" || back === "reload" || (!want && !over)) && old.words.length && (await load())) {
+      const by = new Map(all.map((w) => [key(w), w]));
+      const list = old.words.map((k) => by.get(k));
+      if (list.every(Boolean)) {
+        topic = old.topic;
+        words = list as W[];
+        marks = old.marks.map((ok, i) => ({ w: words[i]!, ok }));
+        at = marks.length;
+        return at < words.length ? ask() : finish();
+      }
+    }
+    if (want && document.querySelector(`#choose [data-topic="${CSS.escape(want)}"]`)) return void start(want);
+    home();
+  }
+  void open();
+  window.addEventListener("hashchange", () => void start(decodeURIComponent(location.hash.slice(1)) || "all"));
+</script>

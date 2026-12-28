@@ -54,7 +54,7 @@ for (const site of readdirSync("sites")) {
       const [path, hash] = link.split("#");
       if (!has(path.split("?")[0])) fail(`${site}${name}: broken link ${link}`);
       // games and practice sheets read the part after # themselves (one topic only)
-      else if (hash && !/^\/(games|practice)\//.test(path) && !ids[join(dist, path, "index.html")]?.has(hash)) fail(`${site}${name}: no #${hash} on ${path}`);
+      else if (hash && !/^\/(games|practice|word-test)\//.test(path) && !ids[join(dist, path, "index.html")]?.has(hash)) fail(`${site}${name}: no #${hash} on ${path}`);
     }
   }
 }

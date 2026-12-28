@@ -4,7 +4,7 @@ import DATA from "../data/vocabulary.json";
 export type Word = [word: string, emoji: string, meaning: string];
 export interface Theme { id: string; name: string; icon: string; colour: string; words: Word[] }
 export const THEMES = DATA as unknown as Theme[];
-export const slug = (w: string) => w.toLowerCase().replaceAll(" ", "-");
+export const slug = (w: string) => w.toLowerCase().replaceAll("'", "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const theme = (id: string) => THEMES.find((t) => t.id === id)!;
 /** topics whose pictures speak for themselves */
 export const PICTURED = ["body", "clothes", "food", "home", "town", "transport", "animals", "nature", "weather", "sport", "fun", "technology", "jobs"].map(theme);

@@ -1,57 +1,74 @@
 ---
-/** One topic of the word list. Tap a card to hear the word and its meaning, tap the star when you know it. */
+/** One topic of the word list: moving pictures. Tap a card to hear the word and its meaning, tap the star when you know it. */
 import Site from "@thaenee/play/Site.astro";
 import { crumbs } from "@thaenee/play/subject.ts";
 import { SUBJECT } from "../../data/subject";
-import { hasPic, pic, PICTURED, slug, THEMES } from "../../lib/words";
-export const getStaticPaths = () => THEMES.map((t, i) => ({ params: { theme: t.id }, props: { t, next: THEMES[(i + 1) % THEMES.length]! } }));
+import { GROUPS } from "../../lib/a2";
+import { drawScene } from "../../lib/scene";
+import { PICTURED } from "../../lib/words";
+import "../../lib/scene.css";
+export const getStaticPaths = () => {
+  const all = GROUPS.flatMap(([, s]) => s);
+  return all.map((t, i) => ({ params: { theme: t.id }, props: { t, next: all[(i + 1) % all.length]! } }));
+};
 const { t, next } = Astro.props;
 const url = `${SUBJECT.url}vocabulary/${t.id}/`;
-const play = [...(PICTURED.includes(t) ? [["picture-words", "Picture Pick"], ["spell-it", "Spell It"]] : []), ["riddles", "What Is It?"]];
+const play = t.games ? [...(PICTURED.some((p) => p.id === t.id) ? [["picture-words", "Picture Pick"], ["spell-it", "Spell It"]] : []), ["riddles", "What Is It?"]] : [];
 ---
 
-<Site subject={SUBJECT} title={`${t.name}: ${t.words.length} English Words with Meanings`} description={`${t.words.length} English words about ${t.name.toLowerCase()} for children, with pictures, simple meanings and a voice: ${t.words.slice(0, 6).map((w) => w[0]).join(", ")} and more.`} back={{ href: "/vocabulary/", name: "Word list" }} schema={[crumbs(SUBJECT, t.name, url), { "@type": "DefinedTermSet", name: t.name, url, hasDefinedTerm: t.words.map((w) => ({ "@type": "DefinedTerm", name: w[0], description: w[2], url: `${url}#w-${slug(w[0])}` })) }]}>
+<Site subject={SUBJECT} title={`${t.name}: ${t.words.length} English Words with Pictures`} description={`${t.words.length} English words for children, topic ${t.name}, with moving pictures, simple meanings, examples and a voice: ${t.words.slice(0, 6).map((w) => w.word).join(", ")} and more.`} back={{ href: "/vocabulary/", name: "Word list" }} schema={[crumbs(SUBJECT, t.name, url), { "@type": "DefinedTermSet", name: t.name, url, hasDefinedTerm: t.words.map((w) => ({ "@type": "DefinedTerm", name: w.word, description: w.mean, url: `${url}#w-${w.slug}` })) }]}>
   <main class="page" style={`--c:${t.colour}`}>
     <h1><span class="emo" aria-hidden="true">{t.icon}</span> {t.name}</h1>
-    <p class="lead">Tap a word to hear it. Tap the star when you know it.</p>
-    <p class="play"><b>Play these words:</b> {play.map(([id, n]) => <a href={`/games/${id}/#${t.id}`}>{n}</a>)}<button type="button" id="hide" aria-pressed="false">Hide the words</button></p>
+    <p class="lead">Tap a picture to hear the word. Tap the star when you know it.</p>
+    <p class="play"><a class="test" href={`/word-test/#${t.id}`}>Test me on these</a>{play.map(([id, n]) => <a href={`/games/${id}/#${t.id}`}>{n}</a>)}<button type="button" id="hide" aria-pressed="false">Hide the words</button><button type="button" id="still" aria-pressed="false">Stop the pictures</button></p>
     <ul class="list" id="list">
       {t.words.map((w) => (
-        <li id={`w-${slug(w[0])}`}>
-          <button class="say-it" type="button" data-say={`word/${slug(w[0])} mean/${slug(w[0])}`}>
-            <span class="art">{hasPic(w) ? <Fragment set:html={pic(w)} /> : <i aria-hidden="true">{w[0][0]!.toUpperCase()}</i>}</span>
-            <span class="txt"><b>{w[0]}</b><span>{w[2]}</span></span>
+        <li id={`w-${w.slug}`}>
+          <button class="say-it" type="button" data-say={`word/${w.slug} mean/${w.slug}`}>
+            <span class="art" set:html={drawScene(w.scene, w.slug)} />
+            <span class="txt"><b>{w.word}</b>{w.also && <small>also: {w.also}</small>}<span>{w.mean}.</span><i>{w.example}</i></span>
           </button>
-          <button class="know" type="button" aria-pressed="false" data-word={w[0]} aria-label={`I know ${w[0]}`}>★</button>
+          <button class="know" type="button" aria-pressed="false" data-word={w.word} aria-label={`I know ${w.word}`}>★</button>
         </li>
       ))}
     </ul>
-    <p class="onward"><a class="big-btn" href={`/vocabulary/${next.id}/`}>Next: {next.name}</a></p>
+    <p class="onward"><a class="big-btn" href={`/word-test/#${t.id}`}>Test me</a> <a class="big-btn next" href={`/vocabulary/${next.id}/`}>Next: {next.name}</a></p>
   </main>
 </Site>
 
 <style>
   h1 .emo { font-size: 1.1em; }
   .play { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  .play a, .play button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 0; border-radius: 99px; background: var(--c); color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
-  .play button { background: #fff; color: var(--ink); border: 3px solid var(--c); }
+  .play a, .play button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 3px solid var(--c); border-radius: 99px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .play .test { background: var(--c); color: #fff; }
+  .play button { border-color: #9fb9c4; }
   .play button[aria-pressed="true"] { background: #ffe07a; }
-  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px; margin: 22px 0 0; padding: 0; list-style: none; }
-  .list li { position: relative; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 rgba(11, 63, 87, 0.16); scroll-margin-top: 90px; }
-  .list li:target { outline: 5px solid #ffb01f; }
-  .say-it { display: flex; align-items: center; gap: 14px; width: 100%; height: 100%; min-height: 104px; padding: 10px 62px 10px 12px; border: 0; border-radius: 24px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  .art { flex: none; display: grid; place-items: center; width: 82px; height: 82px; border-radius: 20px; background: #e6f8f7; }
-  .art :global(.emo) { font-size: 3.2rem; line-height: 1; }
-  .art :global(svg) { display: block; width: 78px; }
-  .art i { font-style: normal; font-size: 2.6rem; font-weight: 700; color: var(--c); }
-  .txt { display: block; line-height: 1.3; }
-  .txt b { display: block; font-size: 1.4rem; }
-  .know { position: absolute; right: 8px; top: 8px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: none; color: #6b8894; font-size: 1.9rem; line-height: 1; cursor: pointer; -webkit-text-stroke: 1px #51707d; }
+  .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 16px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .list li { position: relative; border-radius: 24px; background: #fff; box-shadow: 0 5px 0 rgba(11, 63, 87, 0.16); scroll-margin-top: 78px; content-visibility: auto; contain-intrinsic-size: auto 300px; }
+  .list li:target { outline: 6px solid #ffb01f; }
+  .say-it { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 8px 8px 14px; border: 0; border-radius: 24px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .art { flex: none; display: block; width: 100%; height: 168px; border-radius: 18px; overflow: hidden; }
+  .txt { display: block; padding: 10px 8px 0; line-height: 1.35; }
+  .txt b { display: block; font-size: 1.5rem; line-height: 1.2; overflow-wrap: anywhere; }
+  .txt small { display: block; font-size: 0.95rem; color: #3a5563; }
+  .txt i { display: block; margin-top: 6px; padding-left: 10px; border-left: 4px solid var(--c); font-style: normal; color: #3a5563; }
+  .know { position: absolute; right: 12px; top: 12px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.86); color: #6b8894; font-size: 1.9rem; line-height: 1; cursor: pointer; -webkit-text-stroke: 1px #51707d; }
   .know[aria-pressed="true"] { color: #ffb01f; -webkit-text-stroke-color: #a86a00; }
   .list.hide .txt b { color: transparent; background: #dfeaee; border-radius: 10px; width: fit-content; min-width: 3em; }
+  .list.hide .txt i { visibility: hidden; }
   .list.hide .say-it.open .txt b { color: inherit; background: none; }
-  .onward { margin: 30px 0 0; text-align: center; }
-  .onward .big-btn { font-size: 1.3rem; padding: 0 28px; }
+  .list.hide .say-it.open .txt i { visibility: visible; }
+  .onward { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 30px 0 0; }
+  .onward .big-btn { font-size: 1.3rem; padding: 0 28px; text-align: center; }
+  .onward .next { background: var(--deep); box-shadow: 0 7px 0 var(--deep2); }
+  @media (max-width: 540px) {
+    .list li { contain-intrinsic-size: auto 170px; }
+    .say-it { flex-direction: row; align-items: center; padding: 8px; }
+    .art { width: 42%; height: 128px; }
+    .txt { flex: 1; min-width: 0; padding: 4px 6px 4px 12px; }
+    .txt b { font-size: 1.35rem; }
+    .know { left: 10px; right: auto; top: 10px; width: 44px; height: 44px; }
+  }
 </style>
 
 <script>
@@ -74,11 +91,24 @@ const play = [...(PICTURED.includes(t) ? [["picture-words", "Picture Pick"], ["s
       if (on) s.animate([{ scale: "1" }, { scale: "1.6" }, { scale: "1" }], { duration: 350 });
     });
   });
-  const hide = document.getElementById("hide")!;
-  hide.addEventListener("click", () => {
-    const on = document.getElementById("list")!.classList.toggle("hide");
-    hide.setAttribute("aria-pressed", String(on));
-    hide.textContent = on ? "Show the words" : "Hide the words";
-    document.querySelectorAll(".say-it.open").forEach((b) => b.classList.remove("open"));
-  });
+  const list = document.getElementById("list")!;
+  const toggle = (id: string, cls: string, off: string, onText: string, then?: () => void) => {
+    const b = document.getElementById(id)!;
+    b.addEventListener("click", () => {
+      const on = list.classList.toggle(cls);
+      b.setAttribute("aria-pressed", String(on));
+      b.textContent = on ? onText : off;
+      then?.();
+    });
+  };
+  toggle("hide", "hide", "Hide the words", "Show the words", () => document.querySelectorAll(".say-it.open").forEach((b) => b.classList.remove("open")));
+  toggle("still", "still", "Stop the pictures", "Move the pictures");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.getElementById("still")!.hidden = true;
+  // cards out of sight have no height yet: go to the right one again once those above are known
+  const jump = () => {
+    const e = location.hash.startsWith("#w-") && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (e) [0, 150, 500].forEach((t) => setTimeout(() => e.scrollIntoView({ block: innerHeight < 500 ? "start" : "center" }), t));
+  };
+  jump();
+  window.addEventListener("hashchange", jump);
 </script>

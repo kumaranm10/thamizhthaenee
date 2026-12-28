@@ -30,7 +30,7 @@ export const TOPICS: Topic[] = [
     ],
   },
   {
-    id: "vocabulary", name: "More Words", text: "490 words in 22 topics", colour: "#a21caf", icon: T("🔤", 50),
+    id: "vocabulary", name: "More Words", text: "1,755 words in 41 topics", colour: "#a21caf", icon: T("🔤", 50),
     can: ["name things at home, at school and in town", "understand a word from its meaning", "say the opposite", "spell everyday words"],
     ideas: [
       ["Learn words in families", "Words about one topic stick together. Learn plate, spoon and bowl on the same day, at the table.", row("plate", "spoon", "bowl")],
