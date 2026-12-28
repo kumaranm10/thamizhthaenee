@@ -4,6 +4,8 @@ import { dice, type Dice } from "./random.ts";
 
 export const INK = "#1b1330";
 export const GREY = "#a9b0bd";
+/** the one line at the top of every page; no other credit is printed or asked for */
+export const BRAND = "Thamizh Thaenee  ·  Free to use";
 export const PALE = "#dfe3ea";
 export const EDGE = 42;
 export const TOP = 104;
@@ -17,6 +19,7 @@ export class Book extends Paper {
   /** a new page with its head and foot; `cells` honey cells to colour for right answers */
   sheet(cells = 0): void {
     this.page();
+    this.text(BRAND, W / 2, 28, 10, { face: "b", at: "mid" });
     this.text(this.title, EDGE, 54, 19, { face: "b" });
     this.text("Name", 330, 54, 11);
     this.line(362, 55, W - EDGE, 55, INK, 0.8);
@@ -29,8 +32,7 @@ export class Book extends Paper {
       const r = rows > 1 ? 8 : 10;
       for (let i = 0; i < cells; i++) this.hex(300 + (i % per) * r * 2.15, (rows > 1 ? 759 : 768) + Math.floor(i / per) * 18, r);
     }
-    this.text("thamizhthaenee.com", EDGE, H - 30, 9, { face: "b" });
-    this.text(`Free to print, copy and share (CC BY 4.0)  ·  ${this.site}  ·  Sheet ${this.seed}  ·  Page ${this.pages.length}`, W - EDGE, H - 30, 9, { at: "right" });
+    this.text(`Sheet ${this.seed}  ·  Page ${this.pages.length}`, W - EDGE, H - 30, 9, { at: "right" });
   }
   hex(x: number, y: number, r: number): void {
     const p = Array.from({ length: 6 }, (_, i) => `${(x + r * Math.sin((i * Math.PI) / 3)).toFixed(2)} ${(y - r * Math.cos((i * Math.PI) / 3)).toFixed(2)}`);
@@ -44,10 +46,10 @@ export class Book extends Paper {
     const room = () => {
       if (y < 760) return;
       this.page();
+      this.text(BRAND, W / 2, 28, 10, { face: "b", at: "mid" });
       this.text(`Answers: ${this.title}`, EDGE, 54, 19, { face: "b" });
       this.text(`Sheet ${this.seed}`, W - EDGE, 54, 11, { at: "right" });
       this.line(EDGE, 66, W - EDGE, 66, INK, 1.6);
-      this.text("thamizhthaenee.com", EDGE, H - 30, 9, { face: "b" });
       y = 90;
     };
     this.answers.forEach((list, p) => {

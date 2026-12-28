@@ -19,12 +19,13 @@ export class TamilBook extends Paper {
   }
   sheet(): void {
     this.page();
+    const f = WORDS["தமிழ் தேனீ · இலவசம்"][0] as number;
+    this.say("தமிழ் தேனீ · இலவசம்", (W - f * 0.011) / 2, 30, 11);
     this.say(this.heading, EDGE, 58, 21);
     const n = this.say("பெயர்:", 340, 58, 12);
     this.line(346 + n, 59, W - EDGE, 59, INK, 0.8);
     this.line(EDGE, 76, W - EDGE, 76, INK, 1.6);
-    this.text("tamil.thamizhthaenee.com", EDGE, H - 30, 9, { face: "b" });
-    this.text(`Free to print, copy and share (CC BY 4.0)  ·  ${this.pages.length}`, W - EDGE, H - 30, 9, { at: "right" });
+    this.text(`${this.pages.length}`, W - EDGE, H - 30, 9, { at: "right" });
   }
   letter(s: Stroke, x: number, y: number, w: number, h: number, look: "model" | "trace" | "light"): void {
     const pts = s.strokes.flat();

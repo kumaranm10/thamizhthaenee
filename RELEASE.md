@@ -23,7 +23,7 @@
 
 ## After
 - Ads: apply to AdSense once the site is live. Ad slots stay off until the three `PUBLIC_AD*`
-  build variables are set. Home and other content pages only; game and study pages never have them.
+  build variables are set. Articles for parents only; home, game and study pages never have them.
 - To undo a bad release: Cloudflare > the Worker > Deployments > roll back.
 
 ## Before AdSense
@@ -32,6 +32,6 @@
       then fill in `CONTACT_EMAIL` in `packages/catalog/index.ts`
 - [ ] Kumaran: read and approve About, Contact, Terms and Privacy (`sites/home/src/pages/`)
 - [ ] Kumaran: read and approve the Science words (`sites/science/src/data/shows.json`, `quiz.json`, `topics.ts`)
-- [ ] Kumaran: approve the workbook texts and the licence CC BY 4.0 for the PDF workbooks (Terms page)
+- [ ] Kumaran: approve the workbook texts (free to use, no credit needed)
 - [ ] Before ads: a wider Content-Security-Policy for the reading pages only (`_headers`)
 - [ ] Cloudflare: "Always Use HTTPS" on for the domain

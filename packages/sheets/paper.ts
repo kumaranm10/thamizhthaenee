@@ -111,7 +111,7 @@ export class Paper {
     const codes = (s: string, f: Face) => [...s].map((c) => { const m = code[f]; if (!m.has(c)) m.set(c, m.size + 1); return m.get(c)!.toString(16).padStart(2, "0"); }).join("");
     put("<< /Type /Catalog /Pages 2 0 R /Lang " + `(${this.lang}) /ViewerPreferences << /DisplayDocTitle true >> >>`);
     put(""); // 2: the list of pages
-    put(`<< /Title ${hex(this.title)} /Author ${hex("Thamizh Thaenee, thamizhthaenee.com")} /Subject ${hex("Free workbook. Licence: CC BY 4.0, creativecommons.org/licenses/by/4.0")} /Creator ${hex("thamizhthaenee.com")} >>`);
+    put(`<< /Title ${hex(this.title)} /Author ${hex("Thamizh Thaenee")} /Subject ${hex("Free to use")} /Creator ${hex("thamizhthaenee.com")} >>`);
     put(""); // 4: fonts and colours for all pages
     const kids: number[] = [];
     for (const ops of this.pages) {

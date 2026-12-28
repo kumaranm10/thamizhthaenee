@@ -24,7 +24,7 @@ for name, f in (("r", "Regular"), ("b", "Bold")):
         g = gs[cm[ord(c)]]; pen = Pen(gs, k); g.draw(pen); out[name][c] = [round(g.width * k), "".join(pen.o)]
 json.dump(out, open("packages/sheets/font.json", "w"), ensure_ascii=False, separators=(",", ":"))
 
-WORDS = ["எழுத்துப் பயிற்சி", "பெயர்:", "நாள்:", "உயிர் எழுத்துக்கள்", "மெய் எழுத்துக்கள்", "எல்லா எழுத்துக்களும்"]
+WORDS = ["எழுத்துப் பயிற்சி", "பெயர்:", "நாள்:", "உயிர் எழுத்துக்கள்", "மெய் எழுத்துக்கள்", "எல்லா எழுத்துக்களும்", "தமிழ் தேனீ · இலவசம்"]
 t = instancer.instantiateVariableFont(TTFont("sites/tamil/public/fonts/NotoSansTamil.woff2"), {"wght": 700}); t.flavor = None; t.save("/tmp/tamil-bold.ttf")
 font = hb.Font(hb.Face(hb.Blob.from_file_path("/tmp/tamil-bold.ttf"))); t = TTFont("/tmp/tamil-bold.ttf"); k = 1000 / t["head"].unitsPerEm; gs = t.getGlyphSet(); order = t.getGlyphOrder(); ta = {}
 for w in WORDS:
