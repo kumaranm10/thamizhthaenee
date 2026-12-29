@@ -34,6 +34,9 @@ export function combine(mei: Letter, uyir: Letter): string {
   return baseConsonant(mei) + sign;
 }
 
+/** The voice clip of a joined letter: mei_k + uyir_aa -> um_k_aa.mp3 (கா). */
+export const joinedClip = (mei: Letter, uyir: Letter): string => `/audio/um_${mei.id.slice(4)}_${uyir.id.slice(5)}.mp3`;
+
 /** Fisher-Yates shuffle with an injectable random source (for tests). */
 export function shuffle<T>(items: readonly T[], rand: () => number = Math.random): T[] {
   const out = items.slice();

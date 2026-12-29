@@ -29,6 +29,19 @@ export function playClip(src: string | null): Promise<void> {
   return el.play().catch(() => undefined);
 }
 
+/** Play a clip and wait until it has been heard to the end (or was stopped, muted or cannot play). */
+export async function playWhole(src: string | null, most = 3000): Promise<void> {
+  if (!src || muted()) return;
+  await playClip(src);
+  const el = cache.get(src)!;
+  if (el.paused) return;
+  await new Promise<void>((done) => {
+    const end = () => (window.clearTimeout(id), el.removeEventListener("ended", end), el.removeEventListener("pause", end), done());
+    const id = window.setTimeout(end, most);
+    el.addEventListener("ended", end), el.addEventListener("pause", end);
+  });
+}
+
 function tone(freq: number, start: number, dur: number, type: OscillatorType, gain: number): void {
   if (muted()) return;
   if (!ctx) ctx = new AudioContext();

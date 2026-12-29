@@ -10,7 +10,7 @@ const schema = [{ "@type": "LearningResource", name: "How Tamil letters join", d
   <p class="hint">க் + ஆ = கா. சேர்த்துப் பார்! <span lang="en" class="en">Pick two letters and join them.</span></p>
   <section class="joiner" id="joiner">
     <div class="screen" id="screen"><canvas id="show" role="img" aria-label="க் + அ = க"></canvas></div>
-    <p class="line" id="line" aria-live="polite">க் + அ = க</p>
+    <p class="sr-only" id="line" aria-live="polite">க் + அ = க</p>
     <div class="go-row">
       <button type="button" id="prev" aria-label="பின்னால்"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M26 8L12 20l14 12" /></svg></button>
       <button type="button" id="join" class="mid" aria-label="சேர்"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="f" d="M13 8l20 12-20 12z" /></svg></button>
@@ -25,10 +25,10 @@ const schema = [{ "@type": "LearningResource", name: "How Tamil letters join", d
 <style>
   h1 { margin: 8px 0 0; font-size: clamp(1.7rem, 7vw, 2.8rem); line-height: 1.25; }
   .joiner { scroll-margin-top: 72px; max-width: 900px; margin: 0 auto; padding: 12px; border-radius: 32px; background: #0c5b3f; }
-  .screen { position: relative; aspect-ratio: 16 / 10; max-height: 46svh; width: 100%; overflow: hidden; border-radius: 24px; background: linear-gradient(#064a3a, #4fbf86); }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+  .screen { position: relative; aspect-ratio: 1; max-height: min(58svh, 560px); width: 100%; overflow: hidden; border-radius: 24px; background: linear-gradient(#064a3a, #4fbf86); }
   .screen canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .line { margin: 10px 0; padding: 2px 12px; border-radius: 18px; background: #fff; color: #17324a; font: 700 clamp(1.6rem, 6vw, 2.4rem)/1.6 var(--display); text-align: center; }
-  .go-row { display: flex; justify-content: center; gap: 16px; margin-bottom: 12px; }
+  .go-row { display: flex; justify-content: center; gap: 16px; margin: 12px 0; }
   .go-row button { display: grid; place-items: center; width: 60px; height: 60px; border: 0; border-radius: 50%; background: #fff; cursor: pointer; }
   .go-row .mid { width: 74px; height: 74px; background: #ffd44f; }
   .go-row svg { width: 36px; fill: none; stroke: #17324a; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
@@ -44,9 +44,9 @@ const schema = [{ "@type": "LearningResource", name: "How Tamil letters join", d
   import { board } from "@thaenee/play/solid/solid.ts";
   import { CONSONANTS, VOWELS } from "../data/letters";
   import { reducedMotion } from "@thaenee/play/fx.ts";
-  import { playClip } from "../lib/sound";
+  import { playWhole } from "../lib/sound";
   import { joining } from "../lib/join";
-  import { combine } from "../lib/tamil";
+  import { combine, joinedClip } from "../lib/tamil";
   const $ = (id: string) => document.getElementById(id)!;
   let m = 0, u = 0, turn = 0;
   const three = (): [string, string, string] => [CONSONANTS[m]!.char, VOWELS[u]!.char, combine(CONSONANTS[m]!, VOWELS[u]!)];
@@ -55,21 +55,24 @@ const schema = [{ "@type": "LearningResource", name: "How Tamil letters join", d
   view.show(1, true);
   void document.fonts.ready.then(() => view.again());
   const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-  /** the two letters stand apart and are read out, then they join */
+  /** the two letters stand apart and are read out, then they join and the new letter is read out */
   async function join() {
     const me = ++turn, [a, b, c] = three();
     if ($("screen").getBoundingClientRect().top < 40) $("joiner").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); // on a small screen the board may be out of sight
     view.show(0, true);
     $("line").textContent = `${a} + ${b}`;
     for (const [id, i] of [["mei", m], ["uyir", u]] as const) $(id).querySelectorAll("button").forEach((x, n) => x.setAttribute("aria-pressed", String(n === i)));
-    await Promise.race([playClip(CONSONANTS[m]!.audio), wait(2500)]);
+    await playWhole(CONSONANTS[m]!.audio);
     if (me !== turn) return;
-    await wait(200);
-    await Promise.race([playClip(VOWELS[u]!.audio), wait(2500)]);
+    await wait(250);
+    await playWhole(VOWELS[u]!.audio);
+    await wait(250);
     if (me !== turn) return;
     view.show(1);
     $("line").textContent = `${a} + ${b} = ${c}`;
     $("show").setAttribute("aria-label", `${a} + ${b} = ${c}`);
+    await wait(calm ? 300 : 1200); // the new letter is on its stand now
+    if (me === turn) await playWhole(joinedClip(CONSONANTS[m]!, VOWELS[u]!));
   }
   $("join").addEventListener("click", () => void join());
   const step = (d: number) => { u = (u + d + VOWELS.length) % VOWELS.length; void join(); };

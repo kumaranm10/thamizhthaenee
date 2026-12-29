@@ -128,7 +128,7 @@ const game = GAMES.find((g) => g.id === "make-a-letter")!;
 
 <script>
   import { CONSONANTS, VOWELS, type Letter } from "../../data/letters";
-  import { combine, pickOptions, shuffle } from "../../lib/tamil";
+  import { combine, joinedClip, pickOptions, shuffle } from "../../lib/tamil";
   import { playClip, cheer, oops, fanfare } from "../../lib/sound";
   import { honeyReward, funnySting, resetHoney, honeySettled, isJarFull } from "../../lib/thenee";
   import { showEarnedJar } from "../../lib/pantry";
@@ -286,6 +286,8 @@ const game = GAMES.find((g) => g.id === "make-a-letter")!;
       honeyReward(score); // every letter opens a flower; first tries fill the jar on the shelf
       feedback.textContent = `அருமை! ${chosen.mei.char} + ${chosen.uyir.char} = ${made}`;
       feedback.className = "feedback good";
+      const clip = joinedClip(chosen.mei, chosen.uyir);
+      window.setTimeout(() => void playClip(clip), 700); // after the cheer: the new letter is read out
       round++;
       window.setTimeout(nextRound, 2300);
     } else {

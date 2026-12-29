@@ -120,7 +120,9 @@ site map read all of them through `sites/home/src/data/all.ts`, so a new subject
 
 ## Voices
 
-English, Maths and Science clips are made for free with `tools/voices.py` (Kokoro, voice `bf_isabella`); it only makes missing ones, and a speech recogniser checks each. Kokoro cannot say a single letter sound ("sss"), so clips say "S is for sun"; never add bare sounds from it. Tamil clips come from ElevenLabs. A test fails if a game asks for a clip that is not there.
+English, Maths and Science clips are made for free with `tools/voices.py` (Kokoro, voice `bf_isabella`); it only makes missing ones, and a speech recogniser checks each. Kokoro cannot say a single letter sound ("sss"), so clips say "S is for sun"; never add bare sounds from it. Tamil clips come from ElevenLabs. A test fails if a game asks for a clip that is not there. The 216 joined letters are `um_<mei>_<uyir>.mp3` (`joinedClip()` in `sites/tamil/src/lib/tamil.ts`); long vowels are slowed a little so the child hears short and long.
+
+The join page reads from top to bottom: letter + letter, then =, then the new letter (Kumaran's decision, 29 December 2026).
 
 ## Screens
 

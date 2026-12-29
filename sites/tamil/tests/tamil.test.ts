@@ -1,6 +1,7 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { CONSONANTS, LETTERS, VOWELS } from "../src/data/letters";
-import { combine, pickOptions, shuffle, VOWEL_SIGNS } from "../src/lib/tamil";
+import { combine, joinedClip, pickOptions, shuffle, VOWEL_SIGNS } from "../src/lib/tamil";
 
 const byChar = (c: string) => {
   const l = LETTERS.find((x) => x.char === c);
@@ -61,4 +62,10 @@ describe("shuffle and options", () => {
       expect(new Set(opts).size).toBe(4);
     }
   });
+});
+
+it("every one of the 216 joined letters has its own voice clip", () => {
+  const clips = CONSONANTS.flatMap((c) => VOWELS.map((v) => joinedClip(c, v)));
+  expect(new Set(clips).size).toBe(216);
+  expect(clips.filter((c) => !existsSync(new URL(`../public${c}`, import.meta.url)))).toEqual([]);
 });
