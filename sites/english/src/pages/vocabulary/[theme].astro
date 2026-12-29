@@ -26,7 +26,7 @@ const play = t.games ? [...(PICTURED.some((p) => p.id === t.id) ? [["picture-wor
         <li id={`w-${w.slug}`}>
           <button class="say-it" type="button" data-say={`word/${w.slug} mean/${w.slug}`}>
             <span class="art" set:html={drawScene(w.scene, w.slug)} />
-            <span class="txt"><b>{w.word}</b>{w.also && <small>also: {w.also}</small>}<span>{w.mean}.</span><i>{w.example}</i></span>
+            <span class="txt"><b style={Math.max(...w.word.split(/[ -]/).map((x) => x.length)) > 9 ? "font-size:1.18rem;overflow-wrap:normal" : undefined}>{w.word}</b>{w.also && <small>also: {w.also}</small>}<span>{w.mean}.</span><i>{w.example}</i></span>
           </button>
           <button class="know" type="button" aria-pressed="false" data-word={w.word} aria-label={`I know ${w.word}`}>★</button>
         </li>
