@@ -53,6 +53,7 @@ export function shop(id: string): void {
       ask();
     },
     ask,
+    long: () => true,
     guide: () => {
       const left = goal - total();
       if (left <= 0) return left ? null : { from: $("okay") };
@@ -145,6 +146,7 @@ export function setClock(id: string): void {
       ask();
     },
     ask,
+    long: () => true,
     guide: () => {
       const d = (((gh % 12) * 60 + gm - now) % 720 + 720) % 720;
       const b = d === 0 ? $("okay") : answers.querySelector(`[data-d="${d >= 60 ? 60 : d >= 5 ? 5 : 1}"]`);
@@ -197,6 +199,7 @@ export function share(id: string): void {
       ask();
     },
     ask,
+    long: () => true,
     guide: () => {
       const e = dealt < p * each ? $("heap") : answers.querySelector("[data-ok]");
       return e ? { from: e } : null;

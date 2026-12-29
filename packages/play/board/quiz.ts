@@ -4,6 +4,7 @@ import { cheer } from "../sound";
 import { restBee } from "./place";
 import { fitBoard } from "./fit";
 import { fitText } from "../fx";
+import { MANY_WORDS } from "../hint";
 
 export interface Q {
   /** the game to practise when this goes wrong */
@@ -27,6 +28,9 @@ export interface Q {
   rows?: boolean;
 }
 
+/** games where a child reads a text, listens to a message or works something out, however few words stand on the board */
+const LONG_GAMES = new Set(["short-stories", "missing-words", "listen-note", "signs", "stories", "how-long", "coins", "graph"]);
+
 export function quiz(id: string, rounds: number, make: (n: number) => Q, test = false): void {
   const board = $("board");
   const answers = $("answers");
@@ -37,6 +41,7 @@ export function quiz(id: string, rounds: number, make: (n: number) => Q, test = 
     id,
     rounds,
     patient: true,
+    long: () => test || LONG_GAMES.has(id) || (board.textContent + " " + q.text + " " + q.options.join(" ")).replace(/<[^>]*>/g, " ").trim().split(/\s+/).length > MANY_WORDS,
     start: () => undefined,
     round(n) {
       if (n === 0) results = [];

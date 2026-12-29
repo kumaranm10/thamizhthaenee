@@ -4,7 +4,7 @@
  */
 import { muted } from "./mute.ts";
 import { confetti, reducedMotion } from "./fx";
-import { startGuide, type Move } from "./hint";
+import { LONG, SHORT, startGuide, type Move } from "./hint";
 import { addJar } from "./progress";
 import { restTime } from "./rest";
 import { boing, buzz, cheer, fanfare, oops, pour, squeak } from "./sound";
@@ -146,10 +146,12 @@ export interface GameSpec {
   ask: () => void;
   /** where the little hand points, null while busy */
   guide?: () => Move | null;
-  /** a hint that does not give the answer away: in adding and taking away, after 20 quiet seconds */
+  /** a hint that does not give the answer away: it comes before the hand */
   hint?: () => void;
-  /** a question to think about: no hand at the start, first the hint, then the hand */
+  /** a question to think about: the move is not shown at the start */
   patient?: boolean;
+  /** much to read, write or work out in this round: the help waits LONG, not SHORT */
+  long?: () => boolean;
   /** once, after Play is pressed */
   start?: () => void;
   /** once, when the last round is over, before the card with the jar */
@@ -187,13 +189,12 @@ export function game(spec: GameSpec): Stage {
   let act = 0; // a newer flight of the bee ends an older one
   let home = { x: bee.offsetWidth / 2, y: bee.offsetHeight / 2 };
   const patient = spec.patient || "patient" in world.dataset;
-  const HINT = 20000;
   const quiet = () => { since = performance.now(); };
   for (const k of ["pointerdown", "keydown"]) document.addEventListener(k, quiet, true);
   document.addEventListener("visibilitychange", quiet);
-  /** first a hint, and only after 20 more seconds the hand that points at the answer */
+  /** after a long quiet time a hint, and only a minute later the hand that points at the answer; a touch starts the time again */
   const mayPoint = () => {
-    if (busy || performance.now() - since < HINT) return false;
+    if (busy || performance.now() - since < (hinted && spec.hint ? 60_000 : spec.long?.() ? LONG : SHORT)) return false;
     if (!hinted) {
       hinted = true;
       quiet();

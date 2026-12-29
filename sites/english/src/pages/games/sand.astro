@@ -39,7 +39,7 @@ import { SCENES } from "../../data/art";
 import { $, calm, game, speak, wait } from "@thaenee/play/stage.ts";
   import { ABC, DOTS } from "@thaenee/play/abc.ts";
   import { loop } from "@thaenee/play/fx.ts";
-  import { HAND } from "@thaenee/play/hint.ts";
+  import { HAND, SHORT } from "@thaenee/play/hint.ts";
   import { loadDone, saveDone } from "@thaenee/play/progress.ts";
   import { boing, squish } from "@thaenee/play/sound.ts";
   import { Tracer, type Pt } from "@thaenee/play/trace.ts";
@@ -73,6 +73,8 @@ import { $, calm, game, speak, wait } from "@thaenee/play/stage.ts";
   let last: Pt = [0, 0];
   let strays = 0;
   let idle = -0.8;
+  let shown = false; // the way has been shown for this letter
+  let quiet = performance.now(); // the last touch
   const asked = ABC[location.hash.slice(1)] ? location.hash.slice(1) : "";
   /** the letter `by` places on, round the corner from z to a */
   const along = (by: number) => AZ[(AZ.indexOf(letter) + by + 26) % 26]!;
@@ -113,6 +115,8 @@ import { $, calm, game, speak, wait } from "@thaenee/play/stage.ts";
       slate.setAttribute("viewBox", `0 ${tall ? 0 : 34} 100 ${(tail ? 152 : 112) - (tall ? 0 : 34)}`);
       slate.setAttribute("aria-label", `Letter ${letter}`);
       strays = 0;
+      shown = false;
+      quiet = performance.now();
       g.letter(letter);
       begin(0);
       row();
@@ -226,7 +230,7 @@ import { $, calm, game, speak, wait } from "@thaenee/play/stage.ts";
   slate.addEventListener("pointerdown", (e) => {
     if (g.busy || !e.isPrimary) return;
     slate.setPointerCapture(e.pointerId);
-    down = true;
+    down = shown = true;
     hand.style.opacity = "0";
     last = local(e);
     const was = k;
@@ -247,12 +251,13 @@ import { $, calm, game, speak, wait } from "@thaenee/play/stage.ts";
   });
   const up = () => {
     down = on = false;
-    idle = -2.5;
+    quiet = performance.now();
+    idle = -0.4;
   };
   slate.addEventListener("pointerup", up);
   slate.addEventListener("pointercancel", up);
 
-  // the little hand shows the way whenever nothing happens
+  // the little hand shows the way once for every letter, and again only after a long quiet time
   const hand = document.createElement("div");
   hand.className = "guide-hand";
   hand.innerHTML = HAND;
@@ -272,7 +277,7 @@ import { $, calm, game, speak, wait } from "@thaenee/play/stage.ts";
     const bee = $("bee");
     bee.style.transitionDuration = "0s";
     bee.style.transform = `translate(${pos[0] + s * 0.25}px, ${pos[1] - s * 1.35 - bee.offsetHeight * 0.75}px)`;
-    if (g.busy || down) return;
+    if (g.busy || down || (shown && performance.now() - quiet < SHORT)) return;
     idle += dt;
     if (idle < 0) return;
     const p = paths[k];
@@ -281,7 +286,7 @@ import { $, calm, game, speak, wait } from "@thaenee/play/stage.ts";
     const t = !p || calm ? h : p[Math.min(p.length - 1, Math.round(tracer.i + (p.length - 1 - tracer.i) * q))]!;
     hand.style.transform = `translate(${t[0] * m.a + m.e - 26}px, ${t[1] * m.d + m.f - 2}px)`;
     hand.style.opacity = idle > T + 0.3 ? "0" : String(Math.min(1, idle * 5));
-    if (idle > T + 0.3) idle = -1.5;
+    if (idle > T + 0.3) (idle = -1.5), (shown = true);
   });
   void KEY;
 </script>

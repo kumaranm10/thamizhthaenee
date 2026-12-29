@@ -5,7 +5,7 @@ import { SUBJECT } from "../src/data/subject";
 import { TOPICS } from "../src/data/topics";
 import { GROUPS, SHELVES, TOTAL } from "../src/lib/a2";
 import { drawScene, painted, parts } from "../src/lib/scene";
-import { THEMES } from "../src/lib/words";
+import { slug, THEMES } from "../src/lib/words";
 import { gapOf, question, showable, tooClose, type W } from "../src/lib/wordtest";
 
 const file = (p: string) => existsSync(new URL(`../public/${p}`, import.meta.url));
@@ -70,5 +70,20 @@ describe("the word test", () => {
     const w = { word: "sun", example: "The sun is hot." } as W;
     expect(gapOf(w)).toEqual(["The ", " is hot."]);
     expect(gapOf({ ...w, example: "The sunny day." })).toBeUndefined();
+  });
+});
+
+describe("pictures that tell the truth", () => {
+  it("has the painted picture for every word that shows one in the games", () => {
+    const missing = THEMES.flatMap((t) => t.words).filter((w) => w[1] === "P" && !file(`images/words/${slug(w[0])}-1.webp`));
+    expect(missing).toEqual([]);
+  });
+  it("never uses these signs, which show something else", () => {
+    // a sponge is no eraser, a dress no skirt, a ladder no stairs, and signs newer than 2020 are empty boxes on older phones
+    const wrong: Record<string, RegExp> = { mug: /☕/u, skirt: /👗/u, stairs: /🪜/u, eraser: /🧽/u, rubber: /🧽/u, sugar: /🍚/u, stomach: /🤰/u, gate: /🚧/u, bottle: /🍾/u, twins: /👯/u, whole: /🍕/u };
+    for (const w of all) {
+      if (wrong[w.word]) expect(w.scene, w.word).not.toMatch(wrong[w.word]!);
+      expect(w.scene, w.word).not.toMatch(/[\u{1fae0}-\u{1faff}\u{1fa75}-\u{1fa77}\u{1fa87}-\u{1fa88}\u{1f6dc}-\u{1f6df}\u{1faa9}-\u{1faac}\u{1fab7}-\u{1fabb}\u{1fabd}\u{1fabf}\u{1fac3}-\u{1fac5}\u{1face}-\u{1facf}\u{1fad7}-\u{1fadb}]/u);
+    }
   });
 });

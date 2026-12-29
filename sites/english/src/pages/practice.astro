@@ -82,7 +82,7 @@ const KINDS = [["words", "Words and meanings"], ["spelling", "Spelling"], ["oppo
       return { how: `${t.icon} ${t.name}. Write the word from the box next to its meaning.`, body: `<p class="bank">${shuffle(list).map((w) => `<span>${w[0]}</span>`).join("")}</p>${ol(list.map((w) => `${w[2]}: <u></u>`))}`, key: ol(list.map((w) => `<b>${w[0]}</b>: ${w[2]}`)) };
     },
     spelling: () => {
-      const list = some(PICTURED.flatMap((t) => t.words.filter((w) => hasPic(w) && /^[a-z]{3,8}$/.test(w[0]))), 14).sort((a, b) => a[0].length - b[0].length);
+      const list = some(PICTURED.flatMap((t) => t.words.filter((w) => hasPic(w) && w[1] !== "P" && /^[a-z]{3,8}$/.test(w[0]))), 14).sort((a, b) => a[0].length - b[0].length);
       return { how: "Write one letter on each line. The first letter is there to help you.", body: ol(list.map((w) => `<span class="emo">${w[1]}</span> &nbsp;${[...w[0]].map((l, i) => `<u class="s">${i ? "&nbsp;" : l}</u>`).join("")}`), "two"), key: ol(list.map((w) => `<b>${w[0]}</b>`), "two") };
     },
     opposites: () => {

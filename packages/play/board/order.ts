@@ -41,6 +41,8 @@ export function order(id: string, rounds: number, make: (n: number) => Order): v
       ask();
     },
     ask,
+    patient: true,
+    long: () => o.kind !== "letters" || o.parts.length > 5,
     guide: () => {
       const b = next();
       return b ? { from: b } : null;

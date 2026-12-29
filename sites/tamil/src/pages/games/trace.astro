@@ -250,7 +250,7 @@ const game = GAMES.find((g) => g.id === "trace")!;
   import { LETTERS, type Letter } from "../../data/letters";
   import shapes from "../../data/strokes.json";
   import { confetti, fitText, loop, reducedMotion } from "../../lib/fx";
-  import { HAND } from "../../lib/hint";
+  import { HAND, SHORT } from "../../lib/hint";
   import { loadTraced, saveTraced, showEarnedJar } from "../../lib/pantry";
   import { boing, cheer, fanfare, playClip, squeak, squish } from "../../lib/sound";
   import { funnySting, honeyReward, honeySettled, isJarFull, resetHoney } from "../../lib/thenee";
@@ -297,6 +297,7 @@ const game = GAMES.find((g) => g.id === "trace")!;
   let on = false; // the finger is leading her
   let lastP: Pt = [0, 0];
   let touched = 0;
+  let shown = false; // the way has been shown for this letter
   let stop: (() => void) | null = null;
   $("total").textContent = String(ROUND);
 
@@ -355,6 +356,7 @@ const game = GAMES.find((g) => g.id === "trace")!;
     line = [mk("#f39c12", thick * 1.45, 1), mk("#ffd45e", thick * 0.55, 0.9), mk("#fff6cf", thick * 0.14, 0.9)];
     drawArrows();
     draw();
+    if (n === 0) (shown = false), (touched = performance.now());
     resetDemo(n === 0 ? 700 : 1500);
     if (isDot(strokes[n]!)) say("புள்ளி வை! 👆");
     else if (n === 0) say("என்னோடு எழுது! ✍️");
@@ -417,7 +419,7 @@ const game = GAMES.find((g) => g.id === "trace")!;
   board.addEventListener("pointerdown", (e) => {
     if (busy || !e.isPrimary) return;
     board.setPointerCapture(e.pointerId);
-    down = true;
+    down = shown = true;
     touched = performance.now();
     hideHand();
     lastP = toSlate(e);
@@ -544,7 +546,8 @@ const game = GAMES.find((g) => g.id === "trace")!;
 
   function stepDemo(dt: number) {
     if (busy || down || document.hidden) return;
-    if (touched && performance.now() - touched < 3500 && demo > 0) return resetDemo(1200);
+    // shown once for every letter, and again only after a long quiet time
+    if (shown && performance.now() - touched < SHORT) return;
     demo += dt;
     if (demo < 0) return;
     const p = strokes[k]!;
@@ -557,7 +560,7 @@ const game = GAMES.find((g) => g.id === "trace")!;
     const press = dot ? 1.15 - Math.sin(q * Math.PI) * 0.25 : 1;
     hand.style.transform = `translate(${at[0] * m.a + m.e - 26}px, ${at[1] * m.d + m.f - 2}px) scale(${press})`;
     hand.style.opacity = demo > T + 0.35 ? "0" : String(Math.min(1, demo * 5));
-    if (demo > T + 0.35) resetDemo(1600);
+    if (demo > T + 0.35) (shown = true), resetDemo(1600);
   }
 
   // ---- every frame: Thenee hovers with her basket over the end of the honey

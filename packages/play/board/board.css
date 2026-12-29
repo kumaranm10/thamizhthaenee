@@ -121,6 +121,10 @@
 .emo.small { font-size: min(16cqw, 20cqh, 4rem); }
 .num-card .emo { display: block; font-size: clamp(1.9rem, 10cqmin, 3.6rem); white-space: nowrap; }
 .num-card .emo.many { font-size: clamp(1.3rem, 6.4cqmin, 2.4rem); }
+/* a painted picture instead of an emoji */
+.shotpic { flex: 1 1 0; min-height: 0; max-width: 100%; width: auto; object-fit: contain; border-radius: 20px; background: #fff; }
+.shotpic.small { flex: 0 0 auto; width: min(38cqw, 13rem); height: auto; }
+.num-card .shotpic { display: block; flex: none; width: clamp(56px, 16cqmin, 104px); height: auto; margin: 0 auto; border-radius: 10px; }
 .num-card .pic svg { display: block; width: clamp(48px, 13cqmin, 84px); margin: 0 auto; }
 .num-card small { display: block; font-size: clamp(0.95rem, 3.6cqmin, 1.2rem); line-height: 1.15; }
 .q-art > .pic { flex: 1 1 0; min-height: 0; width: 100%; }

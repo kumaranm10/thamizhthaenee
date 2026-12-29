@@ -78,6 +78,7 @@ export function column(id: string, add: boolean, n: number): void {
       void open(true);
     },
     ask,
+    long: () => true,
     hint: () => {
       if (mode === "sum") return count();
       g.say(`Count the ${NAME[c]!.toLowerCase()}. Are there ${b[c]}?`);

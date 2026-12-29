@@ -71,6 +71,7 @@ site map read all of them through `sites/home/src/data/all.ts`, so a new subject
 - The word list (`/vocabulary/`, 1,755 words) is `vocabulary.json` (490 words, used by the games) plus `ket.json` (the rest, and an example and a picture for every word); `src/lib/a2.ts` puts them together. It holds every word of the A2 Key for Schools list of August 2025, in our own topics, with our own meanings, examples and pictures.
 - Never put the official list, its layout, examples or any exam paper into this public project, and always say that we are not part of Cambridge English. To check a new edition, run `python3 tools/a2-check.py <your copy of the list as JSON>`.
 - A picture is one short line, for example `🏠 🐶*`: see `src/lib/scene.ts` for the letters that make things move. `P1` or `P2` means painted pictures in `public/images/words/`.
+- A picture must show the thing itself (Kumaran, 29 December 2026: never teach a child something wrong). If no emoji does (a cup is no mug, a dress is no skirt), use a painted picture: `P1` in `ket.json`, and `"P"` instead of the emoji in `vocabulary.json`. No emoji newer than 2020: older phones show an empty box. What else can be seen in a picture stands in `SEEN_TOO` (`wordtest.ts`) and `CLOSE` (`words.ts`), so it is never offered as a wrong answer.
 - The word test (`/word-test/`) makes its questions in `src/lib/wordtest.ts`. Wrong answers come from other topics and must not fit too; `tests/a2.test.ts` checks every word. After every answer the right word is shown with a link to its card.
 - After a change to a word or meaning: delete its clip in `public/audio/word` or `mean`, then make the voices again.
 - The board, quiz and put-in-order engines are shared: `packages/play/board/`.
@@ -94,7 +95,7 @@ site map read all of them through `sites/home/src/data/all.ts`, so a new subject
 ## What Thenee does in every game (`packages/play/stage.ts`)
 
 - Before Play she stands in front, over the button. After a right answer she flies to the jar and pours (a full spoon at the first try, half a spoon at the second). After a wrong one Snip the crab reaches for the honey and she stings him. A game only calls `right()` or `wrong()`.
-- A child thinks first. In every question game, and in adding and taking away, there are 20 quiet seconds, then a hint that does not give the answer (`hint` of the game), and after 20 more seconds the hand that points at it.
+- A child thinks first (Kumaran's decision, 29 December 2026). No help before 90 quiet seconds (`SHORT` in `packages/play/hint.ts`), or 150 (`LONG`) where there is much to read, write or work out (`long` of the game). Every touch starts the time again. Then comes the hint that does not give the answer (`hint`), and a minute later the hand that points at it. Only the first time a game is opened on a device, the move is shown once; when tracing, the way is shown once for every letter.
 
 - After about 20 minutes of games the bee is sleepy at the end of a round and asks for a break (`restTime` in `stage.ts`). Kept for the open tab only.
 - "How is it going?" on `/parents/` reads the honey jars of this browser and names three games to practise.

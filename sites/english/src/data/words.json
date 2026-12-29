@@ -113,7 +113,7 @@
  },
  {
   "id": "bus",
-  "text": "A big car for lots of people.",
+  "text": "It is long and carries lots of people.",
   "see": [
    {
     "pic": "house",
@@ -387,7 +387,7 @@
    },
    {
     "pic": "sun",
-    "text": "Fly it on a windy day"
+    "text": "Fly it on a dry, windy day"
    }
   ]
  },

@@ -14,9 +14,18 @@ const emoji = (w: W) => new Set(painted(w.scene) ? [] : parts(w.scene).list.filt
 /** the picture has the word, or a piece of it, written in it */
 export const written = (w: W) => !painted(w.scene) && parts(w.scene).list.some((p) => p.quoted && /[a-z]/i.test(p.text));
 export const showable = (w: W) => SEEN.has(w.topic) && !written(w);
+/** other things that can be seen in a painted picture: they would be right answers too */
+const SEEN_TOO: Record<string, string> = {
+  shoulder: "parrot boy bird", queue: "ice cream people line", shelf: "book bookshelf bookcase", floor: "toy teddy", pocket: "coin money jeans", hall: "coat shoes door", sugar: "bowl spoon", jam: "bread strawberry", knee: "leg", toe: "foot",
+  roof: "house bird building", garage: "car house", sheet: "bed", wardrobe: "clothes", garden: "flower grass", window: "tree curtain", uniform: "clothes", eraser: "paper pencil", library: "book reading bookcase", "police station": "police officer police car police",
+  "fire station": "firefighter", museum: "dinosaur", zoo: "lion elephant giraffe animal", playground: "park", park: "tree bench", river: "hill", lake: "duck", nest: "bird egg", racket: "tennis ball", tennis: "racket net", "tennis player": "racket net", windsurfing: "sail sailing sea", surfboard: "beach", wing: "bird",
+  waiter: "restaurant", engine: "car", mirror: "face", chicken: "rice meal", fridge: "food", refrigerator: "food", oven: "cake", sink: "water washing-up", hair: "brush", stomach: "plate", frog: "lake leaf", farm: "cow tractor hen", letter: "envelope pencil", photograph: "family", photo: "family", race: "running runner", "swimming pool": "swimming water", pool: "swimming water", purse: "coin money", wallet: "money", "stomach ache": "stomach", toothache: "face", restaurant: "table waiter dinner", supermarket: "food shopping", pharmacy: "medicine shop", "post office": "letter", stamp: "bird", envelope: "letter stamp", pillow: "bed", plate: "dish",
+};
+const seenToo = (w: W, o: W) => ` ${SEEN_TOO[w.word] ?? ""} `.includes(` ${o.word} `);
 /** could `o` be a right answer too? Then it must not stand next to `w`. */
 export function tooClose(w: W, o: W): boolean {
   if (o.word.toLowerCase() === w.word.toLowerCase() || o.slug === w.slug) return true;
+  if (seenToo(w, o) || seenToo(o, w)) return true;
   if (holds(w.mean, o.word) || holds(o.mean, w.word) || holds(o.word, w.word) || holds(w.word, o.word)) return true;
   const a = main(w.mean);
   const same = [...main(o.mean)].filter((x) => a.has(x)).length;
