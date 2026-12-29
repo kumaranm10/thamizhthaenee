@@ -1,5 +1,6 @@
 /** Makes the questions of the word test. No page here, so it can be tested on its own. */
 import { painted, parts } from "./scene";
+import { SEEN_TOO } from "./words";
 export interface W { word: string; mean: string; example: string; scene: string; topic: string; slug: string; /** one of the everyday words */ easy?: boolean }
 export type Kind = "picture" | "find" | "meaning" | "gap";
 export interface Question { kind: Kind; w: W; options: W[]; right: number; gap?: [string, string] }
@@ -14,13 +15,6 @@ const emoji = (w: W) => new Set(painted(w.scene) ? [] : parts(w.scene).list.filt
 /** the picture has the word, or a piece of it, written in it */
 export const written = (w: W) => !painted(w.scene) && parts(w.scene).list.some((p) => p.quoted && /[a-z]/i.test(p.text));
 export const showable = (w: W) => SEEN.has(w.topic) && !written(w);
-/** other things that can be seen in a painted picture: they would be right answers too */
-const SEEN_TOO: Record<string, string> = {
-  shoulder: "parrot boy bird", queue: "ice cream people line", shelf: "book bookshelf bookcase", floor: "toy teddy", pocket: "coin money jeans", hall: "coat shoes door", sugar: "bowl spoon", jam: "bread strawberry", knee: "leg", toe: "foot",
-  roof: "house bird building", garage: "car house", sheet: "bed", wardrobe: "clothes", garden: "flower grass", window: "tree curtain", uniform: "clothes", eraser: "paper pencil", library: "book reading bookcase", "police station": "police officer police car police",
-  "fire station": "firefighter", museum: "dinosaur", zoo: "lion elephant giraffe animal", playground: "park", park: "tree bench", river: "hill", lake: "duck", nest: "bird egg", racket: "tennis ball", tennis: "racket net", "tennis player": "racket net", windsurfing: "sail sailing sea", surfboard: "beach", wing: "bird",
-  waiter: "restaurant", engine: "car", mirror: "face", chicken: "rice meal", fridge: "food", refrigerator: "food", oven: "cake", sink: "water washing-up", hair: "brush", stomach: "plate", frog: "lake leaf", farm: "cow tractor hen", letter: "envelope pencil", photograph: "family", photo: "family", race: "running runner", "swimming pool": "swimming water", pool: "swimming water", purse: "coin money", wallet: "money", "stomach ache": "stomach", toothache: "face", restaurant: "table waiter dinner", supermarket: "food shopping", pharmacy: "medicine shop", "post office": "letter", stamp: "bird", envelope: "letter stamp", pillow: "bed", plate: "dish",
-};
 const seenToo = (w: W, o: W) => ` ${SEEN_TOO[w.word] ?? ""} `.includes(` ${o.word} `);
 /** could `o` be a right answer too? Then it must not stand next to `w`. */
 export function tooClose(w: W, o: W): boolean {

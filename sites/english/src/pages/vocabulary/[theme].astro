@@ -26,7 +26,7 @@ const play = t.games ? [...(PICTURED.some((p) => p.id === t.id) ? [["picture-wor
         <li id={`w-${w.slug}`}>
           <button class="say-it" type="button" data-say={`word/${w.slug} mean/${w.slug}`}>
             <span class="art" set:html={drawScene(w.scene, w.slug)} />
-            <span class="txt"><b style={Math.max(...w.word.split(/[ -]/).map((x) => x.length)) > 9 ? "font-size:1.18rem;overflow-wrap:normal" : undefined}>{w.word}</b>{w.also && <small>also: {w.also}</small>}<span>{w.mean}.</span><i>{w.example}</i></span>
+            <span class="txt"><b class={Math.max(...w.word.split(/[ -]/).map((x) => x.length)) > 9 ? "lg" : undefined}>{w.word}</b>{w.also && <small>also: {w.also}</small>}<span>{w.mean}.</span><i>{w.example}</i></span>
           </button>
           <button class="know" type="button" aria-pressed="false" data-word={w.word} aria-label={`I know ${w.word}`}>★</button>
         </li>
@@ -66,13 +66,21 @@ const play = t.games ? [...(PICTURED.some((p) => p.id === t.id) ? [["picture-wor
   .onward { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 30px 0 0; }
   .onward .big-btn { font-size: 1.3rem; padding: 0 28px; text-align: center; }
   .onward .next { background: var(--deep); box-shadow: 0 7px 0 var(--deep2); }
+  .txt .lg { overflow-wrap: break-word; }
   @media (max-width: 540px) {
     .list li { contain-intrinsic-size: auto 170px; }
     .say-it { flex-direction: row; align-items: center; padding: 8px; }
     .art { width: 42%; height: 128px; }
     .txt { flex: 1; min-width: 0; padding: 4px 6px 4px 12px; }
     .txt b { font-size: 1.35rem; }
+    .txt b.lg { font-size: 1.12rem; }
     .know { right: 4px; top: 4px; width: 44px; height: 44px; }
+  }
+  @media (max-width: 370px) {
+    .art { width: 36%; }
+    .txt { padding-right: 2px; padding-left: 8px; }
+    .txt b { margin-right: 36px; font-size: 1.15rem; }
+    .txt b.lg { font-size: 0.92rem; }
   }
 </style>
 

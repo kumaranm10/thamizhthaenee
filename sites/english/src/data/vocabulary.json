@@ -29,14 +29,14 @@
 ["leg","🦵","You stand and walk on two of these"],
 ["foot","🦶","It is at the end of your leg"],
 ["arm","💪","It joins your hand to your shoulder"],
-["hair","P","It grows on top of your head"],
+["hair","","It grows on top of your head"],
 ["finger","👆","You have ten of these on your hands"],
-["knee","P","Your leg bends here"],
+["knee","","Your leg bends here"],
 ["neck","","It joins your head to your body"],
-["stomach","P","Your food goes here after you eat"],
+["stomach","","Your food goes here after you eat"],
 ["brain","🧠","You think with this. It is inside your head"],
 ["back","","The part of you that lies on the bed when you look up"],
-["shoulder","P","The top of your arm, next to your neck"]
+["shoulder","","The top of your arm, next to your neck"]
 ]},
 {"id":"clothes","name":"Clothes","icon":"👕","colour":"#7a3fb0","words":[
 ["shirt","P","You wear it on top. It has buttons"],
@@ -49,7 +49,7 @@
 ["boots","👢","They cover your feet and part of your legs"],
 ["socks","🧦","You put these on before your shoes"],
 ["hat","🎩","You wear it on your head"],
-["cap","P","A soft hat with a flat front to keep the sun off your eyes"],
+["cap","🧢","A soft hat with a flat front to keep the sun off your eyes"],
 ["coat","🧥","You wear it over other clothes when it is cold"],
 ["scarf","🧣","A long cloth that keeps your neck warm"],
 ["gloves","🧤","They keep your hands and fingers warm"],
@@ -57,7 +57,7 @@
 ["uniform","P","The same clothes that all children in one school wear"],
 ["umbrella","☂️","You hold it over your head in the rain"],
 ["belt","","It goes around your waist and holds your trousers up"],
-["pocket","P","A small bag sewn into your clothes for little things"]
+["pocket","","A small bag sewn into your clothes for little things"]
 ]},
 {"id":"food","name":"Food and Drink","icon":"🍎","colour":"#c2410c","words":[
 ["apple","🍎","A round red or green fruit"],
@@ -136,7 +136,7 @@
 ["stairs","P","You climb these steps to go up"],
 ["lift","","A small room that carries you up and down a tall building"],
 ["floor","P","The part of a room that you walk on"],
-["roof","P","The top of a house that keeps out the rain"],
+["roof","","The top of a house that keeps out the rain"],
 ["television","📺","You watch programmes on it"],
 ["bath","🛁","You sit in this big tub of water to wash"],
 ["toilet","🚽","You sit on it in the bathroom, then flush"],
@@ -194,7 +194,7 @@
 ["road","🛣️","Cars and buses drive on this"],
 ["street","","A road in a town with houses or shops on both sides"],
 ["corner","","The place where two walls or two roads meet"],
-["city","P","A very big town with tall buildings"]
+["city","🏙️","A very big town with tall buildings"]
 ]},
 {"id":"jobs","name":"Jobs","icon":"👩‍⚕️","colour":"#be185d","words":[
 ["doctor","P","This person finds out why you are ill"],
@@ -288,7 +288,7 @@
 ["sea","🌊","The big salty water between countries"],
 ["beach","🏖️","Sand next to the sea"],
 ["island","🏝️","Land with water on every side"],
-["desert","P","A very dry place with sand and almost no rain"],
+["desert","🏜️","A very dry place with sand and almost no rain"],
 ["sun","☀️","It gives us light and heat in the day"],
 ["moon","🌙","You see it in the sky at night. Its shape seems to change"],
 ["star","⭐","A bright light far, far away in the night sky"],
