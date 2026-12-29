@@ -6,16 +6,18 @@
 import KET from "../data/ket.json";
 import { THEMES, slug } from "./words";
 export interface Entry { word: string; slug: string; mean: string; example: string; scene: string; /** another spelling or form */ also?: string }
-export interface Shelf { id: string; name: string; icon: string; colour: string; words: Entry[]; /** has words that the games use */ games: boolean }
+export interface Shelf { id: string; name: string; icon: string; colour: string; words: Entry[]; /** has words that the games use */ games: boolean; /** how many everyday words stand first */ everyday: number }
 type Row = [word: string, mean: string, example: string, scene: string];
 const more = KET.words as unknown as Record<string, Row[]>;
 const old = KET.old as unknown as Record<string, [example: string, scene: string]>;
 const also = KET.also as Record<string, string>;
 const entry = ([word, mean, example, scene]: Row): Entry => ({ word, slug: slug(word), mean, example, scene, ...(also[word] ? { also: also[word] } : {}) });
 export const SHELVES: Shelf[] = [
-  ...THEMES.map((t) => ({ id: t.id, name: t.name, icon: t.icon, colour: t.colour, games: true, words: [...t.words.map(([w, , m]) => entry([w, m, ...old[w]!])), ...(more[t.id] ?? []).map(entry)] })),
-  ...KET.topics.map((t) => ({ ...t, games: false, words: (more[t.id] ?? []).map(entry) })),
+  ...THEMES.map((t) => ({ id: t.id, name: t.name, icon: t.icon, colour: t.colour, games: true, everyday: t.words.length, words: [...t.words.map(([w, , m]) => entry([w, m, ...old[w]!])), ...(more[t.id] ?? []).map(entry)] })),
+  ...KET.topics.map((t) => ({ ...t, games: false, everyday: 0, words: (more[t.id] ?? []).map(entry) })),
 ];
+/** the everyday words, for the youngest */
+export const EVERYDAY = SHELVES.reduce((n, s) => n + s.everyday, 0);
 export const TOTAL = SHELVES.reduce((n, s) => n + s.words.length, 0);
 const by = (ids: string) => ids.split(" ").map((id) => SHELVES.find((s) => s.id === id)!);
 /** the order on the word list page */

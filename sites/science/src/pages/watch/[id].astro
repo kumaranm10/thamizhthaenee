@@ -25,6 +25,7 @@ const url = `${S.url}watch/${s.id}/`;
         <button id="prev" type="button" data-tip="One step back" aria-label="One step back"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M26 8L12 20l14 12" /></svg></button>
         <button id="hold" class="mid" type="button" data-tip="Play or stop" aria-label="Play"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="i-play" d="M13 8l20 12-20 12z" /><path class="i-stop" d="M13 9v22M27 9v22" /></svg></button>
         <button id="next" type="button" data-tip="Next step" aria-label="Next step"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 8l14 12-14 12" /></svg></button>
+        <button id="hear" type="button" data-tip="Hear it again" aria-label="Hear it again"><svg viewBox="0 0 30 30" aria-hidden="true"><path class="fill" d="M4 11h6l8-7v22l-8-7H4z" /><path d="M22 10q4 5 0 10M25 6q8 9 0 18" stroke-width="2.600" /></svg></button>
       </div>
       <ol class="dots" id="dots">{s.steps.map((_, i) => <li><button type="button" aria-label={`Step ${i + 1}`}>{i + 1}</button></li>)}</ol>
     </section>
@@ -85,6 +86,7 @@ const url = `${S.url}watch/${s.id}/`;
   $("hold").addEventListener("click", () => { begin(); playing ? stop() : void run(at === steps.length - 1 ? 0 : at, true); });
   $("prev").addEventListener("click", () => { begin(); void run(Math.max(0, at - 1), playing); });
   $("next").addEventListener("click", () => { begin(); void run(Math.min(steps.length - 1, at + 1), playing); });
+  $("hear").addEventListener("click", () => { begin(); void run(at, playing); });
   dots.forEach((d, i) => d.addEventListener("click", () => { begin(); void run(i, playing); }));
   // nothing plays on in a hidden tab, and nothing moves where nobody looks
   document.addEventListener("visibilitychange", () => document.hidden && playing && stop());
@@ -101,11 +103,12 @@ const url = `${S.url}watch/${s.id}/`;
   .big-play svg { width: 28px; }
   .line { display: grid; place-items: center; min-height: 3.1em; margin: 10px 6px; padding: 4px 14px; border-radius: 20px; background: #fff; font-size: clamp(1.1rem, 4.2vw, 1.5rem); font-weight: 700; line-height: 1.35; text-align: center; text-wrap: balance; }
   @media (max-width: 520px) { .line { min-height: 5.6em; } }
-  .controls { display: flex; align-items: center; justify-content: center; gap: 18px; }
+  .controls { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2.4vw, 18px); }
   .controls button { display: grid; place-items: center; width: 60px; height: 60px; border: 0; border-radius: 50%; background: #fff; cursor: pointer; }
   .controls .mid { width: 74px; height: 74px; background: #ffd44f; }
   .controls button:disabled { opacity: 0.35; cursor: default; }
   .controls svg { width: 36px; fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .controls .fill { fill: var(--ink); stroke: none; }
   .i-play { fill: var(--ink); }
   .i-stop, .on .i-play { display: none; }
   .on .i-stop { display: block; }

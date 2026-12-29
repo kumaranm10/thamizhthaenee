@@ -13,7 +13,7 @@ const url = `${SUBJECT.url}vocabulary/`;
     <h1>Word list</h1>
     <p class="lead">{total} words in {SHELVES.length} topics, each with a moving picture. Pick a topic. Tap a star when you know a word.</p>
     <p class="tests"><a class="big-btn" href="/word-test/">Word test</a><a class="again" id="again" href="/word-test/#practise" hidden><b></b> to practise again</a></p>
-    <div class="track" role="progressbar" aria-label="Words known" aria-valuemin="0" aria-valuemax={TOTAL} aria-valuenow="0" id="track"><i></i><b id="track-text">0 of {total} words</b></div>
+    <p class="track" id="track" hidden><span aria-hidden="true">⭐</span> <b id="track-text"></b></p>
     {GROUPS.map(([name, shelves]) => (
       <h2>{name}</h2>
       <div class="themes">
@@ -29,9 +29,8 @@ const url = `${SUBJECT.url}vocabulary/`;
 </Site>
 
 <style>
-  .track { position: relative; height: 46px; margin-bottom: 26px; border-radius: 99px; background: #fff; border: 4px solid #9fe6e6; overflow: hidden; }
-  .track i { position: absolute; inset: 0 auto 0 0; width: 0; background: #ffd44f; transition: width 0.8s; }
-  .track b { position: absolute; inset: 0; display: grid; place-items: center; }
+  .track { width: fit-content; margin: 0 0 20px; padding: 8px 22px; border-radius: 99px; background: #ffe58a; font-size: 1.25rem; }
+  .track[hidden] { display: none; }
   .page h2 { margin: 28px 0 12px; font-size: 1.5rem; }
   .tests { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
   .again { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 99px; border: 3px solid #c0366a; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; white-space: pre; }
@@ -52,19 +51,16 @@ const url = `${SUBJECT.url}vocabulary/`;
   const show = () => {
     const done = loadDone();
     let all = 0;
-    let max = 0;
     document.querySelectorAll<HTMLElement>(".themes a").forEach((a) => {
       const w = a.dataset.words!.split("|");
       const n = w.filter((x) => done.has(`w:${x}`)).length;
       a.querySelector("em")!.textContent = String(n);
       a.classList.toggle("full", n === w.length);
       all += n;
-      max += w.length;
     });
     const t = document.getElementById("track")!;
-    t.setAttribute("aria-valuenow", String(all));
-    (t.firstElementChild as HTMLElement).style.width = `${(all / max) * 100}%`;
-    document.getElementById("track-text")!.textContent = `${all} of ${max.toLocaleString("en")} words`;
+    t.hidden = !all; // counts up from the first star; the size of the whole list would only frighten
+    document.getElementById("track-text")!.textContent = `You know ${all} word${all === 1 ? "" : "s"}!`;
     const again = document.getElementById("again")!;
     const left = loadAgain().length;
     again.hidden = !left;

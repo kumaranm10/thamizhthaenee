@@ -1,6 +1,7 @@
 /** Every question of the science games. The facts are in data/quiz.json, the voices have the same names. */
 import { calm, move, pick, shuffle, wait } from "@thaenee/play/stage.ts";
 import type { Q } from "@thaenee/play/board/quiz.ts";
+import { picture } from "@thaenee/ui/pictures.ts";
 import DATA from "../data/quiz.json";
 import { plant, STAGES } from "../data/shows";
 
@@ -77,12 +78,14 @@ export const next = (n: number): Q => {
     show: async (b) => { const q = b.querySelector(".ask-next"); if (!q) return; q.outerHTML = stage(good); const s = b.querySelector(".life")!.lastElementChild!; await move(s, [{ scale: "0" }, { scale: "1.2" }, { scale: "1" }], 700); } };
 };
 
+/** the answer as a picture too, for children who cannot read yet */
+const answerPic = (t: string, up: boolean) => `<span class="fs"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M3 ${up ? 22 : 12}H57V36q0 6-6 6H9q-6 0-6-6z" fill="#7cc6f5"/><path d="M3 2V36q0 6 6 6H51q6 0 6-6V2" fill="none" stroke="#5b7a8c" stroke-width="3.500" stroke-linecap="round"/><circle cx="30" cy="${up ? 18 : 32}" r="8.500" fill="#e2574c" stroke="#a83226" stroke-width="2"/></svg>${t}</span>`;
 /** guess first, then see it happen */
 const floatDeck = deck(DATA.float as unknown as Yes[]);
 export const float = (n: number): Q => {
   const [id, e, yes, why] = floatDeck(n);
-  return { from: "float-sink", text: "Will it float, or will it sink?", voice: ["say-float"], words: true, options: ["It floats", "It sinks"], right: yes ? 0 : 1, tip: "Is it light, or heavy for its size?", done: why, doneVoice: [`float/${id}`],
-    art: `<div class="q-art tank"><div class="glass"><i class="wet"></i><i class="wet front"></i><span class="thing">${e}</span></div></div>`,
+  return { from: "float-sink", text: "Will it float, or will it sink?", voice: ["say-float"], words: true, options: [answerPic("It floats", true), answerPic("It sinks", false)], right: yes ? 0 : 1, tip: "Is it light, or heavy for its size?", done: why, doneVoice: [`float/${id}`],
+    art: `<div class="q-art tank"><div class="glass"><i class="wet"></i><i class="wet front"></i><span class="thing">${id === "rubber-duck" ? picture("duck") : e}</span></div></div>`,
     show: async (b) => {
       const t = b.querySelector<HTMLElement>(".thing");
       const g = b.querySelector<HTMLElement>(".glass");

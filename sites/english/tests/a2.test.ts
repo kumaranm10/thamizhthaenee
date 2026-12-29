@@ -58,6 +58,14 @@ describe("the word test", () => {
       if (q.kind === "gap") expect(q.gap!.join("___"), at).not.toBe("___");
     }
   });
+  it("keeps hard words away from the easy ones", () => {
+    const list = SHELVES.flatMap((t) => t.words.map((w, i) => ({ ...w, topic: t.id, easy: i < t.everyday })));
+    for (const w of list.filter((x) => x.easy)) for (let n = 0; n < 4; n++) {
+      const q = question(w, list, n);
+      expect(q.options.length, w.word).toBe(4);
+      expect(q.options.every((o) => o.easy), w.word).toBe(true);
+    }
+  });
   it("cuts the word out of its example", () => {
     const w = { word: "sun", example: "The sun is hot." } as W;
     expect(gapOf(w)).toEqual(["The ", " is hot."]);

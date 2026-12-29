@@ -20,7 +20,7 @@ const play = t.games ? [...(PICTURED.some((p) => p.id === t.id) ? [["picture-wor
   <main class="page" style={`--c:${t.colour}`}>
     <h1><span class="emo" aria-hidden="true">{t.icon}</span> {t.name}</h1>
     <p class="lead">Tap a picture to hear the word. Tap the star when you know it.</p>
-    <p class="play"><a class="test" href={`/word-test/#${t.id}`}>Test me on these</a>{play.map(([id, n]) => <a href={`/games/${id}/#${t.id}`}>{n}</a>)}<button type="button" id="hide" aria-pressed="false">Hide the words</button><button type="button" id="still" aria-pressed="false">Stop the pictures</button></p>
+    <div class="play"><a class="test" href={`/word-test/#${t.id}`}>Test me</a><details class="more"><summary>More</summary><div>{play.map(([id, n]) => <a href={`/games/${id}/#${t.id}`}>Play: {n}</a>)}<button type="button" id="hide" aria-pressed="false">Hide the words</button><button type="button" id="still" aria-pressed="false">Stop the pictures</button></div></details></div>
     <ul class="list" id="list">
       {t.words.map((w) => (
         <li id={`w-${w.slug}`}>
@@ -39,7 +39,12 @@ const play = t.games ? [...(PICTURED.some((p) => p.id === t.id) ? [["picture-wor
 <style>
   h1 .emo { font-size: 1.1em; }
   .play { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  .play a, .play button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 3px solid var(--c); border-radius: 99px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .more > div { position: absolute; z-index: 5; display: grid; gap: 10px; margin-top: 8px; padding: 12px; border-radius: 24px; background: #fff; box-shadow: 0 8px 26px rgba(11, 63, 87, 0.35); }
+  .more summary { list-style: none; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::after { content: "▾"; margin-left: 8px; }
+  .more[open] summary::after { content: "▴"; }
+  .play a, .play button, .play summary { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 3px solid var(--c); border-radius: 99px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
   .play .test { background: var(--c); color: #fff; }
   .play button { border-color: #9fb9c4; }
   .play button[aria-pressed="true"] { background: #ffe07a; }
@@ -49,10 +54,10 @@ const play = t.games ? [...(PICTURED.some((p) => p.id === t.id) ? [["picture-wor
   .say-it { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 8px 8px 14px; border: 0; border-radius: 24px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   .art { flex: none; display: block; width: 100%; height: 168px; border-radius: 18px; overflow: hidden; }
   .txt { display: block; padding: 10px 8px 0; line-height: 1.35; }
-  .txt b { display: block; font-size: 1.5rem; line-height: 1.2; overflow-wrap: anywhere; }
+  .txt b { display: block; margin-right: 46px; font-size: 1.5rem; line-height: 1.2; overflow-wrap: anywhere; }
   .txt small { display: block; font-size: 0.95rem; color: #3a5563; }
   .txt i { display: block; margin-top: 6px; padding-left: 10px; border-left: 4px solid var(--c); font-style: normal; color: #3a5563; }
-  .know { position: absolute; right: 12px; top: 12px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.86); color: #6b8894; font-size: 1.9rem; line-height: 1; cursor: pointer; -webkit-text-stroke: 1px #51707d; }
+  .know { position: absolute; right: 6px; top: 176px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.86); color: #6b8894; font-size: 1.9rem; line-height: 1; cursor: pointer; -webkit-text-stroke: 1px #51707d; }
   .know[aria-pressed="true"] { color: #ffb01f; -webkit-text-stroke-color: #a86a00; }
   .list.hide .txt b { color: transparent; background: #dfeaee; border-radius: 10px; width: fit-content; min-width: 3em; }
   .list.hide .txt i { visibility: hidden; }
@@ -67,7 +72,7 @@ const play = t.games ? [...(PICTURED.some((p) => p.id === t.id) ? [["picture-wor
     .art { width: 42%; height: 128px; }
     .txt { flex: 1; min-width: 0; padding: 4px 6px 4px 12px; }
     .txt b { font-size: 1.35rem; }
-    .know { left: 10px; right: auto; top: 10px; width: 44px; height: 44px; }
+    .know { right: 4px; top: 4px; width: 44px; height: 44px; }
   }
 </style>
 
@@ -91,6 +96,9 @@ const play = t.games ? [...(PICTURED.some((p) => p.id === t.id) ? [["picture-wor
       if (on) s.animate([{ scale: "1" }, { scale: "1.6" }, { scale: "1" }], { duration: 350 });
     });
   });
+  const more = document.querySelector<HTMLDetailsElement>(".more")!;
+  document.addEventListener("click", (e) => { if (!more.contains(e.target as Node)) more.open = false; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") more.open = false; });
   const list = document.getElementById("list")!;
   const toggle = (id: string, cls: string, off: string, onText: string, then?: () => void) => {
     const b = document.getElementById(id)!;

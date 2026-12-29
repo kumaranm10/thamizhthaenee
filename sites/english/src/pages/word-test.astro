@@ -5,7 +5,7 @@ import Jar from "@thaenee/play/Jar.astro";
 import Site from "@thaenee/play/Site.astro";
 import { crumbs } from "@thaenee/play/subject.ts";
 import { SUBJECT } from "../data/subject";
-import { GROUPS, SHELVES, TOTAL } from "../lib/a2";
+import { EVERYDAY, GROUPS, SHELVES, TOTAL } from "../lib/a2";
 import "../lib/scene.css";
 ---
 
@@ -14,7 +14,8 @@ import "../lib/scene.css";
     <h1 id="title">Word test</h1>
     <section id="choose">
       <p class="lead">Ten questions. After each one you see the word as a moving picture. Which words shall we take?</p>
-      <p class="big"><button class="big-btn" type="button" data-topic="all">All words</button><button class="big-btn again" type="button" data-topic="practise" id="practise" hidden>My missed words</button></p>
+      <p class="which"><b>Easy words:</b> {EVERYDAY} everyday words, for age 5 to 8. <b>All words:</b> {TOTAL.toLocaleString("en")} words, for age 8 and up.</p>
+      <p class="big"><button class="big-btn" type="button" data-topic="easy">Easy words</button><button class="big-btn hard" type="button" data-topic="all">All words</button><button class="big-btn again" type="button" data-topic="practise" id="practise" hidden>My missed words</button></p>
       {GROUPS.map(([name, shelves]) => (
         <h2>{name}</h2>
         <div class="tiles">{shelves.map((t) => <button type="button" data-topic={t.id} style={`--c:${t.colour}`}><span aria-hidden="true">{t.icon}</span>{t.name}</button>)}</div>
@@ -43,6 +44,9 @@ import "../lib/scene.css";
 
 <style is:global>
   .wt [hidden] { display: none !important; }
+  .testing .site-footer { display: none; }
+  .wt .which { margin: 0 0 16px; }
+  .wt .big-btn.hard { background: #7a35b8; box-shadow: 0 7px 0 #55208a; }
   .wt h2 { margin: 26px 0 12px; font-size: 1.4rem; }
   .wt .big { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 16px; margin: 0 0 10px; }
   .wt .big-btn { min-height: 60px; font-size: 1.35rem; padding: 0 28px; }
@@ -147,6 +151,7 @@ import "../lib/scene.css";
   let q: Question;
 
   const only = (id: "choose" | "ask" | "result") => {
+    document.body.classList.toggle("testing", id === "ask"); // nothing to tap by mistake under the question
     (["choose", "ask", "result"] as const).forEach((x) => ($(x).hidden = x !== id));
     $("title").classList.toggle("quiet", id !== "choose"); // during the test only a screen reader needs it
     $("sorry").hidden = true;
@@ -162,8 +167,8 @@ import "../lib/scene.css";
   async function load(): Promise<boolean> {
     if (all.length) return true;
     try {
-      const d = (await (await fetch("/data/a2.json")).json()) as { topics: Array<{ id: string; words: Array<[string, string, string, string]> }> };
-      all = d.topics.flatMap((t) => t.words.map(([word, mean, example, scene]) => ({ word, mean, example, scene, topic: t.id, slug: slug(word) })));
+      const d = (await (await fetch("/data/a2.json")).json()) as { topics: Array<{ id: string; everyday: number; words: Array<[string, string, string, string]> }> };
+      all = d.topics.flatMap((t) => t.words.map(([word, mean, example, scene], i) => ({ word, mean, example, scene, topic: t.id, slug: slug(word), easy: i < t.everyday })));
       return true;
     } catch {
       $("sorry").hidden = false;
@@ -177,7 +182,7 @@ import "../lib/scene.css";
   async function start(t: string, list?: W[]) {
     if (!(await load())) return;
     topic = t;
-    const pool = list ?? (t === "all" ? all : t === "practise" ? missed() : all.filter((w) => w.topic === t));
+    const pool = list ?? (t === "all" ? all : t === "easy" ? all.filter((w) => w.easy) : t === "practise" ? missed() : all.filter((w) => w.topic === t));
     if (!pool.length) {
       if (t === "practise") saveAgain([]); // words that are no longer in the list
       return home();

@@ -8,13 +8,14 @@ const text = (x: number, y: number, t: string | number, size = 20, fill = INK, m
 export function clock(h: number, m: number, help = false): string {
   let s = `<circle cx="120" cy="120" r="114" fill="#5f45b5"/><circle cx="120" cy="120" r="102" fill="#fff"/>`;
   for (let i = 0; i < 60; i++) s += `<path d="M120 ${i % 5 ? 23 : 20}V${i % 5 ? 28 : 32}" stroke="${INK}" stroke-width="${i % 5 ? 1.5 : 4}" transform="rotate(${i * 6} 120 120)"/>`;
+  let nums = "";
   for (let i = 1; i <= 12; i++) {
     const t = (i * Math.PI) / 6;
-    s += text(120 + 74 * Math.sin(t), 128 - 74 * Math.cos(t), i, 23);
-    if (help) s += `<g class="five">${text(120 + 95 * Math.sin(t), 124 - 95 * Math.cos(t), (i * 5) % 60, 11, "#c02a72")}</g>`;
+    nums += text(120 + 74 * Math.sin(t), 128 - 74 * Math.cos(t), i, 23, INK, 'stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke" pointer-events="none"');
+    if (help) nums += `<g class="five">${text(120 + 95 * Math.sin(t), 124 - 95 * Math.cos(t), (i * 5) % 60, 11, "#c02a72")}</g>`;
   }
-  s += `<g class="hh" transform="rotate(${(h % 12) * 30 + m / 2} 120 120)"><path d="M120 130V66" stroke="#2f62b8" stroke-width="11" stroke-linecap="round"/><path d="M106 74L120 52l14 22z" fill="#2f62b8"/></g>`;
-  s += `<g class="mh" transform="rotate(${m * 6} 120 120)"><path d="M120 134V40" stroke="#e5588f" stroke-width="7" stroke-linecap="round"/><path d="M110 46L120 26l10 20z" fill="#e5588f"/></g><circle cx="120" cy="120" r="8" fill="${INK}"/>`;
+  s += `<g class="hh" transform="rotate(${(h % 12) * 30 + m / 2} 120 120)"><path d="M120 130V82" stroke="#2f62b8" stroke-width="11" stroke-linecap="round"/><path d="M107 86L120 63l13 23z" fill="#2f62b8"/></g>`;
+  s += `<g class="mh" transform="rotate(${m * 6} 120 120)"><path d="M120 134V36" stroke="#e5588f" stroke-width="7" stroke-linecap="round"/><path d="M111 40L120 21l9 19z" fill="#e5588f"/></g>${nums}<circle cx="120" cy="120" r="8" fill="${INK}"/>`;
   return svg(240, 240, s, "A clock");
 }
 
@@ -26,8 +27,9 @@ export function coin(c: number): string {
     const [f, d] = c === 200 ? ["#cdb5f2", "#7a55c4"] : c === 500 ? ["#a9dfb9", "#2f8a55"] : ["#f7b1b1", "#c04545"];
     return `<svg class="note" viewBox="0 0 150 80" role="img" aria-label="${c / 100} dollar note"><rect x="2" y="2" width="146" height="76" rx="8" fill="${f}" stroke="${d}" stroke-width="4"/><circle cx="75" cy="40" r="27" fill="#fff"/>${text(75, 50, `$${c / 100}`, 28, d)}${text(22, 24, c / 100, 16, d)}${text(128, 70, c / 100, 16, d)}</svg>`;
   }
-  const gold = c === 100;
-  return `<svg class="coin" viewBox="0 0 80 80" role="img" aria-label="${gold ? "1 dollar" : `${c} cent`} coin"><circle cx="40" cy="42" r="${R[c]}" fill="${gold ? "#b98a1c" : "#7f8a99"}"/><circle cx="40" cy="40" r="${R[c]}" fill="${gold ? "#ffd34d" : "#dfe5ec"}"/><circle cx="40" cy="40" r="${R[c]! - 5}" fill="none" stroke="${gold ? "#c98c12" : "#a3aebb"}" stroke-width="2"/>${text(40, 49, gold ? "$1" : `${c}¢`, c < 20 ? 23 : 25)}</svg>`;
+  const one = c === 100; // two colours, like the real one; the 5 cent coin is gold, the others are silver
+  const gold = one || c === 5;
+  return `<svg class="coin" viewBox="0 0 80 80" role="img" aria-label="${one ? "1 dollar" : `${c} cent`} coin"><circle cx="40" cy="42" r="${R[c]}" fill="${gold ? "#b98a1c" : "#7f8a99"}"/><circle cx="40" cy="40" r="${R[c]}" fill="${gold ? "#ffd34d" : "#dfe5ec"}"/><circle cx="40" cy="40" r="${R[c]! - (one ? 9 : 5)}" fill="${one ? "#e8edf3" : "none"}" stroke="${gold ? "#c98c12" : "#a3aebb"}" stroke-width="2"/>${text(40, 49, one ? "$1" : `${c}¢`, c < 20 ? 23 : 25)}</svg>`;
 }
 export const purse = (list: number[]) => `<div class="purse">${list.map(coin).join("")}</div>`;
 

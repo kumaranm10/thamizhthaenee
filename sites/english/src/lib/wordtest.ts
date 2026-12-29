@@ -1,6 +1,6 @@
 /** Makes the questions of the word test. No page here, so it can be tested on its own. */
 import { painted, parts } from "./scene";
-export interface W { word: string; mean: string; example: string; scene: string; topic: string; slug: string }
+export interface W { word: string; mean: string; example: string; scene: string; topic: string; slug: string; /** one of the everyday words */ easy?: boolean }
 export type Kind = "picture" | "find" | "meaning" | "gap";
 export interface Question { kind: Kind; w: W; options: W[]; right: number; gap?: [string, string] }
 
@@ -45,6 +45,7 @@ export function question(w: W, all: W[], n: number, r: () => number = Math.rando
   // the wrong answers come from other topics, so that only one answer is right; things stand next to things, small words next to small words
   const wrong: W[] = [];
   for (const o of mix(all, r)) {
+    if (w.easy && !o.easy) continue; // an easy word never stands next to a hard one
     if (o.topic === w.topic || (pictures ? !showable(o) : SEEN.has(o.topic) !== SEEN.has(w.topic))) continue;
     if (wrong.some((x) => x.topic === o.topic || x.word.toLowerCase() === o.word.toLowerCase()) || tooClose(w, o)) continue;
     wrong.push(o);

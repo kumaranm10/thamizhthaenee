@@ -81,7 +81,8 @@ import { $, calm, el, game, grab, move, pick, shuffle, speak, wait } from "@thae
   });
   function ask() {
     const w = KEY[target]!;
-    g.say(target === "x" ? `Which letter ends “${w}”?` : `Which letter starts “${w}”?`);
+    // the word itself is not written: it would give the letter away
+    g.say(target === "x" ? "What does it end with?" : "What does it start with?");
     if (clue.dataset.w !== w) {
       clue.dataset.w = w;
       clue.innerHTML = picture(w, w);
@@ -103,6 +104,13 @@ import { $, calm, el, game, grab, move, pick, shuffle, speak, wait } from "@thae
   loop((dt) => {
     const [W, H] = [sea.clientWidth, sea.clientHeight];
     const t = performance.now() / 1000;
+    // two fish that would swim over each other turn away
+    if (!calm) for (const a of fish) for (const b of fish) {
+      const w = a.e.offsetWidth;
+      if (a === b || a.held || b.held || a.x > b.x || (b.x - a.x) * W > w * 1.04 || Math.abs(b.y - a.y) * (H - w * 0.8) > w * 0.86) continue;
+      a.v = -Math.max(0.05, Math.abs(a.v));
+      b.v = Math.max(0.05, Math.abs(b.v));
+    }
     for (const f of fish) {
       if (f.held) continue;
       f.x += f.v * dt * (calm ? 0 : 1);
@@ -134,6 +142,7 @@ import { $, calm, el, game, grab, move, pick, shuffle, speak, wait } from "@thae
       cord.style.height = "";
       g.letter(target);
       const lift = f.e.animate([{ translate: "0 0", rotate: "0deg" }, { translate: `0 ${-(drop - rig.offsetHeight * 0.62)}px`, rotate: "62deg" }], { duration: calm ? 1 : 700, fill: "forwards", easing: "ease-in-out" }).finished;
+      g.say(KEY[target]!);
       void speak(`word/${KEY[target]}`);
       await g.right(f.e, lift);
     } else {

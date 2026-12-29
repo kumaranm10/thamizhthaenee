@@ -15,7 +15,7 @@ export const SUBJECT: Subject = {
   id: "maths",
   name: "Maths",
   title: "Maths Games for Kids: Primary 1 and Primary 2 | Thamizh Thaenee",
-  description: "Free maths games for ages 4 to 8 by topic: numbers to 1000, number bonds, carrying and borrowing, times tables, fractions, money, time, measuring and shapes.",
+  description: "Free maths games for ages 4 to 8 by topic: numbers to 1000, number bonds, carrying and borrowing (regrouping), times tables, fractions, money, time, measuring and shapes.",
   url: "https://maths.thamizhthaenee.com/",
   ages: "4-8",
   topics: TOPICS,

@@ -128,7 +128,15 @@ main {
   .site-nav { gap: 3px; }
   .site-nav a, .site-nav .nav-search { min-width: 42px; height: 42px; }
 }
-@media (max-width: 1430px) {
+@media (min-width: 900px) and (max-width: 1430px) {
+  .site-nav a, .site-nav .nav-search { flex-direction: column; gap: 0; height: 54px; padding: 0 8px; font-size: 0.8rem; line-height: 1.25; }
+  .site-nav svg { width: 28px; height: 28px; }
+  /* with the English lines on, two lines of words take the place of the sign */
+  .en-on .site-nav a > svg, .en-on .site-nav .nav-search > svg { display: none; }
+  .en-on .site-nav span { text-align: center; }
+}
+
+@media (max-width: 899px) {
   .site-nav span {
     position: absolute;
     width: 1px;
@@ -217,6 +225,9 @@ body.game {
   color: var(--brown);
   cursor: pointer;
 }
+/* "tap me to hear it again" */
+.target-letter:not(.listen) { position: relative; margin-right: 14px; }
+.target-letter:not(.listen)::before { content: "🔊"; position: absolute; right: -20px; bottom: -8px; display: grid; place-items: center; width: 38px; height: 38px; border: 3px solid #fff; border-radius: 50%; background: #ffd44f; box-shadow: 0 2px 6px rgba(90, 50, 0, 0.35); font-size: 1.15rem; line-height: 1; }
 
 /* what Thenee says; doubles as the game's feedback line */
 .say {
@@ -800,3 +811,4 @@ body.reading {
 .foot-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
 .game-head { padding-top: 10px; }
 .game-head h1 { flex: 1; min-width: 0; text-align: left; margin: 0; }
+@media (max-width: 350px) { .game-head h1 { font-size: 1.05rem; } }

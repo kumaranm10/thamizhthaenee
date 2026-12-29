@@ -2,14 +2,14 @@
 .nav-en { display: grid; place-items: center; min-width: 48px; height: 48px; padding: 0; border: 2px solid var(--honey-light); border-radius: 999px; background: #fff; color: #1d5fae; font: 700 1.1rem/1 system-ui, sans-serif; cursor: pointer; }
 .nav-en[aria-pressed="true"] { background: #1d5fae; border-color: #1d5fae; color: #fff; }
 @media (hover: hover) { .nav-en[aria-pressed="false"]:hover { border-color: #1d5fae; background: #e6f0fd; color: #1d5fae; } }
-.en-t { display: block; font-family: system-ui, sans-serif; font-size: max(0.68em, 12px); font-weight: 600; line-height: 1.25; opacity: 0.86; letter-spacing: 0; text-shadow: none; white-space: normal; }
-h1 .en-t, h2 .en-t { font-size: max(0.5em, 13px); }
-h3 .en-t { font-size: max(0.66em, 12px); }
+.en-t { display: block; font-family: system-ui, sans-serif; font-size: max(0.72em, 14px); font-weight: 600; line-height: 1.25; opacity: 0.86; letter-spacing: 0; text-shadow: none; white-space: normal; }
+h1 .en-t, h2 .en-t { font-size: max(0.5em, 14px); }
+h3 .en-t { font-size: max(0.68em, 14px); }
 .en-on .en-under { flex-wrap: wrap; }
 .en-on .en-under > .en-t { flex: 0 0 100%; }
 .foot-links a:has(> .en-t) { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; }
 .foot-links .en-t, .foot-tools .en-t { font-size: 0.8em; }
-[data-r]::after { content: attr(data-r); font: 600 0.8rem/1.1 system-ui, sans-serif; color: #1d5fae; }
+[data-r]::after { content: attr(data-r); font: 600 0.9rem/1.1 system-ui, sans-serif; color: #1d5fae; }
 .en-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin: 14px 0 0; padding: 4px 20px; border: 3px solid #1d5fae; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: #1d4f91; font: 700 1rem/1.2 system-ui, sans-serif; cursor: pointer; }
 .en-pill[aria-pressed="true"] { background: #1d5fae; color: #fff; }
 .returning .en-no { display: none; }

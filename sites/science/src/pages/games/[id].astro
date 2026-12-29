@@ -41,6 +41,10 @@ const { id } = Astro.params as { id: string };
   .part.ask { animation: part-ask 0.9s ease-in-out infinite; }
   .board:has(.part.ask) .part:not(.ask) { opacity: 0.38; }
   @keyframes part-ask { 50% { transform: scale(1.1); } }
+  .fs { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+  .answers .num-card .fs svg { flex: none; width: 1.9em; height: 1.4em; }
+  @container (max-width: 520px) { .fs { flex-direction: column; gap: 2px; } }
+  .glass .thing svg { display: block; width: 1.05em; margin: 0 auto; }
   .tank { container-type: size; }
   .glass { position: relative; width: min(100%, 460px); height: 100%; border: 6px solid #7f98a8; border-top: 0; border-radius: 0 0 26px 26px; }
   .wet { position: absolute; left: 0; right: 0; bottom: 0; top: 40%; border-radius: 0 0 20px 20px; background: linear-gradient(#8ad3fb, #3d9be4); }

@@ -20,7 +20,7 @@ const { subject: s, home } = Astro.props;
       <p id="how-text">Play a game first. Then this page shows what your child has practised in this browser.</p>
       {s.topics && <ul class="bars" id="bars" hidden>{s.topics.map((t) => <li data-ids={s.games.filter((g) => g.topic === t.id).map((g) => g.id).join(" ")}><a href={`/topics/${t.id}/`}>{t.name}</a><i aria-hidden="true"><b style={`background:${t.colour}`}></b></i><span></span></li>)}</ul>}
       <div id="next" hidden><p><b>Good to practise next</b></p><p class="next-list"></p></div>
-      <p class="small">Only this device knows. Nothing is sent to us.</p>
+      <p class="small">Only this device knows. Nothing is sent to us. If you clear the browser data, the jars and stars start again from zero.</p>
     </div>
 
     <h2>What each game teaches</h2>
@@ -59,7 +59,7 @@ const { subject: s, home } = Astro.props;
     const done = games.filter(([id]) => shelf[id]);
     if (!done.length) return;
     const full = done.filter(([id]) => shelf[id]!.best >= 0.8).length;
-    document.getElementById("how-text")!.textContent = `${done.length} of ${games.length} games played. In ${full} of them the jar is at least four fifths full.`;
+    document.getElementById("how-text")!.textContent = `${done.length} of ${games.length} games played. In ${full} of them your child gets at least 4 out of 5 right.`;
     const bars = document.getElementById("bars");
     if (bars) bars.hidden = false;
     bars?.querySelectorAll("li").forEach((li) => {

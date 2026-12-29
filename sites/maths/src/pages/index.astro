@@ -4,7 +4,7 @@ import { HERO } from "../data/art";
 import { SUBJECT } from "../data/subject";
 ---
 
-<Home subject={SUBJECT} headline="All aboard for numbers!" sub="From first counting to Primary 2: numbers, carrying and borrowing, money, time and more." pickTitle="Pick a topic" hero={HERO} letter="1">
+<Home subject={SUBJECT} headline="All aboard for numbers!" sub="From first counting to Primary 2: numbers, carrying and borrowing (regrouping), money, time and more." pickTitle="Pick a topic" hero={HERO} letter="1">
   <section class="abc">
     <h2>Tap a number</h2>
     <div class="row">{Array.from({ length: 20 }, (_, i) => <a href={`/numbers/#n${i + 1}`}>{i + 1}</a>)}</div>

@@ -46,7 +46,7 @@
 .grp { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; width: 100%; }
 .grp:empty { display: none; }
 .grp:not(:empty) ~ .grp:not(:empty) { padding-top: 4px; border-top: 2px dashed #cbbdf0; }
-.blk { --s: min(calc(74cqw / var(--n) / 5.9), 4.1cqh, 26px); position: relative; z-index: 2; display: block; border-radius: 3px; }
+.blk { --s: min(calc(74cqw / var(--n) / 5.9), 5.1cqh, 30px); position: relative; z-index: 2; display: block; border-radius: 3px; }
 .blk.up { z-index: 6; }
 /* the block that was carried wears the same dashed frame as the little 1 above */
 .blk.carried { outline: 2px dashed #e5588f; outline-offset: 1px; }
@@ -57,7 +57,7 @@
 @container (min-aspect-ratio: 2 / 1) {
   .sum-grid { max-width: none; grid-template-columns: 0.4fr repeat(var(--n), 1fr) repeat(var(--n), 1.5fr); grid-template-rows: repeat(5, auto); align-content: center; column-gap: 4px; --d: min(8cqw, 19cqh, 4rem); }
   .sum-grid .mat { grid-row: 1 / 6; margin: 0 3px; }
-  .blk { --s: min(calc(40cqw / var(--n) / 7), 8cqh, 18px); }
+  .blk { --s: min(calc(40cqw / var(--n) / 7), 8cqh, 23px); }
 }
 
 /* bee: beside the words on a phone, beside the board on a wide screen */
@@ -88,6 +88,9 @@
 .till .money { width: min(13cqw, 17cqh, 76px); }
 .till .money:has(.note) { width: min(20cqw, 26cqh, 124px); }
 .money { flex: 0 1 auto; min-width: 0; }
+/* a small cross: tap it to take the coin back */
+.till .money { position: relative; }
+.till .money::after { content: "✕"; position: absolute; right: -2px; top: -4px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #a3145a; color: #fff; font: 700 12px/1 system-ui, sans-serif; }
 .purse-row { gap: clamp(4px, 1.6cqw, 18px); }
 .purse-row .money { flex: 0 1 clamp(60px, 15cqmin, 96px); }
 .purse-row .money:has(.note) { flex-basis: clamp(80px, 22cqmin, 140px); }

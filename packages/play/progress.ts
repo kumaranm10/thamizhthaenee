@@ -69,7 +69,7 @@ export function loadAgain(): string[] {
 export const saveAgain = (d: string[]) => write(AGAIN, d.slice(-300));
 export function forget(): void {
   try {
-    for (const k of [KEY, LAST_KEY, DONE, AGAIN]) localStorage.removeItem(k);
+    for (const k of [KEY, LAST_KEY, DONE, AGAIN, "thaenee-level-v1"]) localStorage.removeItem(k);
   } catch {
     /* nothing was kept */
   }

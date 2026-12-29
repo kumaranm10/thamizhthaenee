@@ -16,7 +16,7 @@ export const TOPICS: Topic[] = [
   },
   {
     id: "add-subtract", name: "Add and Subtract", text: "Number bonds, carrying and borrowing", colour: "#5f45b5", icon: T("+ −", 46),
-    can: ["split a number into parts", "add 2-digit and 3-digit numbers with carrying", "take away 2-digit and 3-digit numbers with borrowing", "solve word problems with bars"],
+    can: ["split a number into parts", "add 2-digit and 3-digit numbers with carrying (regrouping)", "take away 2-digit and 3-digit numbers with borrowing (regrouping)", "solve word problems with bars"],
     ideas: [
       ["Number bonds", "A whole is made of parts. If 10 is made of 7 and 3, you know four facts: 7 + 3, 3 + 7, 10 − 7 and 10 − 3.", D.bond(10, [7, 3])],
       ["Carrying", "7 ones and 5 ones make 12 ones. Ten of them close up into 1 ten and move to the tens. That is the little 1 at the top.", D.trade(true)],

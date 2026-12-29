@@ -67,7 +67,7 @@
 .sh-seed .bloom { transform: scale(0) rotate(-90deg); }
 .sh-seed.s5 .bloom { transform: none; }
 .sh-seed.s6 .bloom { transform: scale(0.25); opacity: 0; }
-.sh-seed .guest { transform: translate(330px, -120px); }
+.sh-seed .guest { transform: translate(460px, -140px); }
 .sh-seed.is5 .guest { transform: none; transition-duration: 2.4s; }
 .sh-seed .pod { transform: scale(0); transform-box: view-box; transform-origin: 0 0; }
 .sh-seed.s6 .pod { transform: none; transition-delay: 0.5s; }

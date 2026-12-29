@@ -76,7 +76,7 @@ export function shop(id: string): void {
       });
       return b;
     }));
-    $("sum").textContent = mine.length ? showMoney(total()) : "Tap the money below";
+    $("sum").textContent = mine.length ? `${showMoney(total())}${mine.length === 1 ? " · tap ✕ to take it back" : ""}` : "Tap the money below";
   }
   function add(c: number, from: HTMLElement) {
     if (g.busy || mine.length >= 12) return;

@@ -42,7 +42,7 @@
   ["stone","🪨",0,"The stone sinks. It is heavy for its size."],
   ["leaf","🍃",1,"The leaf floats. It is very light."],
   ["coin","🪙",0,"The coin sinks. It is small, but it is made of metal."],
-  ["duck","🦆",1,"The duck floats. Its feathers hold a lot of air."],
+  ["rubber-duck","🦆",1,"The rubber duck floats. It is full of air."],
   ["scissors","✂️",0,"The scissors sink. They are made of metal."],
   ["beach-ball","🏐",1,"The ball floats. It is full of air."],
   ["brick","🧱",0,"The brick sinks. It is heavy for its size."],

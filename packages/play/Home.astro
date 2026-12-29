@@ -59,7 +59,7 @@ const rest = s.games.filter((g) => !g.topic);
           <nav class="topic-chips" aria-label="Topics">
             {s.topics.map((t) => <a href={`#t-${t.id}`} style={`--c:${t.colour}`}><svg viewBox="0 0 100 100" aria-hidden="true" set:html={t.icon} /><span>{t.name}</span></a>)}
           </nav>
-          {levels.length > 1 && <p class="levels" role="group" aria-label="Level"><button type="button" aria-pressed="true" data-l="">All</button>{levels.map((l) => <button type="button" aria-pressed="false" data-l={l}>{l === "K2" ? "Starter" : l === "P1" ? "Primary 1" : "Primary 2"}</button>)}</p>}
+          {levels.length > 1 && <p class="levels" role="group" aria-label="Level"><button type="button" aria-pressed="true" data-l="">All</button>{levels.map((l) => <button type="button" aria-pressed="false" data-l={l}>{l === "K2" ? "Kindergarten" : l === "P1" ? "Primary 1" : "Primary 2"}</button>)}</p>}
           {s.topics.map((t) => (
             <section class="topic" id={`t-${t.id}`}>
               <h2><svg viewBox="0 0 100 100" aria-hidden="true" style={`background:${t.colour}`} set:html={t.icon} /><a href={`/topics/${t.id}/`}>{t.name}</a></h2>
@@ -120,6 +120,7 @@ const rest = s.games.filter((g) => !g.topic);
   .topic-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; max-width: 1160px; margin: 0 auto 22px; }
   .topic-chips a { display: flex; align-items: center; gap: 10px; min-height: 68px; padding: 8px 12px; border-radius: 22px; background: var(--c); border: 3px solid #fff; color: #fff; font-family: var(--display); font-weight: 700; font-size: 1.1rem; line-height: 1.15; text-decoration: none; }
   @media (min-width: 1000px) { .topic-chips { grid-template-columns: repeat(4, 1fr); } }
+  .topic-chips a[hidden] { display: none; }
   .topic-chips svg { flex: none; width: 46px; height: 46px; }
   @media (max-width: 420px) { .topic-chips { grid-template-columns: 1fr 1fr; gap: 8px; } .topic-chips a { padding: 6px 8px; gap: 6px; font-size: 1rem; } .topic-chips svg { width: 36px; height: 36px; } }
   .levels { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 10px; }
@@ -162,12 +163,29 @@ const rest = s.games.filter((g) => !g.topic);
 
   // level buttons show only the games of one level
   const btns = document.querySelectorAll<HTMLElement>(".levels button");
-  btns.forEach((b) => b.addEventListener("click", () => {
+  const LEVEL = "thaenee-level-v1";
+  const pickLevel = (b: HTMLElement) => {
     btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     document.querySelectorAll<HTMLElement>(".topic").forEach((t) => {
       const cards = [...t.querySelectorAll<HTMLElement>(".card")];
       cards.forEach((c) => (c.hidden = !!b.dataset.l && c.dataset.level !== b.dataset.l));
       t.hidden = cards.every((c) => c.hidden);
     });
+    document.querySelectorAll<HTMLElement>(".topic-chips a").forEach((a) => (a.hidden = !!document.querySelector<HTMLElement>(a.getAttribute("href")!)?.hidden));
+  };
+  btns.forEach((b) => b.addEventListener("click", () => {
+    pickLevel(b);
+    try {
+      localStorage.setItem(LEVEL, b.dataset.l!);
+    } catch {
+      /* storage is off: the choice holds for this visit */
+    }
   }));
+  // the level chosen last time, on this device
+  try {
+    const old = [...btns].find((b) => b.dataset.l && b.dataset.l === localStorage.getItem(LEVEL));
+    if (old) pickLevel(old);
+  } catch {
+    /* storage is off */
+  }
 </script>

@@ -86,7 +86,9 @@ const where = () => {
 
 // ------------------------------------------------------------------ sentences and reading
 type Fix = [right: string, wrong1: string, wrong2: string, tip: string];
-const fix = ({ card: [a, b, c, tip] }: { card: Fix }): Q => ({ from: "fix-it", text: "Which one is written correctly?", voice: ["say-right"], rows: true, art: art(emo("🔎")), ...opts(a, [b, c]), tip, done: tip });
+/** what each sentence is about */
+const ABOUT: Record<string, string> = {"My name is Priya.": "👧👋", "Where is my hat?": "🧒🎩", "I live in Singapore.": "🏙️🇸🇬", "We bought eggs, milk and bread.": "🥚🥛🍞", "What a big fish!": "🐟😮", "It is Monday today.": "🎒🏫", "This is Tom's bag.": "👦🎒", "I don't like onions.": "🧅🙅", "Can you swim, Ali?": "🏊", "It's raining.": "🌧️☔", "My birthday is in June.": "🎂🎈", "Mum and I went home.": "👩🧒🏠"};
+const fix = ({ card: [a, b, c, tip] }: { card: Fix }): Q => ({ from: "fix-it", text: "Which one is written correctly?", voice: ["say-right"], rows: true, art: art(emo(ABOUT[a] ?? "🔎")), ...opts(a, [b, c]), tip, done: tip });
 type Ask = [question: string, answer: string, wrong: string[], tip: string];
 type Sign = [emoji: string, text: string, ...ask: Ask];
 const sign = ({ card: [e, t, q, a, w, tip] }: { card: Sign }): Q => ({ from: "signs", text: q, voice: ["say-readit"], rows: true, art: art(emo(e, "small"), `<p class="notice">${t}</p>`), ...opts(a, w), tip, done: `Yes: ${a.toLowerCase()}` });

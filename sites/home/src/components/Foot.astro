@@ -1,5 +1,4 @@
 ---
-import { YOUTUBE } from "@thaenee/catalog";
 import "@thaenee/play/feel.css";
 import Share from "@thaenee/play/Share.astro";
 const here = Astro.url.pathname;
@@ -8,7 +7,7 @@ const LINKS = [["/", "All subjects"], ["/workbooks/", "Workbooks"], ["/about/", 
 
 <footer>
   <p>Free learning games for young children. No sign-up, nothing to install.</p>
-  <p>{LINKS.map(([h, n]) => <a href={h}>{n}</a>)}<a href={YOUTUBE}>YouTube</a></p>
+  <p>{LINKS.map(([h, n]) => <a href={h}>{n}</a>)}</p>
   <p class="tools"><Share t={{ share: "Share this page", copied: "Link copied!", top: "Back to the top" }} /></p>
   <p>© {new Date().getFullYear()} Thamizh Thaenee</p>
 </footer>

@@ -29,9 +29,9 @@ const game = GAMES.find((g) => g.id === "trace")!;
   </div>
 
   <!-- every letter, golden once it has been written: pick any, or just carry on -->
-  <div class="strip" id="strip" role="group" aria-label="எழுத்துக்கள்">
+  <div class="strip-row"><div class="strip" id="strip" role="group" aria-label="எழுத்துக்கள்">
     {LETTERS.map((l) => <button class="chip" type="button" data-id={l.id}>{l.char}</button>)}
-  </div>
+  </div><button class="onto" id="onto" type="button" aria-label="அடுத்த எழுத்துக்கள்"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8" /></svg></button></div>
 
   <div class="world" id="world">
     <Grove height="46%" trees={false} />
@@ -80,9 +80,11 @@ const game = GAMES.find((g) => g.id === "trace")!;
     scrollbar-width: none;
     overscroll-behavior-x: contain;
   }
-  .strip[hidden] {
-    display: none;
-  }
+  .strip-row { display: flex; align-items: center; gap: 6px; }
+  .strip-row .strip { flex: 1 1 0; min-width: 0; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent); }
+  .strip-row:has(.strip[hidden]) { display: none; }
+  .onto { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #c0366a; cursor: pointer; }
+  .onto svg { width: 28px; fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
   .strip::-webkit-scrollbar {
     display: none;
   }
@@ -270,6 +272,10 @@ const game = GAMES.find((g) => g.id === "trace")!;
   const full = $<SVGPathElement>("full");
   const feedback = $<HTMLElement>("feedback");
   const strip = $<HTMLElement>("strip");
+  $("onto").addEventListener("click", () => {
+    const end = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 8;
+    strip.scrollTo({ left: end ? 0 : strip.scrollLeft + strip.clientWidth * 0.8, behavior: calm ? "auto" : "smooth" });
+  });
   const chips = [...strip.querySelectorAll<HTMLElement>(".chip")];
   const wait = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms));
   const say = (t: string) => (feedback.textContent = t);

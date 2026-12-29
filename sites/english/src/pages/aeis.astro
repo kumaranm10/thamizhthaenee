@@ -9,7 +9,7 @@ const count = s.games.length - 1;
 const SCORES = [["7", "Primary 2", "A2 Key for Schools", "100"], ["8", "Primary 3", "A2 Key for Schools", "120"], ["9", "Primary 4", "A2 Key for Schools", "130"], ["10 to 12", "Primary 5", "B1 Preliminary for Schools", "140"]];
 const PARTS: Array<[string, string, Array<[string, string]>]> = [
   ["Reading", "Signs and short messages, short texts, a longer text, and gaps to fill", [["signs", "Signs and Notes"], ["short-stories", "Little Stories"], ["missing-words", "Missing Words"]]],
-  ["Writing", "A message of 25 words or more, and a story of 35 words or more about three pictures", [["word-order", "Sentence Builder"], ["fix-it", "Fix the Sentence"], ["story-order", "Story Order"]]],
+  ["Writing", "A message of 25 words or more, and a story of 35 words or more about three pictures", [["word-order", "Sentence Builder"], ["fix-it", "Which Sentence?"], ["story-order", "Story Order"]]],
   ["Listening", "Choose a picture, find facts, understand what people say", [["listen-pick", "Listen and Pick"], ["listen-note", "Listen for It"]]],
   ["Speaking", "Answer questions about yourself, then talk about pictures with a partner", []],
 ];
@@ -18,7 +18,7 @@ const PARTS: Array<[string, string, Array<[string, string]>]> = [
 <Site subject={s} arts={["challenge"]} title="AEIS English for Primary 2 and 3: What to Prepare" description="AEIS-Primary has no English paper of its own: children first need a score in A2 Key for Schools. The scores, the parts of the test, and free games, words and sheets for each part." schema={[crumbs(s, "AEIS path", `${s.url}aeis/`)]}>
   <main class="page">
     <h1>English for AEIS</h1>
-    <p class="lead">Play from top to bottom. A game is ticked when the honey jar is at least four fifths full.</p>
+    <p class="lead">Play from top to bottom. Get about 4 out of 5 right to earn a tick.</p>
     <div class="track" role="progressbar" aria-label="Games ticked" aria-valuemin="0" aria-valuemax={count} aria-valuenow="0" id="track"><i></i><b id="track-text">0 of {count}</b></div>
     <ol class="path">
       {s.topics!.map((t) => (

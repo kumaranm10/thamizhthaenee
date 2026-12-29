@@ -13,7 +13,7 @@ import { ARTICLES, GAMES } from "../../data/games";
       <p id="how-text">Play a game first. Then this page shows what your child has practised in this browser.</p>
       <ul id="how-bars" hidden>{GAMES.map((g) => <li data-id={g.id}><a href={`/games/${g.id}/`}><span lang="ta">{g.name}</span> ({g.en})</a><i aria-hidden="true"><b></b></i><span></span></li>)}</ul>
       <p id="how-next" hidden><strong>Good to practise next:</strong> <a href="/"></a></p>
-      <p>Only this device knows. Nothing is sent to us.</p>
+      <p>Only this device knows. Nothing is sent to us. If you clear the browser data, the jars start again from zero.</p>
     </div>
     <h2>Guides</h2>
     <ul class="cards-list">

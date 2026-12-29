@@ -40,7 +40,7 @@ export function column(id: string, add: boolean, n: number): void {
   const board = $("board");
   const answers = $("answers");
   const LEVELS: Array<() => [number, number]> = n === 2
-    ? [() => pickSum(add, 2, [false], true), () => pickSum(add, 2, [true], true), () => pickSum(add, 2, [false]), () => pickSum(add, 2, [true]), () => pickSum(add, 2, [true])]
+    ? [() => pickSum(add, 2, [false]), () => pickSum(add, 2, [true], true), () => pickSum(add, 2, [true]), () => pickSum(add, 2, [true]), () => pickSum(add, 2, [true])]
     : [() => pickSum(add, 3, [false]), () => pickSum(add, 3, [true]), () => pickSum(add, 3, [false, true]), () => pickSum(add, 3, [true, true]), () => pickSum(add, 3, [true, true], false, !add)];
   let [A, B] = [0, 0];
   let a: number[] = [];
