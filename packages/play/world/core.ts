@@ -252,7 +252,7 @@ export function start(world: World): void {
         return cell(`c${i}`, p, g.w, { name: t.players[i]!, rim: now ? "#ffd44f" : "#fff", face: ["#8a5a34", "#b8326a", "#2f62b8", "#5a6b7a"][i]!, fs: g.w * 0.13, art: FACES[i]!, cls: `w-disc ${K.enter ? "w-pop" : ""}`, st: `animation-delay:${i * 70}ms;`, tap: () => choose(w), over: n ? `<span class="w-count">⭐ ${n}</span>` : "", label: `${t.players[i]}${n ? `, ⭐ ${n}` : ""}` });
       }
       const l = levelsHere()[i]!;
-      return cell(`c${i}`, p, g.w, { name: t.ages[l]!, label: `${t.ages[l]}, ${t.levels[l]}`, rim: "#fff", face: { K2: "#2f8f4c", P1: "#1f6f9c", P2: "#7a3fb0" }[l]!, fs: g.w * 0.15, art: `<g transform="scale(2.500)">${GROW[l]}</g>`, cls: K.enter ? "w-pop" : "", st: `animation-delay:${i * 70}ms;`, over: `<span class="w-count">${t.levels[l]}</span>`, tap: () => { note(4 + i); setLevel(l); home(); speak("pick"); } });
+      return cell(`c${i}`, p, g.w, { name: t.levels[l]!, label: `${t.ages[l]}, ${t.levels[l]}`, rim: "#fff", face: { "1": "#2f8f4c", "2": "#1f6f9c", "3": "#7a3fb0" }[l]!, fs: g.w * 0.15, art: `<g transform="scale(2.500)">${GROW[l]}</g>`, cls: K.enter ? "w-pop" : "", st: `animation-delay:${i * 70}ms;`, over: `<span class="w-count">${t.ages[l]}</span>`, tap: () => { note(4 + i); setLevel(l); home(); speak("pick"); } });
     }).join("");
   }
   const raw = (k: string) => {
@@ -272,7 +272,7 @@ export function start(world: World): void {
   function chips(): string {
     return levelsHere().map((l) => {
       const all = ofLevel(K.topics, l), n = all.filter((i) => K.done.has(i.id)).length;
-      return button("w-chip", `${t.levels[l]}, ${n} / ${all.length}`, () => { note(4); setLevel(K.level === l ? "" : l); K.enter = false; talk = ""; draw(); }, `${grow(l)}<span><b>${l}</b><i><u style="width:${(100 * n) / all.length}%"></u></i></span>`, `aria-pressed="${K.level === l}"`);
+      return button("w-chip", `${t.levels[l]}, ${n} / ${all.length}`, () => { note(4); setLevel(K.level === l ? "" : l); K.enter = false; talk = ""; draw(); }, `${grow(l)}<span><b><s>Level </s>${l}</b><i><u style="width:${(100 * n) / all.length}%"></u></i></span>`, `aria-pressed="${K.level === l}"`);
     }).join("");
   }
   /** one button for each screen of a big topic */
@@ -316,8 +316,8 @@ export function start(world: World): void {
     bub.style.cssText = L.side ? `left:12px;width:146px;top:74px;font-size:${tam ? 14 : 17}px;padding:8px 14px 5px` : L.foot ? `left:${L.bw + (L.H < 580 ? 26 : 38)}px;right:12px;top:${L.rest[1] + (L.H < 580 ? 0 : bh * 0.16)}px;${L.H < 580 ? `font-size:${tam ? 14 : 16}px;padding:8px 14px 5px` : ""}` : `left:${L.bw + 58}px;bottom:34px;max-width:${Math.max(210, L.W - L.bw - 460)}px`;
     if (bub.textContent !== line) bub.textContent = line;
     $("w-links").hidden = !top;
-    // the mixed test is for the end of Primary 2
-    root.querySelectorAll<HTMLElement>('#w-links a[href*="challenge"]').forEach((a) => (a.hidden = !!K.level && K.level !== "P2"));
+    // the mixed test is for the last level
+    root.querySelectorAll<HTMLElement>('#w-links a[href*="challenge"]').forEach((a) => (a.hidden = !!K.level && K.level !== "3"));
     $("w-links").className = `w-links ${L.foot ? "w-foot" : L.side ? "w-col" : ""}`;
     const bee = $("w-bee");
     bee.style.width = `${L.bw}px`;

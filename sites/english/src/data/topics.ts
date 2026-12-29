@@ -9,7 +9,7 @@ const row = (...w: string[]) => {
   return `<svg viewBox="0 0 ${x.reduce((a, b) => a + b + 10, -10)} 64" role="img" aria-label="${w.join(", ")}">${w.map((s, i) => { const g = `<rect x="${at}" y="4" width="${x[i]}" height="56" rx="16" fill="${C[i % 4]}"/><text x="${at + x[i]! / 2}" y="42" text-anchor="middle" font-size="28" font-weight="700" fill="#0b3f57">${s}</text>`; at += x[i]! + 10; return g; }).join("")}</svg>`;
 };
 
-/** The topics in the order they build on each other: Primary 1 and 2 grammar, and the skills tested in A2 Key for Schools. */
+/** The topics in the order they build on each other: the grammar of the first two school years, and the skills tested in A2 Key for Schools. */
 export const TOPICS: Topic[] = [
   {
     id: "letters", name: "Letters A to Z", text: "Hear them, match them and write them", colour: "#0f6f8a", icon: T("Aa", 48),

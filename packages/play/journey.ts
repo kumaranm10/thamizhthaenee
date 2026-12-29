@@ -2,7 +2,8 @@
  * Where a child is on the way through the games: level by level, but nothing is ever locked.
  * The next game glows; every other game stays open. Pure functions, tested in tests/journey.test.ts.
  */
-export const LEVELS = ["K2", "P1", "P2"] as const;
+import { LEVELS } from "./levels";
+export { LEVELS };
 export interface Item {
   id: string;
   name: string;

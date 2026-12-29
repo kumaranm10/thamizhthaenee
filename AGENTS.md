@@ -6,9 +6,9 @@ Thamizh Thaenee is a family of free learning sites for children aged about 3 to 
 |---|---|---|
 | `sites/home` | Front door: one screen linking to every subject | thamizhthaenee.com |
 | `sites/tamil` | Tamil letters through games (own `AGENTS.md`) | tamil.thamizhthaenee.com |
-| `sites/english` | First letters to the end of Primary 2, by topic: Honey Harbour | english.thamizhthaenee.com |
-| `sites/maths` | Counting to the end of Primary 2, by topic: Number Town | maths.thamizhthaenee.com |
-| `sites/science` | Animated stories and first science games, K2 to P2 | science.thamizhthaenee.com |
+| `sites/english` | First letters to reading stories, three levels, by topic: Honey Harbour | english.thamizhthaenee.com |
+| `sites/maths` | Counting to three-digit sums, three levels, by topic: Number Town | maths.thamizhthaenee.com |
+| `sites/science` | Animated stories and first science games, three levels | science.thamizhthaenee.com |
 | `packages/ui` | Shared look: Thenee the bee, hills, balloons, the word pictures | |
 | `packages/play` | The game kit: stage, sound, dragging, tracing, honey jars, header, home page | |
 | `packages/catalog` | The one list of subjects | |
@@ -40,7 +40,7 @@ from `packages/play`; the shared `<head>` part is `Head.astro`.
 
 ## Topics, search and the site map
 
-A subject with many games gives each game a `topic` and a `level` (K2, P1, P2) in `src/data/subject.ts`. The home page, topic pages,
+A subject with many games gives each game a `topic` and a `level` ("1", "2", "3") in `src/data/subject.ts`. The home page, topic pages,
 menu, search, sitemap.xml and llms.txt follow from that list. Each site's search list is `src/data/search.ts`; the front page and its
 site map read all of them through `sites/home/src/data/all.ts`, so a new subject needs one import there.
 
@@ -55,9 +55,10 @@ site map read all of them through `sites/home/src/data/all.ts`, so a new subject
 ## Maths games
 
 - A tap-the-answer game is one maker in `sites/maths/src/lib/questions.ts` plus one line in `BOARD` (`src/data/subject.ts`). No new page is needed.
+- Levels are "Level 1, 2, 3" with an age, for every country. Never write a school year (P1, 1st standard, Grade 1) on a button, badge or heading; the one table for parents is `packages/play/LevelTable.astro`, from `levels.ts`. AEIS pages are the exception: that test is Singapore only.
 - Times Tables lets a child choose one table before Play (`chooseTable`). Primary 1 and 2 need 2, 3, 4, 5 and 10.
 - Written adding and taking away is `column.ts`. The blocks and the digits must always change together; that is the lesson.
-- `src/pages/practice.astro` makes the printable sheets, `src/pages/p2.astro` the Primary 2 checklist and challenge.
+- `src/pages/practice.astro` makes the printable sheets, `src/pages/path.astro` the checklist and challenge.
 - The topics follow the public Primary 1 and 2 syllabus of the Ministry of Education, Singapore. Say plainly that the site is independent. Never copy questions from exam papers or books.
 - `tests/maths.test.ts` makes thousands of questions and checks answers, wording and voices.
 
@@ -80,7 +81,7 @@ site map read all of them through `sites/home/src/data/all.ts`, so a new subject
 - Never put a `transform` in the drawing on an element that also has a class: the class moves it, a group around it places it.
 - Questions are data in `quiz.json`. Facts must be true as said, not only nearly: iron, not "metal", sticks to a magnet; vapour cannot be seen.
 - Anything a child may copy at home (hot pots, magnets, looking at the sun, water) carries its warning in the story or in the note for parents.
-- Science is not yet a subject in Primary 1 and 2 in Singapore. K2, P1 and P2 here mean how hard a game is, and nothing more is claimed.
+- Science is not yet a subject in Primary 1 and 2 in Singapore. The levels mean how hard a game is, and nothing more is claimed.
 
 ## What Thenee does in every game (`packages/play/stage.ts`)
 

@@ -2,6 +2,7 @@
 /** What AEIS asks for in English, and the way there: every topic as a checklist that ticks itself off. */
 import Site from "@thaenee/play/Site.astro";
 import { crumbs } from "@thaenee/play/subject.ts";
+import { levelName } from "@thaenee/play/levels.ts";
 import { SUBJECT } from "../data/subject";
 const s = SUBJECT;
 const count = s.games.length - 1;
@@ -24,7 +25,7 @@ const PARTS: Array<[string, string, Array<[string, string]>]> = [
       {s.topics!.map((t) => (
         <li>
           <h2><svg viewBox="0 0 100 100" aria-hidden="true" style={`background:${t.colour}`} set:html={t.icon} /><a href={`/topics/${t.id}/`}>{t.name}</a></h2>
-          <ul>{s.games.filter((g) => g.topic === t.id).map((g) => <li><a class="stop" href={`/games/${g.id}/`} data-game={g.id}><i aria-hidden="true"></i><span><b>{g.name}</b>{g.text}</span><em>{g.level}</em></a></li>)}</ul>
+          <ul>{s.games.filter((g) => g.topic === t.id).map((g) => <li><a class="stop" href={`/games/${g.id}/`} data-game={g.id}><i aria-hidden="true"></i><span><b>{g.name}</b>{g.text}</span><em>{levelName(g.level!)}</em></a></li>)}</ul>
         </li>
       ))}
     </ol>
@@ -46,7 +47,7 @@ const PARTS: Array<[string, string, Array<[string, string]>]> = [
           <tbody>{SCORES.map((r) => <tr>{r.map((c, i) => <td>{i === 3 ? `${c} or more` : c}</td>)}</tr>)}</tbody>
         </table>
       </div>
-      <p>The result must be less than 12 months old when you apply. The maths paper tests the year below: for Primary 2 it is Primary 1 maths. Our <a href="https://maths.thamizhthaenee.com/p2/">maths path</a> covers both.</p>
+      <p>The result must be less than 12 months old when you apply. The maths paper tests the year below: for Primary 2 it is Primary 1 maths. Our <a href="https://maths.thamizhthaenee.com/path/">maths path</a> covers both.</p>
       <p class="small">Checked on 26 December 2026. Rules change, so please look at the official pages before you book anything: <a href="https://seab.gov.sg/home/services/aeis/aeis-eligibility-criteria">SEAB: who can apply</a> and <a href="https://www.moe.gov.sg/international-students/aeis">Ministry of Education: AEIS</a>.</p>
 
       <h2>The four parts of A2 Key for Schools</h2>

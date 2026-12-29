@@ -6,6 +6,7 @@ import Jar from "./Jar.astro";
 import Site from "./Site.astro";
 import { homeSchema, type Subject } from "./subject";
 import type { Topic } from "./journey";
+import { AGES, levelName, type Level } from "./levels";
 import World from "./world/World.astro";
 import type { World as Scene } from "./world/kit";
 import { words } from "./world/words";
@@ -42,7 +43,7 @@ const rest = s.games.filter((g) => !g.topic);
           <nav class="topic-chips" aria-label="Topics">
             {s.topics.map((t) => <a href={`#t-${t.id}`} style={`--c:${t.colour}`}><svg viewBox="0 0 100 100" aria-hidden="true" set:html={t.icon} /><span>{t.name}</span></a>)}
           </nav>
-          {levels.length > 1 && <p class="levels" role="group" aria-label="Level"><button type="button" aria-pressed="true" data-l="">All</button>{levels.map((l) => <button type="button" aria-pressed="false" data-l={l}>{l === "K2" ? "Kindergarten" : l === "P1" ? "Primary 1" : "Primary 2"}</button>)}</p>}
+          {levels.length > 1 && <p class="levels" role="group" aria-label="Level"><button type="button" aria-pressed="true" data-l="">All</button>{levels.map((l) => <button type="button" aria-pressed="false" data-l={l}>{levelName(l)}<small>{AGES[l as Level]}</small></button>)}</p>}
           {s.topics.map((t) => (
             <section class="topic" id={`t-${t.id}`}>
               <h2><svg viewBox="0 0 100 100" aria-hidden="true" style={`background:${t.colour}`} set:html={t.icon} /><a href={`/topics/${t.id}/`}>{t.name}</a></h2>
@@ -79,6 +80,7 @@ const rest = s.games.filter((g) => !g.topic);
   @media (max-width: 420px) { .topic-chips { grid-template-columns: 1fr 1fr; gap: 8px; } .topic-chips a { padding: 6px 8px; gap: 6px; font-size: 1rem; } .topic-chips svg { width: 36px; height: 36px; } }
   .levels { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 10px; }
   .levels button { min-height: 48px; padding: 0 20px; border: 3px solid #fff; border-radius: 99px; background: none; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .levels small { display: block; font-size: 0.85rem; font-weight: 400; line-height: 1.2; }
   .levels button[aria-pressed="true"] { background: #ffd44f; border-color: #ffd44f; color: #3b1f73; }
   .topic { max-width: 1160px; margin: 0 auto; padding: 34px 0 6px; scroll-margin-top: 60px; }
   /* far from the screen nothing is drawn or moved */

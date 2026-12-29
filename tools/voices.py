@@ -124,7 +124,7 @@ for site in ("english", "maths", "science"):
 # ---- the picture menu of the home pages (packages/play/world/)
 MENU = {
     "pick": "What shall we play?", "level": "Which one is for you? Tap the little sprout, if you are four, five or six.", "game": "Pick a game!", "hello": "Welcome back!", "next": "Play this one next!",
-    "won": "Well done! A new star!", "all": "All finished! Hooray!", "whole": "You played everything! Play again?", "who": "Who is playing?", "up-P1": "Wow! Now Primary One!", "up-P2": "Wow! Now Primary Two!",
+    "won": "Well done! A new star!", "all": "All finished! Hooray!", "whole": "You played everything! Play again?", "who": "Who is playing?", "up-2": "Wow! Now Level Two!", "up-3": "Wow! Now Level Three!",
 }
 TOPICS = {
     "maths": {"numbers": "Numbers!", "add-subtract": "Add, and take away!", "multiply-divide": "Times, and shares!", "money": "Money!", "time": "Time, and length!", "shapes-graphs": "Shapes!"},
@@ -214,7 +214,7 @@ for k, t in {
     "long": "How long is it?", "heavy": "How heavy is it?", "water": "How much water is in the jug?", "heavier": "Which one is heavier?",
     "shape": "What shape is this?", "sides": "How many sides does it have?", "solid": "What is this solid called?", "next": "What comes next?",
     "graphmany": "How many are there? Look at the key.", "graphmore": "How many more?", "graphall": "How many altogether?",
-    "challenge": "Here comes the Primary Two challenge!", "look": "Look at the answer.",
+    "challenge": "Here comes the big maths challenge!", "look": "Look at the answer.",
 }.items(): save("maths", f"say-{k}", t, 0.88)
 for st in json.load(open("sites/maths/src/data/stories.json")): save("maths", f"story/{st['id']}", st["text"], 0.9)
 

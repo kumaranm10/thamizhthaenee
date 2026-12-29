@@ -1,37 +1,41 @@
 ---
-/** The way to Primary 2: every topic as a checklist that ticks itself off, and the challenge at the end. */
+/** The way through maths: every topic as a checklist that ticks itself off, and the challenge at the end. */
 import Site from "@thaenee/play/Site.astro";
 import { crumbs } from "@thaenee/play/subject.ts";
+import LevelTable from "@thaenee/play/LevelTable.astro";
+import { levelName } from "@thaenee/play/levels.ts";
 import { SUBJECT } from "../data/subject";
 const s = SUBJECT;
 const count = s.games.length - 1;
 ---
 
-<Site subject={s} arts={["challenge"]} title="Primary 2 Maths Path: Checklist and Practice Test" description="Get ready for Primary 2 maths in Singapore: every Primary 1 and Primary 2 topic as a checklist of free games, printable sheets and a mixed test of 20 questions." schema={[crumbs(s, "P2 path", `${s.url}p2/`)]}>
+<Site subject={s} arts={["challenge"]} title="Maths Path for Ages 4 to 8: Checklist and Practice Test" description="Every maths topic of the first school years as a checklist: free games in three levels, printable sheets and a mixed test of 20 questions." schema={[crumbs(s, "Maths path", `${s.url}path/`)]}>
   <main class="page">
-    <h1>Your path to Primary 2</h1>
+    <h1>Your maths path</h1>
     <p class="lead">Play from top to bottom. Get about 4 out of 5 right to earn a tick.</p>
     <div class="track" role="progressbar" aria-label="Games ticked" aria-valuemin="0" aria-valuemax={count} aria-valuenow="0" id="track"><i></i><b id="track-text">0 of {count}</b></div>
     <ol class="path">
       {s.topics!.map((t) => (
         <li>
           <h2><svg viewBox="0 0 100 100" aria-hidden="true" style={`background:${t.colour}`} set:html={t.icon} /><a href={`/topics/${t.id}/`}>{t.name}</a></h2>
-          <ul>{s.games.filter((g) => g.topic === t.id).map((g) => <li><a class="stop" href={`/games/${g.id}/`} data-game={g.id}><i aria-hidden="true"></i><span><b>{g.name}</b>{g.text}</span><em>{g.level}</em></a></li>)}</ul>
+          <ul>{s.games.filter((g) => g.topic === t.id).map((g) => <li><a class="stop" href={`/games/${g.id}/`} data-game={g.id}><i aria-hidden="true"></i><span><b>{g.name}</b>{g.text}</span><em>{levelName(g.level!)}</em></a></li>)}</ul>
         </li>
       ))}
     </ol>
     <section class="final">
       <svg viewBox="0 0 360 230" aria-hidden="true"><use href="#art-challenge" /></svg>
       <div>
-        <h2>The P2 Challenge</h2>
+        <h2>The Maths Challenge</h2>
         <p>20 mixed questions, one try each. At the end you see which games to play again. The questions are new every time.</p>
         <a class="big-btn" href="/games/challenge/">Start</a>
       </div>
     </section>
     <section class="notes">
+      <h2>Which level fits my child?</h2>
+      <LevelTable />
       <h2>For parents</h2>
-      <p>The topics follow the content of the Primary 1 and Primary 2 mathematics syllabus of the Ministry of Education, Singapore. This site is independent: it is not made or checked by the Ministry, and it holds no past exam papers.</p>
-      <p><strong>For AEIS:</strong> the maths paper tests the year below. To join Primary 2, your child needs Primary 1 maths; to join Primary 3, Primary 2 maths. The letters P1 and P2 next to each game show which year it belongs to. English works differently: see our <a href="https://english.thamizhthaenee.com/aeis/">AEIS English page</a>.</p>
+      <p>Most countries teach these topics in the first two school years. We used the public Primary 1 and Primary 2 syllabus of the Ministry of Education, Singapore as our guide. This site is independent: it is not made or checked by any ministry or school, and it holds no past exam papers.</p>
+      <p><strong>For AEIS (joining a school in Singapore):</strong> the maths paper tests the year below. To join Primary 2, your child needs Primary 1 maths, which is Level 2 here; to join Primary 3, Primary 2 maths, which is Level 3. English works differently: see our <a href="https://english.thamizhthaenee.com/aeis/">AEIS English page</a>.</p>
       <p>Screens are good for understanding. Exams are on paper, so also print a <a href="/practice/">workbook</a> two or three times a week. Ask your child to explain one sum aloud: that shows more than ten right answers.</p>
     </section>
   </main>

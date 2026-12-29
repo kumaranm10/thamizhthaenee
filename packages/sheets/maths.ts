@@ -96,7 +96,7 @@ function pie(b: Book, a: number, n: number): Q {
 const coin = (c: number) => `$${Math.floor(c / 100)}.${String(c % 100).padStart(2, "0")}`;
 
 export const MATHS: Kind[] = [
-  { id: "numbers", name: "Trace the numbers", group: "K2", fixed: true, how: "Start at the green dot. Trace the number, then write it alone.", make(b) {
+  { id: "numbers", name: "Trace the numbers", group: "Level 1", fixed: true, how: "Start at the green dot. Trace the number, then write it alone.", make(b) {
     [..."0123456789"].forEach((ch, i) => {
       if (i % 5 === 0) b.sheet();
       const y = 196 + (i % 5) * 126;
@@ -105,14 +105,14 @@ export const MATHS: Kind[] = [
       for (let j = 0; j < 5; j++) letter(b, shape(ch)!, EDGE + 106 + j * 62, y, 0.6, j < 3 ? "trace" : "light");
     });
   } },
-  { id: "count", name: "Count and write", group: "K2", how: "How many are there? Write the number, then colour the pictures.", make: (b, c, r) => grid(b, c, 2, 5, () => count(b, r, r.int(1, 15))) },
-  { id: "add10", name: "Add up to 10", group: "K2", how: "Write the answer in the box.", make: (b, c, r) => grid(b, c, 2, 10, () => { const a = r.int(0, 9); const d = r.int(a ? 0 : 1, 10 - a); return inLine(b, `${a}+${d}`, `${a} + ${d} = ?`, a + d); }) },
-  { id: "sub10", name: "Take away up to 10", group: "K2", how: "Write the answer in the box.", make: (b, c, r) => grid(b, c, 2, 10, () => { const a = r.int(1, 10); const d = r.int(0, a); return inLine(b, `${a}-${d}`, `${a} − ${d} = ?`, a - d); }) },
-  { id: "bonds", name: "Number bonds", group: "P1", how: "The two parts make the number on top. Write the missing part.", make: (b, c, r) => grid(b, c, 3, 4, (i) => { const n = i < 4 ? 10 : i < 8 ? r.int(11, 20) : 100; const p = n === 100 ? r.int(1, 9) * 10 : r.int(1, n - 1); return bond(b, n, p); }) },
-  { id: "add20", name: "Add up to 20", group: "P1", how: "Make ten first, then add the rest.", make: (b, c, r) => grid(b, c, 2, 10, () => { const a = r.int(4, 9); const d = r.int(Math.max(2, 11 - a), Math.min(9, 20 - a)); return r.int(0, 3) ? inLine(b, `${a}+${d}`, `${a} + ${d} = ?`, a + d) : inLine(b, `${a}+?${d}`, `${a} + ? = ${a + d}`, d); }) },
-  { id: "sub20", name: "Take away up to 20", group: "P1", how: "Go back to ten first, then take away the rest.", make: (b, c, r) => grid(b, c, 2, 10, () => { const d = r.int(2, 9); const a = r.int(11, 20); return inLine(b, `${a}-${d}`, `${a} − ${d} = ?`, a - d); }) },
-  { id: "compare", name: "Bigger or smaller", group: "P1", how: "Write > (bigger), < (smaller) or = (the same) in the box.", make: (b, c, r) => grid(b, c, 2, 9, (i) => { const hi = i < 6 ? 20 : i < 12 ? 100 : 1000; const a = r.int(hi === 1000 ? 100 : 1, hi - 1); const d = r.int(0, 7) ? (r.int(0, 1) && a > 20 ? Number([...String(a)].reverse().join("")) || 1 : r.int(1, hi - 1)) : a; return inLine(b, `${a}?${d}`, `${a} ? ${d}`, `${a} ${a > d ? ">" : a < d ? "<" : "="} ${d}`); }) },
-  { id: "patterns", name: "Number patterns", group: "P1", how: "Find the rule. Write the missing numbers.", make: (b, c, r) => grid(b, c, 1, 9, (i) => {
+  { id: "count", name: "Count and write", group: "Level 1", how: "How many are there? Write the number, then colour the pictures.", make: (b, c, r) => grid(b, c, 2, 5, () => count(b, r, r.int(1, 15))) },
+  { id: "add10", name: "Add up to 10", group: "Level 1", how: "Write the answer in the box.", make: (b, c, r) => grid(b, c, 2, 10, () => { const a = r.int(0, 9); const d = r.int(a ? 0 : 1, 10 - a); return inLine(b, `${a}+${d}`, `${a} + ${d} = ?`, a + d); }) },
+  { id: "sub10", name: "Take away up to 10", group: "Level 1", how: "Write the answer in the box.", make: (b, c, r) => grid(b, c, 2, 10, () => { const a = r.int(1, 10); const d = r.int(0, a); return inLine(b, `${a}-${d}`, `${a} − ${d} = ?`, a - d); }) },
+  { id: "bonds", name: "Number bonds", group: "Level 2", how: "The two parts make the number on top. Write the missing part.", make: (b, c, r) => grid(b, c, 3, 4, (i) => { const n = i < 4 ? 10 : i < 8 ? r.int(11, 20) : 100; const p = n === 100 ? r.int(1, 9) * 10 : r.int(1, n - 1); return bond(b, n, p); }) },
+  { id: "add20", name: "Add up to 20", group: "Level 2", how: "Make ten first, then add the rest.", make: (b, c, r) => grid(b, c, 2, 10, () => { const a = r.int(4, 9); const d = r.int(Math.max(2, 11 - a), Math.min(9, 20 - a)); return r.int(0, 3) ? inLine(b, `${a}+${d}`, `${a} + ${d} = ?`, a + d) : inLine(b, `${a}+?${d}`, `${a} + ? = ${a + d}`, d); }) },
+  { id: "sub20", name: "Take away up to 20", group: "Level 2", how: "Go back to ten first, then take away the rest.", make: (b, c, r) => grid(b, c, 2, 10, () => { const d = r.int(2, 9); const a = r.int(11, 20); return inLine(b, `${a}-${d}`, `${a} − ${d} = ?`, a - d); }) },
+  { id: "compare", name: "Bigger or smaller", group: "Level 2", how: "Write > (bigger), < (smaller) or = (the same) in the box.", make: (b, c, r) => grid(b, c, 2, 9, (i) => { const hi = i < 6 ? 20 : i < 12 ? 100 : 1000; const a = r.int(hi === 1000 ? 100 : 1, hi - 1); const d = r.int(0, 7) ? (r.int(0, 1) && a > 20 ? Number([...String(a)].reverse().join("")) || 1 : r.int(1, hi - 1)) : a; return inLine(b, `${a}?${d}`, `${a} ? ${d}`, `${a} ${a > d ? ">" : a < d ? "<" : "="} ${d}`); }) },
+  { id: "patterns", name: "Number patterns", group: "Level 2", how: "Find the rule. Write the missing numbers.", make: (b, c, r) => grid(b, c, 1, 9, (i) => {
     const s = i < 3 ? r.pick([1, 2]) : i < 6 ? r.pick([2, 5, 10]) : r.pick([3, 4, 10, 100]);
     const down = r.int(0, 2) === 0;
     const from = s === 100 ? r.int(1, 4) * 100 : s === 10 ? r.int(1, 40) : r.int(1, 60);
@@ -120,13 +120,13 @@ export const MATHS: Kind[] = [
     const [m1, m2] = [r.int(2, 3), r.int(4, 5)];
     return { id: list.join(), a: `${list[m1]}, ${list[m2]}`, draw(x, y, _w, h) { list.forEach((v, k) => { b.box(x + k * 80, y + h / 2 - 20, 66, 40, { line: k === m1 || k === m2 ? GREY : INK, width: 1.4, dash: k === m1 || k === m2 ? [4, 4] : undefined }, 9); if (k !== m1 && k !== m2) b.text(String(v), x + k * 80 + 33, y + h / 2 + 7, 19, { face: "b", at: "mid" }); }); } };
   }) },
-  { id: "add2", name: "Add 2 digits", group: "P1", how: "Add the ones first. Write the carried 1 in the small box on top.", make: (b, c, r) => grid(b, c, 3, 4, (i) => { const [a, d] = column(r, 2, true, i > 2); return tall(b, a, d, true); }) },
-  { id: "sub2", name: "Take away 2 digits", group: "P1", how: "Start with the ones. Not enough? Borrow one ten.", make: (b, c, r) => grid(b, c, 3, 4, (i) => { const [a, d] = column(r, 2, false, i > 2); return tall(b, a, d, false); }) },
-  { id: "add3", name: "Add 3 digits", group: "P2", how: "Ones, tens, hundreds. Write each carried 1 in the small box on top.", make: (b, c, r) => grid(b, c, 3, 4, (i) => { const [a, d] = column(r, 3, true, i > 2); return tall(b, a, d, true); }) },
-  { id: "sub3", name: "Take away 3 digits", group: "P2", how: "Ones, tens, hundreds. Not enough? Borrow from the next place.", make: (b, c, r) => grid(b, c, 3, 4, (i) => { const [a, d] = column(r, 3, false, i > 2); return tall(b, a, d, false); }) },
-  { id: "times", name: "Multiplication", group: "P2", table: true, how: "Write the answer in the box.", make: (b, c, r) => grid(b, c, 2, 10, () => { const t = c.table || r.pick([2, 3, 4, 5, 10]); const a = r.int(1, 10); return r.int(0, 3) ? inLine(b, `${a}x${t}`, `${a} × ${t} = ?`, a * t) : inLine(b, `${t}x${a}`, `${t} × ${a} = ?`, a * t); }) },
-  { id: "divide", name: "Division", group: "P2", table: true, how: "Think of the times table. Write the answer in the box.", make: (b, c, r) => grid(b, c, 2, 10, () => { const t = c.table || r.pick([2, 3, 4, 5, 10]); const a = r.int(1, 10); return inLine(b, `${a * t}/${t}`, `${a * t} ÷ ${t} = ?`, a); }) },
-  { id: "fractions", name: "Fractions", group: "P2", how: "Which part is coloured? Then add and take away: the number below stays the same.", make: (b, c, r) => grid(b, c, 3, 4, (i) => {
+  { id: "add2", name: "Add 2 digits", group: "Level 2", how: "Add the ones first. Write the carried 1 in the small box on top.", make: (b, c, r) => grid(b, c, 3, 4, (i) => { const [a, d] = column(r, 2, true, i > 2); return tall(b, a, d, true); }) },
+  { id: "sub2", name: "Take away 2 digits", group: "Level 2", how: "Start with the ones. Not enough? Borrow one ten.", make: (b, c, r) => grid(b, c, 3, 4, (i) => { const [a, d] = column(r, 2, false, i > 2); return tall(b, a, d, false); }) },
+  { id: "add3", name: "Add 3 digits", group: "Level 3", how: "Ones, tens, hundreds. Write each carried 1 in the small box on top.", make: (b, c, r) => grid(b, c, 3, 4, (i) => { const [a, d] = column(r, 3, true, i > 2); return tall(b, a, d, true); }) },
+  { id: "sub3", name: "Take away 3 digits", group: "Level 3", how: "Ones, tens, hundreds. Not enough? Borrow from the next place.", make: (b, c, r) => grid(b, c, 3, 4, (i) => { const [a, d] = column(r, 3, false, i > 2); return tall(b, a, d, false); }) },
+  { id: "times", name: "Multiplication", group: "Level 3", table: true, how: "Write the answer in the box.", make: (b, c, r) => grid(b, c, 2, 10, () => { const t = c.table || r.pick([2, 3, 4, 5, 10]); const a = r.int(1, 10); return r.int(0, 3) ? inLine(b, `${a}x${t}`, `${a} × ${t} = ?`, a * t) : inLine(b, `${t}x${a}`, `${t} × ${a} = ?`, a * t); }) },
+  { id: "divide", name: "Division", group: "Level 3", table: true, how: "Think of the times table. Write the answer in the box.", make: (b, c, r) => grid(b, c, 2, 10, () => { const t = c.table || r.pick([2, 3, 4, 5, 10]); const a = r.int(1, 10); return inLine(b, `${a * t}/${t}`, `${a * t} ÷ ${t} = ?`, a); }) },
+  { id: "fractions", name: "Fractions", group: "Level 3", how: "Which part is coloured? Then add and take away: the number below stays the same.", make: (b, c, r) => grid(b, c, 3, 4, (i) => {
     const n = r.int(i < 3 ? 2 : 4, i < 3 ? 6 : 12);
     const a = r.int(1, n - 1);
     if (i < 6) return pie(b, a, n);
@@ -136,7 +136,7 @@ export const MATHS: Kind[] = [
     const [l, m, z] = add ? [p, t - p, t] : [t, p, t - p];
     return { id: `${l}${add}${m}/${n}`, a: `${z}/${n}`, draw(x, y, _w, h) { const cy = y + h / 2; x += 4; x += fraction(b, l, n, x, cy); b.text(add ? "+" : "−", x + 4, cy + 3, 18, { face: "b", at: "mid" }); x += 16; x += fraction(b, m, n, x, cy); b.text("=", x + 4, cy + 3, 18, { face: "b", at: "mid" }); fraction(b, "?", "?", x + 16, cy); } };
   }) },
-  { id: "money", name: "Money", group: "P2", how: "Remember: 100 cents make one dollar.", make: (b, c, r) => grid(b, c, 1, 9, (i) => {
+  { id: "money", name: "Money", group: "Level 3", how: "Remember: 100 cents make one dollar.", make: (b, c, r) => grid(b, c, 1, 9, (i) => {
     const v = r.int(1, 9) * 100 + r.int(1, 19) * 5;
     if (i < 3) return inLine(b, `c${v}`, `${coin(v)} = ? cents`, `${v} cents`);
     if (i < 6) { const w = r.int(1, 4) * 100 + r.int(1, 9) * 10; const u = r.int(1, 4) * 100 + r.int(1, 9) * 10; return inLine(b, `${w}+${u}`, `${coin(w)} + ${coin(u)} = $ ?`, coin(w + u)); }
@@ -144,8 +144,8 @@ export const MATHS: Kind[] = [
     const thing = r.pick(["ball", "book", "kite", "cap", "pencil box", "puzzle"]);
     return { id: `t${p}`, a: coin(500 - p), draw(x, y, _w, h) { const e = b.wrap(`A ${thing} costs ${coin(p)}. You pay with $5. How much change do you get?`, x, y + h / 2 - 6, 14, W - 2 * EDGE - 130); gap(b, W - EDGE - 84, e - 16, 78); } };
   }) },
-  { id: "time", name: "Time", group: "P2", how: "The short hand shows the hour, the long hand shows the minutes. Write the time.", make: (b, c, r) => grid(b, c, 3, 4, (i) => clock(b, r.int(1, 12), i < 3 ? r.pick([0, 30]) : i < 8 ? r.int(0, 11) * 5 : r.int(1, 59))) },
-  { id: "mixed", name: "Mixed sums", group: "P2", how: "Look at the sign first: add, take away, multiply or divide.", make: (b, c, r) => grid(b, c, 3, 4, (i) => {
+  { id: "time", name: "Time", group: "Level 3", how: "The short hand shows the hour, the long hand shows the minutes. Write the time.", make: (b, c, r) => grid(b, c, 3, 4, (i) => clock(b, r.int(1, 12), i < 3 ? r.pick([0, 30]) : i < 8 ? r.int(0, 11) * 5 : r.int(1, 59))) },
+  { id: "mixed", name: "Mixed sums", group: "Level 3", how: "Look at the sign first: add, take away, multiply or divide.", make: (b, c, r) => grid(b, c, 3, 4, (i) => {
     const k = i % 6;
     if (k < 2) { const [a, d] = column(r, 3, k === 0, true); return tall(b, a, d, k === 0); }
     if (k === 2) return bond(b, 100, r.int(1, 19) * 5);

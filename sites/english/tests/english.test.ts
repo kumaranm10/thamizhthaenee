@@ -89,7 +89,7 @@ describe("topics", () => {
     for (const t of TOPICS) expect(SUBJECT.games.filter((g) => g.topic === t.id).length, t.id).toBeGreaterThan(0);
     for (const g of SUBJECT.games) {
       if (g.id !== "challenge") expect(TOPICS.some((t) => t.id === g.topic), g.id).toBe(true);
-      expect(["K2", "P1", "P2"], g.id).toContain(g.level);
+      expect(["1", "2", "3"], g.id).toContain(g.level);
       expect(g.id in BOARD || existsSync(here(`src/pages/games/${g.id}.astro`)), g.id).toBe(true);
     }
   });

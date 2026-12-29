@@ -26,7 +26,7 @@ describe.each(ALL)("picture menu of %s", (_, menu, ids) => {
       for (const x of p) expect(x.length).toBeLessThanOrEqual(8);
     }
   });
-  it.each(["", "K2", "P1", "P2"])("leads through every game, starting at level %s", (level) => {
+  it.each(["", "1", "2", "3"])("leads through every game, starting at level %s", (level) => {
     const done = new Set<string>();
     let last: string | null = null;
     for (let n = games(menu).length; n > 0; n--) {
@@ -44,35 +44,35 @@ describe("the way of a child", () => {
     for (const [name, menu] of ALL.slice(0, 3)) {
       const done = new Set<string>();
       let last: string | null = null;
-      while (!levelDone(menu, done, "K2")) {
-        const n = nextItem(menu, done, "K2", last)!;
-        expect(n.level, name).toBe("K2");
+      while (!levelDone(menu, done, "1")) {
+        const n = nextItem(menu, done, "1", last)!;
+        expect(n.level, name).toBe("1");
         done.add(n.id);
         last = n.id;
       }
-      expect(nextItem(menu, done, "P1", last)!.level, name).toBe("P1");
+      expect(nextItem(menu, done, "2", last)!.level, name).toBe("2");
     }
   });
   it("offers the game that was opened but not finished", () => {
-    expect(nextItem(MATHS, new Set(["cookies"]), "K2", "seesaw")!.id).toBe("seesaw");
+    expect(nextItem(MATHS, new Set(["cookies"]), "1", "seesaw")!.id).toBe("seesaw");
   });
   it("goes on in the same topic", () => {
-    expect(nextItem(MATHS, new Set(["coins", "tens"]), "P1", "tens")!.id).not.toBe("coins");
-    expect(nextItem(ENGLISH, new Set(["a-an"]), "P1", "a-an")!.id).toBe("plurals");
+    expect(nextItem(MATHS, new Set(["coins", "tens"]), "2", "tens")!.id).not.toBe("coins");
+    expect(nextItem(ENGLISH, new Set(["a-an"]), "2", "a-an")!.id).toBe("plurals");
   });
   it("puts easier games last for a bigger child", () => {
-    expect(order(MATHS, "P2")[0]!.level).toBe("P2");
-    expect(order(MATHS, "P2").at(-1)!.level).toBe("K2");
-    expect(levelAfter("K2")).toBe("P1");
-    expect(levelAfter("P2")).toBeUndefined();
-    expect(ofLevel(MATHS, "K2").length).toBe(4);
+    expect(order(MATHS, "3")[0]!.level).toBe("3");
+    expect(order(MATHS, "3").at(-1)!.level).toBe("1");
+    expect(levelAfter("1")).toBe("2");
+    expect(levelAfter("3")).toBeUndefined();
+    expect(ofLevel(MATHS, "1").length).toBe(4);
   });
   it("opens a big topic at the right screen", () => {
     const g = pagesOf(ENGLISH[3]!);
-    expect(g.map((p) => p[0]!.level)).toEqual(["P1", "P2"]);
-    expect(firstPage(g, "P2")).toBe(1);
-    expect(firstPage(g, "K2")).toBe(0);
-    expect(firstPage(g, "K2", ENGLISH[3]!.items.at(-1))).toBe(1);
+    expect(g.map((p) => p[0]!.level)).toEqual(["2", "3"]);
+    expect(firstPage(g, "3")).toBe(1);
+    expect(firstPage(g, "1")).toBe(0);
+    expect(firstPage(g, "1", ENGLISH[3]!.items.at(-1))).toBe(1);
   });
   it("survives broken storage, and keeps children apart", () => {
     expect(parseSaved("{oops")).toBeNull();

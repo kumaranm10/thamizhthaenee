@@ -5,7 +5,7 @@ import Workbook from "@thaenee/sheets/Workbook.astro";
 import { SUBJECT } from "../data/subject";
 import { FILES, KINDS } from "../lib/workbook";
 ---
-<Site subject={SUBJECT} title="Free Letter Tracing Workbooks: PDF for Kids" description="Free letter tracing PDF workbooks for K2 and Primary 1: small letters, capital letters, first words and your child's own name. Trace on a tablet or print." schema={[crumbs(SUBJECT, "Workbooks", `${SUBJECT.url}workbook/`)]}>
+<Site subject={SUBJECT} title="Free Letter Tracing Workbooks: PDF for Kids" description="Free letter tracing PDF workbooks for ages 4 to 7: small letters, capital letters, first words and your child's own name. Trace on a tablet or print." schema={[crumbs(SUBJECT, "Workbooks", `${SUBJECT.url}workbook/`)]}>
   <Workbook title="English workbooks" lead="Trace letters, words or your own name. Save it as a PDF and draw on it, or print it." kinds={KINDS} pages={2} own={{ label: "Name", value: "Thaenee" }} answers fresh="New words" ready={Object.entries(FILES).map(([file, x]) => ({ file, name: x.name }))} />
   <nav class="also" aria-label="More sheets"><a href="/practice/">More sheets to print: spelling, reading, picture stories</a></nav>
 </Site>

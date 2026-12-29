@@ -13,7 +13,7 @@ const { games } = Astro.props;
       <svg viewBox="0 0 360 230" aria-hidden="true"><use href={`#art-${g.id}`} /></svg>
       <h3><i>{i + 1}</i>{g.name}</h3>
       <p>{g.text}</p>
-      {g.level && <b class="level">{g.level}</b>}
+      {g.level && <b class="level">Level {g.level}</b>}
       <span class="won" hidden />
     </a>
   ))}

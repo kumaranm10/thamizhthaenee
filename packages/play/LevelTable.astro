@@ -1,0 +1,24 @@
+---
+/** For parents: which level is close to which school year, in a few countries. */
+import { AGES, LEVELS, levelName, SCHOOL } from "./levels";
+---
+
+<p>Every game has a level from 1 to 3. The level says how hard a game is. School years have different names in each country, so use the age, or find your country here. If your child finds a level too easy or too hard, just pick another one: nothing is locked.</p>
+<div class="level-table">
+  <table>
+    <thead><tr><td></td>{LEVELS.map((l) => <th scope="col">{levelName(l)}</th>)}</tr></thead>
+    <tbody>
+      <tr><th scope="row">Age</th>{LEVELS.map((l) => <td>{AGES[l].replace("Age ", "")}</td>)}</tr>
+      {SCHOOL.map(([c, y]) => <tr><th scope="row">{c}</th>{y.map((v) => <td>{v}</td>)}</tr>)}
+    </tbody>
+  </table>
+</div>
+<p class="small">This is a guide, not a rule: starting ages differ a little between schools.</p>
+
+<style>
+  .level-table { overflow-x: auto; margin: 14px 0; border-radius: 18px; background: #fff; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--soft); }
+  @media (max-width: 560px) { table { font-size: 0.8rem; } th, td { padding: 9px 5px 9px 8px; line-height: 1.25; } }
+  tbody tr:last-child > * { border-bottom: 0; }
+</style>

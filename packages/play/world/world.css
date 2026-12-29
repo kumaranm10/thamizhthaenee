@@ -117,6 +117,7 @@ body:has(.wm) .sound-off { display: none; }
 .w-chip { display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 2px 14px 2px 8px; border: 0; border-radius: 99px; background: none; }
 .w-chip svg { width: 36px; height: 36px; border-radius: 50%; background: #e9f7e2; }
 .w-chip b { display: block; font-size: 16px; line-height: 1.15; text-align: left; }
+.w-chip s { text-decoration: none; } @media (max-width: 480px) { .w-chip s { display: none; } }
 .w-chip i { display: block; width: 44px; height: 7px; border-radius: 9px; background: rgba(60, 40, 90, 0.22); overflow: hidden; }
 .w-chip u { display: block; height: 100%; border-radius: 9px; background: #f0a500; }
 .w-chip[aria-pressed="true"] { background: #2b1a4a; color: #fff; }

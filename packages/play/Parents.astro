@@ -1,5 +1,6 @@
 ---
 /** "For parents" of an English-language subject: what each game teaches and how to help, from the same list as the games. */
+import LevelTable from "./LevelTable.astro";
 import Site from "./Site.astro";
 import { crumbs, type Subject } from "./subject";
 interface Props {
@@ -33,6 +34,8 @@ const { subject: s, home } = Astro.props;
         </li>
       ))}
     </ol>
+
+    {s.games.some((g) => g.level) && <><h2>Which level fits my child?</h2><LevelTable /></>}
 
     <h2>A good way to play</h2>
     <ul>

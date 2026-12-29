@@ -29,5 +29,5 @@ export const BOARD_CARDS = {
   shapes: isle(`${put(D.solid("cube"), 40, 48, 96, 96)}${put(D.solid("cylinder"), 134, 22, 96, 122)}${put(D.solid("cone"), 226, 40, 100, 106)}`),
   patterns: isle([["circle", "#ff8a5c"], ["square", "#5fc9d6"], ["circle", "#ff8a5c"], ["square", "#5fc9d6"]].map(([s, c], i) => put(D.shape(s!, c), 26 + i * 64, 62, 58, 58)).join("") + t(308, 112, "?", 62, "#ffd44f")),
   graph: isle(put(D.graph([["Red", "apple", 4], ["Blue", "fish", 6], ["Pink", "flower", 3]], 2, "star"), 62, 6, 236, 160)),
-  challenge: isle(`<path d="M132 24H228V74Q228 118 180 122 132 118 132 74z" fill="#ffd44f" stroke="#b9750a" stroke-width="5"/><path d="M132 40H100q0 44 38 48M228 40h32q0 44-38 48" fill="none" stroke="#b9750a" stroke-width="9"/><path d="M170 120h20v24h-20z" fill="#d98a06"/><path d="M144 142h72v18h-72z" fill="#a85f00"/>${t(180, 88, "P2", 44)}`),
+  challenge: isle(`<path d="M132 24H228V74Q228 118 180 122 132 118 132 74z" fill="#ffd44f" stroke="#b9750a" stroke-width="5"/><path d="M132 40H100q0 44 38 48M228 40h32q0 44-38 48" fill="none" stroke="#b9750a" stroke-width="9"/><path d="M170 120h20v24h-20z" fill="#d98a06"/><path d="M144 142h72v18h-72z" fill="#a85f00"/>${t(180, 88, "20", 44)}`),
 };

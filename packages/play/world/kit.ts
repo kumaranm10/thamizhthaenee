@@ -114,11 +114,11 @@ const tamil = (n: string) => /[\u0b80-\u0bff]/.test(n);
 const small = (n: string, w: number) => Math.max(tamil(n) ? 8.5 : w < 86 ? 10.5 : w < 100 ? 11.5 : 13, w * (tamil(n) ? (n.length > 8 ? 0.098 : 0.115) : n.length > 14 ? 0.098 : 0.118));
 const tiny = (n: string, w: number) => Math.max(n.length > 24 || w < 90 ? 10 : 11, w * 1.06 * (n.length > 24 ? 0.078 : n.length > 20 ? 0.083 : n.length > 15 ? 0.09 : 0.102));
 
-/** the pictures of the levels: a sprout, a small plant, a tree. A child who cannot read "K2" knows them */
+/** the pictures of the levels: a sprout, a small plant, a tree. A child who cannot read "Level 1" knows them */
 export const GROW: Record<string, string> = {
-  K2: '<path d="M20 36V20" stroke="#3a8f2c" stroke-width="4" stroke-linecap="round"/><path d="M20 22C9 23 5 16 5 9c9 0 15 4 15 13ZM20 19c0-9 6-13 15-13 0 8-5 14-15 13Z" fill="#6cc644"/><path d="M8 36h24" stroke="#8a5a34" stroke-width="5" stroke-linecap="round"/>',
-  P1: '<path d="M20 37V8" stroke="#3a8f2c" stroke-width="4" stroke-linecap="round"/><path d="M20 32C10 33 6 28 5 21c9 0 14 3 15 11ZM20 27c0-8 6-11 15-11 0 8-6 12-15 11ZM20 19C12 19 9 14 9 8c7 0 11 4 11 11Z" fill="#4cae3c"/><circle cx="22" cy="7" r="5" fill="#ff7fae"/><path d="M8 37h24" stroke="#8a5a34" stroke-width="5" stroke-linecap="round"/>',
-  P2: '<path d="M17 38h7l-1-17h-5z" fill="#8a5a34"/><circle cx="20" cy="12" r="10" fill="#3f9b3a"/><circle cx="11" cy="19" r="8" fill="#4cae3c"/><circle cx="29" cy="19" r="8" fill="#4cae3c"/><g fill="#ff4d5e"><circle cx="13" cy="18" r="2.400"/><circle cx="22" cy="10" r="2.400"/><circle cx="28" cy="20" r="2.400"/></g>',
+  "1": '<path d="M20 36V20" stroke="#3a8f2c" stroke-width="4" stroke-linecap="round"/><path d="M20 22C9 23 5 16 5 9c9 0 15 4 15 13ZM20 19c0-9 6-13 15-13 0 8-5 14-15 13Z" fill="#6cc644"/><path d="M8 36h24" stroke="#8a5a34" stroke-width="5" stroke-linecap="round"/>',
+  "2": '<path d="M20 37V8" stroke="#3a8f2c" stroke-width="4" stroke-linecap="round"/><path d="M20 32C10 33 6 28 5 21c9 0 14 3 15 11ZM20 27c0-8 6-11 15-11 0 8-6 12-15 11ZM20 19C12 19 9 14 9 8c7 0 11 4 11 11Z" fill="#4cae3c"/><circle cx="22" cy="7" r="5" fill="#ff7fae"/><path d="M8 37h24" stroke="#8a5a34" stroke-width="5" stroke-linecap="round"/>',
+  "3": '<path d="M17 38h7l-1-17h-5z" fill="#8a5a34"/><circle cx="20" cy="12" r="10" fill="#3f9b3a"/><circle cx="11" cy="19" r="8" fill="#4cae3c"/><circle cx="29" cy="19" r="8" fill="#4cae3c"/><g fill="#ff4d5e"><circle cx="13" cy="18" r="2.400"/><circle cx="22" cy="10" r="2.400"/><circle cx="28" cy="20" r="2.400"/></g>',
 };
 export const grow = (l: string, cls = "") => `<svg class="${cls}" viewBox="0 0 40 40" aria-hidden="true">${GROW[l]}</svg>`;
 const sign = (l?: string) => (l ? `<span class="w-sign">${grow(l)}</span>` : "");
@@ -126,7 +126,7 @@ const sign = (l?: string) => (l ? `<span class="w-sign">${grow(l)}</span>` : "")
 export function topicHex(k: number, w: number): Hex {
   const t = K.topics[k]!, n = t.items.filter((i) => K.done.has(i.id)).length, all = n === t.items.length;
   const mine = !K.level || t.items.some((i) => i.level === K.level);
-  const away = mine || all ? "" : sign([...t.items].map((i) => i.level).find((l) => l && l > K.level && l !== "K2") ?? t.items[0]!.level);
+  const away = mine || all ? "" : sign([...t.items].map((i) => i.level).find((l) => l && l > K.level) ?? t.items[0]!.level);
   return {
     name: t.name, rim: "#fff", face: t.colour, fs: small(t.name, w), art: t.icon, tap: () => go.topic(k), glow: !!K.next && t.items.includes(K.next),
     label: `${t.name}${all ? " ⭐" : ""}`,
@@ -139,7 +139,7 @@ export const GLOW = '<span class="w-halo"></span>';
 export const gameHexes = (at: At[], w: number, f: (j: number, ok: boolean) => Partial<Hex>): string => {
   const first = from();
   return at.map((p, i) => {
-    const j = first + i, it = items()[j]!, won = ok(j), higher = !!K.level && !!it.level && it.level > K.level && it.level !== "K2" && !won && pages().length === 1;
+    const j = first + i, it = items()[j]!, won = ok(j), higher = !!K.level && !!it.level && it.level > K.level && !won && pages().length === 1;
     const look = f(j, won);
     return cell(`g${j}`, p, w, {
       name: it.name, href: it.href, label: it.name + (won ? " ⭐" : ""), ink: "#2b1a4a", fs: tiny(it.name, w), art: it.art, glow: it === K.next,

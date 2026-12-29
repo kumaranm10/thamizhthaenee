@@ -12,7 +12,7 @@ export interface Game {
   teaches: string;
   /** id of its topic, for subjects that have topics */
   topic?: string;
-  /** for example "K2" or "P1" */
+  /** "1", "2" or "3": see levels.ts */
   level?: string;
   help: string;
 }
@@ -75,7 +75,7 @@ ${s.topics.map((t) => `- [${t.name}](${s.url}topics/${t.id}/): ${t.can.join("; "
 
 ` : ""}## Games
 
-${s.games.map((g) => `- [${g.name}](${s.url}games/${g.id}/)${g.level ? ` (${g.level})` : ""}: ${g.teaches}`).join("\n")}
+${s.games.map((g) => `- [${g.name}](${s.url}games/${g.id}/)${g.level ? ` (Level ${g.level})` : ""}: ${g.teaches}`).join("\n")}
 
 ## Reference
 

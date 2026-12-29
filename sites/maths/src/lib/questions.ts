@@ -1,6 +1,6 @@
 /**
  * The questions of every tap-the-answer game. Each maker gets the round number (0 = easiest) and returns one question.
- * The P2 challenge draws from the same makers, so a new question type here can be used there too.
+ * The Maths Challenge draws from the same makers, so a new question type here can be used there too.
  */
 import { calm, choices, pick, shuffle, speak, wait } from "@thaenee/play/stage.ts";
 import type { PictureId } from "@thaenee/ui/pictures.ts";
@@ -332,7 +332,7 @@ function graphs(n: number): Q {
   const bare = kind === 0 ? A[2] : kind === 1 ? A[2] - B[2] : A[2] + B[2];
   return { from: "graph", text: kind === 0 ? `How many children like ${A[0].toLowerCase()}?` : kind === 1 ? `How many more like ${A[0].toLowerCase()} than ${B[0].toLowerCase()}?` : `How many like ${A[0].toLowerCase()} or ${B[0].toLowerCase()} altogether?`, voice: [["say-graphmany", "say-graphmore", "say-graphall"][kind]!], art: art(D.graph(rows, each, "star")), ...opts(v, [bare, v + each, v - each, A[2] * each]), tip: each === 1 ? "Count the stars" : `Each star is ${each} children. Count in ${each}s.`, done: kind === 0 ? `${A[2]} × ${each} = ${v}` : `${A[2] * each} ${kind === 1 ? "−" : "+"} ${B[2] * each} = ${v}`, doneVoice: num(v) };
 }
-// ------------------------------------------------------------------ written sums as a quick question (P2 challenge)
+// ------------------------------------------------------------------ written sums as a quick question (Maths Challenge)
 function written(add: boolean): Q {
   const [a, b] = pickSum(add, 3, [true, true]);
   const v = add ? a + b : a - b;

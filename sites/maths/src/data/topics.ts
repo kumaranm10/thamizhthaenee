@@ -2,7 +2,7 @@ import type { Topic } from "@thaenee/play/subject.ts";
 import * as D from "../lib/draw";
 const T = (s: string, z = 44) => `<text x="50" y="66" text-anchor="middle" font-size="${z}" font-weight="700" fill="#fff">${s}</text>`;
 
-/** The topics in the order they build on each other. They follow the Primary 1 and Primary 2 list of the Singapore maths syllabus. */
+/** The topics in the order they build on each other. They follow the first two school years; the Singapore maths syllabus was the guide. */
 export const TOPICS: Topic[] = [
   {
     id: "numbers", name: "Numbers to 1000", text: "Count, compare and build numbers", colour: "#d13a78", icon: T("123", 38),
