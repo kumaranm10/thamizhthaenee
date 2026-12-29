@@ -37,10 +37,12 @@ const url = `${S.url}watch/${s.id}/`;
   </main>
 </Site>
 
+<script is:inline set:html={`try{const w=localStorage.getItem("thaenee-who-v1");localStorage.setItem("thaenee-last-v1"+(w?"."+w:""),${JSON.stringify(`watch/${s.id}`)})}catch{}`} />
 <script type="application/json" id="steps" is:inline set:html={JSON.stringify(s.steps)} />
 <script>
   import { calm, speak, wait } from "@thaenee/play/stage.ts";
   import { fanfare } from "@thaenee/play/sound.ts";
+  import { loadDone, saveDone } from "@thaenee/play/progress.ts";
   const $ = (id: string) => document.getElementById(id)!;
   const steps = JSON.parse($("steps").textContent!) as string[];
   const player = $("player");
@@ -79,6 +81,7 @@ const url = `${S.url}watch/${s.id}/`;
     show.classList.remove("paused");
     fanfare();
     $("after").classList.add("ready");
+    saveDone(loadDone().add(`watch/${player.dataset.id}`)); // a star in the picture menu
   }
   const stop = () => { turn++; playing = false; void speak(); paint(); };
   $("go").addEventListener("click", () => { $("go").remove(); void run(0, true); $("hold").focus({ preventScroll: true }); });

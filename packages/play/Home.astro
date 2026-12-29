@@ -1,58 +1,41 @@
 ---
-/** Home page of a subject: big moving picture, games, whatever the subject adds, honey shelf. */
+/** Home page of a subject: the picture menu (world/), all games as a list, whatever the subject adds, honey shelf. */
 import Bee from "@thaenee/ui/Bee.astro";
 import Cards from "./Cards.astro";
 import Jar from "./Jar.astro";
 import Site from "./Site.astro";
 import { homeSchema, type Subject } from "./subject";
+import type { Topic } from "./journey";
+import World from "./world/World.astro";
+import type { World as Scene } from "./world/kit";
+import { words } from "./world/words";
 interface Props {
   subject: Subject;
   headline: string;
   sub: string;
   pickTitle: string;
-  hero: string; // SVG inside 1280 x 620
-  letter: string;
+  /** the scene of the picture menu; the page itself starts it (see sites/maths/src/pages/index.astro) */
+  world: Scene;
+  menu: Topic[];
+  links: Array<[string, string]>;
 }
-const { subject: s, headline, sub, pickTitle, hero, letter } = Astro.props;
+const { subject: s, headline, sub, pickTitle, world, menu, links } = Astro.props;
 const levels = [...new Set(s.games.map((g) => g.level).filter(Boolean))] as string[];
 const rest = s.games.filter((g) => !g.topic);
 ---
 
 <Site subject={s} title={s.title} description={s.description} home schema={homeSchema(s)}>
   <main>
-    <section class="hero" id="hero">
-      <svg viewBox="0 0 1280 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true" set:html={hero} />
-      <div class="hero-bee"><Bee letter={letter} label="Thaenee the bee" /></div>
-      <div class="hero-in">
-        <h1>{headline}</h1>
-        <p class="first">{sub}</p>
-        <a class="big-btn first" href="#games"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M3 3l18 10L3 23z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" /></svg>Play</a>
-        <div class="again" id="again" hidden>
-          <p>Welcome back! 👋</p>
-          <div>{s.games.map((g) => <a class="menu-tile" href={`/games/${g.id}/`} data-game={g.id} hidden><b></b><svg viewBox="0 0 360 230" aria-hidden="true"><use href={`#art-${g.id}`} /></svg><span>{g.name}</span></a>)}</div>
-        </div>
-        <script is:inline>
-          // before the first paint, so nothing jumps
-          try {
-            const last = localStorage.getItem("thaenee-last-v1"), jars = JSON.parse(localStorage.getItem("thaenee-shelf-v1") || "{}") || {};
-            const t = [...document.querySelectorAll("#again .menu-tile")], at = t.findIndex((x) => x.dataset.game === last);
-            if (at >= 0) {
-              const rest = t.slice(at + 1).concat(t.slice(0, at));
-              const next = rest.find((x) => !jars[x.dataset.game]) || rest.find((x) => !(jars[x.dataset.game].best >= 1)) || rest[0];
-              const show = (x, w, o) => { x.hidden = false; x.style.order = o; x.querySelector("b").textContent = w; };
-              show(t[at], "Go on ▶", 0);
-              show(next, "Next ▶", 1);
-              document.getElementById("again").hidden = false;
-              document.getElementById("hero").classList.add("returning");
-            }
-          } catch {}
-        </script>
-      </div>
+    <World world={world} topics={menu} levels={levels.length > 1} voice links={links} t={words(s.name)} />
+
+    <section class="intro">
+      <h1>{headline}</h1>
+      <p>{sub}</p>
     </section>
 
     <slot name="first" />
 
-    <section class="games" id="games">
+    <section class="games" id="all-games">
       <h2>{pickTitle}</h2>
       {s.topics ? (
         <>
@@ -83,38 +66,9 @@ const rest = s.games.filter((g) => !g.topic);
 </Site>
 
 <style>
-  .hero { position: relative; height: clamp(480px, calc(100svh - 110px), 720px); overflow: hidden; background: var(--sky, linear-gradient(#5fd0e6, #c9f3f1 56%, #fff2cf 72%)); }
-  .hero > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .hero-in { position: relative; max-width: 1200px; margin: 0 auto; padding: clamp(28px, 8vh, 76px) clamp(18px, 4vw, 40px); }
-  .hero h1 { max-width: 520px; font-size: clamp(2.6rem, 9vw, 4.6rem); line-height: 1; }
-  .hero-in > p { max-width: 420px; margin: 14px 0 22px; font-size: clamp(1.1rem, 2.6vw, 1.35rem); }
-  /* readable where a house or a tree stands behind the words */
-  .hero-in > p, .hero h1 { text-shadow: 0 0 6px rgba(255, 255, 255, 0.55), 0 0 14px rgba(255, 255, 255, 0.55); }
-  @media (min-width: 1300px) { .hero-in { max-width: min(92vw, 1720px); } }
-  .hero-bee { position: absolute; left: 56%; bottom: 36%; width: clamp(130px, 20vw, 220px); animation: bob 3.4s ease-in-out infinite; }
-  .hero-bee :global(.bee-svg) { width: 100%; }
-  @keyframes bob { 50% { transform: translateY(-14px) rotate(2deg); } }
-  @media (max-width: 760px) {
-    .hero-in { text-align: center; }
-    .hero h1, .hero-in > p { margin-inline: auto; }
-    /* the picture stands under the words, not behind them; the boat, not the open sea, in the middle */
-    .hero > svg { top: auto; left: -202px; width: calc(100% + 202px); height: 58%; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
-    .hero-in { padding-top: clamp(14px, 4vh, 40px); }
-    .hero h1 { font-size: clamp(2.3rem, 10.5vw, 3.4rem); }
-    .hero-in > p { margin: 8px auto 14px; }
-    .hero-bee { left: 50%; margin-left: -60px; bottom: 14%; width: 120px; }
-  }
-  @media (max-width: 760px) and (max-height: 640px) {
-    .hero-in > p { display: none; }
-    .hero h1 { margin-bottom: 14px; }
-  }
-  .returning .first { display: none; }
-  .again p { margin: 12px 0; font-family: var(--display); font-weight: 700; font-size: 1.5rem; }
-  .again > div { display: flex; gap: 14px; }
-  @media (max-width: 760px) { .again > div { justify-content: center; } }
-  .again .menu-tile { width: 170px; background: var(--deep); padding-top: 22px; box-shadow: 0 6px 0 var(--deep2); }
-  .again .menu-tile[hidden] { display: none; }
-  .again b { position: absolute; left: 50%; top: -10px; translate: -50% 0; padding: 0 14px; border-radius: 99px; background: var(--act); white-space: nowrap; font-size: 1rem; line-height: 1.7; }
+  .intro { padding: 40px 18px 34px; text-align: center; }
+  .intro h1 { font-size: clamp(2.1rem, 7vw, 3.6rem); line-height: 1.05; }
+  .intro p { max-width: 640px; margin: 12px auto 0; font-size: clamp(1.05rem, 2.6vw, 1.3rem); }
   .games { padding: 46px 18px 60px; background: linear-gradient(var(--deep), var(--deep2)); color: #fff; }
   .games h2 { text-align: center; font-size: clamp(2rem, 6vw, 3rem); margin-bottom: 26px; }
   .topic-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; max-width: 1160px; margin: 0 auto 22px; }
@@ -149,7 +103,8 @@ const rest = s.games.filter((g) => !g.topic);
 </style>
 
 <script>
-  import { loadShelf } from "./progress";
+  import { LEVEL_KEY, loadShelf } from "./progress";
+  import { mine } from "./who";
   const show = () => {
     const s = loadShelf();
     document.querySelectorAll<HTMLElement>(".jars a").forEach((a) => {
@@ -161,9 +116,8 @@ const rest = s.games.filter((g) => !g.topic);
   show();
   window.addEventListener("pageshow", show);
 
-  // level buttons show only the games of one level
+  // level buttons show only the games of one level; the picture menu keeps the same choice
   const btns = document.querySelectorAll<HTMLElement>(".levels button");
-  const LEVEL = "thaenee-level-v1";
   const pickLevel = (b: HTMLElement) => {
     btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     document.querySelectorAll<HTMLElement>(".topic").forEach((t) => {
@@ -176,16 +130,23 @@ const rest = s.games.filter((g) => !g.topic);
   btns.forEach((b) => b.addEventListener("click", () => {
     pickLevel(b);
     try {
-      localStorage.setItem(LEVEL, b.dataset.l!);
+      localStorage.setItem(mine(LEVEL_KEY), b.dataset.l!);
+      window.dispatchEvent(new Event("thaenee-level-list"));
     } catch {
       /* storage is off: the choice holds for this visit */
     }
   }));
-  // the level chosen last time, on this device
-  try {
-    const old = [...btns].find((b) => b.dataset.l && b.dataset.l === localStorage.getItem(LEVEL));
-    if (old) pickLevel(old);
-  } catch {
-    /* storage is off */
-  }
+  // the level chosen last time, or just now in the picture menu, by the child who plays
+  const follow = () => {
+    try {
+      const l = localStorage.getItem(mine(LEVEL_KEY)) ?? "";
+      const b = [...btns].find((x) => x.dataset.l === l);
+      if (b) pickLevel(b);
+    } catch {
+      /* storage is off */
+    }
+  };
+  follow();
+  window.addEventListener("thaenee-level", follow);
+  window.addEventListener("pageshow", follow);
 </script>

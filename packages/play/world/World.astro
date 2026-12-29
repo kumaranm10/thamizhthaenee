@@ -1,0 +1,35 @@
+---
+/** The picture menu of a subject. core.ts draws into it; without scripts the list of games below it is the menu. */
+import type { Topic } from "../journey";
+import type { World } from "./kit";
+import "./world.css";
+interface Props {
+  world: World;
+  topics: Topic[];
+  /** the games have school levels (K2, P1, P2) */
+  levels?: boolean;
+  /** there are spoken lines in /audio/menu/ */
+  voice?: boolean;
+  /** where this site keeps its honey jars and the last game */
+  shelf?: string;
+  last?: string;
+  /** address and name of the workbooks, and of the mixed test */
+  links: Array<[string, string]>;
+  t: Record<string, unknown>;
+}
+const { world, topics, levels = false, voice = false, shelf = "thaenee-shelf-v1", last = "thaenee-last-v1", links, t } = Astro.props;
+const data = JSON.stringify({ topics, levels, voice, shelf, last, t }).replace(/</g, "\\u003c");
+---
+
+<section class={`wm w-is-${world.id}`} id="games" aria-label={t.title as string}>
+  <div id="w-bg"></div>
+  <div id="w-night"></div>
+  <div id="w-ui"></div>
+  <div id="w-stage"></div>
+  <button type="button" id="w-bee" aria-label={t.bee as string}><span><img src="/images/bee-world.webp" width="373" height="460" alt="" /><svg viewBox="0 0 373 460" aria-hidden="true" set:html={`${world.dress}${world.id === "tree" ? "" : '<circle cx="58" cy="327" r="15" fill="#2a201d"/>'}`} /></span></button>
+  <p id="w-say" role="status"></p>
+  <nav class="w-links" id="w-links" aria-label={t.more as string}>{links.map(([href, name]) => <a href={href}>{name}</a>)}</nav>
+  <div id="w-fx" aria-hidden="true"></div>
+  <script type="application/json" id="w-data" is:inline set:html={data} />
+</section>
+<noscript><style is:inline>.wm { display: none; }</style></noscript>

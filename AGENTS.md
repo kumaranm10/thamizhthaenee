@@ -44,6 +44,14 @@ A subject with many games gives each game a `topic` and a `level` (K2, P1, P2) i
 menu, search, sitemap.xml and llms.txt follow from that list. Each site's search list is `src/data/search.ts`; the front page and its
 site map read all of them through `sites/home/src/data/all.ts`, so a new subject needs one import there.
 
+## The picture menu (home page of every subject)
+
+- `packages/play/world/`: `core.ts` decides and remembers, `kit.ts` has the hexagon and the sounds, one file per scene only draws: `kolam` (Tamil), `theatre` (English), `rocket` (Maths), `sea` (Science). Kumaran chose the scenes on 29 Dec 2026.
+- Which games stand in which topic: `src/data/world.ts` of the site. Every game must be in one topic (`packages/play/tests/journey.test.ts`).
+- `packages/play/journey.ts` is the way through the games: own level first, nothing is ever locked, the next game glows, a finished level leads to the next one. A finished game is one with a honey jar; it need not be perfect.
+- Up to four children share a device by picking an animal (`who.ts`). Everything that belongs to a child is read and written with `mine(key)`. Never ask for a name.
+- Without scripts the menu is hidden and the list of games below it is the menu. Keep that list.
+
 ## Maths games
 
 - A tap-the-answer game is one maker in `sites/maths/src/lib/questions.ts` plus one line in `BOARD` (`src/data/subject.ts`). No new page is needed.

@@ -1,14 +1,15 @@
 ---
 import Home from "@thaenee/play/Home.astro";
 import { picture, type PictureId } from "@thaenee/ui/pictures.ts";
-import { HERO } from "../data/art";
 import { SUBJECT } from "../data/subject";
+import { MENU } from "../data/world";
+import { theatre } from "@thaenee/play/world/theatre.ts";
 import letters from "../data/letters.json";
 import words from "../data/words.json";
 const first = ["cat", "sun", "fish", "boat", "sock", "ball", "apple", "star"].map((id) => words.find((w) => w.id === id)!);
 ---
 
-<Home subject={SUBJECT} headline="Set sail for English!" sub="From your first letters to Primary 2: words, grammar, reading and listening." pickTitle="Pick an island" hero={HERO} letter="a">
+<Home subject={SUBJECT} headline="Set sail for English!" sub="From your first letters to Primary 2: words, grammar, reading and listening." pickTitle="Pick an island" world={theatre} menu={MENU} links={[["/workbook/", "Workbooks"], ["/games/challenge/", "Challenge"]]}>
   <section class="ways">
     <a href="/aeis/"><b>AEIS path</b>What the test asks for, and every topic as a checklist</a>
     <a href="/vocabulary/"><b>Word list</b>1,755 words with moving pictures, meanings and a voice</a>
@@ -27,6 +28,13 @@ const first = ["cat", "sun", "fish", "boat", "sock", "ball", "apple", "star"].ma
     <a class="big-btn" href="/words/">All {words.length} words</a>
   </section>
 </Home>
+
+<script>
+  import { start } from "@thaenee/play/world/core.ts";
+  import { theatre } from "@thaenee/play/world/theatre.ts";
+  start(theatre);
+</script>
+
 
 <style>
   section { padding: 44px 18px 50px; text-align: center; }

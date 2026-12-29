@@ -121,6 +121,20 @@ for site in ("english", "maths", "science"):
     save(site, "finish", "Hooray! You filled the honey jar!", 0.95)
     save(site, "rest", "Thaenee is sleepy. Let your eyes rest, and go and play outside!", 0.9)
 
+# ---- the picture menu of the home pages (packages/play/world/)
+MENU = {
+    "pick": "What shall we play?", "level": "Which one is for you? Tap the little sprout, if you are four, five or six.", "game": "Pick a game!", "hello": "Welcome back!", "next": "Play this one next!",
+    "won": "Well done! A new star!", "all": "All finished! Hooray!", "whole": "You played everything! Play again?", "who": "Who is playing?", "up-P1": "Wow! Now Primary One!", "up-P2": "Wow! Now Primary Two!",
+}
+TOPICS = {
+    "maths": {"numbers": "Numbers!", "add-subtract": "Add, and take away!", "multiply-divide": "Times, and shares!", "money": "Money!", "time": "Time, and length!", "shapes-graphs": "Shapes!"},
+    "english": {"letters": "Letters!", "words": "First words!", "vocabulary": "More words!", "grammar": "Grammar!", "sentences": "Sentences!", "reading": "Read, and listen!"},
+    "science": {"living": "Living things!", "plants": "Plants!", "animals": "Animals!", "body": "My body!", "sky": "The sky!", "things": "Ice, and magnets!"},
+}
+for site, topics in TOPICS.items():
+    for k, t in MENU.items(): save(site, f"menu/{k}", t, 0.92)
+    for k, t in topics.items(): save(site, f"menu/t-{k}", t, 0.88)
+
 # ---- English
 words = json.load(open("sites/english/src/data/words.json"))
 for w in words:

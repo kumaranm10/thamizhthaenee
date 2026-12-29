@@ -105,7 +105,7 @@ const gameId = isGame ? path.split("/")[2] : undefined;
     )}
 
     {!home && <GamesMenu current={gameId} />}
-    {gameId && <script is:inline set:html={`try{localStorage.setItem("thenee-last-v1",${JSON.stringify(gameId)})}catch{}`} />}
+    {gameId && <script is:inline set:html={`try{const w=localStorage.getItem("thaenee-who-v1");localStorage.setItem("thenee-last-v1"+(w?"."+w:""),${JSON.stringify(gameId)})}catch{}`} />}
 
     <footer class="site-footer">
       <p>சிறு குழந்தைகளுக்கான இலவச தமிழ் விளையாட்டுகள்</p>

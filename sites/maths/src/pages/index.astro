@@ -1,10 +1,11 @@
 ---
 import Home from "@thaenee/play/Home.astro";
-import { HERO } from "../data/art";
 import { SUBJECT } from "../data/subject";
+import { MENU } from "../data/world";
+import { rocket } from "@thaenee/play/world/rocket.ts";
 ---
 
-<Home subject={SUBJECT} headline="All aboard for numbers!" sub="From first counting to Primary 2: numbers, carrying and borrowing (regrouping), money, time and more." pickTitle="Pick a topic" hero={HERO} letter="1">
+<Home subject={SUBJECT} headline="All aboard for numbers!" sub="From first counting to Primary 2: numbers, carrying and borrowing (regrouping), money, time and more." pickTitle="Pick a topic" world={rocket} menu={MENU} links={[["/practice/", "Workbooks"], ["/games/challenge/", "Challenge"]]}>
   <section class="abc">
     <h2>Tap a number</h2>
     <div class="row">{Array.from({ length: 20 }, (_, i) => <a href={`/numbers/#n${i + 1}`}>{i + 1}</a>)}</div>
@@ -16,6 +17,13 @@ import { SUBJECT } from "../data/subject";
     <a href="/parents/"><b>For parents</b>What each game teaches and how to help</a>
   </section>
 </Home>
+
+<script>
+  import { start } from "@thaenee/play/world/core.ts";
+  import { rocket } from "@thaenee/play/world/rocket.ts";
+  start(rocket);
+</script>
+
 
 <style is:global>
   [data-subject="maths"] { --sky: linear-gradient(#a48cf0, #ffe6ef 70%); }

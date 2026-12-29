@@ -96,7 +96,7 @@ const up = back ?? { href: "/", name: `${s.name} home` };
         <div id="menu-list" data-src="/menu.json" data-now={game}></div>
       </dialog>
     )}
-    {game && <script is:inline set:html={`try{localStorage.setItem("thaenee-last-v1",${JSON.stringify(game)})}catch{}`} />}
+    {game && <script is:inline set:html={`try{const w=localStorage.getItem("thaenee-who-v1");localStorage.setItem("thaenee-last-v1"+(w?"."+w:""),${JSON.stringify(game)})}catch{}`} />}
 
     <footer class="site-footer">
       <p>Free learning games for young children</p>

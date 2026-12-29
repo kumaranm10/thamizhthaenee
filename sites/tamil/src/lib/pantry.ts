@@ -6,6 +6,8 @@
  * empty it. Every read is defensive: storage can be off, empty or edited.
  */
 import { playClip } from "@thaenee/play/sound.ts";
+import { WORLD_KEY } from "@thaenee/play/progress.ts";
+import { forgetAll, mine } from "@thaenee/play/who.ts";
 import { restTime } from "@thaenee/play/rest.ts";
 export const GAME_IDS = ["balloons", "feed-the-bee", "trace", "mango-catch", "two-hives", "make-a-letter", "first-letter"] as const;
 export type GameId = (typeof GAME_IDS)[number];
@@ -52,19 +54,14 @@ export function addJar(p: Pantry, id: GameId, right: number, total: number): Pan
 
 export function loadPantry(): Pantry {
   try {
-    return parsePantry(localStorage.getItem(KEY));
+    return parsePantry(localStorage.getItem(mine(KEY)));
   } catch {
     return {};
   }
 }
 
-export function clearPantry(): void {
-  try {
-    for (const k of [KEY, LAST_KEY, TRACED_KEY]) localStorage.removeItem(k);
-  } catch {
-    /* storage is off: nothing was kept */
-  }
-}
+/** empties the pantry of every child on this device */
+export const clearPantry = (): void => forgetAll([KEY, LAST_KEY, TRACED_KEY, WORLD_KEY]);
 
 /** Letter ids from storage, keeping only ones we know. */
 export function parseTraced(raw: string | null, known: readonly string[]): Set<string> {
@@ -77,14 +74,14 @@ export function parseTraced(raw: string | null, known: readonly string[]): Set<s
 }
 export function loadTraced(known: readonly string[]): Set<string> {
   try {
-    return parseTraced(localStorage.getItem(TRACED_KEY), known);
+    return parseTraced(localStorage.getItem(mine(TRACED_KEY)), known);
   } catch {
     return new Set();
   }
 }
 export function saveTraced(ids: Set<string>): void {
   try {
-    localStorage.setItem(TRACED_KEY, JSON.stringify([...ids]));
+    localStorage.setItem(mine(TRACED_KEY), JSON.stringify([...ids]));
   } catch {
     /* storage is off: tracing still works, it just starts from அ next time */
   }
@@ -93,7 +90,7 @@ export function saveTraced(ids: Set<string>): void {
 /** Save the jar for a finished game and show it on the "done" panel (components/JarEarned.astro). */
 export function showEarnedJar(id: GameId, right: number, total: number): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify(addJar(loadPantry(), id, right, total)));
+    localStorage.setItem(mine(KEY), JSON.stringify(addJar(loadPantry(), id, right, total)));
   } catch {
     /* storage is off: the game still works, the jar just isn't kept */
   }
