@@ -77,11 +77,19 @@ site map read all of them through `sites/home/src/data/all.ts`, so a new subject
 
 ## Science
 
-- An animated story is three things with the same id: its lines in `sites/science/src/data/shows.json` (one voice clip each), its drawing in `shows.ts`, and its movements in `shows.css`. The drawing gets the classes `s0 ... sN` (from step N on) and `isN` (only at step N). One idea per step, at most 125 letters.
-- Never put a `transform` in the drawing on an element that also has a class: the class moves it, a group around it places it.
+- The stories are 3D lessons, see below. Pieces of drawings that the games share are in `src/data/pieces.ts`.
 - Questions are data in `quiz.json`. Facts must be true as said, not only nearly: iron, not "metal", sticks to a magnet; vapour cannot be seen.
 - Anything a child may copy at home (hot pots, magnets, looking at the sun, water) carries its warning in the story or in the note for parents.
 - Science is not yet a subject in Primary 1 and 2 in Singapore. The levels mean how hard a game is, and nothing more is claimed.
+
+## 3D lessons (`packages/play/solid`)
+
+- A lesson is: its words in `src/data/shows.json` of the site (one voice clip per line, `show/<id>-<step>`), its board in `src/lib/scenes.ts` under the same id, and a card picture `public/images/watch/<id>.webp` (made by `tools/lessons.py` from the real board). It then appears by itself on `/watch/`, the topic page, the picture menu, the start of its game, the search and the site map. Its id is a web address: never rename it.
+- `solid.ts` draws boxes, balls, tubes, pipes, cakes, letters and flat cards on a canvas. It is our own code, no library. `kit.ts` has short ways to make them, and the cat, dog, bee, sun, cloud and tree.
+- The camera never turns (Kumaran's decision). Choose `yaw` and `pitch` so that the thing the line talks about is in the open, never behind something. Things that go up need a low `pitch` and empty sky.
+- `state(step)` says where moving things are; the board slides them there. `parts()` draws; use `t` for small endless movements and `e` for things that happen once in a step. It must give a good picture for `e = 99`, because that is what children see who switched movement off.
+- One idea per step, at most 125 letters. What is said, shown and written must be the same number. `tests/solid.test.ts` checks clips, pictures and numbers.
+- The Tamil page `/join/` shows any two letters fly together (`sites/tamil/src/lib/join.ts`).
 
 ## What Thenee does in every game (`packages/play/stage.ts`)
 

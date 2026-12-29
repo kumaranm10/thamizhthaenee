@@ -30,7 +30,7 @@ const full = home ? title : `${title} | Thamizh Thaenee ${s.name}`;
 const path = Astro.url.pathname;
 const here = new URL(path, Astro.site);
 const drawn = s.games.filter((g) => home || arts.includes(g.id));
-const NOTE: Record<string, string> = { "/aeis/": "What AEIS asks for", "/vocabulary/": "1,755 words with moving pictures", "/word-test/": "Ten questions", "/path/": "Every topic as a checklist", "/practice/": s.id === "maths" ? "PDF to draw or print" : "Sheets to print", "/workbook/": "PDF to draw or print", "/numbers/": "Numbers 1 to 100", "/watch/": "Animated stories" };
+const NOTE: Record<string, string> = { "/aeis/": "What AEIS asks for", "/vocabulary/": "1,755 words with moving pictures", "/word-test/": "Ten questions", "/path/": "Every topic as a checklist", "/practice/": s.id === "maths" ? "PDF to draw or print" : "Sheets to print", "/workbook/": "PDF to draw or print", "/numbers/": "Numbers 1 to 100", "/watch/": "3D lessons to watch" };
 const up = back ?? { href: "/", name: `${s.name} home` };
 ---
 

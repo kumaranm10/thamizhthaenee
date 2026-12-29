@@ -1,0 +1,47 @@
+[
+ {"id": "carry", "topic": "add-subtract", "name": "Carry the Ten", "text": "Why a little 1 jumps over", "game": "add-2-digit", "face": 3,"steps":[
+  "This is 28. The long sticks are tens, and the small cubes are ones.",
+  "We add 15. That is one more ten, and five more ones.",
+  "Put the ones together. Ten of them make a full line!",
+  "Ten ones make one ten. Carry it over to the tens.",
+  "Now count the tens. One, two, three, four. 28 and 15 make 43!"]},
+ {"id": "borrow", "topic": "add-subtract", "name": "Borrow a Ten", "text": "When there are not enough ones", "game": "subtract-2-digit", "face": 2,"steps":[
+  "This is 42. Four tens, and two ones.",
+  "We take away 17. We need seven ones, but there are only two!",
+  "Borrow one ten. It comes over and breaks into ten ones.",
+  "Now there are twelve ones. Take seven away. Five are left.",
+  "Take one ten away too. Two tens are left.",
+  "Two tens and five ones. 42 take away 17 is 25!"]},
+ {"id": "groups", "topic": "multiply-divide", "name": "Equal Groups", "text": "What 3 times 4 looks like", "game": "groups", "face": 3,"steps":[
+  "Here are three plates.",
+  "Put four apples on each plate.",
+  "Count in fours. Four, eight, twelve!",
+  "Three groups of four make twelve. Three times four is twelve.",
+  "Now put them in rows. Three rows of four.",
+  "Or four rows of three. It is still twelve!"]},
+ {"id": "sharing", "topic": "multiply-divide", "name": "Share Them Fairly", "text": "12 cookies for 3 friends", "game": "share", "face": 3,"steps":[
+  "Here are twelve cookies, and three friends.",
+  "Give one cookie to each friend. That is fair.",
+  "Go round again and again, until no cookies are left.",
+  "Every friend has four cookies.",
+  "Twelve shared by three is four. And three times four is twelve again!"]},
+ {"id": "cake", "topic": "fractions", "name": "Parts of a Cake", "text": "One whole, four quarters", "game": "fractions", "face": 2,"steps":[
+  "This is one whole cake.",
+  "Cut it into four equal parts. All the parts are the same size.",
+  "One part is one quarter of the cake.",
+  "Take two more parts. Now you have three quarters.",
+  "Three quarters and one quarter make one whole cake!"]},
+ {"id": "solids", "topic": "shapes-graphs", "name": "Shapes You Can Hold", "text": "Cube, cone, cylinder and more", "game": "shapes", "face": 5,"steps":[
+  "This is a cube. It has six flat faces, and all of them are squares.",
+  "This is a cuboid. A box of cereal looks like this.",
+  "This is a cylinder, like a can. It has two flat circles, and it can roll.",
+  "This is a cone. It has one flat circle, and a pointed tip.",
+  "This is a sphere. It is round everywhere, like a ball.",
+  "Which ones can roll? The sphere, the cylinder and the cone!"]},
+ {"id": "ruler", "topic": "measuring", "name": "How Long Is It?", "text": "Start at zero, read the end", "game": "measure", "face": 2,"steps":[
+  "This is a ruler. The numbers count centimetres.",
+  "Put one end of the pencil at zero.",
+  "Now read the other end. The pencil is 7 centimetres long.",
+  "Oh no, this ruler is broken! So the crayon starts at 2, and ends at 8.",
+  "Count the steps from 2 to 8. One, two, three, four, five, six. The crayon is 6 centimetres long."]}
+]

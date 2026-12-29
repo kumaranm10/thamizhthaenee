@@ -1,17 +1,8 @@
 ---
 import TopicPage from "@thaenee/play/TopicPage.astro";
-import StoryCards from "../../components/StoryCards.astro";
-import { storyOf, SUBJECT } from "../../data/subject";
+import { SUBJECT } from "../../data/subject";
 
 export const getStaticPaths = () => SUBJECT.topics!.map((t) => ({ params: { id: t.id } }));
-const { id } = Astro.params as { id: string };
 ---
 
-<TopicPage subject={SUBJECT} id={id}>
-  <section class="watch-first"><h2>Watch first</h2><StoryCards list={storyOf(id)} /></section>
-</TopicPage>
-<style>
-  .watch-first { margin: 0 0 30px; padding: 22px 18px 26px; border-radius: 30px; background: var(--sand); }
-  h2 { margin-bottom: 14px; text-align: center; font-size: 1.8rem; }
-  .watch-first :global(.stories) { max-width: 640px; }
-</style>
+<TopicPage subject={SUBJECT} id={Astro.params.id!} />

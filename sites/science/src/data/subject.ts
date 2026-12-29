@@ -1,6 +1,7 @@
 import type { Subject } from "@thaenee/play/subject.ts";
 import { CARDS } from "./art";
-import { SHOWS } from "./shows";
+import type { Lesson } from "@thaenee/play/solid/lessons.ts";
+import SHOWS from "./shows.json";
 import { TOPICS } from "./topics";
 
 /** The games in the order a beginner would play them. Never rename an id: it is the web address. */
@@ -12,7 +13,8 @@ export const SUBJECT: Subject = {
   url: "https://science.thamizhthaenee.com/",
   ages: "4-8",
   topics: TOPICS,
-  extra: [{ href: "/watch/", name: "Watch", about: "animated science stories with a voice, step by step: a growing seed, a butterfly, rain, day and night, magnets and more", badge: ["▶", "#c2410c"] }, { href: "/workbook/", name: "Workbooks", badge: ["✎", "#15803d"], about: "free PDF workbooks to draw on or print: a bean diary, life in order, a science quiz, draw and tell, and science words" }],
+  watch: SHOWS as Lesson[],
+  extra: [{ href: "/watch/", name: "Watch", about: "3D science stories with a voice, step by step: a growing seed, a butterfly, rain, day and night, magnets and more", badge: ["▶", "#c2410c"] }, { href: "/workbook/", name: "Workbooks", badge: ["✎", "#15803d"], about: "free PDF workbooks to draw on or print: a bean diary, life in order, a science quiz, draw and tell, and science words" }],
   games: [
     { id: "alive", topic: "living", level: "1", name: "Alive or Not?", text: "A cat, a car, a tree ...", art: CARDS.alive, seo: "Free living and non-living things game for kids. Look at the picture and decide: is it alive? Every answer says why.", teaches: "Telling living things from things that are not alive, with a reason.", help: "On a walk, ask, “Is it alive? How do you know?” Let your child look for eating, growing and breathing." },
     { id: "plant-parts", topic: "plants", level: "2", name: "Plant Detective", text: "Which part does the job?", art: CARDS["plant-parts"], seo: "Free parts of a plant game for kids. Name the roots, stem, leaves and flower, and find out what each part does.", teaches: "The parts of a plant and the job of each part.", help: "Pull up a weed together and find its roots, stem and leaves." },
@@ -26,4 +28,3 @@ export const SUBJECT: Subject = {
     { id: "challenge", level: "3", name: "Science Challenge", text: "12 mixed questions", art: CARDS.challenge, seo: "Free science quiz for young children with 12 mixed questions about animals, plants, the body, the sky and materials.", teaches: "A mix of all topics, with a list of games to play again.", help: "Watch the stories again first. Then try the challenge without help." },
   ],
 };
-export const storyOf = (topic: string) => SHOWS.filter((s) => s.topic === topic);

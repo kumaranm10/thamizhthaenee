@@ -1,0 +1,81 @@
+---
+/** Watch any mei and uyir fly together on the 3D board. A study page: no ads, ever. */
+import Base from "../layouts/Base.astro";
+import { CONSONANTS, VOWELS } from "../data/letters";
+const schema = [{ "@type": "LearningResource", name: "How Tamil letters join", description: "Pick a consonant and a vowel and see them join into one uyirmei letter, for all 216 letters.", url: "https://tamil.thamizhthaenee.com/join/", inLanguage: ["ta", "en"], learningResourceType: "Animation", isAccessibleForFree: true, typicalAgeRange: "4-8", teaches: "Tamil uyirmei letters", provider: { "@id": "https://thamizhthaenee.com/#org" } }];
+---
+
+<Base title="எழுத்து சேர் · How Tamil Letters Join (3D)" description="See how a mei and an uyir become one letter: க் + அ = க. Pick any consonant and vowel and watch all 216 Tamil uyirmei letters join in 3D. Free for kids." schema={schema}>
+  <h1>எழுத்து சேர்</h1>
+  <p class="hint">க் + ஆ = கா. சேர்த்துப் பார்! <span lang="en" class="en">Pick two letters and join them.</span></p>
+  <section class="joiner" id="joiner">
+    <div class="screen" id="screen"><canvas id="show" role="img" aria-label="க் + அ = க"></canvas></div>
+    <p class="line" id="line" aria-live="polite">க் + அ = க</p>
+    <div class="go-row">
+      <button type="button" id="prev" aria-label="பின்னால்"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M26 8L12 20l14 12" /></svg></button>
+      <button type="button" id="join" class="mid" aria-label="சேர்"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="f" d="M13 8l20 12-20 12z" /></svg></button>
+      <button type="button" id="next" aria-label="அடுத்து"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 8l14 12-14 12" /></svg></button>
+    </div>
+    <div class="keys mei" id="mei" role="group" aria-label="மெய்">{CONSONANTS.map((l, i) => <button type="button" data-i={i} data-audio={l.audio} aria-pressed={i === 0 ? "true" : "false"}>{l.char}</button>)}</div>
+    <div class="keys" id="uyir" role="group" aria-label="உயிர்">{VOWELS.map((l, i) => <button type="button" data-i={i} data-audio={l.audio} aria-pressed={i === 0 ? "true" : "false"}>{l.char}</button>)}</div>
+  </section>
+  <p class="play"><a class="big-btn" href="/games/make-a-letter/">▶ விளையாடு</a></p>
+</Base>
+
+<style>
+  h1 { margin: 8px 0 0; font-size: clamp(1.7rem, 7vw, 2.8rem); line-height: 1.25; }
+  .joiner { scroll-margin-top: 72px; max-width: 900px; margin: 0 auto; padding: 12px; border-radius: 32px; background: #0c5b3f; }
+  .screen { position: relative; aspect-ratio: 16 / 10; max-height: 46svh; width: 100%; overflow: hidden; border-radius: 24px; background: linear-gradient(#064a3a, #4fbf86); }
+  .screen canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .line { margin: 10px 0; padding: 2px 12px; border-radius: 18px; background: #fff; color: #17324a; font: 700 clamp(1.6rem, 6vw, 2.4rem)/1.6 var(--display); text-align: center; }
+  .go-row { display: flex; justify-content: center; gap: 16px; margin-bottom: 12px; }
+  .go-row button { display: grid; place-items: center; width: 60px; height: 60px; border: 0; border-radius: 50%; background: #fff; cursor: pointer; }
+  .go-row .mid { width: 74px; height: 74px; background: #ffd44f; }
+  .go-row svg { width: 36px; fill: none; stroke: #17324a; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .go-row .f { fill: #17324a; }
+  .keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
+  .keys button { min-width: 48px; min-height: 48px; border: 3px solid transparent; border-radius: 15px; background: #cfeefd; color: #17324a; font: 700 1.35rem/1.3 var(--display); cursor: pointer; }
+  .mei button { background: #ffd9d2; }
+  .keys [aria-pressed="true"] { border-color: #ffd44f; background: #fff; box-shadow: 0 0 0 3px #ffd44f; }
+  .play { margin: 22px 0; text-align: center; }
+</style>
+
+<script>
+  import { board } from "@thaenee/play/solid/solid.ts";
+  import { CONSONANTS, VOWELS } from "../data/letters";
+  import { reducedMotion } from "@thaenee/play/fx.ts";
+  import { playClip } from "../lib/sound";
+  import { joining } from "../lib/join";
+  import { combine } from "../lib/tamil";
+  const $ = (id: string) => document.getElementById(id)!;
+  let m = 0, u = 0, turn = 0;
+  const three = (): [string, string, string] => [CONSONANTS[m]!.char, VOWELS[u]!.char, combine(CONSONANTS[m]!, VOWELS[u]!)];
+  const calm = reducedMotion();
+  const view = board($("show") as HTMLCanvasElement, joining(three), calm);
+  view.show(1, true);
+  void document.fonts.ready.then(() => view.again());
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  /** the two letters stand apart and are read out, then they join */
+  async function join() {
+    const me = ++turn, [a, b, c] = three();
+    if ($("screen").getBoundingClientRect().top < 40) $("joiner").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); // on a small screen the board may be out of sight
+    view.show(0, true);
+    $("line").textContent = `${a} + ${b}`;
+    for (const [id, i] of [["mei", m], ["uyir", u]] as const) $(id).querySelectorAll("button").forEach((x, n) => x.setAttribute("aria-pressed", String(n === i)));
+    await Promise.race([playClip(CONSONANTS[m]!.audio), wait(2500)]);
+    if (me !== turn) return;
+    await wait(200);
+    await Promise.race([playClip(VOWELS[u]!.audio), wait(2500)]);
+    if (me !== turn) return;
+    view.show(1);
+    $("line").textContent = `${a} + ${b} = ${c}`;
+    $("show").setAttribute("aria-label", `${a} + ${b} = ${c}`);
+  }
+  $("join").addEventListener("click", () => void join());
+  const step = (d: number) => { u = (u + d + VOWELS.length) % VOWELS.length; void join(); };
+  $("prev").addEventListener("click", () => step(-1));
+  $("next").addEventListener("click", () => step(1));
+  $("mei").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest("button"); if (b) (m = Number(b.dataset.i)), void join(); });
+  $("uyir").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest("button"); if (b) (u = Number(b.dataset.i)), void join(); });
+  new IntersectionObserver((e) => view.rest(!e.at(-1)!.isIntersecting)).observe($("joiner"));
+</script>

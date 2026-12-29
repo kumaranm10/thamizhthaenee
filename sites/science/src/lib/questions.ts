@@ -3,7 +3,7 @@ import { calm, move, pick, shuffle, wait } from "@thaenee/play/stage.ts";
 import type { Q } from "@thaenee/play/board/quiz.ts";
 import { picture } from "@thaenee/ui/pictures.ts";
 import DATA from "../data/quiz.json";
-import { plant, STAGES } from "../data/shows";
+import { plant, STAGES } from "../data/pieces";
 
 const emoji = (e: string, cls = "thing") => `<div class="q-art"><span class="${cls}">${e}</span></div>`;
 /** goes through a shuffled list, so nothing comes twice in one game */

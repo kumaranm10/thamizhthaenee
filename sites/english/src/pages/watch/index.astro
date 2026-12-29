@@ -1,0 +1,13 @@
+---
+import LessonCards from "@thaenee/play/solid/LessonCards.astro";
+import Site from "@thaenee/play/Site.astro";
+import { crumbs } from "@thaenee/play/subject.ts";
+import { SUBJECT as S } from "../../data/subject";
+---
+<Site subject={S} title="Watch: 3D English Lessons" description="Short 3D English lessons for children aged 4 to 8, with a voice: where things are, and how to compare them." schema={[{ "@type": "ItemList", name: "Watch: 3D English Lessons", itemListElement: S.watch!.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: `${S.url}watch/${s.id}/` })) }, crumbs(S, "Watch", `${S.url}watch/`)]}>
+  <main class="page">
+    <h1>See how it works</h1>
+    <p class="lead">Pick one. You can stop it, go back and see each step again.</p>
+    <LessonCards list={S.watch!} />
+  </main>
+</Site>

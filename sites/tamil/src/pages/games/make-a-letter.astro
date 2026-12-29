@@ -16,6 +16,7 @@ const game = GAMES.find((g) => g.id === "make-a-letter")!;
     <span class="score" aria-live="polite">🌸 <span id="score">0</span> / <span id="total">8</span></span>
   </div>
   <p class="hint">ஒரு மெய்யையும் ஓர் உயிரையும் சேர்த்து, இந்த எழுத்தைச் செய்!</p>
+  <p class="to-join"><a href="/join/">க் + அ = க ▶</a></p>
 
   <section id="play">
     <div class="target">
@@ -53,6 +54,8 @@ const game = GAMES.find((g) => g.id === "make-a-letter")!;
 </Base>
 
 <style>
+  .to-join { margin: 0 0 10px; text-align: center; }
+  .to-join a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 99px; background: #fff; color: #0c5b3f; font-weight: 700; font-size: 1.2rem; text-decoration: none; }
   #feedback {
     min-height: 1.6em;
     margin: 6px 0 0;

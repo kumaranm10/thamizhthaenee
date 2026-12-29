@@ -1,3 +1,4 @@
+import type { Lesson } from "./solid/lessons.ts";
 /** What a subject site tells the shared layout about itself. */
 export interface Game {
   /** its address: /games/<id>/. Never rename. */
@@ -38,6 +39,8 @@ export interface Subject {
   ages: string;
   games: Game[];
   topics?: Topic[];
+  /** 3D lessons to watch before a game */
+  watch?: Lesson[];
   /** pages besides the games: [address, words in the menu bar] */
   extra: Array<{ href: string; name: string; about: string; /** letters and colour of its sign in the header */ badge?: [string, string] }>;
 }
@@ -59,7 +62,7 @@ export const homeSchema = (s: Subject): object[] => [
 
 /** sitemap.xml and llms.txt, from the same list as the pages */
 export function sitemap(s: Subject, more: string[] = []): Response {
-  const paths = ["", ...s.extra.map((x) => x.href.slice(1)), ...(s.topics ?? []).map((t) => `topics/${t.id}/`), ...s.games.map((g) => `games/${g.id}/`), ...more, "parents/", "privacy/"];
+  const paths = ["", ...s.extra.map((x) => x.href.slice(1)), ...(s.topics ?? []).map((t) => `topics/${t.id}/`), ...s.games.map((g) => `games/${g.id}/`), ...(s.watch ?? []).map((x) => `watch/${x.id}/`), ...more, "parents/", "privacy/"];
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `  <url><loc>${s.url}${p}</loc></url>`).join("\n")}\n</urlset>\n`, { headers: { "Content-Type": "application/xml" } });
 }
 export function llms(s: Subject, more = ""): Response {
@@ -77,7 +80,11 @@ ${s.topics.map((t) => `- [${t.name}](${s.url}topics/${t.id}/): ${t.can.join("; "
 
 ${s.games.map((g) => `- [${g.name}](${s.url}games/${g.id}/)${g.level ? ` (Level ${g.level})` : ""}: ${g.teaches}`).join("\n")}
 
-## Reference
+${s.watch ? `## 3D lessons (each page also has the full text)
+
+${s.watch.map((x) => `- [${x.name}](${s.url}watch/${x.id}/): ${x.steps.join(" ")}`).join("\n")}
+
+` : ""}## Reference
 
 ${s.extra.map((x) => `- [${x.name}](${s.url}${x.href.slice(1)}): ${x.about}`).join("\n")}
 ${more}

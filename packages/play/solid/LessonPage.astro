@@ -1,0 +1,83 @@
+---
+/** One 3D lesson: the board, the line that is being said, and big buttons. The page of a site adds `play(SCENES)`. */
+import type { Lesson } from "./lessons.ts";
+import Site from "../Site.astro";
+import { crumbs, type Subject } from "../subject.ts";
+interface Props { subject: Subject; id: string }
+const { subject: S, id } = Astro.props;
+const LIST = S.watch!;
+const at = LIST.findIndex((x) => x.id === id);
+const s: Lesson = LIST[at]!;
+const next = LIST[(at + 1) % LIST.length]!;
+const game = S.games.find((g) => g.id === s.game)!;
+const topic = S.topics!.find((t) => t.id === s.topic)!;
+const url = `${S.url}watch/${s.id}/`;
+---
+<Site subject={S} arts={[game.id]} title={`${s.name}${/[?!]$/.test(s.name) ? "" : ":"} A 3D ${S.name} Lesson`} description={`A short 3D animation for children aged ${S.ages.replace("-", " to ")}, step by step with a voice. ${s.steps.slice(0, 2).join(" ")}`} back={{ href: "/watch/", name: "All lessons to watch" }} schema={[{ "@type": "LearningResource", name: s.name, description: s.steps.join(" "), url, inLanguage: "en", learningResourceType: "Animation", isAccessibleForFree: true, typicalAgeRange: S.ages, teaches: topic.can }, crumbs(S, s.name, url)]}>
+  <main class="story-page">
+    <h1>{s.name}</h1>
+    <section class="player" id="player" data-id={s.id} aria-label="3D lesson">
+      <div class="screen" id="screen"><canvas id="show" role="img" aria-label={`3D animation: ${s.name}`}></canvas><img src={`/images/watch/${s.id}.webp`} alt="" width="480" height="360" id="still" />
+        <button class="big-play" id="go" type="button"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M3 3l18 10L3 23z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" /></svg>Watch</button>
+      </div>
+      <p class="line" id="line" aria-live="polite">{s.steps[0]}</p>
+      <div class="controls">
+        <button id="prev" type="button" data-tip="One step back" aria-label="One step back"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M26 8L12 20l14 12" /></svg></button>
+        <button id="hold" class="mid" type="button" data-tip="Play or stop" aria-label="Play"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="i-play" d="M13 8l20 12-20 12z" /><path class="i-stop" d="M13 9v22M27 9v22" /></svg></button>
+        <button id="next" type="button" data-tip="Next step" aria-label="Next step"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 8l14 12-14 12" /></svg></button>
+        <button id="hear" type="button" data-tip="Hear it again" aria-label="Hear it again"><svg viewBox="0 0 30 30" aria-hidden="true"><path class="fill" d="M4 11h6l8-7v22l-8-7H4z" /><path d="M22 10q4 5 0 10M25 6q8 9 0 18" stroke-width="2.600" /></svg></button>
+      </div>
+      <ol class="dots" id="dots">{s.steps.map((_, i) => <li><button type="button" aria-label={`Step ${i + 1}`}>{i + 1}</button></li>)}</ol>
+    </section>
+    <div class="after" id="after">
+      <a class="play-it" href={`/games/${game.id}/`}><svg viewBox="0 0 360 230" aria-hidden="true"><use href={`#art-${game.id}`} /></svg><span>Play: {game.name} ▶</span></a>
+      <a class="play-it more" href={`/watch/${next.id}/`}><span class="mini"><img src={`/images/watch/${next.id}.webp`} alt="" width="480" height="360" loading="lazy" /></span><span>Watch: {next.name} ▶</span></a>
+    </div>
+    <details class="words"><summary>Read the words</summary><ol>{s.steps.map((t) => <li>{t}</li>)}</ol><p><a href={`/topics/${topic.id}/`}>More about {topic.name.toLowerCase()}</a></p></details>
+  </main>
+</Site>
+
+<script is:inline set:html={`try{const w=localStorage.getItem("thaenee-who-v1");localStorage.setItem("thaenee-last-v1"+(w?"."+w:""),${JSON.stringify(`watch/${s.id}`)})}catch{}`} />
+<script type="application/json" id="steps" is:inline set:html={JSON.stringify(s.steps)} />
+<style>
+  .story-page { max-width: 900px; margin: 0 auto; padding: 8px 14px 40px; }
+  h1 { text-align: center; font-size: clamp(1.6rem, 6vw, 2.8rem); margin-bottom: 10px; }
+  .player { scroll-margin-top: 72px; padding: 10px; border-radius: 34px; background: var(--deep); box-shadow: 0 8px 0 var(--deep2); }
+  .screen { position: relative; overflow: hidden; border-radius: 26px; background: #fff; aspect-ratio: 4 / 3; max-height: calc(100svh - 330px); min-height: min(220px, 60vw); margin: 0 auto; }
+  .screen canvas, .screen > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .screen > img { object-fit: cover; }
+  .big-play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 0 38px; border: 5px solid #fff; border-radius: 99px; background: var(--act); color: #fff; font: 700 1.6rem var(--display); cursor: pointer; }
+  .big-play svg { width: 28px; }
+  .line { display: grid; place-items: center; min-height: 3.1em; margin: 10px 6px; padding: 4px 14px; border-radius: 20px; background: #fff; font-size: clamp(1.1rem, 4.2vw, 1.5rem); font-weight: 700; line-height: 1.35; text-align: center; text-wrap: balance; }
+  @media (max-width: 520px) { .line { min-height: 5.6em; } }
+  .controls { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2.4vw, 18px); }
+  .controls button { display: grid; place-items: center; width: 60px; height: 60px; border: 0; border-radius: 50%; background: #fff; cursor: pointer; }
+  .controls .mid { width: 74px; height: 74px; background: #ffd44f; }
+  .controls button:disabled { opacity: 0.35; cursor: default; }
+  .controls svg { width: 36px; fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .controls .fill { fill: var(--ink); stroke: none; }
+  .i-play { fill: var(--ink); }
+  .i-stop, .on .i-play { display: none; }
+  .on .i-stop { display: block; }
+  .dots { display: flex; justify-content: center; gap: 6px; margin: 10px 0 4px; padding: 0; list-style: none; }
+  .dots button { width: 40px; height: 40px; border: 3px solid #ffffff99; border-radius: 50%; background: none; color: #fff; font-weight: 700; cursor: pointer; }
+  .dots .seen { background: #ffffff33; }
+  .dots [aria-current] { background: #ffd44f; border-color: #ffd44f; color: #123f2a; transform: scale(1.12); }
+  .after { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0; }
+  .play-it { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px; padding: 14px; border-radius: 26px; background: var(--deep); color: #fff; font: 700 clamp(1.05rem, 3.6vw, 1.4rem)/1.2 var(--display); text-align: center; text-decoration: none; }
+  .play-it > svg { width: min(100%, 230px); }
+  .more { background: var(--sand); color: var(--ink); border: 4px solid var(--soft); }
+  .mini { display: block; width: min(100%, 190px); overflow: hidden; border-radius: 16px; }
+  .mini img { display: block; width: 100%; height: auto; }
+  .ready .play-it:first-child { animation: ready 0.8s ease-in-out 3; }
+  @keyframes ready { 50% { transform: scale(1.05); } }
+  .words summary { min-height: 48px; padding: 10px 0; font-weight: 700; cursor: pointer; }
+  .words li { margin: 6px 0; }
+  @media (min-aspect-ratio: 3 / 2) and (max-height: 520px) {
+    .player { display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto auto; gap: 0 12px; }
+    .screen { grid-row: 1 / 4; height: calc(100svh - 100px); max-height: none; }
+    .dots { gap: 4px; } .dots button { width: 40px; height: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ready .play-it { animation: none !important; } }
+  @media (max-width: 350px) { .dots { gap: 2px; } .dots button { width: 36px; height: 36px; } }
+</style>

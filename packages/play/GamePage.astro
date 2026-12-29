@@ -14,6 +14,7 @@ interface Props {
 }
 const { subject, id, scene } = Astro.props;
 const g = subject.games.find((x) => x.id === id)!;
+const film = subject.watch?.find((x) => x.game === id);
 const next = nextOf(subject, id);
 ---
 
@@ -32,7 +33,7 @@ const next = nextOf(subject, id);
     <div class="crab" id="crab"><Crab /><b class="ouch" aria-hidden="true">Ouch!</b><i class="dizzy" aria-hidden="true"><s>⭐</s><s>💫</s><s>⭐</s></i></div>
     <div class="stream" id="stream" aria-hidden="true"></div>
     <Jar id="jar" />
-    <div class="start-wrap" id="start-wrap"><button class="big-btn" id="start" type="button"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M3 3l18 10L3 23z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" /></svg>Play</button><slot name="choose" /></div>
+    <div class="start-wrap" id="start-wrap"><button class="big-btn" id="start" type="button"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M3 3l18 10L3 23z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" /></svg>Play</button>{film && <a class="see-how" href={`/watch/${film.id}/`}><img src={`/images/watch/${film.id}.webp`} alt="" width="480" height="360" />Watch first</a>}<slot name="choose" /></div>
     <section class="done" id="done" hidden>
       <div class="done-card">
         <Jar id="big-jar" /><span class="star" id="star" hidden aria-label="Gold star">⭐</span>

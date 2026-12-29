@@ -26,7 +26,7 @@
 .w-pic { position: absolute; left: 24%; top: 13%; width: 52%; height: 45%; overflow: hidden; border-radius: 10px; }
 .w-pic.w-big { left: 8%; top: 12%; width: 84%; height: 46%; }
 .w-pic.w-big > * { width: 100%; }
-.w-pic > svg { display: block; width: 100%; height: 100%; }
+.w-pic > svg, .w-pic > img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .w-word { display: grid; place-items: center; font-size: 0.31em; line-height: 1; color: #fff; }
 .w-hx > .w-word { left: 8%; width: 84%; color: #8a2a10; font-size: 0.24em; }
 .w-nm { position: absolute; left: 7%; right: 7%; top: 59%; line-height: 1.06; text-align: center; }

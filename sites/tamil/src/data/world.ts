@@ -5,7 +5,7 @@ const game = (id: GameId): Item => ({ id, name: GAMES.find((g) => g.id === id)!.
 export const MENU: Topic[] = [
   { id: "listen", name: "கேள்", colour: "#c0264f", icon: "👂", items: [game("balloons"), game("feed-the-bee"), game("mango-catch")] },
   { id: "write", name: "எழுது", colour: "#b4530a", icon: "✍️", items: [game("trace"), { id: "page/workbook", name: "பயிற்சித் தாள்", href: "/workbook/", art: "📝", page: true }] },
-  { id: "join", name: "சேர்", colour: "#15803d", icon: "கா", items: [game("two-hives"), game("make-a-letter")] },
+  { id: "join", name: "சேர்", colour: "#15803d", icon: "கா", items: [{ id: "page/join", name: "எழுத்து சேர்", href: "/join/", art: "க்+அ", page: true }, game("two-hives"), game("make-a-letter")] },
   { id: "words", name: "சொற்கள்", colour: "#7a3fb0", icon: "🥭", items: [game("first-letter"), { id: "page/words", name: "முதல் சொற்கள்", href: "/words/", art: "🐘", page: true }] },
   { id: "letters", name: "எழுத்துகள்", colour: "#1d5fae", icon: "அ", items: [{ id: "page/letters", name: "எழுத்து அட்டை", href: "/letters/", art: "அ ஆ இ", page: true }] },
 ];

@@ -8,6 +8,8 @@ export const words = (title: string) => ({
   all: "All finished! Hooray!", whole: "You played everything! Play again?", sound: "Sound", who: "Who is playing?", level: "Which one is for you?",
   levels: Object.fromEntries(LEVELS.map((l) => [l, levelName(l)])), ages: AGES as Record<string, string>, up: "Wow! Now {}!", players: ["Bear", "Rabbit", "Cat", "Elephant"],
 });
+/** the 3D lessons of some topics; the picture is copied from the cards further down the home page */
+export const films = (s: Subject, ...topics: string[]): Array<Omit<Item, "level"> & { like: string }> => (s.watch ?? []).filter((x) => topics.includes(x.topic)).map((x) => ({ id: `watch/${x.id}`, name: x.name, href: `/watch/${x.id}/`, art: `@[data-show="${x.id}"] img`, like: x.game }));
 /** the menu puts small topics together: [name, ids of topics, more things to open] */
 export type Group = [name: string, topics: string[], more?: Array<Omit<Item, "level"> & { like: string }>];
 export function topicsOf(s: Subject, groups: Group[]): Topic[] {

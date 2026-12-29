@@ -1,0 +1,11 @@
+---
+import LessonPage from "@thaenee/play/solid/LessonPage.astro";
+import { SUBJECT } from "../../data/subject";
+export const getStaticPaths = () => SUBJECT.watch!.map((s) => ({ params: { id: s.id } }));
+---
+<LessonPage subject={SUBJECT} id={Astro.params.id!} />
+<script>
+  import { play } from "@thaenee/play/solid/player.ts";
+  import { SCENES } from "../../lib/scenes";
+  play(SCENES);
+</script>

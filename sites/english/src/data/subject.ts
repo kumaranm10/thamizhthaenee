@@ -1,3 +1,5 @@
+import type { Lesson } from "@thaenee/play/solid/lessons.ts";
+import SHOWS from "./shows.json";
 import type { Subject } from "@thaenee/play/subject.ts";
 import { ISLANDS } from "./art";
 import { BOARD_CARDS as B } from "./cards";
@@ -19,9 +21,11 @@ export const SUBJECT: Subject = {
   url: "https://english.thamizhthaenee.com/",
   ages: "4-8",
   topics: TOPICS,
+  watch: SHOWS as Lesson[],
   extra: [
     { href: "/vocabulary/", name: "Word list", badge: ["ab", "#a21caf"], about: "1,755 words in 41 topics, each with a moving picture, a simple meaning, an example and a voice; every word of the A2 Key for Schools list is in it" },
     { href: "/word-test/", name: "Word test", badge: ["✓", "#c0366a"], about: "ten questions about the words you choose; after every answer the right word is shown as a moving picture, and missed words are kept to practise" },
+    { href: "/watch/", name: "Watch", badge: ["▶", "#c2410c"], about: "3D lessons with a voice, step by step: on, under, in and behind; big, bigger, biggest" },
     { href: "/aeis/", name: "AEIS path", badge: ["A2", "#c0366a"], about: "what the AEIS asks for in English, and every topic as a checklist, with a mixed challenge at the end" },
     { href: "/workbook/", name: "Workbooks", badge: ["✎", "#15803d"], about: "free PDF workbooks to trace on a tablet or print: small letters, capital letters, your own name, first words, missing words and sentences" },
     { href: "/practice/", name: "Practice sheets", badge: ["✎", "#15803d"], about: "make and print new sheets: spelling, grammar, punctuation, a picture story, a message, and cards for speaking" },

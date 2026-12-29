@@ -1,3 +1,5 @@
+import type { Lesson } from "@thaenee/play/solid/lessons.ts";
+import SHOWS from "./shows.json";
 import type { Subject } from "@thaenee/play/subject.ts";
 import { CARDS } from "./art";
 import { BOARD_CARDS as B } from "./cards";
@@ -19,7 +21,8 @@ export const SUBJECT: Subject = {
   url: "https://maths.thamizhthaenee.com/",
   ages: "4-8",
   topics: TOPICS,
-  extra: [{ href: "/path/", name: "Maths path", about: "all the topics of Level 1 to 3 as a checklist, with a mixed challenge at the end" }, { href: "/practice/", name: "Workbooks", about: "free PDF workbooks with new sums every time, and answers: trace numbers, add, take away, multiply, divide, fractions, money and time" }, { href: "/numbers/", name: "Numbers", about: "a 1 to 100 chart: tap a number to hear it and see its tens and ones" }],
+  watch: SHOWS as Lesson[],
+  extra: [{ href: "/watch/", name: "Watch", badge: ["▶", "#c2410c"], about: "3D lessons with a voice, step by step: carrying, borrowing, equal groups, sharing, fractions, solid shapes and measuring" }, { href: "/path/", name: "Maths path", about: "all the topics of Level 1 to 3 as a checklist, with a mixed challenge at the end" }, { href: "/practice/", name: "Workbooks", about: "free PDF workbooks with new sums every time, and answers: trace numbers, add, take away, multiply, divide, fractions, money and time" }, { href: "/numbers/", name: "Numbers", about: "a 1 to 100 chart: tap a number to hear it and see its tens and ones" }],
   games: [
     { id: "cookies", topic: "numbers", level: "1", name: "Cookie Count", text: "Put 3 cookies on the plate", art: CARDS.cookies, seo: "Free counting game for kids. Listen to the number and put that many cookies on the plate. Counts aloud from 1 to 10.", teaches: "Counting out a number of things, 1 to 10.", help: "Let your child touch and say one number for each cookie. Then ask, “How many are there?” without counting again." },
     { id: "train", topic: "numbers", level: "1", name: "Number Train", text: "Find the missing carriage", art: CARDS.train, seo: "Free missing number game. Work out which number is missing from the train: counting on, counting back, and counting in twos, fives and tens.", teaches: "Number order, and counting in twos, fives and tens.", help: "Read the train aloud together and pause at the gap. The number often says itself." },

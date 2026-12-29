@@ -1,6 +1,6 @@
 /** Bee Science Garden: scenery and card pictures, drawn in code. */
 import { PICTURES } from "@thaenee/ui/pictures.ts";
-import { BUTTERFLY, CATERPILLAR, SUN } from "./shows";
+import { BUTTERFLY, CATERPILLAR, SUN } from "./pieces";
 const emo = (x: number, y: number, t: string, z = 70) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}">${t}</text>`;
 const word = (x: number, y: number, t: string, z = 30, f = "#123f2a") => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="700" fill="${f}">${t}</text>`;
 const puffy = (x: number, y: number, z: number) => `<path transform="translate(${x} ${y}) scale(${z})" d="M0 0a34 34 0 0 1 64-14 27 27 0 0 1 44 14 22 22 0 0 1 0 44H4A22 22 0 0 1 0 0z" fill="#fff" opacity=".9"/>`;

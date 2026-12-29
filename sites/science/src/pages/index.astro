@@ -1,15 +1,14 @@
 ---
 import Home from "@thaenee/play/Home.astro";
-import StoryCards from "../components/StoryCards.astro";
-import { SHOWS } from "../data/shows";
+import LessonCards from "@thaenee/play/solid/LessonCards.astro";
 import { SUBJECT } from "../data/subject";
 import { MENU } from "../data/world";
 import { sea } from "@thaenee/play/world/sea.ts";
 ---
 <Home subject={SUBJECT} headline="Look, wonder, find out!" sub="Watch how a seed grows and where rain comes from. Then play and test it yourself." pickTitle="Pick a topic" world={sea} menu={MENU} links={[["/workbook/", "Workbooks"], ["/games/challenge/", "Challenge"]]}>
-  <section class="watch" id="watch" slot="first"><h2>Watch and wonder</h2><StoryCards list={SHOWS} /></section>
+  <section class="watch" id="watch" slot="first"><h2>Watch and wonder</h2><LessonCards list={SUBJECT.watch!} /></section>
   <section class="ways">
-    <a href="/watch/"><b>All stories</b>Eight animated stories, one small step at a time</a>
+    <a href="/watch/"><b>All stories</b>Eight 3D stories, one small step at a time</a>
     <a href="/workbook/"><b>Workbooks</b>Tick, draw and write: PDF to draw on or print</a>
     <a href="/parents/"><b>For parents</b>What each game teaches and easy things to try at home</a>
   </section>

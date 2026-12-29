@@ -219,8 +219,9 @@ for k, t in {
 for st in json.load(open("sites/maths/src/data/stories.json")): save("maths", f"story/{st['id']}", st["text"], 0.9)
 
 # ---- Science: every line of the animated stories, every question and the sentence after the right answer
-for sh in json.load(open("sites/science/src/data/shows.json")):
-    for i, t in enumerate(sh["steps"]): save("science", f"show/{sh['id']}-{i}", t, 0.86)
+for site in ("science", "maths", "english"):  # the 3D lessons
+    for sh in json.load(open(f"sites/{site}/src/data/shows.json")):
+        for i, t in enumerate(sh["steps"]): save(site, f"show/{sh['id']}-{i}", t, 0.86)
 Z = json.load(open("sites/science/src/data/quiz.json"))
 for k in ("alive", "float", "magnet", "cover"):
     for x in Z[k]: save("science", f"{k}/{x[0]}", x[-1], 0.88)
