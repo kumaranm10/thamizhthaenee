@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const problems = [];
+const words = (html) => html.split("<body").pop().replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
 const fail = (m) => problems.push(m);
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
 
@@ -28,6 +29,7 @@ for (const site of readdirSync("sites")) {
     titles.set(title, name);
     if (!name.endsWith("404.html")) {
       if (!/<meta name="description" content="[^"]{50,}/.test(html)) fail(`${site}${name}: description missing or short`);
+      if (name === "/" && words(html) < 150) fail(`${site}: the home page says too little about itself (${words(html)} words)`);
       if (!/<link rel="canonical"/.test(html)) fail(`${site}${name}: no canonical address`);
     }
     if (!/^\/404/.test(name)) {

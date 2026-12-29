@@ -11,14 +11,14 @@ const schema = [{ "@type": "LearningResource", name: "Tamil letter chart with so
   <h1>தமிழ் எழுத்துக்கள்</h1>
   <p class="hint">எழுத்தைத் தொடு, ஒலியைக் கேள்! <span lang="en" class="en">Tamil letters chart: tap to hear.</span></p>
 
-  <h2>உயிர் எழுத்துக்கள் <small lang="en">12 vowels</small></h2>
+  <h2>உயிர் எழுத்துக்கள் <small lang="en">uyir ezhuthukkal: 12 vowels</small></h2>
   <div class="grid">{VOWELS.map((l) => <button class="tile" type="button" data-id={l.id} data-audio={l.audio}>{l.char}</button>)}</div>
   <h2>ஆய்த எழுத்து <small lang="en">aytham</small></h2>
   <div class="grid"><button class="tile" type="button" data-id={aytham.id} data-audio={aytham.audio}>{aytham.char}</button></div>
-  <h2>மெய் எழுத்துக்கள் <small lang="en">18 consonants</small></h2>
+  <h2>மெய் எழுத்துக்கள் <small lang="en">mei ezhuthukkal: 18 consonants</small></h2>
   <div class="grid">{CONSONANTS.map((l) => <button class="tile mei" type="button" data-id={l.id} data-audio={l.audio}>{l.char}</button>)}</div>
 
-  <h2>உயிர்மெய் எழுத்துக்கள் <small lang="en">216 combined letters</small></h2>
+  <h2>உயிர்மெய் எழுத்துக்கள் <small lang="en">uyirmei ezhuthukkal: 216 combined letters</small></h2>
   <div class="scroll" tabindex="0" role="region" aria-label="உயிர்மெய் எழுத்துக்கள் அட்டவணை">
     <table>
       <thead><tr><td></td>{VOWELS.map((v) => <th scope="col">{v.char}</th>)}</tr></thead>

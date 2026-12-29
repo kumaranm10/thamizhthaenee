@@ -18,7 +18,8 @@
 - [ ] The Tamil cell on the front page opens the Tamil site; "எல்லாப் பாடங்களும்" comes back
 - [ ] Each game starts, speaks and finishes; the pantry keeps its jars after a reload
 - [ ] A WhatsApp share shows the picture
-- [ ] Google Search Console and Bing Webmaster Tools: add the site, submit /sitemap.xml, request indexing of the home page
+- [ ] Google Search Console and Bing Webmaster Tools: add the site, submit the five /sitemap.xml files (tamil., english., maths., science. and the front page), request indexing of the five home pages
+- [ ] Cloudflare > Caching > Configuration > Crawler Hints on: it tells Bing about new and changed pages (IndexNow)
 - [ ] Put the site link in the @thamizhthaenee channel profile and video descriptions
 
 ## After

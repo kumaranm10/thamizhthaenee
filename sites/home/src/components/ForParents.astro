@@ -1,0 +1,54 @@
+---
+/** For parents, search engines and AI assistants: what is here, in words, with straight links to the best pages. */
+import { SUBJECTS } from "@thaenee/catalog";
+const site = (id: string) => SUBJECTS.find((s) => s.id === id)!.url;
+const GROUPS = [
+  { id: "maths", name: "Maths games", text: "From counting to three-digit sums. Carrying and borrowing are shown step by step, with blocks that move.", links: [["games/cookies/", "Counting 1 to 10"], ["games/bonds/", "Number bonds"], ["games/add-2-digit/", "Addition with carrying"], ["games/subtract-2-digit/", "Subtraction with borrowing"], ["games/clock/", "Telling the time"], ["practice/", "Maths worksheets (PDF)"]] },
+  { id: "science", name: "Science stories and games", text: "Eight animated stories with a voice, and ten games about living things, the body, water and the sky.", links: [["watch/", "3D science stories"], ["games/alive/", "Living and non-living things"], ["games/float-sink/", "Float or sink"], ["games/magnet/", "Magnets"], ["games/plant-parts/", "Parts of a plant"]] },
+  { id: "tamil", name: "Tamil letters", text: "Learn uyir ezhuthukkal (vowels), mei ezhuthukkal (consonants) and uyirmei letters with sound. English help can be switched on.", links: [["letters/", "Tamil letters chart with sound"], ["games/trace/", "Trace Tamil letters"], ["join/", "How letters join: க் + அ = க"], ["words/", "First Tamil words"], ["workbook/", "Tamil tracing sheets (PDF)"], ["parents/", "Teaching Tamil at home"]] },
+  { id: "english", name: "English games", text: "From letter sounds to reading short stories, with 1,755 words, their meanings and pictures.", links: [["letters/", "Alphabet with voice"], ["games/shells/", "Capital and small letters"], ["games/spell-it/", "Spelling"], ["games/short-stories/", "Reading short stories"], ["vocabulary/", "Word list with pictures"], ["aeis/", "Getting ready for AEIS"]] },
+];
+const ASKED = [
+  ["Is it really free?", "Yes. Every game, story and worksheet is free. There are no ads and nothing to buy."],
+  ["Which ages is it for?", "Children aged 4 to 8, about kindergarten to Primary 2. The Tamil letter games also suit children of 3 with a parent beside them."],
+  ["Does my child need an account?", "No. We do not ask for a name, an age or an email address. Honey jars and progress stay on your own device."],
+  ["Which devices does it work on?", "Phones, tablets and computers, in the browser. There is nothing to install."],
+  ["My child does not know any Tamil. Where do we start?", "Start with the letter chart and tap the 12 vowels to hear them. Then play the balloon game, and trace the same letters with a finger."],
+];
+---
+
+<section class="parents" aria-labelledby="parents">
+  <h2 id="parents">For parents: what is inside</h2>
+  <p>Thamizh Thaenee means “Tamil honey bee”. She leads short learning games for young children in four subjects. Children drag, tap, trace and listen. A wrong answer is funny, never scary, and they can always try again.</p>
+  <div class="groups">
+    {GROUPS.map((g) => (
+      <div class={`group g-${g.id}`}>
+        <h3><a href={site(g.id)}>{g.name}</a></h3>
+        <p>{g.text}</p>
+        <ul>{g.links.map(([to, n]) => <li><a href={site(g.id) + to}>{n}</a></li>)}</ul>
+      </div>
+    ))}
+  </div>
+  <h2>Questions parents ask</h2>
+  <dl>{ASKED.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
+</section>
+
+<style>
+  .parents { width: min(1180px, calc(100% - 24px)); margin: 28px auto 24px; padding: clamp(18px, 3vw, 38px); border-radius: 30px; background: rgba(255, 255, 255, 0.95); color: #3a2413; font-size: 1.05rem; line-height: 1.55; }
+  h2, h3 { font-family: "Baloo Thambi 2", system-ui, sans-serif; line-height: 1.2; }
+  h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 3vw, 1.9rem); }
+  p { margin: 0 0 12px; max-width: 75ch; }
+  .groups { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 18px 0 28px; }
+  @media (min-width: 620px) { .groups { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1080px) { .groups { grid-template-columns: repeat(4, 1fr); } }
+  .group { padding: 16px 16px 8px; border-radius: 22px; border-top: 7px solid var(--c); background: #fff8e6; }
+  .g-maths { --c: #e0571c; } .g-science { --c: #14808c; } .g-tamil { --c: #c98c12; } .g-english { --c: #2563c4; }
+  h3 { margin: 0; font-size: 1.25rem; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  a { color: #7a1245; text-underline-offset: 3px; }
+  h3 a, li a { display: inline-flex; align-items: center; min-height: 44px; }
+  a:hover, a:focus-visible { color: #fff; background: #a3145a; border-radius: 8px; box-shadow: 0 0 0 5px #a3145a; }
+  dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 6px 28px; }
+  dt { font-weight: 700; }
+  dd { margin: 0 0 12px; }
+</style>
