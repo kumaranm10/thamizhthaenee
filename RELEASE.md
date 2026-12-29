@@ -28,8 +28,8 @@
 
 ## Still open
 
-- [ ] Kumaran: a contact email that somebody reads (free: Cloudflare Email Routing on thamizhthaenee.com),
-      then fill in `CONTACT_EMAIL` in `packages/catalog/index.ts`
+- [x] Contact email: Kumaran's choice of 30 Dec 2026, in `CONTACT_EMAIL` in `packages/catalog/index.ts`
+- [ ] On the live site: the email on /contact/ shows and opens a new mail (Cloudflare may hide addresses with its own script)
 - [ ] Kumaran: read and approve About, Contact, Terms and Privacy (`sites/home/src/pages/`)
 - [ ] Kumaran: read and approve the Science words (`sites/science/src/data/shows.json`, `quiz.json`, `topics.ts`)
 - [ ] Kumaran: approve the workbook texts (free to use, no credit needed)
