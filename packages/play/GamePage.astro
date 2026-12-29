@@ -4,6 +4,7 @@ import Back from "./Back.astro";
 import Bee from "@thaenee/ui/Bee.astro";
 import Crab from "./Crab.astro";
 import Jar from "./Jar.astro";
+import { KINDS } from "./kinds";
 import Site from "./Site.astro";
 import { gameSchema, nextOf, type Subject } from "./subject";
 interface Props {
@@ -18,7 +19,7 @@ const film = subject.watch?.find((x) => x.game === id);
 const next = nextOf(subject, id);
 ---
 
-<Site subject={subject} title={g.name} description={g.seo} game={id} arts={[next.id]} schema={gameSchema(subject, g)}>
+<Site subject={subject} title={`${g.name}${/[?!]$/.test(g.name) ? "" : ":"} ${KINDS[subject.id]![g.id]}`} description={g.seo} game={id} arts={[next.id]} schema={gameSchema(subject, g)}>
   <main class="world" id="world" data-game={id} data-patient={g.topic === "add-subtract" ? "" : undefined} data-names={id === "challenge" ? JSON.stringify(Object.fromEntries(subject.games.map((x) => [x.id, x.name]))) : undefined}>
     <svg class="scene" viewBox="0 0 1024 656" preserveAspectRatio="xMidYMax slice" aria-hidden="true" set:html={scene} />
     <slot />

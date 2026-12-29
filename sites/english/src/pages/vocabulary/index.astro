@@ -8,7 +8,7 @@ const total = TOTAL.toLocaleString("en");
 const url = `${SUBJECT.url}vocabulary/`;
 ---
 
-<Site subject={SUBJECT} title="English Word List with Moving Pictures: Primary, AEIS and A2 Key for Schools" description={`${total} English words in ${SHELVES.length} topics for children, each with a moving picture, a simple meaning, an example and a voice. Covers the A2 Key for Schools vocabulary, with a word test.`} schema={[crumbs(SUBJECT, "Word list", url), { "@type": "CollectionPage", name: "Word list", url, hasPart: SHELVES.map((t) => ({ "@type": "DefinedTermSet", name: t.name, url: `${url}${t.id}/` })) }]}>
+<Site subject={SUBJECT} title="English Word List with Pictures for Primary and AEIS" description={`${total} English words in ${SHELVES.length} topics for children, each with a moving picture, a simple meaning, an example and a voice. Covers the A2 Key for Schools vocabulary, with a word test.`} schema={[crumbs(SUBJECT, "Word list", url), { "@type": "CollectionPage", name: "Word list", url, hasPart: SHELVES.map((t) => ({ "@type": "DefinedTermSet", name: t.name, url: `${url}${t.id}/` })) }]}>
   <main class="page">
     <h1>Word list</h1>
     <p class="lead">{total} words in {SHELVES.length} topics, each with a moving picture. Pick a topic. Tap a star when you know a word.</p>

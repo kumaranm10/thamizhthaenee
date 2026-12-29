@@ -17,7 +17,7 @@ export const SUBJECT: Subject = {
   id: "english",
   name: "English",
   title: "English Games for Kids Aged 4 to 8 | Thamizh Thaenee",
-  description: "Free English games for children aged 4 to 8, by topic: letters, first words, 1,755 words with moving pictures and a word test, grammar, sentences, reading and listening, in three levels, with practice sheets and a path for AEIS and A2 Key for Schools.",
+  description: "Free English games for children aged 4 to 8: letters, 1,755 words with pictures, grammar, reading and listening. For school, AEIS and A2 Key for Schools.",
   url: "https://english.thamizhthaenee.com/",
   ages: "4-8",
   topics: TOPICS,

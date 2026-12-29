@@ -5,6 +5,7 @@
  */
 import type { Subject } from "./subject";
 import Head from "./Head.astro";
+import { shorten, siteName } from "./kinds";
 import Pause from "./Pause.astro";
 import Search from "./Search.astro";
 import Share from "./Share.astro";
@@ -23,10 +24,11 @@ interface Props {
   /** games whose card picture is shown on this page; the home page shows all */
   arts?: string[];
 }
-const { subject: s, title, description, home = false, game, back, schema = [], arts = [] } = Astro.props;
+const { subject: s, title, description: about, home = false, game, back, schema = [], arts = [] } = Astro.props;
 const org = { "@type": "Organization", "@id": "https://thamizhthaenee.com/#org", name: "Thamizh Thaenee", alternateName: ["தமிழ் தேனீ", "Tamil Thenee", "Tamizh Thaenee"], url: "https://thamizhthaenee.com/", logo: "https://thamizhthaenee.com/images/bee-192.png", sameAs: ["https://www.youtube.com/@thamizhthaenee"] };
 const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": [org, ...schema] }).replace(/</g, "\\u003c");
-const full = home ? title : `${title} | Thamizh Thaenee ${s.name}`;
+const full = home ? title : siteName(title, `Thamizh Thaenee ${s.name}`, "Thamizh Thaenee");
+const description = shorten(about);
 const path = Astro.url.pathname;
 const here = new URL(path, Astro.site);
 const drawn = s.games.filter((g) => home || arts.includes(g.id));
