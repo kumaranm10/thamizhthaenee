@@ -13,7 +13,7 @@ const game = S.games.find((g) => g.id === s.game)!;
 const topic = S.topics!.find((t) => t.id === s.topic)!;
 const url = `${S.url}watch/${s.id}/`;
 ---
-<Site subject={S} arts={[game.id]} title={`${s.name}${/[?!]$/.test(s.name) ? "" : ":"} A 3D ${S.name} Lesson`} description={`A short 3D animation for children aged ${S.ages.replace("-", " to ")}, step by step with a voice. ${s.steps.slice(0, 2).join(" ")}`} back={{ href: "/watch/", name: "All lessons to watch" }} schema={[{ "@type": "LearningResource", name: s.name, description: s.steps.join(" "), url, inLanguage: "en", learningResourceType: "Animation", isAccessibleForFree: true, typicalAgeRange: S.ages, teaches: topic.can }, crumbs(S, s.name, url)]}>
+<Site subject={S} arts={[game.id]} title={`${s.name}${/[?!]$/.test(s.name) ? "" : ":"} A 3D ${S.name} Lesson`} description={`${s.steps.slice(0, 2).join(" ")} A free 3D lesson with a voice for ages ${S.ages.replace("-", " to ")}.`} back={{ href: "/watch/", name: "All lessons to watch" }} schema={[{ "@type": "LearningResource", name: s.name, description: s.steps.join(" "), url, inLanguage: "en", learningResourceType: "Animation", isAccessibleForFree: true, typicalAgeRange: S.ages, teaches: topic.can }, crumbs(S, s.name, url)]}>
   <main class="story-page">
     <h1>{s.name}</h1>
     <section class="player" id="player" data-id={s.id} aria-label="3D lesson">

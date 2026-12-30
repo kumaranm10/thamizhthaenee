@@ -53,7 +53,7 @@
   "Ice is a solid, water is a liquid, and vapour is a gas. But all of them are water!"]},
  {"id": "magnets", "topic": "things", "name": "Magic Magnets", "text": "Pull, push and snap", "game": "magnet", "face": 1,"steps":[
   "A magnet has two ends. One is the north pole, and one is the south pole.",
-  "A magnet pulls things made of iron, like these paper clips. They jump to it!",
+  "A magnet pulls things made of iron or steel, like these paper clips. They jump to it!",
   "It does not pull wood, rubber or paper.",
   "North and south pull each other. Snap!",
   "North and north push each other away. You can feel it in your hands!",

@@ -27,7 +27,7 @@ const first = ["cat", "sun", "fish", "boat", "sock", "ball", "apple", "star"].ma
   <section class="words">
     <h2>Picture words</h2>
     <div class="cards">{first.map((w) => <a href={`/words/${w.id}/`}><span set:html={picture(w.id as PictureId)} /><b>{w.id}</b><small>{w.text}</small></a>)}</div>
-    <a class="big-btn" href="/words/">All {words.length} words</a>
+    <a class="big-btn" href="/words/">All {words.length} first words</a>
   </section>
 </Home>
 

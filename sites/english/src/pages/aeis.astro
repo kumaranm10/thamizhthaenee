@@ -6,7 +6,7 @@ import { levelName } from "@thaenee/play/levels.ts";
 import { SUBJECT } from "../data/subject";
 const s = SUBJECT;
 const count = s.games.length - 1;
-/** Checked on 26 December 2026 on the pages linked below. Check again every year. */
+/** Checked on 30 December 2026 on the pages linked below. Check again every year. */
 const SCORES = [["7", "Primary 2", "A2 Key for Schools", "100"], ["8", "Primary 3", "A2 Key for Schools", "120"], ["9", "Primary 4", "A2 Key for Schools", "130"], ["10 to 12", "Primary 5", "B1 Preliminary for Schools", "140"]];
 const PARTS: Array<[string, string, Array<[string, string]>]> = [
   ["Reading", "Signs and short messages, short texts, a longer text, and gaps to fill", [["signs", "Signs and Notes"], ["short-stories", "Little Stories"], ["missing-words", "Missing Words"]]],
@@ -47,8 +47,8 @@ const PARTS: Array<[string, string, Array<[string, string]>]> = [
           <tbody>{SCORES.map((r) => <tr>{r.map((c, i) => <td>{i === 3 ? `${c} or more` : c}</td>)}</tr>)}</tbody>
         </table>
       </div>
-      <p>The result must be less than 12 months old when you apply. The maths paper tests the year below: for Primary 2 it is Primary 1 maths. Our <a href="https://maths.thamizhthaenee.com/path/">maths path</a> covers both.</p>
-      <p class="small">Checked on 26 December 2026. Rules change, so please look at the official pages before you book anything: <a href="https://seab.gov.sg/home/services/aeis/aeis-eligibility-criteria">SEAB: who can apply</a> and <a href="https://www.moe.gov.sg/international-students/aeis">Ministry of Education: AEIS</a>.</p>
+      <p>Your child must take the Cambridge test within the 12 months before the month you apply. The maths paper tests the year below: for Primary 2 it is Primary 1 maths. Our <a href="https://maths.thamizhthaenee.com/path/">maths path</a> covers both.</p>
+      <p class="small">Checked on 30 December 2026. Rules change, so please look at the official pages before you book anything: <a href="https://seab.gov.sg/home/services/aeis/aeis-eligibility-criteria">SEAB: who can apply</a> and <a href="https://www.moe.gov.sg/international-students/aeis">Ministry of Education: AEIS</a>.</p>
 
       <h2>The four parts of A2 Key for Schools</h2>
       <ul class="parts">

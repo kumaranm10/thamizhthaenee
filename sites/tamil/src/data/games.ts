@@ -43,7 +43,7 @@ export const GAMES = [
     seo: "Free Tamil uyirmei game for kids. Join a consonant and a vowel, like க் + ஆ = கா, and make the garden bloom.",
     teaches: "Building combined letters (உயிர்மெய்): consonant + vowel.",
     ta: "மெய்யும் உயிரும் சேர்ந்து உயிர்மெய் ஆவதை அறிதல்.",
-    help: "Say the two parts slowly, then faster, until they join: இக்… ஆ… கா!",
+    help: "Say the two parts slowly, then faster, until they join: க் (ik)… ஆ (aa)… கா (kaa)!",
   },
   {
     id: "first-letter", icon: "🐘", color: "#cfe6ff", name: "விடுபட்ட எழுத்து", en: "Missing Letter", text: "படத்தைப் பார், முதல் எழுத்தைச் சேர்!",
