@@ -30,6 +30,7 @@ export function forgetAll(keys: string[]): void {
   try {
     for (const k of keys) for (const p of PLAYERS) localStorage.removeItem(keyOf(k, p));
     localStorage.removeItem(WHO);
+    localStorage.removeItem("thaenee-seen-v1"); // which moves the hand has shown (hint.ts)
   } catch {
     /* nothing was kept */
   }
