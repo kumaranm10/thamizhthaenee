@@ -144,3 +144,5 @@ Run `npm run check` (tests, builds, links, titles, structured data, no ads). Kum
 Tamil letters at the start of a clip are hard: க is "ka", never "ga" (Kumaran, 30 December 2026); the same for ட த ப. After adding or remaking a Tamil clip run `python3 tools/hard_tamil.py` on it; `--check` only lists the soft ones.
 
 Everything spoken goes through `packages/play/voice.ts` (one player, opened by the first tap). Never use `new Audio()` elsewhere: an iPhone keeps a new player silent when it starts some time after the tap.
+
+Tamil sounds are checked by ear before they go in: Gemini or a recogniser writes down shuffled clips without knowing the letters (30 December 2026: all 216 joined letters). The voice says ழ, ங and a hard க ட ப right only inside a word, so those rows are cut out of அழா, அங்ஙா, அக்கா … with `tools/cut_medial.py`.
