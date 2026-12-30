@@ -111,15 +111,16 @@ export function ruler(from: number, to: number): string {
 export function scale(max: number, step: number, v: number, unit: string, thing: PictureId): string {
   const n = max / step;
   const ang = (x: number) => -135 + (x / max) * 270;
-  let s = `<path d="M66 96H194L214 246H46z" fill="#5fc9d6"/><path d="M40 76H220v16H40z" fill="#3a9fb0"/><circle cx="130" cy="168" r="68" fill="#fff" stroke="${INK}" stroke-width="4"/>`;
+  let s = `<path d="M50 96H210L228 268H32z" fill="#5fc9d6"/><path d="M40 76H220v16H40z" fill="#3a9fb0"/><g transform="translate(130 180) scale(1.22) translate(-130 -168)"><circle cx="130" cy="168" r="68" fill="#fff" stroke="${INK}" stroke-width="4"/><path class="needle" d="M125.500 176L129 136V104h2v32l3.500 40z" fill="#e5308a" transform="rotate(${ang(v)} 130 168)"/>`;
+  // the numbers lie on top of the needle, with a white edge, so none is crossed out
   for (let i = 0; i <= n; i++) {
     const t = (ang(i * step) * Math.PI) / 180;
-    s += `<path d="M130 106v10" stroke="${INK}" stroke-width="3" transform="rotate(${ang(i * step)} 130 168)"/>${text(130 + 44 * Math.sin(t), 174 - 44 * Math.cos(t), i * step, n > 5 ? 13 : 15)}`;
+    s += `<path d="M130 103v8" stroke="${INK}" stroke-width="3" transform="rotate(${ang(i * step)} 130 168)"/>${text(130 + 46 * Math.sin(t), 172 - 46 * Math.cos(t), i * step, n > 5 ? 10.5 : 14).replace("<text ", '<text paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round" ')}`;
   }
   // small marks halfway, where the needle can stop between two numbers
-  if (step > 100) for (let x = step / 4; x < max; x += step / 4) if (x % step) s += `<path d="M130 106v${x % (step / 2) ? 5 : 8}" stroke="${INK}" stroke-width="2" transform="rotate(${ang(x)} 130 168)"/>`;
-  s += `<path class="needle" d="M126 176L130 114l4 62z" fill="#e5308a" transform="rotate(${ang(v)} 130 168)"/><circle cx="130" cy="168" r="7" fill="${INK}"/>${text(130, 212, unit, 15)}`;
-  return svg(260, 250, `${s}<svg x="90" y="0" width="80" height="80" viewBox="0 0 200 200">${picture(thing)}</svg>`, "A kitchen scale");
+  if (step > 100) for (let x = step / 4; x < max; x += step / 4) if (x % step) s += `<path d="M130 103v${x % (step / 2) ? 4 : 7}" stroke="${INK}" stroke-width="2" transform="rotate(${ang(x)} 130 168)"/>`;
+  s += `<circle cx="130" cy="168" r="6" fill="${INK}"/>${text(130, 208, unit, 14)}</g>`;
+  return svg(260, 272, `${s}<svg x="90" y="0" width="80" height="80" viewBox="0 0 200 200">${picture(thing)}</svg>`, "A kitchen scale");
 }
 export function jug(max: number, v: number): string {
   const H = 180;
