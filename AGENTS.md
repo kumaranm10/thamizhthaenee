@@ -140,3 +140,5 @@ Run `npm run check` (tests, builds, links, titles, structured data, no ads). Kum
 - The games menu is fetched when it is opened (`/menu.json`, `packages/play/menu.ts`). A page draws only the game pictures it shows (`arts` on `Site.astro`).
 - Styles are written into each page (`inlineStylesheets: "always"`), so the first view needs one request.
 - `data-tip="…"` gives an icon its hint on mouse and keyboard; `aria-current` marks the open game or menu; `.is-going` marks the link just chosen (`packages/play/feel.css`, `feel.ts`). Hints on the Tamil site are in Tamil.
+
+Tamil letters at the start of a clip are hard: க is "ka", never "ga" (Kumaran, 30 December 2026); the same for ட த ப. After adding or remaking a Tamil clip run `python3 tools/hard_tamil.py` on it; `--check` only lists the soft ones.
