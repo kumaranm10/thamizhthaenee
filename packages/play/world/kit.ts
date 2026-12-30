@@ -69,10 +69,13 @@ export function grid(n: number, A: Box, { sx = 1.06, rk = 0.93, hk = 1.1547, max
   const { w, c, r, cw, ch } = b, x0 = A.x + (A.w - cw * w) / 2, y0 = A.y + (A.h - ch * w) / 2 + top * w;
   const at = Array.from({ length: n }, (_, i): At => {
     const y = Math.floor(i / c), gap = y === r - 1 ? c - (n - c * y) : 0;
-    const off = r > 1 ? (gap % 2 ? (y % 2 ? 0 : 0.5) : (y % 2) * 0.5) : 0;
-    return [x0 + w / 2 + ((i % c) + Math.floor(gap / 2) + (gap % 2 && y % 2 ? 1 : 0) + off) * sx * w, y0 + w * 0.577 + y * rk * w];
+    // every second row lies half a cell further, also a last row that is not full: so no two cells ever touch
+    const off = r > 1 ? (y % 2) * 0.5 : 0;
+    return [x0 + w / 2 + ((i % c) + Math.floor(gap / 2) + off) * sx * w, y0 + w * 0.577 + y * rk * w];
   });
-  return { w, at };
+  // a short last row may leave one side empty: put the whole comb in the middle
+  const xs = at.map((p) => p[0]), shift = n ? A.x + A.w / 2 - (Math.min(...xs) + Math.max(...xs)) / 2 : 0;
+  return { w, at: at.map(([x, y]): At => [x + shift, y]) };
 }
 export const SVG = (s: string, more = "") => `<svg viewBox="0 0 ${L.W} ${L.H}" preserveAspectRatio="none" aria-hidden="true" ${more}>${s}</svg>`;
 

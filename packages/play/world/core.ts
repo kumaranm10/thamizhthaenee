@@ -371,11 +371,11 @@ export function start(world: World): void {
       if (it?.page && !saved.opened.includes(it.id)) saved.opened.push(it.id), save();
       note(4);
       note(7, 0.12);
-      if (calm.matches) return; // the link simply opens
-      e.preventDefault();
+      if (calm.matches) return;
+      // the link opens by itself, at once: some browsers inside apps refuse a page that a script opens after a wait
       overTo(b);
       b.classList.add("w-going");
-      window.setTimeout(() => me === flight && location.assign(game.href), 430);
+      later.push(window.setTimeout(() => { b.classList.remove("w-going"); beeTo(...L.rest); }, 4000));
       return;
     }
     const f = acts[+b.dataset.a!]!;
