@@ -1,4 +1,5 @@
 ---
+import { OPEN } from "@thaenee/catalog";
 import Page from "../components/Page.astro";
 ---
 
@@ -10,12 +11,7 @@ import Page from "../components/Page.astro";
   <p>The games are made for young children, so we collect nothing about them. We do not follow what a child plays, and there is no chat and nothing to upload. Words typed into Search stay on your device.</p>
   <h2>What the browser remembers</h2>
   <p>The subject sites keep a few things only in the browser on your own device: honey jars won, the last game opened, letters practised, and whether the sound is on or off. They hold no name or age and are never sent to us. An open tab also notes when play began, to suggest a break, and forgets it when you close it. Each subject site has a button on its own privacy page to clear them:</p>
-  <ul>
-    <li><a href="https://tamil.thamizhthaenee.com/privacy/">Tamil</a></li>
-    <li><a href="https://english.thamizhthaenee.com/privacy/">English</a></li>
-    <li><a href="https://maths.thamizhthaenee.com/privacy/">Maths</a></li>
-    <li><a href="https://science.thamizhthaenee.com/privacy/">Science</a></li>
-  </ul>
+  <ul>{OPEN.map((x) => <li><a href={`${x.url}privacy/`}>{x.en}</a></li>)}</ul>
   <p>The browser also keeps a copy of the pages and sounds you opened, so they work again without internet.</p>
   <h2>Hosting</h2>
   <p>The sites are delivered by Cloudflare. It handles ordinary technical data, such as a visitor's internet address, to send the pages safely.</p>

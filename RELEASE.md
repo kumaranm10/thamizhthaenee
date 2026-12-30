@@ -1,5 +1,7 @@
 # Release: 1 January 2027
 
+Kumaran's decision of 30 December 2026: Maths, Science, English and the front page go first; Tamil shows "Coming soon" until he says "publish Tamil". Then set its status to "open" in `packages/catalog/index.ts` and import `thaenee-tamil` in Cloudflare.
+
 ## Before
 - [ ] Kumaran: listen to the 18 மெய் voices (ந்/ண்/ன், ல்/ள்/ழ், ர்/ற் above all)
 - [ ] Kumaran: play all the games (6 Tamil, 32 English, 28 Maths) on a real iPhone and a real Android phone

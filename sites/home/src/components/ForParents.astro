@@ -1,6 +1,7 @@
 ---
 /** For parents, search engines and AI assistants: what is here, in words, with straight links to the best pages. */
 import { SUBJECTS } from "@thaenee/catalog";
+const open = (id: string) => SUBJECTS.find((s) => s.id === id)!.status === "open";
 const site = (id: string) => SUBJECTS.find((s) => s.id === id)!.url;
 const GROUPS = [
   { id: "maths", name: "Maths games", text: "From counting to three-digit sums. Carrying and borrowing are shown step by step, with blocks that move.", links: [["games/cookies/", "Counting 1 to 10"], ["games/bonds/", "Number bonds"], ["games/add-2-digit/", "Addition with carrying"], ["games/subtract-2-digit/", "Subtraction with borrowing"], ["games/clock/", "Telling the time"], ["practice/", "Maths worksheets (PDF)"]] },
@@ -14,7 +15,7 @@ const ASKED = [
   ["Does my child need an account?", "No. We do not ask for a name, an age or an email address. Honey jars and progress stay on your own device."],
   ["Which devices does it work on?", "Phones, tablets and computers, in the browser. There is nothing to install."],
   ["My child does not know any Tamil. Where do we start?", "Start with the letter chart and tap the 12 vowels to hear them. Then play the balloon game, and trace the same letters with a finger."],
-];
+].filter(([q]) => open("tamil") || !q!.includes("Tamil"));
 ---
 
 <section class="parents" aria-labelledby="parents">
@@ -23,9 +24,9 @@ const ASKED = [
   <div class="groups">
     {GROUPS.map((g) => (
       <div class={`group g-${g.id}`}>
-        <h3><a href={site(g.id)}>{g.name}</a></h3>
+        <h3>{open(g.id) ? <a href={site(g.id)}>{g.name}</a> : <span class="soon">{g.name} <small>Coming soon</small></span>}</h3>
         <p>{g.text}</p>
-        <ul>{g.links.map(([to, n]) => <li><a href={site(g.id) + to}>{n}</a></li>)}</ul>
+        <ul>{g.links.map(([to, n]) => <li>{open(g.id) ? <a href={site(g.id) + to}>{n}</a> : <span class="soon">{n}</span>}</li>)}</ul>
       </div>
     ))}
   </div>
@@ -46,8 +47,9 @@ const ASKED = [
   h3 { margin: 0; font-size: 1.25rem; }
   ul { margin: 0; padding: 0; list-style: none; }
   a { color: #7a1245; text-underline-offset: 3px; }
-  h3 a, li a { display: inline-flex; align-items: center; min-height: 44px; }
+  h3 a, li a, .soon { display: inline-flex; align-items: center; min-height: 44px; }
   a:hover, a:focus-visible { color: #fff; background: #a3145a; border-radius: 8px; box-shadow: 0 0 0 5px #a3145a; }
+  .soon small { margin-left: 8px; padding: 2px 10px; border-radius: 99px; background: #6b3a12; color: #fff; font: 700 0.8rem/1.4 system-ui, sans-serif; }
   dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 6px 28px; }
   dt { font-weight: 700; }
   dd { margin: 0 0 12px; }

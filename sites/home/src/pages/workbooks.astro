@@ -13,10 +13,11 @@ const LIST: Array<[string, string, string, string, Array<[string, string]>]> = [
   ["tamil", "Tamil", "workbook/", "Trace every letter, with the order of the strokes.", [["tamil-uyir-letters", "12 vowels (uyir)"], ["tamil-mei-letters", "18 consonants (mei)"], ["tamil-all-letters", "All 31 letters"]]],
   ["english", "English", "workbook/", "Trace letters, words and your own name. Finish sentences.", named(ENGLISH)],
 ];
+const OPEN = LIST.filter(([id]) => SUBJECTS.find((s) => s.id === id)!.status === "open");
 ---
 <Page title="Free PDF Workbooks" description="Free PDF workbooks for children aged 4 to 8: letter tracing in Tamil and English, maths with new sums every time, and science. Draw on a tablet or print.">
   <p>Save a workbook and draw on it with a pen or a finger, or print it. No sign-up. They are free to use, copy and share. No credit needed.</p>
-  {LIST.map(([id, name, page, text, files]) => (
+  {OPEN.map(([id, name, page, text, files]) => (
     <section class={`set s-${id}`}>
       <h2>{name}</h2>
       <p>{text}</p>

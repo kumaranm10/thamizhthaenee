@@ -4,6 +4,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const problems = [];
+// a subject that is not open yet (status "soon" in the catalogue) is built and checked, but the front page must not link to it
+const closed = new Set([...readFileSync("packages/catalog/index.ts", "utf8").matchAll(/id: "(\w+)", ta:[\s\S]*?status: "(\w+)"/g)].filter((m) => m[2] === "soon").map((m) => m[1]));
 const words = (html) => html.split("<body").pop().replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
 const fail = (m) => problems.push(m);
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
@@ -16,6 +18,7 @@ for (const site of readdirSync("sites")) {
   }
   const has = (path) => existsSync(join(dist, path)) || existsSync(join(dist, path, "index.html"));
   for (const f of ["index.html", "404.html", "robots.txt", "sitemap.xml", "llms.txt", "site.webmanifest", "favicon.ico", "privacy", "images/og.jpg", "images/bee-180.png", "images/bee-512.png", "images/bee-maskable.png"]) if (!has(f)) fail(`${site}: missing ${f}`);
+  if (site === "home") for (const c of closed) for (const f of walk(dist)) if (/\.(html|json|xml)$/.test(f) && !f.endsWith("catalog.json") && readFileSync(f, "utf8").includes(`https://${c}.thamizhthaenee.com`)) fail(`home: ${f} links to ${c}, which is not open yet`);
   const titles = new Map();
   const ids = {};
   const pages = walk(dist).filter((f) => f.endsWith(".html"));
@@ -83,7 +86,7 @@ for (const site of readdirSync("sites")) {
   for (const u of listed) {
     if (!existsSync(local(u) ?? "")) fail(`${site}: sitemap.xml leads nowhere: ${u}`);
     const path = new URL(u).pathname;
-    if (!map.includes(`href="${site === "home" ? path : u}"`) && path !== "/sitemap/") fail(`site map misses ${u}`);
+    if (!map.includes(`href="${site === "home" ? path : u}"`) && path !== "/sitemap/" && !closed.has(site)) fail(`site map misses ${u}`);
   }
   const pages = walk(dist).filter((f) => f.endsWith("index.html")).map((f) => f.slice(dist.length).replace("index.html", ""));
   for (const p of pages) if (!listed.some((u) => new URL(u).pathname === p)) fail(`${site}: sitemap.xml misses ${p}`);
