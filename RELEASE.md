@@ -1,6 +1,6 @@
 # Release: 1 January 2027
 
-Kumaran's decision of 30 December 2026: Maths, Science, English and the front page go first; Tamil shows "Coming soon" until he says "publish Tamil". Then set its status to "open" in `packages/catalog/index.ts` and import `thaenee-tamil` in Cloudflare.
+All five sites are open. Maths, Science, English and the front page went live on 30 December 2026; Kumaran checked Tamil and approved it the same day.
 
 ## Before
 - [ ] Kumaran: listen to the 18 மெய் voices (ந்/ண்/ன், ல்/ள்/ழ், ர்/ற் above all)
