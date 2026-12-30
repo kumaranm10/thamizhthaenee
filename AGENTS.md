@@ -142,3 +142,5 @@ Run `npm run check` (tests, builds, links, titles, structured data, no ads). Kum
 - `data-tip="…"` gives an icon its hint on mouse and keyboard; `aria-current` marks the open game or menu; `.is-going` marks the link just chosen (`packages/play/feel.css`, `feel.ts`). Hints on the Tamil site are in Tamil.
 
 Tamil letters at the start of a clip are hard: க is "ka", never "ga" (Kumaran, 30 December 2026); the same for ட த ப. After adding or remaking a Tamil clip run `python3 tools/hard_tamil.py` on it; `--check` only lists the soft ones.
+
+Everything spoken goes through `packages/play/voice.ts` (one player, opened by the first tap). Never use `new Audio()` elsewhere: an iPhone keeps a new player silent when it starts some time after the tap.

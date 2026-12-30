@@ -1,45 +1,27 @@
 /** Letter clips (recorded voice) plus small synthesized cues. No sound files for the cues. */
 import { muted } from "./mute.ts";
+import { ready, say, spoken, talking } from "./voice.ts";
+export { ready };
 
-const cache = new Map<string, HTMLAudioElement>();
 let ctx: AudioContext | null = null;
-
-let current: HTMLAudioElement | null = null;
-if (typeof window !== "undefined") window.addEventListener("thaenee-mute", () => muted() && current?.pause());
 
 /** Play a letter once the one being spoken has finished, so two letters never talk over each other. */
 export function playNext(src: string | null): void {
-  if (current && !current.paused && !current.ended) {
-    const waiting = current;
-    waiting.addEventListener("ended", () => current === waiting && void playClip(src), { once: true });
-  } else void playClip(src);
+  const now = talking();
+  if (!now) return void playClip(src);
+  ready(src);
+  const at = spoken();
+  void now.then(() => at === spoken() && void playClip(src));
 }
 
-export function playClip(src: string | null): Promise<void> {
-  if (!src || muted()) return Promise.resolve();
-  let el = cache.get(src);
-  if (!el) {
-    el = new Audio(src);
-    el.preload = "auto";
-    cache.set(src, el);
-  }
-  if (current && current !== el) current.pause();
-  current = el;
-  el.currentTime = 0;
-  return el.play().catch(() => undefined);
+/** Play a clip; done as soon as it can be heard. */
+export async function playClip(src: string | null): Promise<void> {
+  if (src && !muted()) await say(src).started;
 }
 
 /** Play a clip and wait until it has been heard to the end (or was stopped, muted or cannot play). */
 export async function playWhole(src: string | null, most = 3000): Promise<void> {
-  if (!src || muted()) return;
-  await playClip(src);
-  const el = cache.get(src)!;
-  if (el.paused) return;
-  await new Promise<void>((done) => {
-    const end = () => (window.clearTimeout(id), el.removeEventListener("ended", end), el.removeEventListener("pause", end), done());
-    const id = window.setTimeout(end, most);
-    el.addEventListener("ended", end), el.addEventListener("pause", end);
-  });
+  if (src && !muted()) await say(src, most).ended;
 }
 
 function tone(freq: number, start: number, dur: number, type: OscillatorType, gain: number): void {

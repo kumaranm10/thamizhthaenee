@@ -44,7 +44,7 @@ const schema = [{ "@type": "LearningResource", name: "How Tamil letters join", d
   import { board } from "@thaenee/play/solid/solid.ts";
   import { CONSONANTS, VOWELS } from "../data/letters";
   import { reducedMotion } from "@thaenee/play/fx.ts";
-  import { playWhole } from "../lib/sound";
+  import { playWhole, ready } from "../lib/sound";
   import { joining } from "../lib/join";
   import { combine, joinedClip } from "../lib/tamil";
   const $ = (id: string) => document.getElementById(id)!;
@@ -58,6 +58,7 @@ const schema = [{ "@type": "LearningResource", name: "How Tamil letters join", d
   /** the two letters stand apart and are read out, then they join and the new letter is read out */
   async function join() {
     const me = ++turn, [a, b, c] = three();
+    ready(CONSONANTS[m]!.audio, VOWELS[u]!.audio, joinedClip(CONSONANTS[m]!, VOWELS[u]!));
     if ($("screen").getBoundingClientRect().top < 40) $("joiner").scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" }); // on a small screen the board may be out of sight
     view.show(0, true);
     $("line").textContent = `${a} + ${b}`;

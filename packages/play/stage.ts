@@ -8,6 +8,7 @@ import { LONG, SHORT, startGuide, type Move } from "./hint";
 import { addJar } from "./progress";
 import { restTime } from "./rest";
 import { boing, buzz, cheer, fanfare, oops, pour, squeak } from "./sound";
+import { hush, ready, say } from "./voice";
 
 export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 export const calm = reducedMotion();
@@ -48,36 +49,21 @@ export function flyTo(e: HTMLElement, to: Element, ms = 650, scale = 1, lift = 7
 }
 
 // ---- voice: clips one after another; a new line cuts off the old one
-const cache = new Map<string, HTMLAudioElement>();
-window.addEventListener("thaenee-mute", () => muted() && now?.pause());
 let speaking = 0;
-let now: HTMLAudioElement | null = null;
 export async function speak(...ids: string[]): Promise<void> {
   const me = ++speaking;
-  now?.pause();
-  for (const id of ids) {
+  hush();
+  const src = ids.map((id) => `/audio/${id}.mp3`);
+  ready(...src);
+  for (const s of src) {
     if (me !== speaking) return;
     if (muted()) {
       await wait(350); // the same small pause, so counting still has its rhythm
       continue;
     }
-    let a = cache.get(id);
-    if (!a) {
-      a = new Audio(`/audio/${id}.mp3`);
-      a.preload = "auto";
-      cache.set(id, a);
-    }
-    now = a;
-    a.currentTime = 0;
-    try {
-      await a.play();
-      await new Promise<void>((r) => {
-        a.onended = a.onpause = a.onerror = () => r();
-        window.setTimeout(r, 25000);
-      });
-    } catch {
-      return; // sound is off or not allowed yet
-    }
+    const l = say(s);
+    if (!(await l.started)) return; // sound is off or not allowed yet
+    await l.ended;
   }
 }
 

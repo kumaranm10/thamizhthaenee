@@ -5,6 +5,7 @@
  */
 import { firstPage, levelAfter, levelDone, LEVELS, nextItem, ofLevel, parseSaved, type Item, type Saved, type Topic } from "../journey";
 import { muted, setMuted } from "../mute";
+import { hush, ready, say as utter } from "../voice";
 import { loadDone, LEVEL_KEY, parseShelf, WORLD_KEY } from "../progress";
 import { keyOf, mine, PLAYERS, setWho, who, type Player } from "../who";
 import { acts, burst, calm, cell, go, GROW, grid, grow, items, K, L, note, pages, shootingStar, total, doneCount, tune, type World } from "./kit";
@@ -31,19 +32,16 @@ export function start(world: World): void {
   const later: number[] = [];
 
   /* ---- Thaenee speaks: a child of five cannot read her words. clips: /audio/menu/ (tools/voices.py) ---- */
-  let voice: HTMLAudioElement | undefined;
   let line = 0;
-  function speak(...ids: string[]): void {
+  async function speak(...ids: string[]): Promise<void> {
     const me = ++line;
-    voice?.pause();
+    hush();
     if (!D.voice || muted() || document.hidden) return;
-    const [id, ...rest] = ids.map((x) => `menu/${x}`);
-    if (!id) return;
-    voice = new Audio(`/audio/${id}.mp3`);
-    voice.addEventListener("ended", () => me === line && rest.length && speak(...rest.map((x) => x.slice(5))));
-    void voice.play().catch(() => undefined); // before the first tap a browser may refuse: then she only shows it
+    const src = ids.map((id) => `/audio/menu/${id}.mp3`);
+    ready(...src);
+    // before the first tap a browser may refuse: then she only shows it
+    for (const s of src) if (me === line) await utter(s).ended;
   }
-  window.addEventListener("pagehide", () => voice?.pause());
 
   /* ---- what is kept on the device ---- */
   const read = (k: string) => {
