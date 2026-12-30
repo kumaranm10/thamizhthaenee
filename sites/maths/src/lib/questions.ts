@@ -61,7 +61,7 @@ function compare(n: number): Q {
     const [x, y] = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]);
     return n % 2 ? [h * 100 + x! * 10 + y!, h * 100 + y! * 10 + x!, x! * 100 + h * 10 + y!].filter((q, i, a) => a.indexOf(q) === i) : [h * 100 + x! * 10 + y!, (h + 1) * 100 + rnd(0, 9), h * 100 + y! * 10 + x!];
   })();
-  while (set.length < 3) set.push(rnd(100, 999));
+  while (set.length < 3) { const x = rnd(100, 999); if (!set.includes(x)) set.push(x); }
   const up = [...set].sort((p, q) => p - q);
   if (n >= 6) {
     const line = (a: number[]) => a.join(", ");

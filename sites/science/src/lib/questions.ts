@@ -30,10 +30,13 @@ export const alive = (n: number): Q => {
 };
 
 const COVERS = ["Fur", "Feathers", "Scales", "A shell"];
+/** also true, so never offered as a wrong answer: a turtle has scales too, popcorn can be heard, ice is cold on the tongue */
+export const ALSO: Record<string, string[]> = { turtle: ["Scales"], popcorn: ["ears"], ice: ["tongue"], teddy: ["eyes"], "ice-cream": ["skin"] };
+const unfair = (id: string, x: string) => ALSO[id]?.includes(x) ?? false;
 const coverDeck = deck(DATA.cover as unknown as Array<[string, string, string, string]>);
 export const cover = (n: number): Q => {
   const [id, e, c, why] = coverDeck(n);
-  return { from: "animal-cover", text: "What covers its body?", voice: ["say-cover"], art: emoji(e), words: true, ...ask([c, ...shuffle(COVERS.filter((x) => x !== c)).slice(0, 2)], c), tip: "Think of touching it. Is it soft, or hard?", done: why, doneVoice: [`cover/${id}`], show: grow };
+  return { from: "animal-cover", text: "What covers its body?", voice: ["say-cover"], art: emoji(e), words: true, ...ask([c, ...shuffle(COVERS.filter((x) => x !== c && !unfair(id, x))).slice(0, 2)], c), tip: "Think of touching it. Is it soft, or hard?", done: why, doneVoice: [`cover/${id}`], show: grow };
 };
 
 const ORGANS: Record<string, string> = { eyes: "👀", ears: "👂", nose: "👃", tongue: "👅", skin: "✋" };
@@ -41,7 +44,7 @@ const organ = (k: string) => `<span class="organ">${ORGANS[k]}<small>${k}</small
 const senseDeck = deck(DATA.senses as unknown as string[][]);
 export const senses = (n: number): Q => {
   const [id, e, q, o, why] = senseDeck(n) as [string, string, string, string, string];
-  return { from: "senses", text: q, voice: [`senses/${id}-q`], art: emoji(e), ...ask([o, ...shuffle(Object.keys(ORGANS).filter((x) => x !== o)).slice(0, 2)].map(organ), organ(o)), tip: "Which part of your body do you use?", done: why, doneVoice: [`senses/${id}`], show: grow };
+  return { from: "senses", text: q, voice: [`senses/${id}-q`], art: emoji(e), ...ask([o, ...shuffle(Object.keys(ORGANS).filter((x) => x !== o && !unfair(id, x))).slice(0, 2)].map(organ), organ(o)), tip: "Which part of your body do you use?", done: why, doneVoice: [`senses/${id}`], show: grow };
 };
 
 type Quiz = [string, string, string, string[], string];
@@ -104,7 +107,7 @@ const magnetDeck = deck(DATA.magnet as unknown as Array<[string, string, string,
 export const magnet = (n: number): Q => {
   const [id, e, name, yes, why] = magnetDeck(n);
   return { from: "magnet", text: "Will it stick to the magnet?", voice: ["say-magnet"], words: true, options: ["It sticks", "It does not"], right: yes ? 0 : 1, tip: "Is there iron or steel in it?", done: why, doneVoice: [`magnet/${id}`],
-    art: `<div class="q-art two pull"><svg class="mag" viewBox="0 0 130 130" aria-hidden="true"><path d="M6 8H70a57 57 0 0 1 0 114H6V86H70a21 21 0 0 0 0 -42H6z" fill="#e2392d"/><path d="M6 8H34V44H6zM6 86H34V122H6z" fill="#e8eef2" stroke="#9fb0bb" stroke-width="3"/></svg><span class="stage"><span class="thing">${e}</span><small>${name}</small></span></div>`,
+    art: `<div class="q-art two pull"><svg class="mag" viewBox="0 0 130 130" aria-hidden="true"><path d="M6 8H70a57 57 0 0 1 0 114H6V86H70a21 21 0 0 0 0 -42H6z" fill="#e2392d"/><path d="M6 8H34V44H6zM6 86H34V122H6z" fill="#e8eef2" stroke="#9fb0bb" stroke-width="3"/></svg><span class="stage"><span class="thing">${id === "duck" ? picture("duck") : e}</span><small>${name}</small></span></div>`,
     show: async (b) => {
       const m = b.querySelector(".mag");
       const t = b.querySelector(".thing");

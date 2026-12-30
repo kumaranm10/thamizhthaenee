@@ -172,3 +172,6 @@ section[id] { scroll-margin-top: 60px; }
 .lead { margin: 6px 0 22px; font-size: 1.15rem; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; } }
+
+/* wings and sparks may reach past the edge; the page itself never moves sideways */
+html { overflow-x: clip; }

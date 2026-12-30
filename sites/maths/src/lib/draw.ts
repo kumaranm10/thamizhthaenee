@@ -116,6 +116,8 @@ export function scale(max: number, step: number, v: number, unit: string, thing:
     const t = (ang(i * step) * Math.PI) / 180;
     s += `<path d="M130 106v10" stroke="${INK}" stroke-width="3" transform="rotate(${ang(i * step)} 130 168)"/>${text(130 + 44 * Math.sin(t), 174 - 44 * Math.cos(t), i * step, n > 5 ? 13 : 15)}`;
   }
+  // small marks halfway, where the needle can stop between two numbers
+  if (step > 100) for (let x = step / 4; x < max; x += step / 4) if (x % step) s += `<path d="M130 106v${x % (step / 2) ? 5 : 8}" stroke="${INK}" stroke-width="2" transform="rotate(${ang(x)} 130 168)"/>`;
   s += `<path class="needle" d="M126 176L130 114l4 62z" fill="#e5308a" transform="rotate(${ang(v)} 130 168)"/><circle cx="130" cy="168" r="7" fill="${INK}"/>${text(130, 212, unit, 15)}`;
   return svg(260, 250, `${s}<svg x="90" y="0" width="80" height="80" viewBox="0 0 200 200">${picture(thing)}</svg>`, "A kitchen scale");
 }

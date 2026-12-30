@@ -34,4 +34,11 @@ describe("questions", () => {
       }
     }
   });
+  it("never offer a wrong answer that is also true", () => {
+    for (const make of [Q.MAKERS["animal-cover"]!.make, Q.MAKERS.senses!.make]) for (let r = 0; r < 400; r++) for (let n = 0; n < 8; n++) {
+      const q = make(n);
+      const id = q.doneVoice![0]!.split("/")[1]!;
+      for (const [i, o] of q.options.entries()) if (i !== q.right) for (const also of Q.ALSO[id] ?? []) expect(o, `${id}: ${q.text}`).not.toContain(also);
+    }
+  });
 });
