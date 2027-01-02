@@ -37,14 +37,14 @@ for (const site of readdirSync("sites")) {
     }
     if (!/^\/404/.test(name)) {
       for (const [what, re] of [["language", /<html[^>]* lang="/], ["description of the sharing picture", /og:image:alt/], ["skip link", /class="skip"/], ["structured data", /application\/ld\+json/], ["copyright line", /©/]]) if (!re.test(html)) fail(`${site}${name}: no ${what}`);
-      for (const p of ["about", "contact", "terms", "privacy"]) if (!html.includes(`${p}/"`) && name !== `/${p}/`) fail(`${site}${name}: no link to ${p}`);
+      for (const p of ["about", "feedback", "contact", "terms", "privacy"]) if (!new RegExp(`/${p}/["#]`).test(html) && name !== `/${p}/`) fail(`${site}${name}: no link to ${p}`);
       if (name.startsWith("/games/")) for (const id of ["back", "pause", "p-sound", "p-full"]) if (!ids[f].has(id)) fail(`${site}${name}: no ${id} button`);
       for (const id of ["open-search", "search", "share"]) if (!ids[f].has(id)) fail(`${site}${name}: no ${id}`);
       if (!name.startsWith("/games/") && !ids[f].has("to-top")) fail(`${site}${name}: no way back to the top`);
       if (!html.includes("sitemap/\"") && name !== "/sitemap/") fail(`${site}${name}: no link to the site map`);
       if (site !== "home" && name !== "/" && !name.startsWith("/games/") && !/class="crumb/.test(html)) fail(`${site}${name}: no way back`);
     }
-    for (const [, path] of html.matchAll(/href="https:\/\/thamizhthaenee\.com(\/[^"#]*)"/g)) if (!existsSync(join("sites/home/dist", path, "index.html"))) fail(`${site}${name}: main site has no ${path}`);
+    for (const [, path] of html.matchAll(/href="https:\/\/thamizhthaenee\.com(\/[^"#]*)["#]/g)) if (!existsSync(join("sites/home/dist", path, "index.html"))) fail(`${site}${name}: main site has no ${path}`);
     if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) fail(`${site}${name}: needs exactly one h1`);
     for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
       try {
@@ -59,7 +59,7 @@ for (const site of readdirSync("sites")) {
       const [path, hash] = link.split("#");
       if (!has(path.split("?")[0])) fail(`${site}${name}: broken link ${link}`);
       // games and practice sheets read the part after # themselves (one topic only)
-      else if (hash && !/^\/(games|practice|word-test)\//.test(path) && !ids[join(dist, path, "index.html")]?.has(hash)) fail(`${site}${name}: no #${hash} on ${path}`);
+      else if (hash && !/^\/(games|practice|word-test|feedback)\//.test(path) && !ids[join(dist, path, "index.html")]?.has(hash)) fail(`${site}${name}: no #${hash} on ${path}`);
     }
   }
 }

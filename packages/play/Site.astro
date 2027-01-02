@@ -3,6 +3,7 @@
  * The page around every English-language subject: same header, footer and games menu everywhere,
  * colours from the subject's own theme (CSS variables on <html data-subject>).
  */
+import { feedbackLink } from "@thaenee/catalog";
 import type { Subject } from "./subject";
 import Head from "./Head.astro";
 import { shorten, siteName } from "./kinds";
@@ -107,6 +108,7 @@ const up = back ?? { href: "/", name: `${s.name} home` };
         {s.extra.map((x) => <a href={x.href}>{x.name}</a>)}
         <a href="/parents/">For parents</a>
         <a href="https://thamizhthaenee.com/about/">About</a>
+        <a href={feedbackLink(Astro.url.pathname, Astro.site)}>Feedback</a>
         <a href="https://thamizhthaenee.com/contact/">Contact</a>
         <a href="https://thamizhthaenee.com/terms/">Terms</a>
         <a href="https://thamizhthaenee.com/sitemap/">Site map</a>

@@ -11,7 +11,7 @@ ${OPEN.map((s) => `- [${s.en} (${s.ta})](${s.url}): ${s.about} Ages ${s.ages}. G
 
 ## About
 
-- [About](${HOME}about/), [contact](${HOME}contact/), [terms](${HOME}terms/), [privacy](${HOME}privacy/)
+- [About](${HOME}about/), [feedback](${HOME}feedback/), [contact](${HOME}contact/), [terms](${HOME}terms/), [privacy](${HOME}privacy/)
 - [Site map](${HOME}sitemap/): every page of every subject
 
 ## Data

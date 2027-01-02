@@ -1,4 +1,5 @@
 ---
+import { feedbackLink } from "@thaenee/catalog";
 import { shorten } from "@thaenee/play/kinds.ts";
 import English from "../components/English.astro";
 import GamesMenu from "../components/GamesMenu.astro";
@@ -116,6 +117,7 @@ const gameId = isGame ? path.split("/")[2] : undefined;
         <a href="/letters/">எழுத்துக்கள்</a>
         <a href="/parents/">பெற்றோர் பக்கம்</a>
         <a href="https://thamizhthaenee.com/about/" hreflang="en">எங்களைப் பற்றி</a>
+        <a href={feedbackLink(Astro.url.pathname, Astro.site)} hreflang="en">கருத்து</a>
         <a href="https://thamizhthaenee.com/contact/" hreflang="en">தொடர்பு</a>
         <a href="https://thamizhthaenee.com/terms/" hreflang="en">விதிமுறைகள்</a>
         <a href="/privacy/">தனியுரிமை</a>

@@ -30,6 +30,7 @@ export const SITES = SUBJECTS.filter((s) => s.status === "open").map((s) => {
 export const OWN: Entry[] = [
   { u: "/workbooks/", t: "Workbooks", d: "Free PDF workbooks for every subject", k: "worksheet print pdf tracing sums" },
   { u: "/about/", t: "About us", d: "Who makes these games and how" },
+  { u: "/feedback/", t: "Feedback", d: "Send a suggestion, feedback or a problem", k: "suggest idea bug error broken mistake report" },
   { u: "/contact/", t: "Contact", d: "Tell us what to fix or add", k: "email help mistake" },
   { u: "/terms/", t: "Terms", d: "How you may use these sites", k: "school copy print" },
   { u: "/privacy/", t: "Privacy", d: "What we store, and what we do not", k: "ads data cookies" },

@@ -18,6 +18,8 @@ export const HOME = "https://thamizhthaenee.com/";
 export const YOUTUBE = "https://www.youtube.com/@thamizhthaenee";
 /** Shown on the contact page once it is filled in. Must be an address that somebody reads. */
 export const CONTACT_EMAIL = "kumaran.business101@gmail.com";
+/** The feedback page, told which page the visitor comes from. The part after # stays in the browser. */
+export const feedbackLink = (path: string, site?: URL) => `${HOME}feedback/#page=${encodeURIComponent(new URL(path, site ?? HOME).href)}`;
 export const ORG_ID = `${HOME}#org`;
 
 export const SUBJECTS: Subject[] = [

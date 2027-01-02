@@ -92,7 +92,7 @@ ${more}
 
 - [For parents](${s.url}parents/): what each game teaches, how to help, ideas for home
 - [All subjects](https://thamizhthaenee.com/): the family of learning sites
-- [About](https://thamizhthaenee.com/about/), [contact](https://thamizhthaenee.com/contact/), [terms](https://thamizhthaenee.com/terms/)
+- [About](https://thamizhthaenee.com/about/), [feedback](https://thamizhthaenee.com/feedback/), [contact](https://thamizhthaenee.com/contact/), [terms](https://thamizhthaenee.com/terms/)
 - [Privacy](${s.url}privacy/)
 `, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

@@ -5,6 +5,6 @@
   "type": "module",
   "description": "The game kit: layout, stage, honey jar, crab, sounds, dragging, tracing. Used by every subject.",
   "exports": { "./*": "./*" },
-  "dependencies": { "@thaenee/ui": "*" },
+  "dependencies": { "@thaenee/catalog": "*", "@thaenee/ui": "*" },
   "peerDependencies": { "astro": ">=7" }
 }
